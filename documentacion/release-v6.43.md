@@ -1,6 +1,6 @@
 ## Janax y Razar v6.43: lo que comió viaja con ella
 
-DOI: PENDIENTE643
+DOI: [10.5281/zenodo.24661902](https://doi.org/10.5281/zenodo.24661902)
 
 > *"Podés darle de comer todo lo conocido sobre agujeros de gusano, agujeros primordiales y múltiples dimensiones, y mi
 > teoría en números primos, diosyunalma, el repositorio donde está la dimensión 0."* — *"Subí el release con el Razar ya

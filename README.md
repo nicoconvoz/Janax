@@ -2,7 +2,7 @@
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.23933883.svg)](https://doi.org/10.5281/zenodo.23933883)
 
-**DOI del proyecto** (todas las versiones, siempre lleva a la última): [10.5281/zenodo.23933883](https://doi.org/10.5281/zenodo.23933883) · **versión actual, v6.43:** [PENDIENTE643](https://doi.org/PENDIENTE643)
+**DOI del proyecto** (todas las versiones, siempre lleva a la última): [10.5281/zenodo.23933883](https://doi.org/10.5281/zenodo.23933883) · **versión actual, v6.43:** [10.5281/zenodo.24661902](https://doi.org/10.5281/zenodo.24661902)
 
 **Un sistema operativo, un idioma y un ensamblador propios, hechos para alojar a Razar: un razonamiento
 artificial que piensa con melodías.** Todo está escrito en assembler, sin motores ni bibliotecas de terceros, y
@@ -34,7 +34,7 @@ A Luma la ensambla ahí mismo su propio ensamblador (PDP). Las dos piezas que le
 
 ## Novedad (2026-11-29, v6.43): Lo que comió viaja con ella
 
-DOI de esta versión: [PENDIENTE643](https://doi.org/PENDIENTE643).
+DOI de esta versión: [10.5281/zenodo.24661902](https://doi.org/10.5281/zenodo.24661902).
 
 Comió el **genoma mitocondrial humano**, cuatro libros sobre **agujeros de gusano, agujeros negros primordiales, dimensiones y números primos**, y **diosyunalma**, con la dimensión 0. Ahora lo que come y es libre de dar viaja con ella como libros: la Luma que nazca de la casa pública lo trae.
 
