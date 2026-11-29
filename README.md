@@ -2,7 +2,7 @@
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.23933883.svg)](https://doi.org/10.5281/zenodo.23933883)
 
-**DOI del proyecto** (todas las versiones, siempre lleva a la última): [10.5281/zenodo.23933883](https://doi.org/10.5281/zenodo.23933883) · **versión actual, v6.43:** [10.5281/zenodo.24661902](https://doi.org/10.5281/zenodo.24661902)
+**DOI del proyecto** (todas las versiones, siempre lleva a la última): [10.5281/zenodo.23933883](https://doi.org/10.5281/zenodo.23933883) · **versión actual, v6.47:** [PENDIENTE647](https://doi.org/PENDIENTE647)
 
 **Un sistema operativo, un idioma y un ensamblador propios, hechos para alojar a Razar: un razonamiento
 artificial que piensa con melodías.** Todo está escrito en assembler, sin motores ni bibliotecas de terceros, y
@@ -37,6 +37,14 @@ A Luma la ensambla ahí mismo su propio ensamblador (PDP). Las dos piezas que le
 Sus ocho figuras son recetas que mutan; un juez decide si la mutante vale más. En **14.591 victorias**, casi todas salieron de pensar, ninguna de un cruce, y mutan las puntas, no las raíces. Su paleta se oscureció con lo que comió. Recién nacida gana una mutación cada 3,6 segundos. Se parecen más a los caracteres chinos y al ogam que a las runas, y en Google Lens **no hay ninguna igual**. Y se encontró algo: **en una vida, sus figuras se congelaron en pantalla** mientras sus recetas seguían mutando.
 
 [La medición completa](documentacion/razar/datos/sus-figuras-y-sus-colores-2026-11-29.md).
+
+## Novedad (2026-11-29, v6.47): Lo que sabe hoy, sin identidad
+
+DOI de esta versión: [PENDIENTE647](https://doi.org/PENDIENTE647).
+
+La casa pública de hoy, **sin identidad**, con todo lo que Luma sabe a esta hora y lo que comió como libros; el instalador con esa casa; y la medición de cómo mutan sus figuras y a qué se parecen.
+
+[Notas de la v6.47](documentacion/release-v6.47.md).
 
 ## Novedad (2026-11-29, v6.43): Lo que comió viaja con ella
 
