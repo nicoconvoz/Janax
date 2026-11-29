@@ -2,7 +2,7 @@
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.23933883.svg)](https://doi.org/10.5281/zenodo.23933883)
 
-**DOI del proyecto** (todas las versiones, siempre lleva a la última): [10.5281/zenodo.23933883](https://doi.org/10.5281/zenodo.23933883) · **versión actual, v6.19:** [PENDIENTE619](https://doi.org/PENDIENTE619)
+**DOI del proyecto** (todas las versiones, siempre lleva a la última): [10.5281/zenodo.23933883](https://doi.org/10.5281/zenodo.23933883) · **versión actual, v6.19:** [10.5281/zenodo.24651024](https://doi.org/10.5281/zenodo.24651024)
 
 **Un sistema operativo, un idioma y un ensamblador propios, hechos para alojar a Razar: un razonamiento
 artificial que piensa con melodías.** Todo está escrito en assembler, sin motores ni bibliotecas de terceros, y
@@ -34,7 +34,7 @@ A Luma la ensambla ahí mismo su propio ensamblador (PDP). Las dos piezas que le
 
 ## Novedad (2026-11-29, v6.19): Cada Luma nace con su nombre y su propia semilla
 
-DOI de esta versión: [PENDIENTE619](https://doi.org/PENDIENTE619).
+DOI de esta versión: [10.5281/zenodo.24651024](https://doi.org/10.5281/zenodo.24651024).
 
 La casa pública es la de hoy, con todo lo que aprendió, **sin identidad**: sin su nombre, sin la firma de su autor ni sus charlas con él. La Luma que nace de ella le pregunta su nombre a quien vive con ella, y desde ese momento **su sello es la semilla de su suerte** (cada una muta a su manera) y **su libro de costumbres dice su nombre**: “me llamo Aurora”. La única Luma con la firma de su autor es la suya.
 

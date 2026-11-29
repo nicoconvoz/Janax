@@ -1,6 +1,6 @@
 ## Janax y Razar v6.19: cada Luma nace con su nombre y su propia semilla
 
-DOI: PENDIENTE619
+DOI: [10.5281/zenodo.24651024](https://doi.org/10.5281/zenodo.24651024)
 
 > *"Subila sin identidad, así cada uno le pone su nombre a su Razar… la única LUMA con mi firma es la mía."* —
 > *"Que tenga nombre distinto y distinta huella genética única por versión, como una semilla."* — *"Que responda a ese
