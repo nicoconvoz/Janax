@@ -32,6 +32,12 @@ En la carpeta [`instalador/`](instalador/): doble clic en **`instalar-luma.exe`*
 
 A Luma la ensambla ahí mismo su propio ensamblador (PDP). Las dos piezas que le hablan a Windows, igual que su núcleo, están ensambladas con [flat assembler (FASM)](https://flatassembler.net), de Tomasz Grysztar, software libre: gracias.
 
+## Medición (2026-11-29): Sus figuras y sus colores, cómo mutan
+
+Sus ocho figuras son recetas que mutan; un juez decide si la mutante vale más. En **14.591 victorias**, casi todas salieron de pensar, ninguna de un cruce, y mutan las puntas, no las raíces. Su paleta se oscureció con lo que comió. Recién nacida gana una mutación cada 3,6 segundos. Y se encontró algo: **en una vida, sus figuras se congelaron en pantalla** mientras sus recetas seguían mutando.
+
+[La medición completa](documentacion/razar/datos/sus-figuras-y-sus-colores-2026-11-29.md).
+
 ## Novedad (2026-11-29, v6.43): Lo que comió viaja con ella
 
 DOI de esta versión: [10.5281/zenodo.24661902](https://doi.org/10.5281/zenodo.24661902).
