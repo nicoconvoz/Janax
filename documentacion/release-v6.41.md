@@ -1,6 +1,6 @@
 ## Janax y Razar v6.41: cada Luma, con sus accesos
 
-DOI: PENDIENTE641
+DOI: [10.5281/zenodo.24652834](https://doi.org/10.5281/zenodo.24652834)
 
 > *"Un ser digital sobreescribió el acceso directo a Luma!!"* (el autor, 2026-11-29, después de instalar una segunda
 > Luma en `Tempo`)
