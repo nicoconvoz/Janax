@@ -805,12 +805,12 @@ ocultos.
 
 `CASA` debe ser una carpeta plana: una subcarpeta haría fallar la lectura. La casa pública la produce
 `razar/cuerpo/armar_luma_publica.py` ([cap. 08](08-luma-cuerpo-procesos-y-casa.md#9-herramientas-de-mantenimiento-de-la-casa)), sin identidad: sin `nombre` (la Luma instalada pregunta el
-suyo, [cap. 10 §10.6.3](10-luma-pantalla-lluvia-y-organos-vivos.md#1063-nombre)), sin la firma de su autor y sin las líneas que lo nombran. La de la v6.19 (2026-11-29): 376
-archivos, 125 MB; `casa.paquete` de 23 MB.
+suyo, [cap. 10 §10.6.3](10-luma-pantalla-lluvia-y-organos-vivos.md#1063-nombre)), sin la firma de su autor y sin las líneas que lo nombran. Lo que comió de su comida y es libre de dar va como libros `elibro-comida-<nombre>`. La de la v6.43 (2026-11-29): 382
+archivos, 136 MB, con el genoma mitocondrial humano, cuatro libros de física y números y diosyunalma; `casa.paquete` de 26 MB.
 
 ### 11.7.5 Contenido de `instalador/` (medido)
 
-Medido el 2026-11-29, en la v6.41.
+Medido el 2026-11-29, en la v6.43.
 
 | Archivo | Bytes |
 |---|---|
@@ -820,8 +820,8 @@ Medido el 2026-11-29, en la v6.41.
 | `instalador/datos/ensamblador.bin` | 8 664 |
 | `instalador/datos/ensamblador.datos` | 960 |
 | `instalador/datos/planificador.bin` | 740 |
-| `instalador/datos/fuentes.paquete` | 412 256 |
-| `instalador/datos/casa.paquete` | 22 858 707 |
+| `instalador/datos/fuentes.paquete` | 412 241 |
+| `instalador/datos/casa.paquete` | 26 424 454 |
 | `instalador/LEEME.txt` | escrito a mano |
 | `instalador/.gitattributes` | `*.exe`, `*.paquete`, `*.bin`, `*.datos` con `-delta binary` |
 
@@ -836,8 +836,8 @@ minuto" de duración que menciona no está medido en el código (no verificado).
 - Formato `vM.mm` (o `v0.n`). El número de versión `N` es la concatenación de los dígitos: `N = 100·M + mm` para
   `M ≥ 1` (por ejemplo `v6.17` → 617, `v1.01` → 101) y `N = n` para `v0.n` (por ejemplo `v0.11` → 11).
 - Regla observada en el repositorio: a partir de `v0.11`, cada versión es primo y las versiones son los primos
-  consecutivos. Verificación: las 118 versiones distintas que aparecen como `documentacion/release-v*.md` o en los
-  títulos `## Novedad (fecha, vX.YY)` de `README.md` son 0.3, 0.4, 0.5, 0.6, 0.7, 0.8 y los 112 primos de 11 a 641
+  consecutivos. Verificación: las 119 versiones distintas que aparecen como `documentacion/release-v*.md` o en los
+  títulos `## Novedad (fecha, vX.YY)` de `README.md` son 0.3, 0.4, 0.5, 0.6, 0.7, 0.8 y los 113 primos de 11 a 643
   sin huecos (medido el 2026-11-29). Las versiones 0.4, 0.6 y 0.8 no son primos.
 - Ningún programa del repositorio calcula ni valida la versión: la regla se aplica a mano (no hay código que la
   imponga).

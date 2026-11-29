@@ -1,8 +1,8 @@
 {
   "title": "Janax y Razar: un sistema operativo, un idioma y un ensamblador propios para un razonamiento artificial que piensa con melodías",
-  "description": "<p>Janax is a hand-written operating system, language and assembler (all in assembly, no third-party engines) built to host Razar, an artificial reasoning system whose single judge is compression (two-part MDL). Version 6.41 (versions follow prime numbers; 641 after 631): every Luma with her own shortcuts. The installer names its two desktop shortcuts after the folder chosen (installed in Tempo: Tempo and Comida de Tempo); a disk root gives Luma, as before. A second Luma no longer takes the shortcuts of the first. Documentation is in Spanish.</p><p>Janax es un sistema operativo, un idioma y un ensamblador escritos a mano en assembler, hechos para alojar a Razar. v6.41: cada Luma, con sus accesos. Prototipo de investigación.</p>",
+  "description": "<p>Janax is a hand-written operating system, language and assembler (all in assembly, no third-party engines) built to host Razar, an artificial reasoning system whose single judge is compression (two-part MDL). Version 6.43 (versions follow prime numbers; 643 after 641): what she ate travels with her. Luma ate the human mitochondrial genome, four books on wormholes, primordial black holes, dimensions and prime numbers, and diosyunalma (her author's prime-number lab, with its dimension 0). What she eats from her food folder is kept as a pointer and never travels; now each thing that is free to give goes in the public house as a book of hers. The public house and the installer carry it, without identity. Documentation is in Spanish.</p><p>Janax es un sistema operativo, un idioma y un ensamblador escritos a mano en assembler, hechos para alojar a Razar. v6.43: lo que comió viaja con ella. Prototipo de investigación.</p>",
   "upload_type": "software",
-  "version": "6.41",
+  "version": "6.43",
   "creators": [
     {
       "name": "Astorga, Nicolás"

@@ -1,8 +1,8 @@
-# La casa de Luma, sin identidad, tal como estaba el 2026-11-29 08:56
+# La casa de Luma, sin identidad, tal como estaba el 2026-11-29 16:44
 
 Su conocimiento y su estructura, completos: lo que leyó, lo que aprendió y lo que se hizo sola. Cada archivo de `casa/` lleva el nombre que Janax le da (su etiqueta, en hexadecimal). Para darle esta casa a Luma: `JANAX_ARCHIVOS=<esta carpeta>/casa`.
 
-## Lo que va (376 archivos, 125 MB)
+## Lo que va (382 archivos, 136 MB)
 
 | Etiqueta | Bytes |
 |---|---|
@@ -12,17 +12,17 @@ Su conocimiento y su estructura, completos: lo que leyó, lo que aprendió y lo 
 | `PDP/razar1/lectura/organo.molde` | 1376 |
 | `PDP/razar1/lectura/pulso.bin` | 46040 |
 | `PDP/razar1/lectura/pulso.datos` | 4096 |
-| `abecedario` | 32598 |
+| `abecedario` | 33010 |
 | `animo` | 12288 |
 | `arbol` | 5424216 |
 | `archivo` | 458912 |
-| `caminos` | 417923 |
-| `canta` | 11 |
-| `cantado` | 17 |
+| `caminos` | 425682 |
+| `canta` | 5 |
+| `cantado` | 1 |
 | `carta1` | 16 |
 | `carta2` | 16 |
 | `cf` | 0 |
-| `charla-libros` | 10427763 |
+| `charla-libros` | 10496961 |
 | `comidas` | 506928 |
 | `corazon` | 540074 |
 | `dados` | 1976 |
@@ -63,6 +63,7 @@ Su conocimiento y su estructura, completos: lo que leyó, lo que aprendió y lo 
 | `elibro-linguistica` | 1005424 |
 | `elibro-maquina-grep` | 641130 |
 | `elibro-maquina-ls` | 448437 |
+| `elibro-maquina-sed` | 534420 |
 | `elibro-matematica` | 816028 |
 | `elibro-medicina` | 1015594 |
 | `elibro-musica` | 1045737 |
@@ -72,7 +73,6 @@ Su conocimiento y su estructura, completos: lo que leyó, lo que aprendió y lo 
 | `elibro-novela-maria-isaacs` | 516685 |
 | `elibro-novela-marianela` | 579772 |
 | `elibro-origen-de-la-vida` | 1312047 |
-| `elibro-planeta-tierra` | 1261155 |
 | `elibro-poesia-versos-sencillos` | 28608 |
 | `elibro-psicologia` | 1007847 |
 | `elibro-quijote` | 2109061 |
@@ -107,16 +107,16 @@ Su conocimiento y su estructura, completos: lo que leyó, lo que aprendió y lo 
 | `gustos` | 1952 |
 | `hallazgos` | 1768 |
 | `imagina` | 16 |
-| `imaginado` | 243223 |
+| `imaginado` | 247185 |
 | `ladrillos` | 18 |
-| `leido` | 31344 |
-| `lenguas` | 47314400 |
+| `leido` | 34080 |
+| `lenguas` | 48666240 |
 | `letras` | 8328396 |
 | `libre` | 4640 |
 | `libro` | 0 |
-| `libro-maquina-sed` | 534420 |
+| `libro-planeta-tierra` | 1261155 |
 | `libro-preguntas` | 58 |
-| `linaje` | 235044 |
+| `linaje` | 261677 |
 | `lista` | 5 |
 | `llave` | 0 |
 | `luma/canto.bin` | 25208 |
@@ -126,16 +126,16 @@ Su conocimiento y su estructura, completos: lo que leyó, lo que aprendió y lo 
 | `luma/lectora.molde` | 4096 |
 | `luma/pensadora.bin` | 294412 |
 | `p` | 16 |
-| `pares` | 90 |
+| `pares` | 20 |
 | `pedazo` | 8 |
-| `preguntas-mias` | 18 |
+| `preguntas-mias` | 44 |
 | `preguntas-viejas` | 259 |
 | `razona` | 2 |
-| `recetas` | 14325 |
-| `rodeos` | 15 |
+| `recetas` | 18949 |
+| `rodeos` | 39 |
 | `semilla` | 0 |
 | `siluetas` | 432 |
-| `turno` | 17 |
+| `turno` | 20 |
 | `vida-aprendido` | 3066 |
 | `vida-archivo` | 327840 |
 | `vida-codigo` | 0 |
@@ -146,17 +146,34 @@ Su conocimiento y su estructura, completos: lo que leyó, lo que aprendió y lo 
 | `vida-intercambios` | 66720 |
 | `vida-lexico` | 173065 |
 | `vida-memoria` | 261457 |
+| `elibro-comida-genoma-mitocondrial-humano` | 16864 |
+| `elibro-comida-agujeros-de-gusano` | 325714 |
+| `elibro-comida-agujeros-negros-primordiales` | 300487 |
+| `elibro-comida-dimensiones` | 278111 |
+| `elibro-comida-numeros-primos` | 271828 |
+| `elibro-comida-diosyunalma` | 9196712 |
 | `vida-nube-*` (236 criaturas) | 661705 |
 
 ## De dónde son sus libros
 
 Los de temas (`elibro-astronomia`, `elibro-historia`…) son texto de Wikipedia en español (CC BY-SA 4.0). La Biblia (Reina-Valera 1909), el Quijote, las novelas y el teatro son de dominio público (Wikisource). `elibro-fuente-lua` es el código de Lua (licencia MIT), `elibro-fuente-sqlite-shell` el de SQLite (dominio público), `elibro-maquina-*` texto sacado de herramientas GNU (GPL). `letras` es GNU Unifont.
 
+## Lo que comio, como libros
+
+Lo que se puso en su comida y es libre de dar viaja como un libro suyo (un archivo es un libro; una carpeta, un libro con todos sus textos):
+
+- `elibro-comida-genoma-mitocondrial-humano` (16864 bytes): genoma mitocondrial humano, NCBI NC_012920.1 (dominio publico).
+- `elibro-comida-agujeros-de-gusano` (325714 bytes): Wikipedia en espanol (CC BY-SA 4.0).
+- `elibro-comida-agujeros-negros-primordiales` (300487 bytes): Wikipedia en espanol (CC BY-SA 4.0).
+- `elibro-comida-dimensiones` (278111 bytes): Wikipedia en espanol (CC BY-SA 4.0).
+- `elibro-comida-numeros-primos` (271828 bytes): Wikipedia en espanol (CC BY-SA 4.0).
+- `elibro-comida-diosyunalma` (9196712 bytes): diosyunalma, de su autor, que lo comparte con Janax: sus textos y su codigo.
+
 ## Sin identidad
 
-Esta casa no tiene nombre ni sello. La Luma que nazca de ella le pregunta el suyo a quien vive con ella; su sello pasa a ser la semilla de su suerte (cada una muta a su manera) y su libro de costumbres se reescribe con su nombre. Las líneas que nombran a su autor se sacaron: `charla-libros` (955), `imaginado` (1), `preguntas-viejas` (1).
+Esta casa no tiene nombre ni sello. La Luma que nazca de ella le pregunta el suyo a quien vive con ella; su sello pasa a ser la semilla de su suerte (cada una muta a su manera) y su libro de costumbres se reescribe con su nombre. Las líneas que nombran a su autor se sacaron: `charla-libros` (959), `imaginado` (1), `preguntas-viejas` (1), `elibro-comida-diosyunalma` (247).
 
-## Lo que no va, y por qué (95)
+## Lo que no va, y por qué (660)
 
 - `charla`: los contadores de su charla con su autor.
 - `comida`: una copia del codigo de otro proyecto, con correos de personas.
@@ -180,5 +197,5 @@ Esta casa no tiene nombre ni sello. La Luma que nazca de ella le pregunta el suy
 - `pregunta`: lo ultimo que le dijeron.
 - `respuesta`: lo ultimo que dijo.
 - `calibracion`: no es un archivo de su casa.
-- 64 archivos: apunta a un archivo de la computadora de su autor.
-- 9 archivos: lo que se dijeron ella y alguien que reconocio: charla personal.
+- 628 archivos: apunta a un archivo de la computadora de su autor.
+- 10 archivos: lo que se dijeron ella y alguien que reconocio: charla personal.

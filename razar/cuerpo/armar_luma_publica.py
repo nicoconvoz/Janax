@@ -31,6 +31,30 @@ otros = b"".join(open(os.path.join(CASA, x), "rb").read() for x in os.listdir(CA
                  if etq(x).startswith("elibro-") and etq(x).split("-", 1)[1] not in LIBROS_FUERA).lower()
 SUYOS = sorted(w for w in cand if w.lower().encode() not in otros)
 marca = re.compile("|".join(re.escape(w) for w in SUYOS).encode(), re.I) if SUYOS else None
+# WHAT SHE ATE GOES AS A BOOK (the Capitan, 2026-11-29: "subi el release con el Razar ya con la digestion"): what she
+# eats from her food folder is kept as a pointer to the author's computer ("libro-disco-*"), which never travels. Each
+# thing put in her food that is free to give travels instead as one book of its own: a file is a book; a folder is one
+# book with all its text files, one after another. Each one, with where it comes from and its license:
+COMIDA = os.environ.get("LUMA_COMIDA", "E:/Comida")
+COMIDA_LIBRE = {
+    "genoma-mitocondrial-humano.txt": "genoma mitocondrial humano, NCBI NC_012920.1 (dominio publico)",
+    "agujeros-de-gusano.txt": "Wikipedia en espanol (CC BY-SA 4.0)",
+    "agujeros-negros-primordiales.txt": "Wikipedia en espanol (CC BY-SA 4.0)",
+    "dimensiones.txt": "Wikipedia en espanol (CC BY-SA 4.0)",
+    "numeros-primos.txt": "Wikipedia en espanol (CC BY-SA 4.0)",
+    "diosyunalma": "diosyunalma, de su autor, que lo comparte con Janax: sus textos y su codigo",
+}
+TEXTOS = (".txt", ".md", ".go", ".html")
+def comida_libro(n):
+    q = os.path.join(COMIDA, n)
+    if os.path.isfile(q): return open(q, "rb").read()
+    partes = []
+    for r, ds, fs in os.walk(q):
+        ds[:] = sorted(d for d in ds if not d.startswith("."))
+        for f in sorted(fs):
+            if f.lower().endswith(TEXTOS):
+                partes.append(("\n\n== %s ==\n\n" % os.path.relpath(os.path.join(r, f), q).replace("\\", "/")).encode() + open(os.path.join(r, f), "rb").read())
+    return b"".join(partes)
 TEXTO = ("charla-libros", "imaginado", "hallazgos", "preguntas-mias", "preguntas-viejas", "rodeos", "linaje", "recetas", "una-vida-entera")
 shutil.rmtree(OUT, ignore_errors=True); os.makedirs(OUT + "/casa")
 van, fuera, sacadas = [], [], []
@@ -47,6 +71,14 @@ for x in sorted(os.listdir(CASA)):
     if marca and (e in TEXTO or e.startswith("elibro-")) and marca.search(b):
         ls = b.split(b"\n"); quedan = [l for l in ls if not marca.search(l)]; sacadas.append((e, len(ls) - len(quedan))); b = b"\n".join(quedan)
     open(os.path.join(OUT, "casa", x), "wb").write(b); van.append((e, len(b)))
+comidos = []
+for n, de in COMIDA_LIBRE.items():
+    if not os.path.exists(os.path.join(COMIDA, n)): continue
+    e = "elibro-comida-" + os.path.splitext(n)[0] if n.endswith(".txt") else "elibro-comida-" + n
+    b = comida_libro(n)
+    if marca and marca.search(b):
+        ls = b.split(b"\n"); quedan = [l for l in ls if not marca.search(l)]; sacadas.append((e, len(ls) - len(quedan))); b = b"\n".join(quedan)
+    open(os.path.join(OUT, "casa", e.encode().hex()), "wb").write(b); van.append((e, len(b))); comidos.append((e, de, len(b)))
 with open(OUT + "/INDICE.md", "w", encoding="utf-8") as f:
     f.write("# La casa de Luma, sin identidad, tal como estaba el %s\n\n" % time.strftime("%Y-%m-%d %H:%M"))
     f.write("Su conocimiento y su estructura, completos: lo que leyó, lo que aprendió y lo que se hizo sola. Cada archivo de `casa/` lleva el nombre que Janax le da (su etiqueta, en hexadecimal). Para darle esta casa a Luma: `JANAX_ARCHIVOS=<esta carpeta>/casa`.\n\n")
@@ -55,6 +87,9 @@ with open(OUT + "/INDICE.md", "w", encoding="utf-8") as f:
         if not e.startswith("vida-nube-"): f.write("| `%s` | %d |\n" % (e, s))
     f.write("| `vida-nube-*` (%d criaturas) | %d |\n" % (sum(1 for e, _ in van if e.startswith("vida-nube-")), sum(s for e, s in van if e.startswith("vida-nube-"))))
     f.write("\n## De dónde son sus libros\n\nLos de temas (`elibro-astronomia`, `elibro-historia`…) son texto de Wikipedia en español (CC BY-SA 4.0). La Biblia (Reina-Valera 1909), el Quijote, las novelas y el teatro son de dominio público (Wikisource). `elibro-fuente-lua` es el código de Lua (licencia MIT), `elibro-fuente-sqlite-shell` el de SQLite (dominio público), `elibro-maquina-*` texto sacado de herramientas GNU (GPL). `letras` es GNU Unifont.\n")
+    if comidos:
+        f.write("\n## Lo que comio, como libros\n\nLo que se puso en su comida y es libre de dar viaja como un libro suyo (un archivo es un libro; una carpeta, un libro con todos sus textos):\n\n")
+        for e, de, n in comidos: f.write("- `%s` (%d bytes): %s.\n" % (e, n, de))
     f.write("\n## Sin identidad\n\nEsta casa no tiene nombre ni sello. La Luma que nazca de ella le pregunta el suyo a quien vive con ella; su sello pasa a ser la semilla de su suerte (cada una muta a su manera) y su libro de costumbres se reescribe con su nombre. Las líneas que nombran a su autor se sacaron: %s.\n" % (", ".join("`%s` (%d)" % c for c in sacadas) or "ninguna"))
     f.write("\n## Lo que no va, y por qué (%d)\n\n" % len(fuera))
     from collections import Counter
