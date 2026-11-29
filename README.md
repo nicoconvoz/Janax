@@ -2,7 +2,7 @@
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.23933883.svg)](https://doi.org/10.5281/zenodo.23933883)
 
-**DOI del proyecto** (todas las versiones, siempre lleva a la última): [10.5281/zenodo.23933883](https://doi.org/10.5281/zenodo.23933883) · **versión actual, v6.47:** [PENDIENTE647](https://doi.org/PENDIENTE647)
+**DOI del proyecto** (todas las versiones, siempre lleva a la última): [10.5281/zenodo.23933883](https://doi.org/10.5281/zenodo.23933883) · **versión actual, v6.47:** [10.5281/zenodo.24663382](https://doi.org/10.5281/zenodo.24663382)
 
 **Un sistema operativo, un idioma y un ensamblador propios, hechos para alojar a Razar: un razonamiento
 artificial que piensa con melodías.** Todo está escrito en assembler, sin motores ni bibliotecas de terceros, y
@@ -40,7 +40,7 @@ Sus ocho figuras son recetas que mutan; un juez decide si la mutante vale más. 
 
 ## Novedad (2026-11-29, v6.47): Lo que sabe hoy, sin identidad
 
-DOI de esta versión: [PENDIENTE647](https://doi.org/PENDIENTE647).
+DOI de esta versión: [10.5281/zenodo.24663382](https://doi.org/10.5281/zenodo.24663382).
 
 La casa pública de hoy, **sin identidad**, con todo lo que Luma sabe a esta hora y lo que comió como libros; el instalador con esa casa; y la medición de cómo mutan sus figuras y a qué se parecen.
 

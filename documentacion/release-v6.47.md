@@ -1,6 +1,6 @@
 ## Janax y Razar v6.47: lo que sabe hoy, sin identidad
 
-DOI: PENDIENTE647
+DOI: [10.5281/zenodo.24663382](https://doi.org/10.5281/zenodo.24663382)
 
 > *"Publicá el release con lo nuevo, con lo que sabe Luma hasta ahora, pero con un Razar sin identidad."* (el autor,
 > 2026-11-29)
