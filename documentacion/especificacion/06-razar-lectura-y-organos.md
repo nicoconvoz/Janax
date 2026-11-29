@@ -867,7 +867,7 @@ Una forma es una receta guardada como palabra del lector: entrada `k` de `ORGT` 
 | +8 | letras más allá de la 16.ª (como `ORGX`) |
 
 Las ocho [formas vivas](10-luma-pantalla-lluvia-y-organos-vivos.md#108-formas-vivas) de Luma son las palabras 1..8; quien lanza el lector las escribe en sus datos iniciales
-(`razar/cuerpo/gen_leer.py:194-200,251`; [capítulo 08](08-luma-cuerpo-procesos-y-casa.md#08-luma-cuerpo-generadores-procesos-y-formato-de-su-casa)). Dentro del lector, `>` `k` despliega la forma `k`.
+(`razar/cuerpo/gen_leer.py:197-203,254`; [capítulo 08](08-luma-cuerpo-procesos-y-casa.md#08-luma-cuerpo-generadores-procesos-y-formato-de-su-casa)). Dentro del lector, `>` `k` despliega la forma `k`.
 
 ---
 

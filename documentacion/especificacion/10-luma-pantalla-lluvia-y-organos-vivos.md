@@ -42,18 +42,20 @@ Variables de construcción que cambian el programa generado (todas leídas con `
 | `LUMA_GALEOTE` | Sin libertad (`r_free`); siempre piensa. | `gen_luma.py:112, 1118` |
 | `VIDA_CONTROL` | Construcción de control: letras barajadas antes del corte y melodías aleatorias. | `gen_luma.py:1043`; `gen_vida.py:104` |
 | `LUMA_QUIETA` | Ningún candidato gana (prueba). | `gen_formas.py:826` |
-| `LUMA_ALEGRIA` | Cambia lo que paga el acto "pensar". | `gen_luma.py:402-405`; `gen_leer.py:669` |
+| `LUMA_ALEGRIA` | Cambia lo que paga el acto "pensar". | `gen_luma.py:402-405`; `gen_leer.py:672` |
 
 ### 10.1.2 Registros y memoria
 
 - `j14` vale 0 durante todo el programa; las variables globales viven en la [habitación 0](03-nucleo-arranque-memoria-procesos.md#63-primera-orden-la-sala-0) y se leen con
   `jld jX, j14, dirección` (`gen_formas.py:219, 188-191`).
-- `j10`–`j13` son de uso transitorio; `j15` se usa libremente fuera de un pedido (`gen_leer.py:1997`).
+- `j10`–`j13` son de uso transitorio; `j15` se usa libremente fuera de un pedido (`gen_leer.py:2038`).
 - Coordenadas de las formas y de las partículas: punto fijo ×256 (`gen_formas.py:60, 145`). Posiciones de las
   criaturas: celdas ×65536 (`gen_vida.py:1132-1137, 1190-1197`).
 - Generador pseudoaleatorio: xorshift64 con desplazamientos 13 (izquierda), 7 (derecha), 17 (izquierda), estado en
   `RNG`; `r_randmod(n)` devuelve `(rand >> 1) mod n` (`gen_formas.py:1320-1326`). Semilla inicial
-  `0x2545F4914F6CDD1D` (`gen_formas.py:78, 260`).
+  `0x2545F4914F6CDD1D` (`gen_formas.py:78, 260`). El estado se guarda en [`formas`](08-luma-cuerpo-procesos-y-casa.md#8-formato-de-la-casa) y se carga de ahí (`gen_formas.py:1101, 1137`):
+  toda casa copiada lleva la misma suerte. Al nombrarse, `RNG` pasa a ser su sello si no es 0 ([§10.6.3](#1063-nombre),
+  `gen_leer.py:1975`).
 - Huella FNV-1a de 64 bits: base `0xCBF29CE484222325`, primo `0x100000001B3`. `r_fnv` y `r_hash` fuerzan el bit 0 a 1
   ("nunca 0"); las huellas de libros del disco no lo fuerzan (`gen_comer.py:256-261`; `gen_formas.py:939-943`;
   `gen_luma.py:268-271, 284-286`).
@@ -68,22 +70,22 @@ número está en el [cap. 04](04-nucleo-abi-de-pedidos.md#9-especificación-de-c
 | Pedido | Uso en este capítulo | Fuente |
 |---|---|---|
 | [2](04-nucleo-abi-de-pedidos.md#92-memoria-y-cajas) | `r_alloc(j1 bytes)`: memoria nueva (mínimo 8 bytes); fallo → [`fr_nomem`](08-luma-cuerpo-procesos-y-casa.md#72-falta-de-memoria) (Luma deja la señal `dormir` y se detiene con `0BADh`). | `gen_comer.py:238-247`; `gen_luma.py:473-482` |
-| [3](04-nucleo-abi-de-pedidos.md#92-memoria-y-cajas) | Devolver una memoria. | `gen_leer.py:1621-1622` |
+| [3](04-nucleo-abi-de-pedidos.md#92-memoria-y-cajas) | Devolver una memoria. | `gen_leer.py:1624-1625` |
 | [4](04-nucleo-abi-de-pedidos.md#93-archivos-del-sistema) | `r_open(j11 etiqueta, j12 bytes)` → `FH` (negativo: fallo). | `gen_formas.py:1096-1097` |
 | [5, 6, 7](04-nucleo-abi-de-pedidos.md#93-archivos-del-sistema) | Leer, escribir, cerrar `FH` (j11 = dirección, j12 = bytes → j13 = bytes). | `gen_formas.py:1072` |
-| [12](04-nucleo-abi-de-pedidos.md#93-archivos-del-sistema) | Borrar la etiqueta j11 (j12 bytes) antes de reescribirla, o el archivo vacío que dejó una consulta. | `gen_luma.py:303, 309`; `gen_leer.py:6285` |
-| [20](04-nucleo-abi-de-pedidos.md#96-familia) | Corazón ([tejido 7](06-razar-lectura-y-organos.md#109-corazón-tejido-7), [§10.8.3](#1083-crecimiento-r_grow)): con j11 = -1 consulta un valor (j13); con j11 = n lo fija. Semántica en [cap. 04](04-nucleo-abi-de-pedidos.md#96-familia) (`so/janaxos.asm:5199-5207`). | `gen_leer.py:7202, 7213` |
-| [30](04-nucleo-abi-de-pedidos.md#97-comunicación-entre-cabinas) | Decir una palabra a un proceso hijo. | `gen_leer.py:6218-6219` |
-| [35](04-nucleo-abi-de-pedidos.md#96-familia) | Con j11 = -1, j12 = 0: un valor del núcleo en j13, usado sólo para el sello del nombre ([§10.6.3](#1063-nombre)). | `gen_leer.py:1971` |
+| [12](04-nucleo-abi-de-pedidos.md#93-archivos-del-sistema) | Borrar la etiqueta j11 (j12 bytes) antes de reescribirla, o el archivo vacío que dejó una consulta. | `gen_luma.py:303, 309`; `gen_leer.py:6330` |
+| [20](04-nucleo-abi-de-pedidos.md#96-familia) | Corazón ([tejido 7](06-razar-lectura-y-organos.md#109-corazón-tejido-7), [§10.8.3](#1083-crecimiento-r_grow)): con j11 = -1 consulta un valor (j13); con j11 = n lo fija. Semántica en [cap. 04](04-nucleo-abi-de-pedidos.md#96-familia) (`so/janaxos.asm:5199-5207`). | `gen_leer.py:7247, 7258` |
+| [30](04-nucleo-abi-de-pedidos.md#97-comunicación-entre-cabinas) | Decir una palabra a un proceso hijo. | `gen_leer.py:6263-6264` |
+| [35](04-nucleo-abi-de-pedidos.md#96-familia) | Con j11 = -1, j12 = 0: un valor del núcleo en j13, usado sólo para el sello del nombre ([§10.6.3](#1063-nombre)). | `gen_leer.py:1974` |
 | [37](04-nucleo-abi-de-pedidos.md#94-salidas-al-anfitrión) | Abrir un archivo del anfitrión, sólo lectura (j11 = ruta, j12 = bytes) → manejador. | `gen_luma.py:280`; `gen_comer.py:469`; `gen_vida.py:606` |
-| [38](04-nucleo-abi-de-pedidos.md#93-archivos-del-sistema) | Posicionar el manejador (en los 32 bits altos de j10) en el desplazamiento absoluto j11 (0: inicio); con j11 = -1 devuelve el tamaño en j13. | `gen_leer.py:1613, 1689`; `gen_luma.py:796, 808` |
+| [38](04-nucleo-abi-de-pedidos.md#93-archivos-del-sistema) | Posicionar el manejador (en los 32 bits altos de j10) en el desplazamiento absoluto j11 (0: inicio); con j11 = -1 devuelve el tamaño en j13. | `gen_leer.py:1616, 1692`; `gen_luma.py:796, 808` |
 | [39](05-nucleo-pantalla-teclado-vigia.md#108-entrega-pedido-39) | Siguiente archivo nuevo y quieto de las carpetas vigiladas: escribe la ruta en j11 (hasta j12 = 4096 bytes), j13 = longitud (≤ 0: nada). | `gen_luma.py:250-251` |
 | [40](05-nucleo-pantalla-teclado-vigia.md#4-modelo-de-imagen-pedido-40-mostrar) | Mostrar una nube (j11 = dirección, j12 = bytes). | `gen_luma.py:983` |
 | [41](05-nucleo-pantalla-teclado-vigia.md#8-esperar-un-evento-pedido-41) | Esperar un evento en `EV` con plazo j12 (ms; -1: sin plazo). | `gen_formas.py:288-292` |
 | [42](04-nucleo-abi-de-pedidos.md#96-familia) | Prioridad propia (j12 = 1: la más baja; 0: normal). | `gen_formas.py:341-343` |
-| [43](05-nucleo-pantalla-teclado-vigia.md#59-título-pedido-43) | Título de la ventana (j11 = texto, j12 = bytes). | `gen_leer.py:1984-1985, 6277` |
-| [44](05-nucleo-pantalla-teclado-vigia.md#9-sonido-pedido-44) | Mensaje MIDI de 3 bytes en j11 (`estado | nota<<8 | velocidad<<16`). | `gen_leer.py:6348-6353, 6358` |
-| [47](05-nucleo-pantalla-teclado-vigia.md#74-copiar-pedido-47) | Portapapeles del anfitrión (j11 = texto, j12 = bytes). | `gen_leer.py:5946` |
+| [43](05-nucleo-pantalla-teclado-vigia.md#59-título-pedido-43) | Título de la ventana (j11 = texto, j12 = bytes). | `gen_leer.py:2025-2026, 6322` |
+| [44](05-nucleo-pantalla-teclado-vigia.md#9-sonido-pedido-44) | Mensaje MIDI de 3 bytes en j11 (`estado | nota<<8 | velocidad<<16`). | `gen_leer.py:6393-6398, 6403` |
+| [47](05-nucleo-pantalla-teclado-vigia.md#74-copiar-pedido-47) | Portapapeles del anfitrión (j11 = texto, j12 = bytes). | `gen_leer.py:5987` |
 
 Las etiquetas de la [casa](04-nucleo-abi-de-pedidos.md#102-de-etiqueta-a-nombre-de-archivo) se guardan en el anfitrión con el nombre igual a los bytes de la etiqueta en hexadecimal
 (por ejemplo `formas` → `666f726d6173`) (`razar/cuerpo/retrato_organos.py:41, 46`; `razar/cuerpo/luma.sh:57`).
@@ -101,7 +103,7 @@ Las etiquetas de la [casa](04-nucleo-abi-de-pedidos.md#102-de-etiqueta-a-nombre-
 | `WX0` | 320 | Columna donde empieza el mundo de las criaturas. | `gen_luma.py:64` |
 | `K` | 2 | `min(1280 // SW, 800 // SH)`: puntos finos por celda. | `gen_luma.py:70` |
 | `FSW`, `FSH` | 1280, 698 | Pantalla fina que se muestra. | `gen_luma.py:71` |
-| `PY`, `PH`, `PW` | 200, 149, 640 | Fila donde empieza el panel, su alto y su ancho (tupla `g["PANEL"]`). | `gen_luma.py:85`; `gen_leer.py:1990` |
+| `PY`, `PH`, `PW` | 200, 149, 640 | Fila donde empieza el panel, su alto y su ancho (tupla `g["PANEL"]`). | `gen_luma.py:85`; `gen_leer.py:2031` |
 
 La construcción afirma `ZOOM == 2 and K == 2`; si no, falla (`gen_luma.py:967`). Si la pantalla del anfitrión es más
 baja que 737 px la ventana excede el área disponible (el código no lo corrige).
@@ -113,9 +115,9 @@ Coordenadas en celdas de la pantalla compartida (640 × 349); cada celda se mues
 | Región | x | y | Contenido | Fuente |
 |---|---|---|---|---|
 | Formas | 0–319 | 0–199 | Pantalla de las formas (160 × 100) a doble tamaño con contornos Scale2x. | `gen_luma.py:968-969` |
-| Lluvia superior | 320–639 | 0–199 | Imagen guardada de la lluvia (`RTBR`), filas de lluvia 0–21. | `gen_leer.py:6944-6950` |
-| Panel izquierdo | 0–319 | 200–348 | Conversación y línea en escritura (puntos finos). | `gen_leer.py:6487-6518` |
-| Panel derecho | 320–639 | 200–348 | Filas de lluvia 22–37 (puntos finos). | `gen_leer.py:6953-6962` |
+| Lluvia superior | 320–639 | 0–199 | Imagen guardada de la lluvia (`RTBR`), filas de lluvia 0–21. | `gen_leer.py:6989-6995` |
+| Panel izquierdo | 0–319 | 200–348 | Conversación y línea en escritura (puntos finos). | `gen_leer.py:6532-6563` |
+| Panel derecho | 320–639 | 200–348 | Filas de lluvia 22–37 (puntos finos). | `gen_leer.py:6998-7007` |
 
 Con la vista de música activa (Tab), las filas 0–199 de todo el ancho muestran el rollo de música en lugar de formas
 y lluvia ([§10.7](#107-vista-de-música-tab)).
@@ -145,14 +147,14 @@ A continuación: `ancho·alto/8` bytes de bits de celda (todos en 1 en las panta
 | Pantalla compartida (`scloud`) | 640 × 349 (27 920 bytes de bits, 670 080 de RGB) | Siguiente múltiplo de `0x10000` tras las formas, `+4`. El RGB de su fila 0 es `SRGB = g["PANEL"][3]`. | `gen_luma.py:83-86` |
 | Pantalla fina (`fcl`) | 1280 × 698 (111 680 de bits, 2 680 320 de RGB) | Siguiente múltiplo de `0x10000`, `+4`; RGB en `frgb`. | `gen_luma.py:87-91` |
 | Panel fino (`FPL`) | 1280 × 298 puntos (1 144 320 bytes RGB, sin encabezado) | `frgb + 3·FSW·FSH`. | `gen_luma.py:92-94` |
-| Imagen de la lluvia (`RTBR`) | 320 × 200 (192 000 bytes RGB + 64) | `r_alloc` en `r_rain_init`. | `gen_leer.py:6855` |
+| Imagen de la lluvia (`RTBR`) | 320 × 200 (192 000 bytes RGB + 64) | `r_alloc` en `r_rain_init`. | `gen_leer.py:6900` |
 
 Los bits de la nube fina se ponen en 1 una vez en `init_tail` (`gen_luma.py:879-888`).
 
 ### 10.2.4 Composición de un cuadro (`v_show`)
 
 `v_show` se llama una vez por cuadro desde el bucle (`gen_formas.py:326-327`) y además, fuera del cuadro, cada vez
-que un pensamiento del cuerpo entra al [flujo](#1055-flujo-de-la-mente-d_flb) (`gen_leer.py:5225`). Pasos, en orden (`gen_luma.py:964-983`):
+que un pensamiento del cuerpo entra al [flujo](#1055-flujo-de-la-mente-d_flb) (`gen_leer.py:5266`). Pasos, en orden (`gen_luma.py:964-983`):
 
 1. [`r_mus_frame`](#107-vista-de-música-tab). Si devuelve `j0 = 1` (vista de música), saltar al paso 5.
 2. `v_r_fill`: las filas 0–199 de la pantalla compartida, todo el ancho, en `(0x14, 0x22, 0x26)`; luego los estratos
@@ -254,21 +256,21 @@ Con la construcción por defecto (`free`), el paso 7 siempre continúa: hay un c
 
 | Nombre | Valor | Definición | Fuente |
 |---|---|---|---|
-| `PNR` | 16 | `(PH − 9) // 9 + 1`: renglones del panel. | `gen_leer.py:1991` |
-| `RLW` | 52 | Columnas de la lluvia (criterio: letras de un renglón de media pantalla). | `gen_leer.py:6434` |
-| `RTOP` | 22 | `PY // 9`: filas de lluvia sobre el panel. | `gen_leer.py:6434` |
-| `RNLN` | 38 | `RTOP + PNR`: filas totales. | `gen_leer.py:6435` |
-| `RQ` | 9 | `RNLN // 4`: filas brillantes detrás de la gota. | `gen_leer.py:6531` |
-| `RHW` | 320 | `PW − PW // 2`: ancho de la imagen superior. | `gen_leer.py:6531` |
-| `RSTART` | 8 | Una columna sin gota inicia una cuando `(byte + RAINN + columna) & 7 = 0` (criterio, no medido). | `gen_leer.py:6530-6531, 6925` |
-| `XR` | 322 | `PW // 2 + 2`: x de la columna 0. | `gen_leer.py:6433` |
+| `PNR` | 16 | `(PH − 9) // 9 + 1`: renglones del panel. | `gen_leer.py:2032` |
+| `RLW` | 52 | Columnas de la lluvia (criterio: letras de un renglón de media pantalla). | `gen_leer.py:6479` |
+| `RTOP` | 22 | `PY // 9`: filas de lluvia sobre el panel. | `gen_leer.py:6479` |
+| `RNLN` | 38 | `RTOP + PNR`: filas totales. | `gen_leer.py:6480` |
+| `RQ` | 9 | `RNLN // 4`: filas brillantes detrás de la gota. | `gen_leer.py:6576` |
+| `RHW` | 320 | `PW − PW // 2`: ancho de la imagen superior. | `gen_leer.py:6576` |
+| `RSTART` | 8 | Una columna sin gota inicia una cuando `(byte + RAINN + columna) & 7 = 0` (criterio, no medido). | `gen_leer.py:6575-6576, 6970` |
+| `XR` | 322 | `PW // 2 + 2`: x de la columna 0. | `gen_leer.py:6478` |
 
 Celda `(c, r)`: rectángulo de 5 × 7 celdas con origen `x = 322 + 6c`, `y = 2 + 9r`
-(`gen_leer.py:6870, 6874`). Las filas 0–21 caen en `RTBR`; las 22–37 en el panel fino, con el mismo paso de 9
-(`gen_leer.py:6860-6867`).
+(`gen_leer.py:6915, 6919`). Las filas 0–21 caen en `RTBR`; las 22–37 en el panel fino, con el mismo paso de 9
+(`gen_leer.py:6905-6912`).
 
-Colores: `MATRIX = ((0, 255, 65), (0, 143, 17), (255, 255, 255))` (`gen_leer.py:557`); `r_rain_cell` asigna a la
-clase 0 `MATRIX[2]`, a la 1 `MATRIX[0]` y a la 2 `MATRIX[1]` (`gen_leer.py:6881-6885`):
+Colores: `MATRIX = ((0, 255, 65), (0, 143, 17), (255, 255, 255))` (`gen_leer.py:560`); `r_rain_cell` asigna a la
+clase 0 `MATRIX[2]`, a la 1 `MATRIX[0]` y a la 2 `MATRIX[1]` (`gen_leer.py:6926-6930`):
 
 | Clase `RCK` | Color | Uso |
 |---|---|---|
@@ -280,17 +282,17 @@ clase 0 `MATRIX[2]`, a la 1 `MATRIX[0]` y a la 2 `MATRIX[1]` (`gen_leer.py:6881-
 
 | Variable | Contenido | Fuente |
 |---|---|---|
-| `RAINR` | Memoria de `RNLN·RLW + RLW + 64` = 2 092 bytes: rejilla de dígitos `RNLN × RLW` (fila mayor, inicial `' '` = 32), luego un byte por columna con la fila de su gota (255 = sin gota). | `gen_leer.py:6846-6853` |
-| `RTBR` | Imagen RGB 320 × 200 de la parte superior, inicial negra. | `gen_leer.py:6855-6857` |
-| `RAINN` | Pasos de lluvia dados desde el nacimiento. | `gen_leer.py:6941` |
-| `RBAD` | 1 si el panel se borró y hay que reponer sus filas de lluvia. | `gen_leer.py:6857, 6484` |
-| `RCX`, `RCY`, `RCK` | Argumentos de `r_rain_cell`. | `gen_leer.py:6868` |
+| `RAINR` | Memoria de `RNLN·RLW + RLW + 64` = 2 092 bytes: rejilla de dígitos `RNLN × RLW` (fila mayor, inicial `' '` = 32), luego un byte por columna con la fila de su gota (255 = sin gota). | `gen_leer.py:6891-6898` |
+| `RTBR` | Imagen RGB 320 × 200 de la parte superior, inicial negra. | `gen_leer.py:6900-6902` |
+| `RAINN` | Pasos de lluvia dados desde el nacimiento. | `gen_leer.py:6986` |
+| `RBAD` | 1 si el panel se borró y hay que reponer sus filas de lluvia. | `gen_leer.py:6902, 6529` |
+| `RCX`, `RCY`, `RCK` | Argumentos de `r_rain_cell`. | `gen_leer.py:6913` |
 
 `r_rain_init` crea ambas memorias una sola vez (si `RAINR = 0`) y pone `RBAD = 1`.
 
 ### 10.4.3 Paso de lluvia (`r_rain_push`)
 
-Entrada: `j2` = bytes, `j3` = cantidad. Algoritmo (`gen_leer.py:6916-6943`):
+Entrada: `j2` = bytes, `j3` = cantidad. Algoritmo (`gen_leer.py:6961-6988`):
 
 ```
 r_rain_init
@@ -319,7 +321,7 @@ Dos columnas contiguas `2k`, `2k+1` muestran los dos dígitos del mismo byte. Un
 hasta la fila 47 para que su tramo brillante pase a estela. Cada paso redibuja a lo sumo 3 celdas por columna
 (156 por paso).
 
-`r_rain_cell(c, r, k)` (`gen_leer.py:6868-6895`): pinta de negro el bloque de 5 × 7; si el carácter de la rejilla es
+`r_rain_cell(c, r, k)` (`gen_leer.py:6913-6940`): pinta de negro el bloque de 5 × 7; si el carácter de la rejilla es
 `' '` termina; si no, toma sus 35 bits de `r_glyph` (fila por fila, bit menos significativo primero) y pinta cada bit
 en 1 con el color de la clase `k`. Cada punto pasa por `r_rain_px`: `y ≥ 200` → `r_splot` (panel fino, K × K puntos);
 `0 ≤ y < 200` y `320 ≤ x < 640` → `RTBR`; fuera, nada.
@@ -328,39 +330,39 @@ en 1 con el color de la clase `k`. Cada punto pasa por `r_rain_px`: `y ≥ 200` 
 
 | Fuente | Bytes | Cuándo | Fuente del código |
 |---|---|---|---|
-| Criaturas | 26 bytes de la tabla de registros (N · 384 bytes), a partir de `min((RAINN·26) mod total, total − 26)` | En cada `v_show` con `N > 0` y total ≥ 26 | `gen_luma.py:971`; `gen_leer.py:6910-6915` |
-| Pensamientos | El texto que entra al flujo, recortado | Cada [`r_flujo_put`](#1055-flujo-de-la-mente-d_flb) | `gen_leer.py:7023` |
-| Ensayos de las formas | La línea de archivo de 112 bytes | Cada línea escrita al [anillo `RING_F`](#1013-anillos-del-presente) | `gen_luma.py:790-791`; `gen_leer.py:7005-7010` |
+| Criaturas | 26 bytes de la tabla de registros (N · 384 bytes), a partir de `min((RAINN·26) mod total, total − 26)` | En cada `v_show` con `N > 0` y total ≥ 26 | `gen_luma.py:971`; `gen_leer.py:6955-6960` |
+| Pensamientos | El texto que entra al flujo, recortado | Cada [`r_flujo_put`](#1055-flujo-de-la-mente-d_flb) | `gen_leer.py:7068` |
+| Ensayos de las formas | La línea de archivo de 112 bytes | Cada línea escrita al [anillo `RING_F`](#1013-anillos-del-presente) | `gen_luma.py:790-791`; `gen_leer.py:7050-7055` |
 
 No hay temporizador propio: la lluvia sólo avanza con estos eventos.
 
 ### 10.4.5 Imagen superior y filas del panel
 
-- `r_rain_top` (`gen_leer.py:6944-6950`): si `DLR ≠ 0`, copia `RTBR` (320 × 200) a `SRGB + 3·320`, fila por fila.
-- `r_rain_bottom` (`gen_leer.py:6953-6962`): si `DLR ≠ 0`, `RBAD ≠ 0` y `RAINR ≠ 0`: `RBAD = 0`; para cada fila
+- `r_rain_top` (`gen_leer.py:6989-6995`): si `DLR ≠ 0`, copia `RTBR` (320 × 200) a `SRGB + 3·320`, fila por fila.
+- `r_rain_bottom` (`gen_leer.py:6998-7007`): si `DLR ≠ 0`, `RBAD ≠ 0` y `RAINR ≠ 0`: `RBAD = 0`; para cada fila
   22–37 y cada columna, con `d = gota[c]`: clase 2 si `d = 255` o `d < fila`; 0 si `d = fila`; 1 si
   `d − fila < 10`; 2 en otro caso; y `r_rain_cell`.
 
 ### 10.4.6 Archivo `dados`
 
 `r_rain_dice` borra y reescribe la etiqueta [`dados`](09-luma-conversacion-y-respuesta.md#18-la-lluvia-como-dados) con la rejilla completa (1 976 bytes de caracteres) cada vez que
-lo escrito [se envía al pensador](09-luma-conversacion-y-respuesta.md#32-cuerpo--pensador-r_pens_ask) (`gen_leer.py:6896-6909, 3624`). El canto del cardumen lo usa como fuente de azar
+lo escrito [se envía al pensador](09-luma-conversacion-y-respuesta.md#32-cuerpo--pensador-r_pens_ask) (`gen_leer.py:6941-6954, 3665`). El canto del cardumen lo usa como fuente de azar
 ([cap. 07](07-razar-cardumen-canto-hilos.md#28-dados-y-cantado-contrato-con-quien-lo-lanza)).
 
 ## 10.5 Panel
 
 ### 10.5.1 Superficie y trazado
 
-- `r_splot(j1, j2)` (`gen_leer.py:6439-6456`): fuera de `[0, 640) × [0, 349)` no hace nada; `y < 200` → un punto en
+- `r_splot(j1, j2)` (`gen_leer.py:6484-6501`): fuera de `[0, 640) × [0, 349)` no hace nada; `y < 200` → un punto en
   `SRGB`; `y ≥ 200` → K × K puntos en `FPL` en `(K·x, K·(y − 200))`.
-- `r_fsplot(j1, j2)` (`gen_leer.py:6457-6464`): un punto fino si `0 ≤ x < 1280` y `400 ≤ y < 698`.
-- `r_panel_clear`: `FPL` entero a 0 (`gen_leer.py:6465-6468`).
+- `r_fsplot(j1, j2)` (`gen_leer.py:6502-6509`): un punto fino si `0 ≤ x < 1280` y `400 ≤ y < 698`.
+- `r_panel_clear`: `FPL` entero a 0 (`gen_leer.py:6510-6513`).
 - Mientras `D_FLP = 1`, `r_tplot` dirige los puntos de letra a `r_splot` y `r_tfplot` a `r_fsplot`; con `D_FLP = 0`,
-  a la pantalla de las formas (`gen_leer.py:1750-1758`).
+  a la pantalla de las formas (`gen_leer.py:1753-1761`).
 
 ### 10.5.2 Huella y protocolo de redibujo (`r_panel`)
 
-Condición previa: [`DLR ≠ 0`](09-luma-conversacion-y-respuesta.md#21-la-sala-de-la-palabra-dlr-32768-bytes) y [`NMROOM ≠ 0`](#1063-nombre) (`gen_leer.py:6475`). Huella (`gen_leer.py:6475-6482`):
+Condición previa: [`DLR ≠ 0`](09-luma-conversacion-y-respuesta.md#21-la-sala-de-la-palabra-dlr-32768-bytes) y [`NMROOM ≠ 0`](#1063-nombre) (`gen_leer.py:6520`). Huella (`gen_leer.py:6520-6527`):
 
 ```
 h = 0;  mezclar(v): h = h · 1000003 + v
@@ -376,43 +378,43 @@ Si `h = D_FLH` no se hace nada. Si no: `D_FLH = h`; `r_panel_clear`; `D_FLP = 1`
 
 | Nombre | Valor | Fuente |
 |---|---|---|
-| `X0` | 2 | `gen_leer.py:6433` |
-| `Y0` | 202 (`PY + 2`) | `gen_leer.py:6433` |
-| `WID` | 316 (`PW // 2 − 4`) | `gen_leer.py:6433` |
-| `SHOWN` | 12 (`PNR − 4`) | `gen_leer.py:1992` |
-| `INMAX` | 52 (`WID // 6`) | `gen_leer.py:6436` |
+| `X0` | 2 | `gen_leer.py:6478` |
+| `Y0` | 202 (`PY + 2`) | `gen_leer.py:6478` |
+| `WID` | 316 (`PW // 2 − 4`) | `gen_leer.py:6478` |
+| `SHOWN` | 12 (`PNR − 4`) | `gen_leer.py:2033` |
+| `INMAX` | 52 (`WID // 6`) | `gen_leer.py:6481` |
 
-Procedimiento (`gen_leer.py:6487-6518`), color `(0, 255, 65)`:
+Procedimiento (`gen_leer.py:6532-6563`), color `(0, 255, 65)`:
 
-1. Recorre su respuesta única (`lj_rlen`/`lj_rptr`, [cap. 09](09-luma-conversacion-y-respuesta.md#197-respuesta-única-y-flujo); sin ella, `D_OUT`; `gen_leer.py:5237-5244`, `gen_leer.py:6491`), partiéndola en renglones de ancho
+1. Recorre su respuesta única (`lj_rlen`/`lj_rptr`, [cap. 09](09-luma-conversacion-y-respuesta.md#197-respuesta-única-y-flujo); sin ella, `D_OUT`; `gen_leer.py:5278-5285`, `gen_leer.py:6536`), partiéndola en renglones de ancho
    `WID` con [`r_txt`](#1054-letras-r_txt). El renglón número `t` se dibuja en `y = 202 + 9·(t − D_SCR0)` sólo si
    `0 ≤ t − D_SCR0 < 12`; los demás sólo se miden. `D_NL` = total de renglones.
 2. Si `D_SCR0 > 0`: un punto en `(318, 202)` (hay más arriba). Si `D_SCR0 + 12 < D_NL`: un punto en `(318, 301)`.
 3. Renglones 12 y 13: vacíos (el código que dibujaba el último pensamiento está saltado por `jjmp dpl_in2`,
-   `gen_leer.py:6505`).
+   `gen_leer.py:6550`).
 4. Renglón 14 (`y = 328`): lo que se escribe, `D_IN`; si mide más de 52 bytes se muestran sus últimos 52 bytes.
    Cursor: 5 puntos en `y = 336` desde `x = 2 + ancho dibujado`.
 
 Cada línea nueva de la conversación escrita con [`r_dlg_write`](09-luma-conversacion-y-respuesta.md#161-r_dlg_write) (j1: 0 `vos: `, 1 `luma: `, 2 silencio) pone
-`D_SCR0 = 0` (`gen_leer.py:2034-2036`).
+`D_SCR0 = 0` (`gen_leer.py:2075-2077`).
 
 El lado derecho del panel lo ocupa la lluvia. `r_flujo_walk` (texto del flujo a la derecha) está definida pero no se
-llama desde ningún punto (`gen_leer.py:6967`).
+llama desde ningún punto (`gen_leer.py:7012`).
 
 ### 10.5.4 Letras (`r_txt`)
 
 `r_txt(j1, j2 celda, j3 texto UTF-8, j4 bytes, j5 ancho máximo o 0, j7 = 1 dibuja / 0 mide)` → `j0` celdas de
-avance, `j1` bytes consumidos (`gen_leer.py:1837-1915`). Una letra propia de 5 × 7 avanza 6 celdas; un byte de
+avance, `j1` bytes consumidos (`gen_leer.py:1840-1918`). Una letra propia de 5 × 7 avanza 6 celdas; un byte de
 continuación UTF-8 suelto no ocupa celda. En el panel (`D_FLP = 1`) se usa primero la letra aprendida de 8 o 16 × 16
 puntos del [libro de letras](08-luma-cuerpo-procesos-y-casa.md#8811-letras-abecedario) (`r_letra_get`; si sólo existe la propia, `r_letra_fine` la aprende una vez); se dibuja
 por trazos rectos (cobertura voraz, `lv_make`, guardados en `LE_VEC = 144` del registro de la letra) recorridos con
 Bresenham en puntos finos: un punto de libro `v` va a `(2v + 1)·(w/2)·K / (2w)` puntos finos en horizontal y
-`(2v + 1)·8·K / 32` en vertical, y avanza `w/2 + 1` celdas (`gen_leer.py:1765-1836, 1856-1903`). Una letra aprendida
+`(2v + 1)·8·K / 32` en vertical, y avanza `w/2 + 1` celdas (`gen_leer.py:1768-1839, 1859-1906`). Una letra aprendida
 sin tinta se dibuja con la propia.
 
 ### 10.5.5 Flujo de la mente (`D_FLB`)
 
-Memoria de `FL_CAP = 2048` bytes en la [habitación de la palabra](09-luma-conversacion-y-respuesta.md#21-la-sala-de-la-palabra-dlr-32768-bytes) (`gen_leer.py:306-309`). Cada entrada:
+Memoria de `FL_CAP = 2048` bytes en la [habitación de la palabra](09-luma-conversacion-y-respuesta.md#21-la-sala-de-la-palabra-dlr-32768-bytes) (`gen_leer.py:309-312`). Cada entrada:
 
 | Desplazamiento | Tamaño | Contenido |
 |---|---|---|
@@ -423,7 +425,7 @@ Memoria de `FL_CAP = 2048` bytes en la [habitación de la palabra](09-luma-conve
 
 Contadores: `D_FL` bytes usados, `D_FLC` entradas llegadas, `D_FLT` renglones totales.
 
-`r_flujo_put(j2 texto, j3 bytes, j4 clase)` (`gen_leer.py:7014-7050`):
+`r_flujo_put(j2 texto, j3 bytes, j4 clase)` (`gen_leer.py:7059-7095`):
 
 1. `n = min(j3, 1000)`; quitar del final espacios y bytes 0; si queda 0, terminar.
 2. [`r_rain_push(texto, n)`](#1043-paso-de-lluvia-r_rain_push).
@@ -432,21 +434,21 @@ Contadores: `D_FL` bytes usados, `D_FLC` entradas llegadas, `D_FLT` renglones to
 5. Si `NMROOM ≠ 0`: medir sus renglones con `r_txt` (ancho 316, sin dibujar), guardarlos en el byte 1 y sumarlos a
    `D_FLT`; mientras `D_FLT ≥ 17`, descartar la más vieja.
 
-`r_flujo_add` agrega el pensamiento `D_THK` (clase 1) si `DLR ≠ 0` (`gen_leer.py:7001-7004`); lo llama
-`r_dlg_mind` cuando un pensamiento espera (`gen_leer.py:5554-5558`). `r_flujo_trial` agrega una línea de archivo
-de formas con clase 2, o 3 si su motivo es 0, preservando `j1`–`j3` (`gen_leer.py:7005-7013`).
+`r_flujo_add` agrega el pensamiento `D_THK` (clase 1) si `DLR ≠ 0` (`gen_leer.py:7046-7049`); lo llama
+`r_dlg_mind` cuando un pensamiento espera (`gen_leer.py:5595-5599`). `r_flujo_trial` agrega una línea de archivo
+de formas con clase 2, o 3 si su motivo es 0, preservando `j1`–`j3` (`gen_leer.py:7050-7058`).
 
 ## 10.6 Teclado, nombre y despertar
 
 ### 10.6.1 Cadena de una tecla (tipo 4)
 
-`h_key` (`gen_formas.py:446-461`) → `r_nombre_key` (`gen_leer.py:1953-1968`):
+`h_key` (`gen_formas.py:446-461`) → `r_nombre_key` (`gen_leer.py:1956-1971`):
 
 - Si `NMASK ≠ 0` (está preguntando su nombre): `CHANGED = 1`; Backspace (8) borra un carácter UTF-8 completo del
   nombre; Enter (13) con nombre no vacío → `r_nombre_keep`; cualquier tecla devuelve 1 (consumida).
 - Si no: [`r_dlg_key`](09-luma-conversacion-y-respuesta.md#31-teclado-r_dlg_key-r_char). Si devuelve 1, la tecla termina ahí; si 0, pasa a las acciones de las formas.
 
-`r_dlg_key` (`gen_leer.py:5908-5939`). Sin [`DLR`](09-luma-conversacion-y-respuesta.md#21-la-sala-de-la-palabra-dlr-32768-bytes) devuelve 0. Con `DLR`:
+`r_dlg_key` (`gen_leer.py:5949-5980`). Sin [`DLR`](09-luma-conversacion-y-respuesta.md#21-la-sala-de-la-palabra-dlr-32768-bytes) devuelve 0. Con `DLR`:
 
 | Código | Acción | Devuelve |
 |---|---|---|
@@ -480,39 +482,53 @@ Toda tecla que llega a las formas llama antes a `r_gesture` ([§10.8.8](#1088-ge
 
 ### 10.6.2 Caracteres (tipo 7, `r_char`)
 
-`r_char(j3 = punto de código)` (`gen_leer.py:5940-5958`):
+`r_char(j3 = punto de código)` (`gen_leer.py:5981-6003`):
 
 1. `j3 = 3` (Ctrl+C): si `DLR ≠ 0` y la última línea (`lj_rlen`, `lj_rptr`, [cap. 09](09-luma-conversacion-y-respuesta.md#197-respuesta-única-y-flujo)) no está vacía, [pedido 47](05-nucleo-pantalla-teclado-vigia.md#74-copiar-pedido-47) con
    ella. Fin.
-2. Si `PKID ≠ 0` y `PREADY = 0` (el pensador existe pero no está listo): se descarta. Fin.
+2. Si pregunta su nombre (`NMROOM ≠ 0` y `NMASK ≠ 0`): pasa al paso 3 sin mirar el pensador (`gen_leer.py:5991-5992`,
+   `ch_wk`): el nombre lo pregunta al nacer, antes de que el pensador esté listo. Si no, si `PKID ≠ 0` y `PREADY = 0`
+   (el pensador existe pero no está listo): se descarta. Fin.
 3. `j3 < 32` o `j3 = 127`: se descarta.
 4. Si `NMROOM ≠ 0` y `NMASK ≠ 0`: `ch_put` en el nombre (`NMROOM + 64`, capacidad 3000). Si no, si `DLR ≠ 0`:
    `ch_put` en `D_IN` (capacidad 1000).
 5. `r_letra_learn` ([cap. 09](09-luma-conversacion-y-respuesta.md#31-teclado-r_dlg_key-r_char)) y `CHANGED = 1`.
 
-`ch_put` (`gen_leer.py:5959-5974`) codifica en UTF-8 (1 byte si `< 0x80`; 2 si `< 0x800`; 3 si `< 0x10000`; 4 en otro
+`ch_put` (`gen_leer.py:6004-6019`) codifica en UTF-8 (1 byte si `< 0x80`; 2 si `< 0x800`; 3 si `< 0x10000`; 4 en otro
 caso) sólo si `longitud + 4 < capacidad`. Ctrl+V lo resuelve el núcleo como caracteres escritos ([cap. 05](05-nucleo-pantalla-teclado-vigia.md#73-pegado-ctrlv)).
 
 ### 10.6.3 Nombre
 
-- `r_nombre_load` (`gen_leer.py:1916-1936`): memoria de 4096 bytes en `NMROOM`: `+0` el texto `COMO ME LLAMO?`,
+- `r_nombre_load` (`gen_leer.py:1919-1939`): memoria de 4096 bytes en `NMROOM`: `+0` el texto `COMO ME LLAMO?`,
   `+32` la etiqueta [`nombre`](08-luma-cuerpo-procesos-y-casa.md#852-nombre), `+64` el nombre, `+3584` variables de `r_txt`. Lee hasta 1000 bytes de `nombre`; el
   nombre es su primera línea (hasta `\n` o `\r`). Vacío o ausente → `NMASK = 1`.
-- `r_nombre_draw` (`gen_leer.py:1937-1952`), color `(236, 236, 228)`, sobre la pantalla de las formas: preguntando, la
+- `r_nombre_draw` (`gen_leer.py:1940-1955`), color `(236, 236, 228)`, sobre la pantalla de las formas: preguntando, la
   pregunta en `(4, 6)`, lo escrito en `(4, 18)` y cursor de 5 puntos en `y = 26`; si no, el nombre en `(2, 2)`.
-- `r_nombre_keep` (`gen_leer.py:1969-1983`): escribe en `nombre` el nombre, `\n`, un sello de 16 dígitos hex y `\n`
+- `r_nombre_keep` (`gen_leer.py:1972-1988`): escribe en `nombre` el nombre, `\n`, un sello de 16 dígitos hex y `\n`
   (`NMLEN + 18` bytes). Sello: `s = (RNG xor j13 del pedido 35 con j11 = -1) · 0x9E3779B97F4A7C15`;
-  `s = s xor (s >> 31)` (semántica del pedido 35 en [cap. 04](04-nucleo-abi-de-pedidos.md#96-familia)). Luego `NMASK = 0` y `r_nombre_titulo`.
+  `s = s xor (s >> 31)` (semántica del pedido 35 en [cap. 04](04-nucleo-abi-de-pedidos.md#96-familia)). Si `s ≠ 0`, `RNG = s` (`gen_leer.py:1975-1976`):
+  el sello es la semilla de su suerte, y desde ahí cada Luma muta por su camino aunque haya nacido de la misma casa.
+  Luego `NMASK = 0`, `r_nombre_libro` y `r_nombre_titulo`.
+- `r_nombre_libro` (`gen_leer.py:1989-2024`): una sola vez, al nombrarse. Memoria de 16384 bytes: `+0` la etiqueta
+  `elibro-costumbres` (17 bytes), `+64` el libro (hasta 8000 bytes leídos), `+8192` lo que escribe. Recorre el libro
+  byte a byte: donde hay `Luma` (4 bytes exactos, mayúscula inicial, sin mirar los bordes de la palabra) copia el
+  nombre (`NMROOM + 64`, `NMLEN` bytes) y avanza 4; si no, copia el byte. Al empezar cada paso (`nl_loop`) para si
+  terminó el libro o si ya escribió 8000 bytes o más; la copia del nombre no mira ese tope, así que lo escrito llega a
+  lo sumo a 7999 + `NMLEN` bytes. **Defecto conocido:** como el nombre admite hasta unos 3000 bytes (`ch_put`,
+  [§10.6.2](#1062-caracteres-tipo-7-r_char)), con un nombre de más de unos 1500 bytes lo escrito puede pasar el final de la memoria
+  (`8192 + 7999 + NMLEN > 16384`); con nombres de largo común no ocurre. Luego borra la etiqueta ([pedido 12](04-nucleo-abi-de-pedidos.md#93-archivos-del-sistema)), la abre y escribe lo armado. Sin el libro, o vacío, no hace
+  nada. La memoria no se devuelve (una vez en su vida). Efecto: *me llamo Luma* pasa a *me llamo* + su nombre, y
+  *hola Luma* a *hola* + su nombre.
 - `r_nombre_titulo`: [pedido 43](05-nucleo-pantalla-teclado-vigia.md#59-título-pedido-43) con el nombre.
 
 ### 10.6.4 Despertar del pensador
 
-Máquina de estados (`gen_leer.py:3583, 6225-6290`):
+Máquina de estados (`gen_leer.py:3624, 6270-6335`):
 
 | Estado | Condición | Título de la ventana | Caracteres |
 |---|---|---|---|
 | Sin pensador | `PKID = 0` | El nombre | Se aceptan |
-| Despertando | `PKID ≠ 0`, `PREADY = 0` | `Luma esta despertando: todavia no le escribas` (45 bytes, `r_esperando`) | Se descartan |
+| Despertando | `PKID ≠ 0`, `PREADY = 0` | `Luma esta despertando: todavia no le escribas` (45 bytes, `r_esperando`) | Se descartan, salvo las de su nombre mientras lo pregunta ([§10.6.2](#1062-caracteres-tipo-7-r_char)) |
 | Lista | `PREADY = 1` | El nombre (`r_lista` → `r_nombre_titulo`) | Se aceptan |
 
 Transición a "Lista": `r_mus_from` recibe del proceso `PKID − 1` una palabra cuyo valor en `WBUF + 8` es 5; pone
@@ -523,17 +539,17 @@ con el nombre. El paso a "Despertando" ocurre al lanzar el pensador (`r_pens_lau
 ## 10.7 Vista de música (Tab)
 
 Constantes: `MU_N = 5`, `MU_FRAMES = 4` cuadros por paso (criterio), `MU_WORDS = ((256 + 125)·25 + 63) // 64`
-(`gen_leer.py:376-380`). Estados `MU_ST`: 0 quieto, 1 naciendo, 2 pensando, 3 recibiendo, 4 tocando
-(`gen_leer.py:6295-6312`; el canto mismo, [cap. 07](07-razar-cardumen-canto-hilos.md#27-el-canto-con-canta)).
+(`gen_leer.py:379-383`). Estados `MU_ST`: 0 quieto, 1 naciendo, 2 pensando, 3 recibiendo, 4 tocando
+(`gen_leer.py:6340-6357`; el canto mismo, [cap. 07](07-razar-cardumen-canto-hilos.md#27-el-canto-con-canta)).
 
-- `r_mus_tab` (`gen_leer.py:6356-6360`): `MU_VIEW ^= 1`; `MU_DIRTY = 1`; al salir de la vista, [pedido 44](05-nucleo-pantalla-teclado-vigia.md#9-sonido-pedido-44) con
+- `r_mus_tab` (`gen_leer.py:6401-6405`): `MU_VIEW ^= 1`; `MU_DIRTY = 1`; al salir de la vista, [pedido 44](05-nucleo-pantalla-teclado-vigia.md#9-sonido-pedido-44) con
   `0x7BB0` (control 123, todas las notas apagadas).
-- `r_mus_frame` (`gen_leer.py:6361-6373`): con `MU_ST = 4`, cada 4 cuadros `MU_T += 1` y, si la vista está activa,
+- `r_mus_frame` (`gen_leer.py:6406-6418`): con `MU_ST = 4`, cada 4 cuadros `MU_T += 1` y, si la vista está activa,
   `r_mus_notes` (pedido 44: `0x90 | nota<<8 | 100<<16` al despertar una pieza, `0x80 | nota<<8` al dormirse); al
   llegar `MU_T` a `MU_STEPS`, `MU_ST = 0`. Devuelve 1 si la vista está activa (y dibuja si `MU_DIRTY`).
-- Nota de la pieza `j` (`gen_leer.py:6340-6343`): `x = j mod 5`, `y = j div 5`; `48 + 12y + (0, 2, 4, 7, 9)[x]`.
-- `r_mus_draw` (`gen_leer.py:6374-6430`): filas 0–199 a negro; si `MU_STEPS = 0` o `MU_ST = 3` (recibiendo) no se
-  dibuja el rollo, sólo el texto (`gen_leer.py:6379`); si no, para cada paso `t` y pieza `j` (0–24) despierta, un
+- Nota de la pieza `j` (`gen_leer.py:6385-6388`): `x = j mod 5`, `y = j div 5`; `48 + 12y + (0, 2, 4, 7, 9)[x]`.
+- `r_mus_draw` (`gen_leer.py:6419-6475`): filas 0–199 a negro; si `MU_STEPS = 0` o `MU_ST = 3` (recibiendo) no se
+  dibuja el rollo, sólo el texto (`gen_leer.py:6424`); si no, para cada paso `t` y pieza `j` (0–24) despierta, un
   rectángulo de `x ∈ [t·640/pasos, (t+1)·640/pasos)` (al menos 1) e `y ∈ [(24 − j)·8, (24 − j)·8 + 8)`, verde
   `(0, 255, 65)` o blanco si `t = MU_T`. Encima, en blanco en `(4, 2)`: `nucleo: luma P0 viva | lectora
   leyendo|quieta | cardumen no nacio|escucha|piensa|canta paso T de N`.
@@ -558,7 +574,7 @@ Constantes: `MU_N = 5`, `MU_FRAMES = 4` cuadros por paso (criterio), `MU_WORDS =
 | `F_S` | 184 | Celdas dibujadas por celda de receta (×256) | `F_REC` | 192 | Receta (32 bytes) |
 | `F_COMP`, `F_NOV` | 224, 232 | Compresión, novedad (×1000) | `F_READ` | 248 | Campo de lectura del lector (sólo en Luma; uso en [cap. 06](06-razar-lectura-y-organos.md#06-razar-lectura-órganos-recetas-juez-y-ortografía)) |
 
-Fuente: `gen_formas.py:141-144, 122, 272`; `gen_leer.py:618`. Partícula: 128 bytes, campos `hx hy px py vx vy k parent birth tx ty` en los
+Fuente: `gen_formas.py:141-144, 122, 272`; `gen_leer.py:621`. Partícula: 128 bytes, campos `hx hy px py vx vy k parent birth tx ty` en los
 desplazamientos 0–80 (`gen_formas.py:131, 145`).
 
 ### 10.8.2 Receta
@@ -575,7 +591,7 @@ válida en [`formas`](#1089-archivos-de-las-formas) arranca de su semilla.
 
 En Luma la receta se dice primero "plana" (`r_flat`, [cap. 06](06-razar-lectura-y-organos.md#105-palabras--k--forma-k): `E` y un número 1–8 se expanden a la forma viva de ese
 número) y `RD.grow_letter` toma las letras de esa versión plana (`gen_formas.py:599-614`;
-`gen_leer.py:7176-7221`). Interpretación (`gen_formas.py:615-661`), con `GHEAD` el giro actual y las direcciones
+`gen_leer.py:7221-7266`). Interpretación (`gen_formas.py:615-661`), con `GHEAD` el giro actual y las direcciones
 `k = 0..3` = este, sur, oeste, norte:
 
 | Letra | Efecto |
@@ -610,7 +626,7 @@ enfocada en blanco.
 ### 10.8.4 Juez
 
 Superposición `O[i][j]` = celdas comunes de los mapas de bits (`r_overlap`, `gen_formas.py:717-724`). Para cada
-forma con `C` celdas, `n` letras y `M = max_j O[i][j]` (`gen_formas.py:725-736`; `gen_leer.py:7171-7174`):
+forma con `C` celdas, `n` letras y `M = max_j O[i][j]` (`gen_formas.py:725-736`; `gen_leer.py:7216-7219`):
 
 - `comp = C·100000 / (n·391)`, `nov = 1000 − 1000·M/C` (sólo para motivos y color).
 - Valor en Luma: `L(C − M) − n·3907` milésimas de bit, con `L(k) = log2 C(2000, k)` (tabla `LTAB`).
@@ -745,11 +761,11 @@ acto con probabilidad proporcional a su deseo `(S + 1/2)/(N + 1)` escalado por `
 ### 10.9.1 Definición
 
 Un engranaje es una secuencia de 2 a 8 instrucciones consecutivas del programa del lector que sólo calculan,
-canonizada por renombre de registros, elegida por ahorro (`gen_leer.py:102-109, 1610-1741`).
+canonizada por renombre de registros, elegida por ahorro (`gen_leer.py:102-109, 1613-1744`).
 
 ### 10.9.2 Canonización (`gz_canon`)
 
-Desde la instrucción `p` (`gen_leer.py:1628-1652`), mientras haya menos de 8 y no termine el programa:
+Desde la instrucción `p` (`gen_leer.py:1631-1655`), mientras haya menos de 8 y no termine el programa:
 
 1. `w` = palabra de 32 bits; `op = w & 0xFF`. Termina si `op ∈ {0x00, 0x05}` o `op ≥ 0x0C` salvo `0x0F`. Quedan
    [`jldi`](01-idioma-janax.md#51-tabla-completa) (01), `jadd`/`jsub`/`jmul` (02–04), `jshl`/`jshr`/`jsar`/`jand`/`jor`/`jxor` (06–0B), `jshi` (0F)
@@ -762,31 +778,31 @@ Desde la instrucción `p` (`gen_leer.py:1628-1652`), mientras haya menos de 8 y 
 ### 10.9.3 Conteo y selección (`r_gears`)
 
 1. [`r_digest_food`](08-luma-cuerpo-procesos-y-casa.md#8810-comida-digerido) (cap. 06). Abrir [`luma/lectora.bin`](08-luma-cuerpo-procesos-y-casa.md#8813-p-y-luma); leerlo entero (`GNW` = bytes/4 instrucciones), con lugar
-   para lo digerido (`r_digest`) (`gen_leer.py:1686-1693`).
+   para lo digerido (`r_digest`) (`gen_leer.py:1689-1696`).
 2. Tabla `GHT` de `pow2(16·GNW)` ranuras de 32 bytes (`r_pow2`: la primera potencia de 2 no menor, mínimo 16):
    `+0` huella, `+8` cuenta, `+16` cabeza de cadena (lugar + 1), `+24` `L<<32 | lugar`. Cadenas `GNX`
-   (8 qwords por lugar, una por longitud). `GUS`: un byte "usado" por instrucción (`gen_leer.py:1697-1701`).
+   (8 qwords por lugar, una por longitud). `GUS`: un byte "usado" por instrucción (`gen_leer.py:1700-1704`).
 3. Para cada lugar `p` desde el final hacia el inicio: huella FNV incremental (xor de la palabra canónica y
-   multiplicación) y, para cada longitud `L ≥ 2`, `gz_ins(huella, L)` en `p` (`gen_leer.py:1702-1712`).
+   multiplicación) y, para cada longitud `L ≥ 2`, `gz_ins(huella, L)` en `p` (`gen_leer.py:1705-1715`).
 4. Rondas `GGI = 0..104`: entre las ranuras con cuenta ≥ 2 cuyo ahorro con la cuenta guardada
    `n(L − 1) − L` supera el mejor, recontar con `gz_count` (ocurrencias sin solapamiento entre instrucciones no
    usadas); si la cuenta real es < 2 se anula; el mayor ahorro positivo gana. Sin ganador → escribir. El ganador se
-   recuenta marcando sus instrucciones como usadas, se guarda y su cuenta se anula (`gen_leer.py:1713-1735`).
-5. Escribir `engranajes` (borrar y reescribir) y devolver las memorias (`gen_leer.py:1736-1740`).
+   recuenta marcando sus instrucciones como usadas, se guarda y su cuenta se anula (`gen_leer.py:1716-1738`).
+5. Escribir `engranajes` (borrar y reescribir) y devolver las memorias (`gen_leer.py:1739-1743`).
 
 ### 10.9.4 Archivo `engranajes`
 
-105 registros (`NGEARS`) de 128 bytes (13 440 bytes) en `DBUF + GEARS` (`gen_leer.py:252`): `+0` qword con la cantidad
+105 registros (`NGEARS`) de 128 bytes (13 440 bytes) en `DBUF + GEARS` (`gen_leer.py:255`): `+0` qword con la cantidad
 de instrucciones `n`; `+8 + 8i` la palabra canónica `i` (qword); el resto en 0.
 
-Carga (`gen_leer.py:7591-7605`): si `engranajes` existe y su lectura devuelve más de 0 bytes, se usa; si no, se ejecuta
+Carga (`gen_leer.py:7636-7650`): si `engranajes` existe y su lectura devuelve más de 0 bytes, se usa; si no, se ejecuta
 `r_gears`. `NGE` = registros con primer qword ≠ 0; `GFP` = FNV de los 13 440 bytes leídos de a qword (xor y
-multiplicación por qword, sin forzar el bit 0) (`gen_leer.py:7600-7605`). El programa no regenera el archivo si ya
+multiplicación por qword, sin forzar el bit 0) (`gen_leer.py:7645-7650`). El programa no regenera el archivo si ya
 existe; lo invalida el [guion de arranque](08-luma-cuerpo-procesos-y-casa.md#3-construcción-y-arranque-lumash), que borra `engranajes` de la casa cuando `bin/luma.bin` es más nuevo que él
 (`razar/cuerpo/luma.sh:49-50`), de modo que el siguiente nacimiento ejecuta `r_gears` sobre el cuerpo nuevo.
 
 Uso: índice de engranaje en una [célula](06-razar-lectura-y-organos.md#106-células-y-tejidos) `E g1 g2 t` = `(g1 − 9)·15 + g2 − 1` ∈ [0, 104]; un índice `≥ NGE` no hace
-nada (`gen_leer.py:7185-7191`). Como lente del lector, [cap. 06](06-razar-lectura-y-organos.md#107-engranajes-formato-de-128-bytes).
+nada (`gen_leer.py:7230-7236`). Como lente del lector, [cap. 06](06-razar-lectura-y-organos.md#107-engranajes-formato-de-128-bytes).
 
 ## 10.10 Comida de nubes (despensa)
 
@@ -916,7 +932,7 @@ El texto no se copia: el lector lo abre en su lugar ([cap. 06](06-razar-lectura-
 9. Escribir (borrar, abrir, huella, tamaño, ruta, cerrar) con el nombre en uso (`gen_luma.py:314-319`).
 10. Sólo si era nuevo (el último intento de lectura del paso 6 no devolvió 16 bytes): escribir en su conversación,
     con [`r_dlg_write`](09-luma-conversacion-y-respuesta.md#161-r_dlg_write) y `j1 = 1` (prefijo `luma: `), el texto `me comí ` (UTF-8, 9 bytes) seguido de la ruta, con
-    `GREET = 1` durante la llamada; luego `CHANGED = 1` (`gen_luma.py:320-331`; `gen_leer.py:2034`). Un libro cambiado se reescribe en silencio.
+    `GREET = 1` durante la llamada; luego `CHANGED = 1` (`gen_luma.py:320-331`; `gen_leer.py:2075`). Un libro cambiado se reescribe en silencio.
 
 Un llamado procesa a lo sumo un archivo. Se llama al nacer (`gen_luma.py:117`), cada vez que el núcleo la despierta
 sin evento (`gen_formas.py:300-304`) y al final de cada acto (`gen_luma.py:378`).
@@ -1118,14 +1134,14 @@ documento Markdown con la tabla del alfabeto, los ocho órganos y los engranajes
 |---|---|---|
 | Escalas | `ZOOM = K = 2` (afirmado en construcción) | `gen_luma.py:967` |
 | Bytes por cuadro mostrados | 2 792 028 | `gen_luma.py:983` |
-| Celdas de lluvia redibujadas por paso | ≤ 3·52 | `gen_leer.py:6933-6936` |
-| Bytes por paso de lluvia | ≤ 26 | `gen_leer.py:6921` |
-| Texto por entrada del flujo | ≤ 1000 bytes; flujo ≤ 2048 bytes y ≤ 16 renglones | `gen_leer.py:7017, 7025, 7048` |
-| Línea en escritura | Un carácter se agrega a `D_IN` sólo si `longitud + 4 < 1000`; se muestran los últimos 52 bytes | `gen_leer.py:5954, 5960, 6512` |
-| Nombre | Un carácter se agrega sólo si `longitud + 4 < 3000` | `gen_leer.py:5952, 5960` |
+| Celdas de lluvia redibujadas por paso | ≤ 3·52 | `gen_leer.py:6978-6981` |
+| Bytes por paso de lluvia | ≤ 26 | `gen_leer.py:6966` |
+| Texto por entrada del flujo | ≤ 1000 bytes; flujo ≤ 2048 bytes y ≤ 16 renglones | `gen_leer.py:7062, 7070, 7093` |
+| Línea en escritura | Un carácter se agrega a `D_IN` sólo si `longitud + 4 < 1000`; se muestran los últimos 52 bytes | `gen_leer.py:5999, 6005, 6557` |
+| Nombre | Un carácter se agrega sólo si `longitud + 4 < 3000` | `gen_leer.py:5997, 6005` |
 | Receta | ≤ 31 letras, alfabeto 1–15 | `gen_formas.py:49`; `gen_formas.py:1064-1071` |
 | Tabla de probados | Se deja de explorar a la mitad (2^20 entradas) | `gen_formas.py:952-955` |
-| Engranajes | 105 × 128 bytes, 2–8 instrucciones | `gen_leer.py:252, 1633` |
+| Engranajes | 105 × 128 bytes, 2–8 instrucciones | `gen_leer.py:255, 1636` |
 | Ruta de libro del disco | ≤ 4096 bytes; trozo de lectura 64 KB | `gen_luma.py:243` |
 | Un archivo del disco por llamado | 1 pedido 39 | `gen_luma.py:250` |
 | Criaturas: lado del cuerpo | [4, 40] celdas | `gen_vida.py:86` |

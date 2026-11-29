@@ -76,6 +76,8 @@ Cada término enlaza a la sección que lo define; el orden es alfabético (sin t
 
 **casa propia / casa con anfitrión** — Los dos modos de luma.sh. Con vida-memoria, la casa es propia y se lanza con JANAX_VIGIA; sin ella, se escriben despensa y vida-lista con rutas del anfitrión. [definido en capítulo 08, §3](08-luma-cuerpo-procesos-y-casa.md#3-construcción-y-arranque-lumash)
 
+**casa pública** — La casa de Luma sin identidad que arma armar_luma_publica.py: sin nombre ni sello, sin la firma de su autor ni el diario con que se arma, sin los libros de su corazón ni sus charlas con él, y sin las líneas que lo nombran. Va en razar/luma-completa/ y en casa.paquete del instalador. [definido en capítulo 11, §11.7.4](11-instalador-lanzador-y-publicacion.md#1174-paquete-de-la-casa)
+
 **catálogo (pedido 0 de jhost)** — Lista de entradas de 16 bytes {nombre, número} con los pedidos que ofrece el anfitrión; el programa busca los pedidos por nombre. [definido en capítulo 01, §7.3](01-idioma-janax.md#73-pedido-0-catálogo)
 
 **celda** — Un elemento de la rejilla de un nivel de nube; equivale a un píxel lógico de la pantalla. [definido en capítulo 05, §1](05-nucleo-pantalla-teclado-vigia.md#1-definiciones-y-notación)
@@ -370,7 +372,7 @@ Cada término enlaza a la sección que lo define; el orden es alfabético (sin t
 
 **nitidez por lugares** — Lugar = forma más lado. Dos palabras que comparten lugares forman una pareja; el diario nitidas acumula los lugares compartidos por pedazo. [definido en capítulo 07, §3.16](07-razar-cardumen-canto-hilos.md#316-nitidez-por-lugares)
 
-**nombre (archivo)** — Texto de dos líneas que escribe r_nombre_keep: el nombre (letras, dígitos y espacios) y un sello de 16 dígitos hexadecimales en minúsculas. [definido en capítulo 08, §8.5.2](08-luma-cuerpo-procesos-y-casa.md#852-nombre)
+**nombre (archivo)** — Texto de dos líneas que escribe r_nombre_keep: el nombre (letras, dígitos y espacios) y un sello de 16 dígitos hexadecimales en minúsculas. Al escribirse, el sello pasa a ser RNG y r_nombre_libro reescribe elibro-costumbres con el nombre. [definido en capítulo 08, §8.5.2](08-luma-cuerpo-procesos-y-casa.md#852-nombre)
 
 **nombres prestados (r_names_out)** — Quita de la respuesta las palabras de su nombre y los nombres propios entre comas. [definido en capítulo 09, §16.3](09-luma-conversacion-y-respuesta.md#163-nombres-prestados-r_names_out)
 
@@ -537,6 +539,8 @@ Cada término enlaza a la sección que lo define; el orden es alfabético (sin t
 **sala de la palabra (DLR)** — Sala de 32768 bytes con el estado del diálogo: entrada, salida, palabras dichas, contadores, hilo, tema. [definido en capítulo 09, §2.1](09-luma-conversacion-y-respuesta.md#21-la-sala-de-la-palabra-dlr-32768-bytes)
 
 **sala del canto (LNR)** — Sala de 0xC000 bytes de r_canto: fichas, palabras con clase, letras por clase, líneas, texto de salida y ventana de la charla. [definido en capítulo 09, §2.4](09-luma-conversacion-y-respuesta.md#24-la-sala-del-canto-lnr-0xc000-bytes)
+
+**sello (del nombre)** — 16 dígitos hexadecimales: (RNG xor la respuesta del pedido 35) por 0x9E3779B97F4A7C15, mezclado con su desplazamiento de 31. Va en la segunda línea de nombre y pasa a ser la semilla de su generador (RNG), así que cada Luma nacida de la misma casa muta a su manera. [definido en capítulo 10, §10.6.3](10-luma-pantalla-lluvia-y-organos-vivos.md#1063-nombre)
 
 **sello de construcción** — SHA-256 de los generadores y de los archivos READER (CRLF→LF): primeros 8 bytes en little-endian, desplazados 2 bits a la derecha y con el bit 0 en 1. Si difiere del guardado (STAMP), NEWST = 1. [definido en capítulo 08, §2.3](08-luma-cuerpo-procesos-y-casa.md#23-entradas-leídas-al-generar)
 
