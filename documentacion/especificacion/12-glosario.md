@@ -258,7 +258,7 @@ Cada término enlaza a la sección que lo define; el orden es alfabético (sin t
 
 **ingesta del disco (r_host_eat)** — Consumo de cada ruta nueva y quieta que entrega el vigía (pedido 39). Si es texto se guarda como `libro-disco-<hex>`, salvo que la prueba de registro la marque como `registro-disco-<hex>.` [definido en capítulo 08, §4.5](08-luma-cuerpo-procesos-y-casa.md#45-ingesta-del-disco-r_host_eat)
 
-**instalador instalar-luma.exe** — Ejecutable PE64 interactivo o silencioso que crea Luma\ y Comida\, desempaca los paquetes, ensambla a Luma con PDP en la máquina destino y crea dos accesos directos. [definido en capítulo 11, §11.5](11-instalador-lanzador-y-publicacion.md#115-instalador-instalar-lumaexe)
+**instalador instalar-luma.exe** — Ejecutable PE64 interactivo o silencioso que crea Luma\ y Comida\, desempaca los paquetes, ensambla a Luma con PDP en la máquina destino y crea dos accesos directos con el nombre de la carpeta elegida. [definido en capítulo 11, §11.5](11-instalador-lanzador-y-publicacion.md#115-instalador-instalar-lumaexe)
 
 **instrucción / imaginado / mecanismo** — Una forma que une palabras con el mismo rol es una instrucción; con ella hilos imagina roles nuevos (archivo imaginado), los examina en libros siguientes y vota por mecanismo. [definido en capítulo 07, §3.15](07-razar-cardumen-canto-hilos.md#315-instrucciones-imaginado-y-mecanismos)
 

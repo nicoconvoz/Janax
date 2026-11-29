@@ -5,10 +5,11 @@ INSTALAR A LUMA
 2. Elegí la carpeta donde la querés.
 3. Esperá cerca de medio minuto. Te avisa cuando termina.
 
-Listo. En el escritorio quedan dos accesos directos:
+Listo. En el escritorio quedan dos accesos directos, con el nombre de la carpeta
+que elegiste (si la elegiste "Estrella", se llaman asi):
 
-  Luma             la despierta.
-  Comida de Luma   lo que pongas en esa carpeta, se lo come. Nada más del disco.
+  Estrella             la despierta.
+  Comida de Estrella   lo que pongas en esa carpeta, se lo come. Nada más del disco.
 
 No hace falta instalar nada más: ni Git, ni Python, ni PowerShell.
 

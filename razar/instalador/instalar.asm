@@ -8,7 +8,9 @@
 ;      already built. Her source and its includes come in datos\fuentes.paquete.
 ;   4. It puts her knowledge in her house (datos\casa.paquete). If there is a Luma there already, it asks before
 ;      touching what she knows.
-;   5. It leaves two shortcuts on the desktop: "Luma" and "Comida de Luma".
+;   5. It leaves two shortcuts on the desktop, named after the folder chosen (the Capitan, 2026-11-29: a second Luma,
+;      installed in "Tempo", took the shortcuts of the first): "<folder>" and "Comida de <folder>"; a disk's root, which
+;      has no name of its own, gives "Luma" and "Comida de Luma".
 ;
 ; NO PATH IS WRITTEN DOWN: luma.exe finds everything from where it is, so nothing has to be corrected afterwards.
 ; Nothing else is needed on the machine: no Git Bash, no PowerShell, no Python. What is packed is unpacked with the
@@ -37,9 +39,9 @@ section '.data' data readable writeable
             du 'SI: conservo lo que sabe y solo actualizo el programa.', 13, 10
             du 'NO: reemplazo su conocimiento por el que trae este instalador.', 0
   s_listo   du 'Luma quedo instalada.', 13, 10, 13, 10
-            du 'En el escritorio tenes dos accesos directos:', 13, 10
-            du '  Luma: la despierta.', 13, 10
-            du '  Comida de Luma: lo que pongas en esa carpeta, se lo come.', 13, 10, 13, 10
+            du 'En el escritorio tenes dos accesos directos, con el nombre de la carpeta que elegiste:', 13, 10
+            du '  el primero la despierta;', 13, 10
+            du '  el de Comida: lo que pongas en esa carpeta, se lo come.', 13, 10, 13, 10
             du 'Queres despertarla ahora?', 0
   s_e_datos du 'No encuentro la carpeta "datos" al lado de este instalador. Tiene que estar junto a el, como vino.', 0
   s_e_copia du 'No pude copiar los archivos a esa carpeta. Fijate que se pueda escribir ahi.', 0
@@ -81,8 +83,9 @@ section '.data' data readable writeable
   s_e_arch  du 'JANAX_ARCHIVOS', 0
   s_e_camb  du 'JANAX_CAMBIO', 0
   s_cero    du '0', 0
-  s_lnk1    du '\Luma.lnk', 0
-  s_lnk2    du '\Comida de Luma.lnk', 0
+  s_lnk     du '.lnk', 0
+  s_lnkc    du 'Comida de ', 0
+  s_hojad   du 'Luma', 0          ; (a disk's root has no name of its own)
   s_d1      du 'Despierta a Luma', 0
   s_d2      du 'Lo que se pone aca, Luma se lo come. Nada mas del disco.', 0
 
@@ -109,6 +112,7 @@ section '.data' data readable writeable
   r2        rw 2 * MAXP
   cmd       rw 4 * MAXP
   nombre    rw MAXP
+  hoja      rw MAXP             ; the chosen folder's own name: her shortcuts are called by it
 
   binfo     dq 0, 0             ; BROWSEINFOW: no owner, from the root
             dq nombre           ; (a folder's name, not used)
@@ -143,6 +147,47 @@ section '.text' code readable executable
 macro une d, a, b
 {       invoke  lstrcpyW, d, a
         invoke  lstrcatW, d, b }
+
+;  hoja = the last name of base (which ends in '\'); a disk's root ("E:\") has none: "Luma"
+hoja_de_base:
+        lea     rsi, [base]
+        mov     rdi, rsi
+        jmp     .fin
+.fin_lap:
+        add     rdi, 2
+.fin:                                   ; while base goes on: rdi to its end
+        cmp     word [rdi], 0
+        jne     .fin_lap
+        sub     rdi, 2                  ; (its last '\')
+        mov     rdx, rdi
+        jmp     .ini
+.ini_lap:
+        sub     rdx, 2
+.ini:                                   ; while not at base's start nor just past a '\': back to where the name begins
+        cmp     rdx, rsi
+        je      .copia
+        cmp     word [rdx - 2], '\'
+        jne     .ini_lap
+.copia:
+        lea     r8, [hoja]
+        jmp     .c
+.c_lap:
+        mov     ax, [rdx]
+        cmp     ax, ':'                 ; (a drive's letter and colon: no name of its own)
+        je      .raiz
+        mov     [r8], ax
+        add     r8, 2
+        add     rdx, 2
+.c:                                     ; while before the last '\'
+        cmp     rdx, rdi
+        jb      .c_lap
+        mov     word [r8], 0
+        lea     rax, [hoja]
+        cmp     r8, rax
+        jne     .r
+.raiz:
+        invoke  lstrcpyW, hoja, s_hojad
+.r:     ret
 
 ; rcx = a path: its '\' become '/' (as her kernel is given them)
 barras:
@@ -338,14 +383,20 @@ start:
         call    copia
         ; the two shortcuts on the desktop
         invoke  SHGetFolderPathW, 0, 10h, 0, 0, nombre  ; CSIDL_DESKTOPDIRECTORY
+        call    hoja_de_base
+        une     r1, nombre, s_bs
+        une     r2, r1, hoja
+        invoke  lstrcatW, r2, s_lnk
         une     r1, lumad, s_lanza
-        une     r2, nombre, s_lnk1
         lea     rsi, [r1]
         lea     rdi, [r2]
         lea     r12, [lumad]
         lea     r13, [s_d1]
         call    acceso
-        une     r2, nombre, s_lnk2
+        une     r2, nombre, s_bs
+        invoke  lstrcatW, r2, s_lnkc
+        invoke  lstrcatW, r2, hoja
+        invoke  lstrcatW, r2, s_lnk
         lea     rsi, [comidad]
         lea     rdi, [r2]
         lea     r12, [comidad]

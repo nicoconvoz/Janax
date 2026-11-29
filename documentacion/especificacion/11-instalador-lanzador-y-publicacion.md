@@ -20,7 +20,7 @@ depende de un comportamiento descrito en otro, se nombra el capítulo y la fuent
 | Pieza | Fuente | Herramienta de construcción |
 |---|---|---|
 | Lanzador `luma.exe` | `razar/instalador/luma.asm` | FASM, `format PE64 GUI 5.0` (`razar/instalador/luma.asm:16`) |
-| Instalador `instalar-luma.exe` | `razar/instalador/instalar.asm` | FASM, `format PE64 GUI 5.0` (`razar/instalador/instalar.asm:25`) |
+| Instalador `instalar-luma.exe` | `razar/instalador/instalar.asm` | FASM, `format PE64 GUI 5.0` (`razar/instalador/instalar.asm:27`) |
 | Armado de la carpeta `instalador/` | `razar/instalador/armar_instalador.py` | Python 3 con `ctypes` (usa `cabinet.dll` del anfitrión) |
 | Íconos y mapa de bits del logotipo | `razar/logo/armar_icono.py` | Python 3 con PIL |
 | Logotipo fuente `logo.png` | `razar/logo/armar_logo.py` | Python 3 con PIL |
@@ -29,7 +29,7 @@ depende de un comportamiento descrito en otro, se nombra el capítulo y la fuent
 | Metadatos de cita | `CITATION.cff`, `.zenodo.json` | editados a mano |
 
 Ambos ejecutables incluyen `win64w.inc` de FASM (variante Unicode: las llamadas `invoke` a funciones `...W` reciben
-cadenas UTF-16) (`razar/instalador/luma.asm:19`, `razar/instalador/instalar.asm:28`).
+cadenas UTF-16) (`razar/instalador/luma.asm:19`, `razar/instalador/instalar.asm:30`).
 
 ### 11.1.2 Convenciones de este capítulo
 
@@ -45,7 +45,7 @@ cadenas UTF-16) (`razar/instalador/luma.asm:19`, `razar/instalador/instalar.asm:
 
 ### 11.1.3 Disposición de una instalación
 
-Resultado de una instalación completa en `<base>` (derivado de `razar/instalador/instalar.asm:208-216, 237-353`):
+Resultado de una instalación completa en `<base>` (derivado de `razar/instalador/instalar.asm:253-261, 282-404`):
 
 ```
 <base>
@@ -66,10 +66,10 @@ Resultado de una instalación completa en `<base>` (derivado de `razar/instalado
 └── Comida\                              carpeta vigilada por el núcleo (JANAX_VIGIA)
 ```
 
-Escritorio del usuario (`CSIDL_DESKTOPDIRECTORY`): `Luma.lnk` y `Comida de Luma.lnk` ([§11.5.9](#1159-accesos-directos)).
+Escritorio del usuario (`CSIDL_DESKTOPDIRECTORY`): `<carpeta>.lnk` y `Comida de <carpeta>.lnk`, con `<carpeta>` el nombre propio de la carpeta elegida (`Luma` si es la raíz de un disco) ([§11.5.9](#1159-accesos-directos)).
 
 Ninguna ruta absoluta se escribe en archivo alguno de la instalación, salvo dentro de los dos accesos directos `.lnk`,
-que guardan su destino absoluto (`razar/instalador/instalar.asm:339-353`). `luma.exe` deriva todas sus rutas de su
+que guardan su destino absoluto (`razar/instalador/instalar.asm:384-404`). `luma.exe` deriva todas sus rutas de su
 propia ubicación ([§11.2.3](#1123-derivación-de-rutas)); mover `Luma\` y `Comida\` juntas conserva el funcionamiento del lanzador, no el de los
 accesos directos (inferido de lo anterior; no verificado en ejecución).
 
@@ -401,24 +401,24 @@ radio `0.2·N`; `razar/logo/armar_logo.py:10, 69-75`). Su contenido gráfico no 
 
 | Invocación | Modo | Diálogos | Fuente |
 |---|---|---|---|
-| `instalar-luma.exe` | Interactivo (`callado = 0`) | Selector de carpeta, pregunta de conservación, errores, mensaje final | `razar/instalador/instalar.asm:201-207` |
-| `instalar-luma.exe <carpeta>` | Silencioso (`callado = 1`) | Ninguno | `razar/instalador/instalar.asm:193-200` |
+| `instalar-luma.exe` | Interactivo (`callado = 0`) | Selector de carpeta, pregunta de conservación, errores, mensaje final | `razar/instalador/instalar.asm:246-252` |
+| `instalar-luma.exe <carpeta>` | Silencioso (`callado = 1`) | Ninguno | `razar/instalador/instalar.asm:238-245` |
 
 El modo se decide con `CommandLineToArgvW(GetCommandLineW(), &argc)`: si `argc ≥ 2`, `base = argv[1]` (copiado con
 `lstrcpyW` sin comprobar longitud a un búfer de 700 unidades) y los demás argumentos se ignoran. El arreglo de
 `CommandLineToArgvW` no se libera.
 
 Códigos de salida: 0 en éxito o si el usuario cancela el selector; 1 en cualquier error de [§11.5.11](#11511-errores)
-(`razar/instalador/instalar.asm:361-369`).
+(`razar/instalador/instalar.asm:412-420`).
 
 ### 11.5.2 Constantes, cadenas y estructuras
 
-`MAXP = 700` (`razar/instalador/instalar.asm:30`). Búferes UTF-16 de `MAXP` unidades: `aqui`, `datos`, `base`,
+`MAXP = 700` (`razar/instalador/instalar.asm:32`). Búferes UTF-16 de `MAXP` unidades: `aqui`, `datos`, `base`,
 `lumad`, `comidad`, `bind`, `casad`, `pdpd`, `fuend`, `nombre`; `r1` y `r2` de `2 * MAXP` = 1400; `cmd` de
-`4 * MAXP` = 2800 (`razar/instalador/instalar.asm:99-111`). La macro `une d, a, b` es `lstrcpyW(d, a)` seguido de
-`lstrcatW(d, b)` (`:143-145`).
+`4 * MAXP` = 2800 (`razar/instalador/instalar.asm:102-114`). La macro `une d, a, b` es `lstrcpyW(d, a)` seguido de
+`lstrcatW(d, b)` (`:147-149`).
 
-Nombres de archivo del paquete y de la instalación (`razar/instalador/instalar.asm:49-68`):
+Nombres de archivo del paquete y de la instalación (`razar/instalador/instalar.asm:51-70`):
 
 | Etiqueta | Valor | Etiqueta | Valor |
 |---|---|---|---|
@@ -433,7 +433,7 @@ Nombres de archivo del paquete y de la instalación (`razar/instalador/instalar.
 | `s_qens` | `" ensamblador.bin` | `s_pulso` | `pulso.datos` |
 | `s_bs` | `\` (no usada) | `s_log` | `armado.log` |
 
-Nombres etiqueta usados (`razar/instalador/instalar.asm:70-80`; cada valor es `etiqueta(nombre lógico)`):
+Nombres etiqueta usados (`razar/instalador/instalar.asm:72-82`; cada valor es `etiqueta(nombre lógico)`):
 
 | Etiqueta | Nombre lógico | Uso |
 |---|---|---|
@@ -448,24 +448,25 @@ Nombres etiqueta usados (`razar/instalador/instalar.asm:70-80`; cada valor es `e
 | `s_h_cad` | `luma/canto.datos` | Copia de `memoria_pares.datos` en la casa. |
 | `s_h_vida` | [`vida-memoria`](08-luma-cuerpo-procesos-y-casa.md#891-vida-lista-vida-memoria) | Marca de que en la casa vive una Luma. |
 
-Textos para el usuario (`razar/instalador/instalar.asm:34-47, 86-87`):
+Textos para el usuario (`razar/instalador/instalar.asm:36-49, 89-90`):
 
 | Etiqueta | Uso | Texto |
 |---|---|---|
 | `s_tit` | Título de todos los cuadros | `Instalar a Luma` |
 | `s_donde` | Título del selector de carpeta | `Elegi la carpeta donde instalar a Luma. Ahi se crean dos carpetas: "Luma" (ella) y "Comida" (lo que pongas ahi, se lo come).` |
 | `s_ya` | Pregunta de conservación (tres líneas de texto y una en blanco) | `En esa carpeta ya hay una Luma, con lo que aprendio.` / `SI: conservo lo que sabe y solo actualizo el programa.` / `NO: reemplazo su conocimiento por el que trae este instalador.` |
-| `s_listo` | Mensaje final (cinco líneas de texto y dos en blanco) | `Luma quedo instalada.` / `En el escritorio tenes dos accesos directos:` / `  Luma: la despierta.` / `  Comida de Luma: lo que pongas en esa carpeta, se lo come.` / `Queres despertarla ahora?` |
+| `s_listo` | Mensaje final (cinco líneas de texto y dos en blanco) | `Luma quedo instalada.` / `En el escritorio tenes dos accesos directos, con el nombre de la carpeta que elegiste:` / `  el primero la despierta;` / `  el de Comida: lo que pongas en esa carpeta, se lo come.` / `Queres despertarla ahora?` |
 | `s_e_datos` | Error | `No encuentro la carpeta "datos" al lado de este instalador. Tiene que estar junto a el, como vino.` |
 | `s_e_copia` | Error | `No pude copiar los archivos a esa carpeta. Fijate que se pueda escribir ahi.` |
 | `s_e_paq` | Error | `No pude desempacar uno de los paquetes del instalador.` |
 | `s_e_arma` | Error | `Su ensamblador no pudo armar a Luma. No se instalo.` |
-| `s_d1` | Descripción de `Luma.lnk` | `Despierta a Luma` |
-| `s_d2` | Descripción de `Comida de Luma.lnk` | `Lo que se pone aca, Luma se lo come. Nada mas del disco.` |
+| `s_lnk`, `s_lnkc`, `s_hojad` | Partes del nombre de los accesos | `.lnk`, `Comida de `, `Luma` (raíz de un disco) |
+| `s_d1` | Descripción del acceso que la despierta | `Despierta a Luma` |
+| `s_d2` | Descripción del acceso a su comida | `Lo que se pone aca, Luma se lo come. Nada mas del disco.` |
 
 Las líneas se separan con CR LF (13, 10); los textos no llevan tildes.
 
-`binfo` es un `BROWSEINFOW` de 64 bytes (`razar/instalador/instalar.asm:113-118`):
+`binfo` es un `BROWSEINFOW` de 64 bytes (`razar/instalador/instalar.asm:117-122`):
 
 | Desplazamiento | Tamaño | Campo | Valor |
 |---|---|---|---|
@@ -480,20 +481,20 @@ Las líneas se separan con CR LF (13, 10); los textos no llevan tildes.
 | 56 | 4 | `iImage` | 0 |
 | 60 | 4 | relleno | 0 |
 
-`sa` es el mismo `SECURITY_ATTRIBUTES` heredable que en el lanzador (`:119-121`). GUID de COM
-(`:89-97`): `CLSID_ShellLink` = {00021401-0000-0000-C000-000000000046}, `IID_IShellLinkW` =
+`sa` es el mismo `SECURITY_ATTRIBUTES` heredable que en el lanzador (`:123-125`). GUID de COM
+(`:92-100`): `CLSID_ShellLink` = {00021401-0000-0000-C000-000000000046}, `IID_IShellLinkW` =
 {000214F9-0000-0000-C000-000000000046}, `IID_IPersistFile` = {0000010B-0000-0000-C000-000000000046}.
 
 ### 11.5.3 Ubicación propia y carpeta de destino
 
-1. `CoInitialize(NULL)` (`razar/instalador/instalar.asm:175`).
+1. `CoInitialize(NULL)` (`razar/instalador/instalar.asm:220`).
 2. `GetModuleFileNameW(NULL, aqui, MAXP - 60)` (640 unidades); corte después del último `\`; si no hay `\`, fin con
-   código 0 (`:177-190`). `datos = <aqui>datos\` (`:191`).
+   código 0 (`:222-235`). `datos = <aqui>datos\` (`:236`).
 3. Carpeta de destino: modo silencioso, `argv[1]`; modo interactivo, `SHBrowseForFolderW(&binfo)`: si devuelve
    `NULL` (cancelado), fin con código 0; `SHGetPathFromIDListW(pidl, base)`: si falla, fin con código 0
-   (`:201-207`). El PIDL no se libera.
-4. `con_barra(base)` (`:159-171`): si la cadena está vacía o no termina en `\`, se le agrega `\`.
-5. Rutas derivadas (`:211-216`):
+   (`:246-252`). El PIDL no se libera.
+4. `con_barra(base)` (`:204-216`): si la cadena está vacía o no termina en `\`, se le agrega `\`.
+5. Rutas derivadas (`:256-261`):
 
 | Búfer | Valor |
 |---|---|
@@ -506,22 +507,22 @@ Las líneas se separan con CR LF (13, 10); los textos no llevan tildes.
 
 ### 11.5.4 Comprobaciones previas
 
-1. Paquete presente: si `GetFileAttributesW(<datos>janaxos.exe) = -1`, error `s_e_datos` (`:218-223`). Es la única
+1. Paquete presente: si `GetFileAttributesW(<datos>janaxos.exe) = -1`, error `s_e_datos` (`:263-268`). Es la única
    comprobación de que la carpeta `datos\` existe; los demás archivos se comprueban al copiarlos.
-2. Luma existente (`:226-236`): si existe `<casad>` + `etiqueta("vida-memoria")`, `conserva = 1`. En modo interactivo
+2. Luma existente (`:271-281`): si existe `<casad>` + `etiqueta("vida-memoria")`, `conserva = 1`. En modo interactivo
    se pregunta `MessageBoxW(NULL, s_ya, s_tit, 24h)` (`MB_YESNO | MB_ICONQUESTION`); si la respuesta no es 6
    (`IDYES`), `conserva = 0`. En modo silencioso se conserva siempre.
 
 ### 11.5.5 Carpetas
 
 `CreateDirectoryW(p, NULL)` en este orden: `base`, `lumad`, `comidad`, `bind`, `casad`, `pdpd`, `fuend`
-(`razar/instalador/instalar.asm:238-244`). Los resultados se ignoran (una carpeta ya existente no es error). No se
+(`razar/instalador/instalar.asm:283-289`). Los resultados se ignoran (una carpeta ya existente no es error). No se
 crean carpetas intermedias de `base`: si su padre no existe, los pasos siguientes fallan en la copia.
 
 ### 11.5.6 Copia de los ejecutables y la semilla
 
-Rutina `copia` (`razar/instalador/instalar.asm:372-380`): `CopyFileW(r1, r2, FALSE)` (sobrescribe); si falla, error
-`s_e_copia`. Copias (`:246-260`):
+Rutina `copia` (`razar/instalador/instalar.asm:423-431`): `CopyFileW(r1, r2, FALSE)` (sobrescribe); si falla, error
+`s_e_copia`. Copias (`:291-305`):
 
 | Origen | Destino |
 |---|---|
@@ -538,27 +539,27 @@ El instalador no detiene una Luma en ejecución. `CopyFileW` sobre un ejecutable
 extensión `.datos` (`so/datos.inc:10-42`). El núcleo no lee `pdp\planificador.bin` por esa ruta: usa el planificador
 de etiqueta `PDP/so/nucleo/planificador.bin` de la carpeta del sistema o, si falta, el de fábrica incrustado en el
 propio núcleo (`so/ayudantes.inc:5-8`; `so/janaxos.asm:444-446`). El consumidor de `<pdpd>planificador.bin` no se
-identificó en el código (sólo lo copian `razar/instalador/instalar.asm:258-260` y `razar/instalador/armar_instalador.py:29`).
+identificó en el código (sólo lo copian `razar/instalador/instalar.asm:303-305` y `razar/instalador/armar_instalador.py:29`).
 
 ### 11.5.7 Ensamblado de Luma en la máquina destino
 
-Protocolo (`razar/instalador/instalar.asm:262-313`):
+Protocolo (`razar/instalador/instalar.asm:307-358`):
 
 1. `CreateDecompressor(2, NULL, &hdec)`: `COMPRESS_ALGORITHM_MSZIP`. El resultado no se comprueba.
 2. `desempaca(<datos>fuentes.paquete, fuend)` ([§11.6.3](#1163-descompresión-desempaca)).
-3. `JANAX_ARCHIVOS` = `fuend` con `/` y sin la barra final (`:267-272`); `JANAX_CAMBIO` = `0` (`:273`).
+3. `JANAX_ARCHIVOS` = `fuend` con `/` y sin la barra final (`:312-317`); `JANAX_CAMBIO` = `0` (`:318`).
    `JANAX_CAMBIO` fija el costo de cambio de contexto en lugar de medirlo al arrancar (`so/janaxos.asm:796-812`;
    [cap. 03](03-nucleo-arranque-memoria-procesos.md#41-origen-de-c)). El límite de 258 bytes ANSI de [§11.2.4](#1124-variables-de-entorno-que-fija) se aplica aquí a `<base>Luma/bin/pdp/fuentes`, que es la ruta más
-   larga que recibe el núcleo: con `<base>` de `B` bytes, mide `B + 20` (`razar/instalador/instalar.asm:211-216, 267-272`).
-4. `cmd = "<bind>janaxos.exe" ensamblador.bin` (`:274-277`): mismo motivo que en [§11.2.5](#1125-línea-de-comando-del-núcleo-y-carpeta-de-trabajo).
-5. Registro `<bind>armado.log`, abierto con `CREATE_ALWAYS`, compartido (3) y heredable (`:279-281`).
+   larga que recibe el núcleo: con `<base>` de `B` bytes, mide `B + 20` (`razar/instalador/instalar.asm:256-261, 312-317`).
+4. `cmd = "<bind>janaxos.exe" ensamblador.bin` (`:319-322`): mismo motivo que en [§11.2.5](#1125-línea-de-comando-del-núcleo-y-carpeta-de-trabajo).
+5. Registro `<bind>armado.log`, abierto con `CREATE_ALWAYS`, compartido (3) y heredable (`:324-326`).
 6. `STARTUPINFO` como en [§11.3.2](#1132-nacimiento); `CreateProcessW(NULL, cmd, NULL, NULL, TRUE, CREATE_NO_WINDOW, NULL, pdpd, ...)`:
-   carpeta de trabajo `<pdpd>`, donde `ensamblador.bin` se resuelve (`:282-291`). Si falla, error `s_e_arma`.
-7. `WaitForSingleObject(hProcess, INFINITE)`; cierre de manijas (`:296-298`).
-8. Se borran del entorno `JANAX_ARCHIVOS` y `JANAX_CAMBIO` (`SetEnvironmentVariableW(nombre, NULL)`) (`:299-300`).
+   carpeta de trabajo `<pdpd>`, donde `ensamblador.bin` se resuelve (`:327-336`). Si falla, error `s_e_arma`.
+7. `WaitForSingleObject(hProcess, INFINITE)`; cierre de manijas (`:341-343`).
+8. Se borran del entorno `JANAX_ARCHIVOS` y `JANAX_CAMBIO` (`SetEnvironmentVariableW(nombre, NULL)`) (`:344-345`).
 9. `CopyFileW(<fuend>etiqueta("PDP/razar/cuerpo/luma.bin"), <bind>luma.bin, FALSE)` y
    `CopyFileW(<fuend>etiqueta("PDP/razar/lectura/pulso.datos"), <bind>pulso.datos, FALSE)`; si alguna falla, error
-   `s_e_arma` (`:301-313`).
+   `s_e_arma` (`:346-358`).
 
 Qué ensambla el ensamblador: todo programa fuente `.jsm` presente en la carpeta del sistema, con salida de nombre
 `X.bin` para `X.jsm` y `X.ext` para `X.ext.jsm`; el registro `j0` al terminar es la cantidad de fuentes armadas sin
@@ -572,8 +573,8 @@ dos archivos se acepta. Si faltan `memoria_pares.bin` o `memoria_pares.datos`, e
 
 ### 11.5.8 Conocimiento y archivos de la casa
 
-1. Si `conserva = 0`: `desempaca(<datos>casa.paquete, casad)` (`:316-321`).
-2. Siempre, mediante `copia` (`:324-338`):
+1. Si `conserva = 0`: `desempaca(<datos>casa.paquete, casad)` (`:361-366`).
+2. Siempre, mediante `copia` (`:369-383`):
 
 | Origen | Destino |
 |---|---|
@@ -594,13 +595,13 @@ Qué se conserva cuando ya hay una Luma:
 | Archivos de `casa\` no incluidos en `casa.paquete` | intactos | intactos (no se borran) |
 
 El modo "reemplazo" es por lo tanto una superposición: el instalador nunca borra archivos de la casa ni de
-`fuentes\` (`razar/instalador/instalar.asm:383-457` sólo crea o trunca). Tampoco borra `luma.log`.
+`fuentes\` (`razar/instalador/instalar.asm:434-508` sólo crea o trunca). Tampoco borra `luma.log`.
 
 ### 11.5.9 Accesos directos
 
 1. `SHGetFolderPathW(NULL, 10h, NULL, 0, nombre)`: `CSIDL_DESKTOPDIRECTORY`, `SHGFP_TYPE_CURRENT`; escritorio del
-   usuario actual (`:340`). El resultado no se comprueba.
-2. Rutina `acceso` (`razar/instalador/instalar.asm:460-499`), con `rsi` = destino, `rdi` = archivo `.lnk`,
+   usuario actual (`:385`). El resultado no se comprueba.
+2. Rutina `acceso` (`razar/instalador/instalar.asm:511-550`), con `rsi` = destino, `rdi` = archivo `.lnk`,
    `r12` = carpeta de trabajo, `r13` = descripción:
 
 | Paso | Llamada | Índice en la vtabla |
@@ -617,32 +618,36 @@ El modo "reemplazo" es por lo tanto una superposición: el instalador nunca borr
    Cualquier fallo de COM se ignora en silencio (no hay error para el usuario). No se fija ícono: el acceso usa el del
    destino (para `luma.exe`, el grupo 17 de [§11.4.2](#1142-recursos-del-ejecutable)).
 
-3. Los dos accesos (`:341-353`):
+3. El nombre: `hoja_de_base` (`razar/instalador/instalar.asm:152-190`) copia a `hoja` el último nombre de `base`
+   (que termina en `\`): retrocede desde su última `\` hasta la anterior o el inicio. Si el nombre está vacío o tiene
+   `:` (la raíz de un disco, `E:\`), `hoja` = `Luma`. Una carpeta llamada como otra ya instalada reemplaza sus accesos.
+
+4. Los dos accesos (`:390-404`):
 
 | Archivo | Destino | Carpeta de trabajo | Descripción |
 |---|---|---|---|
-| `<escritorio>\Luma.lnk` | `<lumad>luma.exe` | `<lumad>` | `s_d1` |
-| `<escritorio>\Comida de Luma.lnk` | `<comidad>` (carpeta) | `<comidad>` | `s_d2` |
+| `<escritorio>\<hoja>.lnk` | `<lumad>luma.exe` | `<lumad>` | `s_d1` |
+| `<escritorio>\Comida de <hoja>.lnk` | `<comidad>` (carpeta) | `<comidad>` | `s_d2` |
 
 ### 11.5.10 Cierre
 
 Modo silencioso: `ExitProcess(0)`. Modo interactivo: `MessageBoxW(NULL, s_listo, s_tit, 44h)`
 (`MB_YESNO | MB_ICONINFORMATION`); si la respuesta es 6 (`IDYES`),
 `ShellExecuteW(NULL, NULL, <lumad>luma.exe, NULL, <lumad>, 1)` (`SW_SHOWNORMAL`); después `ExitProcess(0)`
-(`razar/instalador/instalar.asm:354-362`).
+(`razar/instalador/instalar.asm:405-413`).
 
 ### 11.5.11 Errores
 
-Rutina `error` (`razar/instalador/instalar.asm:365-369`): en modo interactivo muestra `MessageBoxW(NULL, rdx, s_tit,
+Rutina `error` (`razar/instalador/instalar.asm:416-420`): en modo interactivo muestra `MessageBoxW(NULL, rdx, s_tit,
 10h)` (`MB_ICONERROR`); en ambos modos termina con `ExitProcess(1)`. No hay limpieza ni vuelta atrás: lo copiado o
 desempacado hasta el fallo queda en disco.
 
 | Texto | Condición | Fuente |
 |---|---|---|
-| `s_e_datos` | Falta `<datos>janaxos.exe`. | `:218-223` |
-| `s_e_copia` | Falla cualquier `CopyFileW` hecho por `copia`. | `:372-380` |
-| `s_e_paq` | Falla abrir, proyectar, reservar memoria, descomprimir, crear o escribir durante `desempaca`. | `:456-457` |
-| `s_e_arma` | Falla `CreateProcessW` del ensamblado o la copia de `luma.bin` o `pulso.datos`. | `:291-295, 301-313` |
+| `s_e_datos` | Falta `<datos>janaxos.exe`. | `:263-268` |
+| `s_e_copia` | Falla cualquier `CopyFileW` hecho por `copia`. | `:423-431` |
+| `s_e_paq` | Falla abrir, proyectar, reservar memoria, descomprimir, crear o escribir durante `desempaca`. | `:507-508` |
+| `s_e_arma` | Falla `CreateProcessW` del ensamblado o la copia de `luma.bin` o `pulso.datos`. | `:336-340, 346-358` |
 
 Los fallos de `CoInitialize`, `CommandLineToArgvW`, `CreateDirectoryW`, `CreateDecompressor`, `CreateFileW` de
 `armado.log`, `GetFileSizeEx`, `SHGetFolderPathW` y de las llamadas COM no producen error. El código de salida del
@@ -652,11 +657,11 @@ proceso de ensamblado no se consulta.
 
 | Biblioteca | Funciones | Fuente |
 |---|---|---|
-| `KERNEL32.DLL` | `GetModuleFileNameW`, `GetCommandLineW`, `lstrcpyW`, `lstrcatW`, `lstrlenW`, `GetFileAttributesW`, `CreateDirectoryW`, `CopyFileW`, `SetEnvironmentVariableW`, `CreateFileW`, `GetFileSizeEx`, `CreateFileMappingW`, `MapViewOfFile`, `UnmapViewOfFile`, `VirtualAlloc`, `VirtualFree`, `WriteFile`, `CreateProcessW`, `WaitForSingleObject`, `CloseHandle`, `ExitProcess` | `razar/instalador/instalar.asm:505-526` |
-| `USER32.DLL` | `MessageBoxW` | `:528-529` |
-| `SHELL32.DLL` | `CommandLineToArgvW`, `SHBrowseForFolderW`, `SHGetPathFromIDListW`, `SHGetFolderPathW`, `ShellExecuteW` | `:531-536` |
-| `OLE32.DLL` | `CoInitialize`, `CoCreateInstance` | `:538-540` |
-| `CABINET.DLL` | `CreateDecompressor`, `Decompress` | `:542-544` |
+| `KERNEL32.DLL` | `GetModuleFileNameW`, `GetCommandLineW`, `lstrcpyW`, `lstrcatW`, `lstrlenW`, `GetFileAttributesW`, `CreateDirectoryW`, `CopyFileW`, `SetEnvironmentVariableW`, `CreateFileW`, `GetFileSizeEx`, `CreateFileMappingW`, `MapViewOfFile`, `UnmapViewOfFile`, `VirtualAlloc`, `VirtualFree`, `WriteFile`, `CreateProcessW`, `WaitForSingleObject`, `CloseHandle`, `ExitProcess` | `razar/instalador/instalar.asm:556-577` |
+| `USER32.DLL` | `MessageBoxW` | `:579-580` |
+| `SHELL32.DLL` | `CommandLineToArgvW`, `SHBrowseForFolderW`, `SHGetPathFromIDListW`, `SHGetFolderPathW`, `ShellExecuteW` | `:582-587` |
+| `OLE32.DLL` | `CoInitialize`, `CoCreateInstance` | `:589-591` |
+| `CABINET.DLL` | `CreateDecompressor`, `Decompress` | `:593-595` |
 
 `CreateDecompressor` y `Decompress` (API de compresión de Windows) existen desde Windows 8; en sistemas anteriores la
 carga del ejecutable falla por importación no resuelta (comportamiento del anfitrión; no verificado en ejecución). El
@@ -667,7 +672,7 @@ instalador no necesita en la máquina destino ningún intérprete ni intérprete
 ### 11.6.1 Estructura
 
 Un paquete es una sucesión de entradas sin cabecera, sin contador y sin suma de verificación; termina donde termina
-el archivo (`razar/instalador/armar_instalador.py:38-51`; lectura en `razar/instalador/instalar.asm:402-449`).
+el archivo (`razar/instalador/armar_instalador.py:38-51`; lectura en `razar/instalador/instalar.asm:453-500`).
 Entrada, con desplazamientos relativos a su inicio y enteros en little-endian:
 
 | Desplazamiento | Tamaño | Campo | Descripción |
@@ -684,7 +689,7 @@ La entrada siguiente empieza en `20 + L + pack`.
 
 - Algoritmo: API de compresión de Windows (`cabinet.dll`), `COMPRESS_ALGORITHM_MSZIP` = 2, sin la bandera
   `COMPRESS_RAW`, tanto al comprimir (`razar/instalador/armar_instalador.py:32-35, 45-47`) como al descomprimir
-  (`razar/instalador/instalar.asm:262, 430`). En ese modo el bloque comprimido lleva una cabecera propia de la API; los
+  (`razar/instalador/instalar.asm:307, 481`). En ese modo el bloque comprimido lleva una cabecera propia de la API; los
   cuatro primeros bytes del primer bloque de ambos paquetes publicados son `0A 51 E5 C0` (medido sobre
   `instalador/datos/`). La estructura interna de esa cabecera no está especificada en el código del proyecto
   (no verificado).
@@ -695,7 +700,7 @@ La entrada siguiente empieza en `20 + L + pack`.
 
 ### 11.6.3 Descompresión: `desempaca`
 
-Entrada: `rsi` = ruta del paquete, `rdi` = carpeta destino terminada en `\` (`razar/instalador/instalar.asm:383-457`).
+Entrada: `rsi` = ruta del paquete, `rdi` = carpeta destino terminada en `\` (`razar/instalador/instalar.asm:434-508`).
 
 1. `CreateFileW(rsi, GENERIC_READ, FILE_SHARE_READ, NULL, OPEN_EXISTING, 0, NULL)`; `GetFileSizeEx`;
    `CreateFileMappingW(..., PAGE_READONLY (2), 0, 0, NULL)`; `MapViewOfFile(..., FILE_MAP_READ (4), 0, 0, 0)`.
@@ -805,11 +810,11 @@ archivos, 125 MB; `casa.paquete` de 23 MB.
 
 ### 11.7.5 Contenido de `instalador/` (medido)
 
-Medido el 2026-11-29, en la v6.31.
+Medido el 2026-11-29, en la v6.41.
 
 | Archivo | Bytes |
 |---|---|
-| `instalador/instalar-luma.exe` | 36 864 |
+| `instalador/instalar-luma.exe` | 37 888 |
 | `instalador/datos/janaxos.exe` | 328 704 |
 | `instalador/datos/luma.exe` | 1 854 464 |
 | `instalador/datos/ensamblador.bin` | 8 664 |
@@ -831,8 +836,8 @@ minuto" de duración que menciona no está medido en el código (no verificado).
 - Formato `vM.mm` (o `v0.n`). El número de versión `N` es la concatenación de los dígitos: `N = 100·M + mm` para
   `M ≥ 1` (por ejemplo `v6.17` → 617, `v1.01` → 101) y `N = n` para `v0.n` (por ejemplo `v0.11` → 11).
 - Regla observada en el repositorio: a partir de `v0.11`, cada versión es primo y las versiones son los primos
-  consecutivos. Verificación: las 117 versiones distintas que aparecen como `documentacion/release-v*.md` o en los
-  títulos `## Novedad (fecha, vX.YY)` de `README.md` son 0.3, 0.4, 0.5, 0.6, 0.7, 0.8 y los 111 primos de 11 a 631
+  consecutivos. Verificación: las 118 versiones distintas que aparecen como `documentacion/release-v*.md` o en los
+  títulos `## Novedad (fecha, vX.YY)` de `README.md` son 0.3, 0.4, 0.5, 0.6, 0.7, 0.8 y los 112 primos de 11 a 641
   sin huecos (medido el 2026-11-29). Las versiones 0.4, 0.6 y 0.8 no son primos.
 - Ningún programa del repositorio calcula ni valida la versión: la regla se aplica a mano (no hay código que la
   imponga).
@@ -989,16 +994,16 @@ omisión del núcleo, [§11.2.4](#1124-variables-de-entorno-que-fija)) y `razar/
 | Límite o propiedad | Valor | Fuente |
 |---|---|---|
 | Ruta propia del lanzador | ≤ 659 unidades UTF-16 | `razar/instalador/luma.asm:116` |
-| Ruta propia del instalador | ≤ 639 unidades UTF-16 | `razar/instalador/instalar.asm:177` |
-| Carpeta de destino por argumento | sin comprobación; búfer de 700 unidades | `razar/instalador/instalar.asm:198` |
+| Ruta propia del instalador | ≤ 639 unidades UTF-16 | `razar/instalador/instalar.asm:222` |
+| Carpeta de destino por argumento | sin comprobación; búfer de 700 unidades | `razar/instalador/instalar.asm:243` |
 | `JANAX_ARCHIVOS` en el núcleo | ≤ 258 bytes ANSI (búfer de 259 con terminador) | `so/janaxos.asm:285, 697` |
 | `JANAX_VIGIA` en el núcleo | ≤ 32 766 unidades UTF-16 (búfer de 32 767 con terminador); si no cabe, no se vigila nada | `so/janaxos.asm:310`; `so/vigia.inc:18-20` |
 | Espera de la ventana en el primer nacimiento | 240 × 250 ms | `razar/instalador/luma.asm:181-191` |
 | Permanencia mínima del logotipo | 2000 ms (criterio) | `razar/instalador/luma.asm:25` |
 | Espera tras `WM_CLOSE` | 40 000 ms; luego `TerminateProcess` y 5000 ms | `razar/instalador/luma.asm:231-235` |
-| Tamaño máximo por archivo empaquetado | < 4 GiB (escritura de 32 bits) | `razar/instalador/instalar.asm:440` |
+| Tamaño máximo por archivo empaquetado | < 4 GiB (escritura de 32 bits) | `razar/instalador/instalar.asm:491` |
 | Código de salida del lanzador | siempre 0 | `razar/instalador/luma.asm:245-246` |
-| Código de salida del instalador | 0 éxito o cancelación; 1 error | `razar/instalador/instalar.asm:361-369` |
+| Código de salida del instalador | 0 éxito o cancelación; 1 error | `razar/instalador/instalar.asm:412-420` |
 | Temporizadores periódicos | ninguno en el lanzador; sólo esperas por objeto con plazo durante el primer nacimiento y el dormir | `razar/instalador/luma.asm:177-240` |
 
 Existe además en `so/arrancar.asm` un [lanzador anterior](03-nucleo-arranque-memoria-procesos.md#31-lanzador-arrancarexe) (fija sólo `JANAX_ARCHIVOS` y arranca `janaxos.exe` con
