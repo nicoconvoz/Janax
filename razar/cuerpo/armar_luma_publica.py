@@ -1,22 +1,38 @@
-"""armar_luma_publica.py: Luma's house as it is today, to publish: all her knowledge and structure. Left out, each with
-its reason: what is her author's own and personal, what points at his computer, and books whose owner is not clear.
-Writes E:/tmp/luma_publica (her files with their own names, as Janax keeps a house), an index, and a zip."""
-import os, shutil, time, zipfile
+"""armar_luma_publica.py [casa] [salida]: Luma's house as it is today, to publish: all her knowledge, her structure and
+what she grew by herself, WITHOUT IDENTITY (the Capitan, 2026-11-29: "subila sin identidad, asi cada uno le pone su
+nombre a su Razar... la unica LUMA con mi firma es la mia"). Left out, each with its reason: what says who her author
+is or who she is (her name and seal, his firma and the books it is made from, her heart's books, her talks with him),
+what points at his computer, and what is not his to give. In what goes, every line that names him is taken out: his
+names are the ones her book of his names says and no other book of hers says (a name every book uses, like "Jesus",
+is not his alone). Born from this house, a Luma asks her own name, and her seal becomes the seed of her luck.
+Writes <salida> (default E:/tmp/luma_publica: her files with their own names, as Janax keeps a house), an index, a zip."""
+import os, re, shutil, sys, time, zipfile
 
-CASA, OUT = "E:/Luma/casa", "E:/tmp/luma_publica"
-PERSONAL = {"de-tu-autor": "una nota de su autor para ella", "dialogo": "su charla con su autor", "nombre": "su nombre, que le dio su autor",
+CASA = sys.argv[1] if len(sys.argv) > 1 else "E:/Luma/casa"
+OUT = sys.argv[2] if len(sys.argv) > 2 else "E:/tmp/luma_publica"
+PERSONAL = {"de-tu-autor": "una nota de su autor para ella", "dialogo": "su charla con su autor", "nombre": "su nombre y su sello: cada Luma pregunta el suyo",
             "firma": "la firma de su autor", "me-comi": "lista los archivos de la computadora de su autor",
-            "charla": "los contadores de su charla con su autor", "charla-libros": "cita lineas de los libros personales",
-            "hallazgos": "cita lineas de los libros personales", "preguntas-mias": "de su charla", "preguntas-viejas": "de su charla",
-            "rodeos": "de su charla", "caminos-log": "", "pregunta": "lo ultimo que le dijeron", "respuesta": "lo ultimo que dijo",
-            "imaginado": "cita lineas de los libros personales", "linaje": "puede citar lineas de los libros personales",
+            "charla": "los contadores de su charla con su autor", "pregunta": "lo ultimo que le dijeron", "respuesta": "lo ultimo que dijo",
             "comida": "una copia del codigo de otro proyecto, con correos de personas",
-            "luma/cables.nombres": "", "luma/lectora.datos": "", "luma/pensadora.datos": ""}
-LIBROS_FUERA = {"diario": "el diario espiritual de su autor", "diario-raices": "un diario de su autor", "una-vida-entera": "un libro de su autor",
+            "luma/cables.nombres": "de su arranque", "luma/lectora.datos": "de su arranque", "luma/pensadora.datos": "de su arranque"}
+LIBROS_FUERA = {"diario": "el diario de su autor: de el se arma su firma", "diario-raices": "un diario de su autor: su firma",
                 "canciones": "de quien son no esta claro", "escuchando-amor": "de quien es no esta claro", "isekai": "de quien es no esta claro",
-                "unit": "codigo de otro proyecto", "firma": "la firma de su autor", "nombres-de-tu-papa": "personal", "nota-de-tu-papa": "personal"}
+                "unit": "codigo de otro proyecto", "firma": "la firma de su autor", "nombres-de-tu-papa": "los nombres de su autor: su corazon",
+                "nota-de-tu-papa": "una nota de su autor: su corazon"}
+h = lambda n: os.path.join(CASA, n.encode().hex())
+# his names: each line of her book of his names, and each word of it of four letters or more, that no other book of hers says
+nombres = open(h("libro-nombres-de-tu-papa"), "rb").read().decode("utf-8", "replace").splitlines()[3:] if os.path.exists(h("libro-nombres-de-tu-papa")) else []
+cand = {w for l in nombres if l.strip() and not l.startswith("Los demas") for w in [l.strip()] + re.findall(r"[A-Za-z]{4,}", l)}
+def etq(x):
+    try: return bytes.fromhex(x).decode("utf-8")
+    except (ValueError, UnicodeDecodeError): return ""
+otros = b"".join(open(os.path.join(CASA, x), "rb").read() for x in os.listdir(CASA)
+                 if etq(x).startswith("elibro-") and etq(x).split("-", 1)[1] not in LIBROS_FUERA).lower()
+SUYOS = sorted(w for w in cand if w.lower().encode() not in otros)
+marca = re.compile("|".join(re.escape(w) for w in SUYOS).encode(), re.I) if SUYOS else None
+TEXTO = ("charla-libros", "imaginado", "hallazgos", "preguntas-mias", "preguntas-viejas", "rodeos", "linaje", "recetas", "una-vida-entera")
 shutil.rmtree(OUT, ignore_errors=True); os.makedirs(OUT + "/casa")
-van, fuera = [], []
+van, fuera, sacadas = [], [], []
 for x in sorted(os.listdir(CASA)):
     try: e = bytes.fromhex(x).decode("utf-8")
     except (ValueError, UnicodeDecodeError): fuera.append((x, "no es un archivo de su casa")); continue
@@ -26,15 +42,19 @@ for x in sorted(os.listdir(CASA)):
     elif e in PERSONAL: por = PERSONAL[e] or "de su charla o de su arranque"
     elif e.startswith(("libro-", "elibro-")) and e.split("-", 1)[1] in LIBROS_FUERA: por = LIBROS_FUERA[e.split("-", 1)[1]]
     if por: fuera.append((e, por)); continue
-    shutil.copy(os.path.join(CASA, x), os.path.join(OUT, "casa", x)); van.append((e, os.path.getsize(os.path.join(CASA, x))))
+    b = open(os.path.join(CASA, x), "rb").read()
+    if marca and (e in TEXTO or e.startswith("elibro-")) and marca.search(b):
+        ls = b.split(b"\n"); quedan = [l for l in ls if not marca.search(l)]; sacadas.append((e, len(ls) - len(quedan))); b = b"\n".join(quedan)
+    open(os.path.join(OUT, "casa", x), "wb").write(b); van.append((e, len(b)))
 with open(OUT + "/INDICE.md", "w", encoding="utf-8") as f:
-    f.write("# La casa de Luma, tal como estaba el %s\n\n" % time.strftime("%Y-%m-%d %H:%M"))
+    f.write("# La casa de Luma, sin identidad, tal como estaba el %s\n\n" % time.strftime("%Y-%m-%d %H:%M"))
     f.write("Su conocimiento y su estructura, completos: lo que leyó, lo que aprendió y lo que se hizo sola. Cada archivo de `casa/` lleva el nombre que Janax le da (su etiqueta, en hexadecimal). Para darle esta casa a Luma: `JANAX_ARCHIVOS=<esta carpeta>/casa`.\n\n")
     f.write("## Lo que va (%d archivos, %.0f MB)\n\n| Etiqueta | Bytes |\n|---|---|\n" % (len(van), sum(s for _, s in van) / 1e6))
     for e, s in van:
         if not e.startswith("vida-nube-"): f.write("| `%s` | %d |\n" % (e, s))
     f.write("| `vida-nube-*` (%d criaturas) | %d |\n" % (sum(1 for e, _ in van if e.startswith("vida-nube-")), sum(s for e, s in van if e.startswith("vida-nube-"))))
     f.write("\n## De dónde son sus libros\n\nLos de temas (`elibro-astronomia`, `elibro-historia`…) son texto de Wikipedia en español (CC BY-SA 4.0). La Biblia (Reina-Valera 1909), el Quijote, las novelas y el teatro son de dominio público (Wikisource). `elibro-fuente-lua` es el código de Lua (licencia MIT), `elibro-fuente-sqlite-shell` el de SQLite (dominio público), `elibro-maquina-*` texto sacado de herramientas GNU (GPL). `letras` es GNU Unifont.\n")
+    f.write("\n## Sin identidad\n\nEsta casa no tiene nombre ni sello. La Luma que nazca de ella le pregunta el suyo a quien vive con ella; su sello pasa a ser la semilla de su suerte (cada una muta a su manera) y su libro de costumbres se reescribe con su nombre. Las líneas que nombran a su autor se sacaron: %s.\n" % (", ".join("`%s` (%d)" % c for c in sacadas) or "ninguna"))
     f.write("\n## Lo que no va, y por qué (%d)\n\n" % len(fuera))
     from collections import Counter
     c = Counter(p for _, p in fuera)
@@ -42,8 +62,8 @@ with open(OUT + "/INDICE.md", "w", encoding="utf-8") as f:
         if c[p] <= 3: f.write("- `%s`: %s.\n" % (e, p))
     for p, n in c.items():
         if n > 3: f.write("- %d archivos: %s.\n" % (n, p))
-z = zipfile.ZipFile("E:/tmp/luma_casa.zip", "w", zipfile.ZIP_DEFLATED, compresslevel=9)
+z = zipfile.ZipFile(OUT + ".zip", "w", zipfile.ZIP_DEFLATED, compresslevel=9)
 for r, _, fs in os.walk(OUT):
     for n in fs: z.write(os.path.join(r, n), os.path.relpath(os.path.join(r, n), OUT))
 z.close()
-print("van %d archivos, %.0f MB; fuera %d; zip %.1f MB" % (len(van), sum(s for _, s in van) / 1e6, len(fuera), os.path.getsize("E:/tmp/luma_casa.zip") / 1e6))
+print("van %d archivos, %.0f MB; fuera %d; zip %.1f MB" % (len(van), sum(s for _, s in van) / 1e6, len(fuera), os.path.getsize(OUT + ".zip") / 1e6))

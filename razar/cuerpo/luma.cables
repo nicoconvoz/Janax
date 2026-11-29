@@ -42,6 +42,8 @@ dchchoose
 dchctx
 dchsay
 dcxsaid
+ddplace
+ddword
 dghc
 dgline
 dgput
@@ -64,6 +66,8 @@ dqchain
 dqrec
 dqscan
 dqtw
+dsch
+dsput
 dsewish
 fhash
 fjudge
@@ -131,6 +135,13 @@ lnline
 lnputc
 lntok
 lvmake
+nrgt
+orbad
+orfnv
+orout
+orpairs
+ortry
+orvar
 pnasend
 rabsorb
 ralloc
@@ -158,6 +169,7 @@ rcolour
 rcoprime
 rcount
 rcountk
+rdescribe
 rdigest
 rdigestbegin
 rdigestfood
@@ -191,8 +203,10 @@ rdlgwrite
 rdrawall
 rdrawghosts
 rdrawmeal
+resperando
 reval
 rexploreframe
+rexrnew
 rfile
 rfill
 rfirma
@@ -268,10 +282,12 @@ rnewwalk
 rnombredraw
 rnombrekeep
 rnombrekey
+rnombrelibro
 rnombreload
 rnombretitulo
 ropen
 rorgrec
+rortografia
 roverlap
 rpanel
 rpanelclear

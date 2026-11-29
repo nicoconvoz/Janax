@@ -8763,46 +8763,46 @@ main_wait:
   jst j14, j14, 0208h
   jjmp frame
 ; ---- station 0: references that do not reach from where they are (gen_leer.py, reach)
-fr0_r_read_poll:
-  jjmp fr1_r_read_poll
-fr0_r_busca:
-  jjmp fr1_r_busca
-fr0_r_cable:
-  jjmp fr1_r_cable
-fr0_v_frame:
-  jjmp fr1_v_frame
-fr0_v_meal:
-  jjmp fr1_v_meal
-fr0_r_free_load:
-  jjmp fr1_r_free_load
-fr0_r_flujo_trial:
-  jjmp fr1_r_flujo_trial
-fr0_r_host_eat:
-  jjmp fr1_r_host_eat
-fr0_r_dlg_mind:
-  jjmp fr1_r_dlg_mind
-fr0_r_read_cand:
-  jjmp fr1_r_read_cand
-fr0_r_mus_init:
-  jjmp fr1_r_mus_init
-fr0_r_free:
-  jjmp fr1_r_free
-fr0_v_event:
-  jjmp fr1_v_event
-fr0_r_char:
-  jjmp fr1_r_char
 fr0_r_cable_init:
   jjmp fr1_r_cable_init
-fr0_r_read_max:
-  jjmp fr1_r_read_max
-fr0_fr_nomem:
-  jjmp fr1_fr_nomem
+fr0_r_host_eat:
+  jjmp fr1_r_host_eat
+fr0_r_free:
+  jjmp fr1_r_free
 fr0_v_init:
   jjmp fr1_v_init
+fr0_r_char:
+  jjmp fr1_r_char
+fr0_r_free_load:
+  jjmp fr1_r_free_load
+fr0_r_mus_init:
+  jjmp fr1_r_mus_init
+fr0_r_read_poll:
+  jjmp fr1_r_read_poll
+fr0_r_dlg_mind:
+  jjmp fr1_r_dlg_mind
+fr0_r_flujo_trial:
+  jjmp fr1_r_flujo_trial
+fr0_r_busca:
+  jjmp fr1_r_busca
+fr0_v_frame:
+  jjmp fr1_v_frame
 fr0_r_read_end:
   jjmp fr1_r_read_end
+fr0_r_read_cand:
+  jjmp fr1_r_read_cand
+fr0_v_event:
+  jjmp fr1_v_event
 fr0_v_show:
   jjmp fr1_v_show
+fr0_fr_nomem:
+  jjmp fr1_fr_nomem
+fr0_r_cable:
+  jjmp fr1_r_cable
+fr0_v_meal:
+  jjmp fr1_v_meal
+fr0_r_read_max:
+  jjmp fr1_r_read_max
 main_frames:                    ; between two frames: what is left of this one
   jld j12, j14, 0220h
   jst j12, j14, 0200h
@@ -9430,7 +9430,7 @@ hit_none:
   jret
 r_stiffen:                      ; the form DFA grabbed at HX, HY: k = 8 + 672 / (12 + d), d = cells from the grab
   jst j1, j14, 1880
-  jldi j1, 338
+  jldi j1, 339
   jcall fr0_r_cable
   jld j9, j14, 0488h
   jld j1, j9, 16
@@ -9471,7 +9471,7 @@ stiff_done:
   jret
 r_setk:                         ; the form DFA: every spring k = j3
   jst j1, j14, 1880
-  jldi j1, 335
+  jldi j1, 336
   jcall fr0_r_cable
   jld j9, j14, 0488h
   jld j1, j9, 16
@@ -9490,7 +9490,7 @@ setk_done:
   jret
 r_pulse:                        ; the focused form: dv = (p - seed) * j3 >> 8 (out when j3 > 0, in when < 0)
   jst j1, j14, 1880
-  jldi j1, 297
+  jldi j1, 298
   jcall fr0_r_cable
   jldi j10, 1
   jst j10, j14, 0210h
@@ -9531,7 +9531,7 @@ pulse_done:
   jret
 r_set_transform:                ; the form j9: MX, MY from its fold, size, stretch, mirror and flip (x256)
   jst j1, j14, 1880
-  jldi j1, 334
+  jldi j1, 335
   jcall fr0_r_cable
   jld j1, j9, 184
   jld j2, j9, 88
@@ -10048,7 +10048,7 @@ cell_out:
   jret
 r_regrow:                       ; form j1 from its recipe, its particles keeping their places (all of them grown)
   jst j1, j14, 1880
-  jldi j1, 328
+  jldi j1, 329
   jcall fr0_r_cable
   jldi j10, 8
   jshl j9, j1, j10
@@ -10147,7 +10147,7 @@ fit_x:
 ; ---- the judge: overlaps (cells two forms share, seed on seed), worth = comp * nov, the population's total
 r_overlap:                      ; j1, j2 = two bitmaps -> j0 = the cells they share (uses j3..j8, j10)
   jst j1, j14, 1880
-  jldi j1, 289
+  jldi j1, 290
   jcall fr0_r_cable
   jldi j0, 0
   jldi j3, 50
@@ -10198,7 +10198,7 @@ ov_next:
   jret
 r_worth:                        ; j1 cells, j2 letters, j3 most shared -> j5 comp = j1 / (j2 log2 9) (x1000),
   jst j1, j14, 1880
-  jldi j1, 350
+  jldi j1, 351
   jcall fr0_r_cable
                                 ; j6 nov = 1000 - 1000 j3 / j1, j0 = j5 j6 / 1000 (uses j7, j10)
   jldi j10, 0187h   ; log2 15 = 3.91 bits a letter (x100)
@@ -10227,7 +10227,7 @@ r_worth:                        ; j1 cells, j2 letters, j3 most shared -> j5 com
   jret
 r_recompute:                    ; every overlap, every worth, the total, the best, the colours
   jst j1, j14, 1880
-  jldi j1, 327
+  jldi j1, 328
   jcall fr0_r_cable
   jldi j1, 0
   jshi j1, 0E400h
@@ -11210,7 +11210,7 @@ hash_lap:
   jret
 r_tried:                        ; j0 = a hash -> j0 = 1 it was there, 0 it is now, 2 the table is half full
   jst j1, j14, 1880
-  jldi j1, 346
+  jldi j1, 347
   jcall fr0_r_cable
   jldi j10, 01Fh
   jshi j10, 0FFFFh
@@ -11378,7 +11378,7 @@ ex_calm:
   jret
 r_trial:                        ; one candidate -> j0 = 0 nothing left to try, 1 lost (or already tried), 2 won
   jst j1, j14, 1880
-  jldi j1, 345
+  jldi j1, 346
   jcall fr0_r_cable
   jld j9, j14, 0290h
   jldi j10, 1
@@ -11546,7 +11546,7 @@ tr_lost:
 ; ---- the folder: "formas" (the population, rewritten whole after each win) and "archivo" (a line per verdict)
 r_put_num:                      ; j1 = a number >= 0, j2 = digits, j3 = where (uses j4, j5, j10)
   jst j1, j14, 1880
-  jldi j1, 299
+  jldi j1, 300
   jcall fr0_r_cable
 pn_lap:
   jldi j10, 1
@@ -11566,7 +11566,7 @@ pn_done:
   jret
 r_put_rec:                      ; j1 = a recipe, j3 = where: its 31 letters as digits, '.' where it has none
   jst j1, j14, 1880
-  jldi j1, 300
+  jldi j1, 301
   jcall fr0_r_cable
   jldb j2, j1, 0
   jldi j4, 0
@@ -11720,7 +11720,7 @@ b_ar_done:
   jret
 r_open:                         ; j11 = a label, j12 = its bytes -> FH = the handle (or -1)
   jst j1, j14, 1880
-  jldi j1, 286
+  jldi j1, 287
   jcall fr0_r_cable
   jldi j10, 4
   jcall r_tocar
@@ -11728,7 +11728,7 @@ r_open:                         ; j11 = a label, j12 = its bytes -> FH = the han
   jret
 r_save_forms:                   ; "formas1 " round(6) generator(16 hex) wins(6), then per form: recipe worth(7) cells(4)
   jst j1, j14, 1880
-  jldi j1, 331
+  jldi j1, 332
   jcall fr0_r_cable
   jld j1, j14, 01820h
   jst j1, j14, 01600h
@@ -12272,7 +12272,7 @@ la_done:
 ; ---- one step of every form: letters that grow, springs to the transformed home; MOVING = what is not at rest
 r_step:
   jst j1, j14, 1880
-  jldi j1, 337
+  jldi j1, 338
   jcall fr0_r_cable
   jst j14, j14, 0218h
   jst j14, j14, 0448h
@@ -12507,7 +12507,7 @@ fill_lap:
   jret
 r_plot:                         ; the cell j1, j2 in the colour PR PG PB, on the screen only (uses j10, j11)
   jst j1, j14, 1880
-  jldi j1, 295
+  jldi j1, 296
   jcall fr0_r_cable
   jjn j1, plot_out
   jjn j2, plot_out
@@ -12804,7 +12804,7 @@ da_next:
   jret
 r_randmod:                      ; j1 = n > 0 -> j0 = a number from the generator in [0, n) (uses j10..j12)
   jst j1, j14, 1880
-  jldi j1, 310
+  jldi j1, 311
   jcall fr0_r_cable
   jcall r_rand
   jldi j11, 1
@@ -12815,7 +12815,7 @@ r_randmod:                      ; j1 = n > 0 -> j0 = a number from the generator
   jret
 r_rand:                         ; j10 = the next of the generator (xorshift64); uses j11, j12
   jst j1, j14, 1880
-  jldi j1, 309
+  jldi j1, 310
   jcall fr0_r_cable
   jld j10, j14, 0238h
   jldi j12, 13
@@ -12831,7 +12831,7 @@ r_rand:                         ; j10 = the next of the generator (xorshift64); 
   jret
 r_tocar:                        ; one request (j10 type, j11 a, j12 b) -> j13 answer, j12 = b as it came back
   jst j1, j14, 1880
-  jldi j1, 341
+  jldi j1, 342
   jcall fr0_r_cable
   jldi j13, 100h
   jldi j15, 1
@@ -12864,7 +12864,7 @@ alloc_ok:
   jret
 r_read_all:                     ; FH, j11 = where, j12 = bytes -> j0 = bytes read (reads until all or none)
   jst j1, j14, 1880
-  jldi j1, 312
+  jldi j1, 313
   jcall fr0_r_cable
   jst j11, j14, 01BF8h
   jst j12, j14, 01C00h
@@ -12914,7 +12914,7 @@ fnv_done:
   jret
 r_put_hex:                      ; j1 = a number, j2 = hex digits, j3 = where (uses j4, j5, j10)
   jst j1, j14, 1880
-  jldi j1, 298
+  jldi j1, 299
   jcall fr0_r_cable
 ph_lap:
   jldi j10, 1
@@ -13414,7 +13414,7 @@ lm_done:
   jret
 r_set_hue:                      ; slot j1 takes the colour j0 = 0xRRGGBB (uses j2, j3, j10)
   jst j1, j14, 1880
-  jldi j1, 333
+  jldi j1, 334
   jcall fr0_r_cable
   jldi j10, 24
   jmul j2, j1, j10
@@ -16067,7 +16067,7 @@ dl_done:
 ;      places), and the round it was eaten in
 r_write_meal:
   jst j1, j14, 1880
-  jldi j1, 351
+  jldi j1, 352
   jcall fr0_r_cable
   jldi j1, 04Dh
   jshi j1, 06B80h
@@ -16196,7 +16196,7 @@ wm_done:
   jret
 r_save_bricks:                  ; "ladrillos1 <count 6>", then each learned brick: <letters 31> <uses 7>
   jst j1, j14, 1880
-  jldi j1, 330
+  jldi j1, 331
   jcall fr0_r_cable
   jldi j10, 12
   jldi j11, 01E60h
@@ -16553,7 +16553,7 @@ lt_lap:
   jret
 r_rec_org:                      ; j9 = a recipe -> j1, j2 = it as an organ: four bits a letter from the lowest,
   jst j1, j14, 1880
-  jldi j1, 325
+  jldi j1, 326
   jcall fr0_r_cable
                                 ; sixteen letters a word (uses j3..j5, j10, j11)
   jldi j1, 0
@@ -16586,7 +16586,7 @@ ro_done:
   jret
 r_org_rec:                      ; j1, j2 = an organ -> the recipe at j9 (32 bytes; uses j4, j5, j7, j10)
   jst j1, j14, 1880
-  jldi j1, 287
+  jldi j1, 288
   jcall fr0_r_cable
   jst j14, j9, 0
   jst j14, j9, 8
@@ -16756,7 +16756,7 @@ bg_done:
   jret
 r_said:                         ; j1 = what the cell being said (its tissue GN0) changed -> said, if it is something
   jst j1, j14, 1880
-  jldi j1, 329
+  jldi j1, 330
   jcall fr0_r_cable
                                 ; (uses j2, j4, j6, j7, j10)
   jjz j1, sd_done
@@ -16784,7 +16784,7 @@ sd_done:
   jret
 r_talk:                         ; A CELL IS SAID (organo.inc: HER CELLS TALK, og_cell): j1 = its tissue as it is ->
   jst j1, j14, 1880
-  jldi j1, 339
+  jldi j1, 340
   jcall fr0_r_cable
                                 ; j0 = as it leaves it (its gear GK, its tissue GN0). Its own work; what it had not
                                 ; heard of the others, through its own gear (CECHO); what it changed, said
@@ -16856,7 +16856,7 @@ tk_say:
   jret
 r_receta:                       ; WHAT SHE READ IS NOT LOST: the recipe just read (RREC, its score RSC) is kept under its
   jst j1, j14, 1880
-  jldi j1, 326
+  jldi j1, 327
   jcall fr0_r_cable
                                 ; print, so its letters are written in "recetas": score, recipe, and what it meant
   jldi j6, 019Fh
@@ -17936,7 +17936,7 @@ flat_done:
   jret
 r_rec_key:                      ; j9 = a recipe -> j1, j2 = what it MEANS, the name its reading is kept under: said
   jst j1, j14, 1880
-  jldi j1, 324
+  jldi j1, 325
   jcall fr0_r_cable
                                 ; flat, its letters as an organ's if they are 31 or fewer (so a sentence of words
                                 ; and the same letters written out are one reading), else their print (two FNV, the
@@ -18005,7 +18005,7 @@ rk_hd:
   jret
 r_read_place:                   ; from which place of her body: by her count of each (the one whose thoughts won is
   jst j1, j14, 1880
-  jldi j1, 320
+  jldi j1, 321
   jcall fr0_r_cable
                                 ; asked more; none is closed) -> RJF
   jldi j3, 0
@@ -18064,7 +18064,7 @@ rp_w_have:
   jret
 r_read_get:                     ; j1, j2 = an organ, j3 = the instincts -> j0 = what it read on this shelf, or
   jst j1, j14, 1880
-  jldi j1, 315
+  jldi j1, 316
   jcall fr0_r_cable
                                 ; 8000000000000000h: never read (uses j4..j8, j10, j11)
   jldi j8, 0
@@ -18127,7 +18127,7 @@ rg_none:
   jret
 r_read_put:                     ; j1, j2, j3 as above, j9 = its reading: kept (in her memory; the file is
   jst j1, j14, 1880
-  jldi j1, 322
+  jldi j1, 323
   jcall fr0_r_cable
                                 ; r_read_add's)
   jldi j8, 0
@@ -18198,7 +18198,7 @@ rq_done:
   jret
 r_reads_load:                   ; "leido" into her memory: the readings of this shelf and this alphabet, in a
   jst j1, j14, 1880
-  jldi j1, 323
+  jldi j1, 324
   jcall fr0_r_cable
                                 ; table four times as large as what the file holds (it is made again, larger,
                                 ; when it is half full: r_read_add). Plastic: it grows with what she read.
@@ -18326,7 +18326,7 @@ rl_done:
   jret
 r_read_add:                     ; the line at EBUF: written at the end of "leido" (nothing of it is ever
   jst j1, j14, 1880
-  jldi j1, 311
+  jldi j1, 312
   jcall fr0_r_cable
                                 ; rewritten), and into her memory
   jldi j11, 019Fh
@@ -18379,7 +18379,7 @@ ra2_load:
   jret
 r_read_init:
   jst j1, j14, 1880
-  jldi j1, 316
+  jldi j1, 317
   jcall fr0_r_cable
   jldi j6, 019Fh
   jshi j6, 0
@@ -18562,10 +18562,10 @@ r_read_init:
   jldi j6, 019Fh
   jshi j6, 0
   jld j1, j6, 01540h
-  jldi j2, 03483h
-  jshi j2, 0BD37h
-  jshi j2, 0554h
-  jshi j2, 0A415h
+  jldi j2, 09BBh
+  jshi j2, 06560h
+  jshi j2, 08CDh
+  jshi j2, 0D63Dh
   jsub j3, j1, j2
   jjz j3, ri_same
   jldi j6, 019Fh
@@ -21397,7 +21397,7 @@ gz_none:
   jret
 r_pow2:                         ; j1 -> j0 = the first power of two that is not less (16 at least)
   jst j1, j14, 1880
-  jldi j1, 296
+  jldi j1, 297
   jcall fr0_r_cable
   jldi j0, 16
 p2_lap:
@@ -22020,7 +22020,7 @@ fr_none:
   jret
 ul_cmp:                         ; the label at j1 (j2 bytes) against the one at j3 (j4 bytes) -> j0 < 0, 0, > 0
   jst j1, j14, 1880
-  jldi j1, 360
+  jldi j1, 361
   jcall fr1_r_cable
                                 ; (byte by byte; a shorter one that is the start of the other is less). Uses j5-j7
   jldi j5, 0
@@ -22049,7 +22049,7 @@ ulc_r:
   jret
 ul_cpy:                         ; j3 bytes from j1 to j2 (uses j4, j5)
   jst j1, j14, 1880
-  jldi j1, 361
+  jldi j1, 362
   jcall fr1_r_cable
   jldi j4, 0
 ulp_l:
@@ -22066,7 +22066,7 @@ ulp_d:
   jret
 ul_list:                        ; her house, as the kernel lists it, whole (asked again with twice the room until the
   jst j1, j14, 1880
-  jldi j1, 362
+  jldi j1, 363
   jcall fr1_r_cable
                                 ; count comes back the same) -> ULB, ULN
   jldi j6, 019Fh
@@ -22129,7 +22129,7 @@ ull_d:
   jret
 ul_ren:                         ; the label at j1 (j2 bytes) renamed to the one at j3 (j4 bytes): request 13, the old
   jst j1, j14, 1880
-  jldi j1, 363
+  jldi j1, 364
   jcall fr1_r_cable
                                 ; label and the new one right after it
   jldi j6, 019Fh
@@ -22175,7 +22175,7 @@ ul_ren:                         ; the label at j1 (j2 bytes) renamed to the one 
   jret
 r_un_libro:                     ; ONE BOOK AT A TIME, TURNED BY HER (see the top of gen_leer.py)
   jst j1, j14, 1880
-  jldi j1, 348
+  jldi j1, 349
   jcall fr1_r_cable
   jldi j6, 019Fh
   jshi j6, 0
@@ -22740,7 +22740,7 @@ ul_ret:
   jret
 r_tplot:                        ; a dot of her letters: on her panel while it is drawn (D_FLP), else on her forms'
   jst j1, j14, 1880
-  jldi j1, 342
+  jldi j1, 343
   jcall fr1_r_cable
                                 ; screen (uses j10, j11, as r_plot)
   jldi j10, 019Fh
@@ -22752,7 +22752,7 @@ r_tplot:                        ; a dot of her letters: on her panel while it is
   jjmp r_splot
 r_tfplot:                       ; a fine dot of her letters (j1, j2 on her fine screen): on her panel while it is drawn,
   jst j1, j14, 1880
-  jldi j1, 340
+  jldi j1, 341
   jcall fr1_r_cable
                                 ; else its dot on her forms' screen
   jldi j10, 019Fh
@@ -23613,7 +23613,7 @@ lvm_r:
   jret
 r_txt:                          ; the text at j3 (j4 bytes of UTF-8) drawn from the cell j1, j2, in the colour PR PG PB
   jst j1, j14, 1880
-  jldi j1, 347
+  jldi j1, 348
   jcall fr1_r_cable
                                 ; -> j0 = the cells it took across, j1 = the bytes it took. Her own letters take 6; a
                                 ; learned one, half its width and one. j5: a width it must not pass (0: none); j7: 1 draws,
@@ -24237,7 +24237,7 @@ tx_d:
   jret
 r_nombre_load:                  ; HER NAME, ASKED BY HER: her room (the prompt at its start, her name from 64 on); her
   jst j1, j14, 1880
-  jldi j1, 284
+  jldi j1, 285
   jcall fr1_r_cable
                                 ; name from "nombre", or she will ask
   jldi j1, 01000h
@@ -24525,6 +24525,9 @@ r_nombre_keep:                  ; her name, and her seal (her own luck mixed wit
   jldi j10, 31
   jshr j2, j1, j10
   jxor j1, j1, j2
+  jjz j1, nkp_s
+  jst j1, j14, 0238h   ; her seal becomes the seed of her luck: from her naming on, she mutates her own way
+nkp_s:
   jldi j6, 019Fh
   jshi j6, 0
   jld j7, j6, 01D58h
@@ -24592,11 +24595,166 @@ nkp_r:
   jldi j6, 019Fh
   jshi j6, 0
   jst j14, j6, 01D50h
+  jcall r_nombre_libro
   jcall r_nombre_titulo
+  jret
+r_nombre_libro:                 ; HER NAME IN HER OWN BOOK (the Capitan, 2026-11-29: "que responda a ese nombre nuevo, porque
+  jst j1, j14, 1880
+  jldi j1, 284
+  jcall fr1_r_cable
+                                ; se sigue autoconsiderando Luma"): her book of customs is where she says who she is; once, when
+                                ; she is named, every "Luma" in it becomes her name. A room: the label at 0, the book at 64,
+                                ; what she writes at 8192
+  jldi j1, 04000h
+  jcall r_alloc
+  jadd j7, j0, j14
+  jldi j10, 101
+  jstb j10, j7, 0
+  jldi j10, 108
+  jstb j10, j7, 1
+  jldi j10, 105
+  jstb j10, j7, 2
+  jldi j10, 98
+  jstb j10, j7, 3
+  jldi j10, 114
+  jstb j10, j7, 4
+  jldi j10, 111
+  jstb j10, j7, 5
+  jldi j10, 45
+  jstb j10, j7, 6
+  jldi j10, 99
+  jstb j10, j7, 7
+  jldi j10, 111
+  jstb j10, j7, 8
+  jldi j10, 115
+  jstb j10, j7, 9
+  jldi j10, 116
+  jstb j10, j7, 10
+  jldi j10, 117
+  jstb j10, j7, 11
+  jldi j10, 109
+  jstb j10, j7, 12
+  jldi j10, 98
+  jstb j10, j7, 13
+  jldi j10, 114
+  jstb j10, j7, 14
+  jldi j10, 101
+  jstb j10, j7, 15
+  jldi j10, 115
+  jstb j10, j7, 16
+  jadd j11, j7, j14
+  jldi j12, 17
+  jcall r_open
+  jld j9, j14, 04A8h
+  jjn j9, nl_ret
+  jldi j10, 64
+  jadd j11, j7, j10
+  jldi j12, 01F40h
+  jldi j10, 5
+  jcall r_file
+  jadd j3, j13, j14
+  jldi j10, 7
+  jcall r_file
+  jjn j3, nl_ret
+  jjz j3, nl_ret
+  jldi j1, 0
+  jldi j2, 0
+nl_loop:
+  jsub j10, j1, j3
+  jjnn j10, nl_save
+  jldi j10, 01F40h
+  jsub j10, j2, j10
+  jjnn j10, nl_save
+  jldi j10, 4
+  jadd j10, j1, j10
+  jsub j10, j10, j3
+  jjnz j10, nl_cmp0
+  jjmp nl_cmp
+nl_cmp0:
+  jjn j10, nl_cmp
+  jjmp nl_copy
+nl_cmp:
+  jldi j10, 64
+  jadd j5, j7, j10
+  jadd j5, j5, j1
+  jldb j10, j5, 0
+  jldi j11, 76
+  jsub j10, j10, j11
+  jjnz j10, nl_copy
+  jldb j10, j5, 1
+  jldi j11, 117
+  jsub j10, j10, j11
+  jjnz j10, nl_copy
+  jldb j10, j5, 2
+  jldi j11, 109
+  jsub j10, j10, j11
+  jjnz j10, nl_copy
+  jldb j10, j5, 3
+  jldi j11, 97
+  jsub j10, j10, j11
+  jjnz j10, nl_copy
+  ; ("Luma": her name goes in its place)
+  jldi j6, 019Fh
+  jshi j6, 0
+  jld j4, j6, 01D60h
+  jldi j8, 0
+nl_name:
+  jsub j10, j8, j4
+  jjnn j10, nl_named
+  jldi j6, 019Fh
+  jshi j6, 0
+  jld j5, j6, 01D58h
+  jldi j10, 64
+  jadd j5, j5, j10
+  jadd j5, j5, j8
+  jldb j9, j5, 0
+  jldi j10, 02000h
+  jadd j5, j7, j10
+  jadd j5, j5, j2
+  jstb j9, j5, 0
+  jldi j10, 1
+  jadd j2, j2, j10
+  jadd j8, j8, j10
+  jjmp nl_name
+nl_named:
+  jldi j10, 4
+  jadd j1, j1, j10
+  jjmp nl_loop
+nl_copy:
+  jldi j10, 64
+  jadd j5, j7, j10
+  jadd j5, j5, j1
+  jldb j9, j5, 0
+  jldi j10, 02000h
+  jadd j5, j7, j10
+  jadd j5, j5, j2
+  jstb j9, j5, 0
+  jldi j10, 1
+  jadd j1, j1, j10
+  jadd j2, j2, j10
+  jjmp nl_loop
+nl_save:
+  jadd j11, j7, j14
+  jldi j10, 12
+  jldi j12, 17
+  jcall r_tocar
+  jadd j11, j7, j14
+  jldi j12, 17
+  jcall r_open
+  jld j9, j14, 04A8h
+  jjn j9, nl_ret
+  jldi j10, 02000h
+  jadd j11, j7, j10
+  jadd j12, j2, j14
+  jldi j10, 6
+  jcall r_file
+  jldi j10, 7
+  jcall r_file
+nl_ret:
   jret
 r_nombre_titulo:                ; her window wears her name: she asks the kernel herself (request 43)
   jst j1, j14, 1880
-  jldi j1, 285
+  jldi j1, 286
   jcall fr1_r_cable
   jldi j10, 43
   jldi j6, 019Fh
@@ -31942,7 +32100,7 @@ armv_no:
   jret
 r_self_talk:                    ; SHE TALKS WITH HER READINGS (the Capitan, 2026-11-24: "que hable con las lecturas de
   jst j1, j14, 1880
-  jldi j1, 332
+  jldi j1, 333
   jcall fr1_r_cable
                                 ; los libros, asi aprende con sus pensamientos"). When an act of hers ends (r_free: an event of
                                 ; hers), and he is not writing to her, the next line of a book of hers is said to her by the
@@ -32572,7 +32730,7 @@ r_exr_new:                      ; her room for her examples and what goes with t
   jret
 r_ortografia:
   jst j1, j14, 1880
-  jldi j1, 288
+  jldi j1, 289
   jcall fr1_r_cable
   jldi j6, 019Fh
   jshi j6, 0
@@ -34168,7 +34326,7 @@ brg_r:
   jret
 r_pens_launch:                  ; HER THINKER (the Capitan, 2026-11-24: "que use mas remeros"; "no inventes nada, tenemos
   jst j1, j14, 1880
-  jldi j1, 294
+  jldi j1, 295
   jcall fr1_r_cable
                                 ; todo"): herself in a child, as her reader is, born once with her and asleep on its
                                 ; mailbox (her birth costs a minute: one for each question would be a minute an
@@ -34261,7 +34419,7 @@ pns_r:
   jret
 r_pens_ask:                     ; Enter: what he typed, to her thinker (as a file, "pregunta"); none: she thinks here
   jst j1, j14, 1880
-  jldi j1, 292
+  jldi j1, 293
   jcall fr1_r_cable
   ; (UNTIL HER THINKER IS READY, ONE OAR DOES BOTH (the Capitan: "si solo hay un remero, turnarse"): its birth
   ; takes a minute or more, and while it was born he was not heard. Her body thinks, as always, until it says 5)
@@ -34390,7 +34548,7 @@ pna_r:
   jret
 r_pens_free:                    ; an act of hers ended: her thinker talks with her readings (her self-talk), if he is
   jst j1, j14, 1880
-  jldi j1, 293
+  jldi j1, 294
   jcall fr1_r_cable
                                 ; not writing to her; none: here
   ; (WHILE HE IS WITH HER SHE DOES NOT GO AND STUDY (2026-11-26): she has one thinker; sent to study, his next
@@ -34705,108 +34863,108 @@ pz_q:                           ; (his question: from "pregunta", as if typed he
 ; ---- station 1: references that do not reach from where they are (gen_leer.py, reach)
 fr1_r_file:
   jjmp r_file
-fr1_r_busca:
-  jjmp r_busca
-fr1_r_open:
-  jjmp r_open
-fr1_r_judge:
-  jjmp r_judge
-fr1_r_read_poll:
-  jjmp r_read_poll
-fr1_r_get_hex:
-  jjmp r_get_hex
-fr1_r_receta:
-  jjmp r_receta
-fr1_r_alloc:
-  jjmp r_alloc
-fr1_r_tocar:
-  jjmp r_tocar
-fr1_r_gesture:
-  jjmp r_gesture
-fr1_r_get_num:
-  jjmp r_get_num
 fr1_r_cable:
   jjmp fr2_r_cable
-fr1_v_frame:
-  jjmp v_frame
-fr1_v_meal:
-  jjmp v_meal
-fr1_r_flat:
-  jjmp r_flat
-fr1_r_flujo_trial:
-  jjmp r_flujo_trial
-fr1_r_recompute:
-  jjmp r_recompute
-fr1_r_set_hue:
-  jjmp r_set_hue
-fr1_r_dlg_mind:
-  jjmp r_dlg_mind
-fr1_l_ring_open:
-  jjmp l_ring_open
-fr1_r_free:
-  jjmp r_free
-fr1_r_read_place:
-  jjmp r_read_place
-fr1_r_char:
-  jjmp r_char
+fr1_r_receta:
+  jjmp r_receta
+fr1_r_cable_init:
+  jjmp fr2_r_cable_init
 fr1_r_plot:
   jjmp r_plot
-fr1_r_cable_flush:
-  jjmp fr2_r_cable_flush
-fr1_r_tried:
-  jjmp r_tried
-fr1_r_read_add:
-  jjmp r_read_add
+fr1_r_flat:
+  jjmp r_flat
+fr1_r_char:
+  jjmp r_char
 fr1_r_colour:
   jjmp r_colour
-fr1_r_rec_org:
-  jjmp r_rec_org
-fr1_ul_cmp:
-  jjmp ul_cmp
+fr1_r_read_place:
+  jjmp r_read_place
+fr1_r_put_num:
+  jjmp r_put_num
+fr1_r_open:
+  jjmp r_open
+fr1_r_set_hue:
+  jjmp r_set_hue
 fr1_r_free_load:
   jjmp r_free_load
-fr1_r_dlg_write:
-  jjmp r_dlg_write
+fr1_r_org_rec:
+  jjmp r_org_rec
+fr1_r_mus_init:
+  jjmp r_mus_init
+fr1_r_gesture:
+  jjmp r_gesture
+fr1_r_get_hex:
+  jjmp r_get_hex
+fr1_r_cable_flush:
+  jjmp fr2_r_cable_flush
+fr1_r_rec_org:
+  jjmp r_rec_org
+fr1_r_read_add:
+  jjmp r_read_add
 fr1_r_read_get:
   jjmp r_read_get
 fr1_r_rec_key:
   jjmp r_rec_key
+fr1_r_tried:
+  jjmp r_tried
+fr1_r_get_rec:
+  jjmp r_get_rec
+fr1_r_free:
+  jjmp r_free
+fr1_v_init:
+  jjmp v_init
+fr1_r_put_rec:
+  jjmp r_put_rec
+fr1_r_get_num:
+  jjmp r_get_num
+fr1_r_dlg_write:
+  jjmp r_dlg_write
+fr1_r_judge:
+  jjmp r_judge
+fr1_v_frame:
+  jjmp v_frame
+fr1_r_tocar:
+  jjmp r_tocar
+fr1_v_event:
+  jjmp v_event
+fr1_r_read_poll:
+  jjmp r_read_poll
 fr1_l_ring:
   jjmp l_ring
+fr1_r_dlg_mind:
+  jjmp r_dlg_mind
+fr1_r_flujo_trial:
+  jjmp r_flujo_trial
+fr1_r_alloc:
+  jjmp r_alloc
 fr1_r_fit_cost:
   jjmp r_fit_cost
+fr1_ul_cmp:
+  jjmp ul_cmp
+fr1_r_recompute:
+  jjmp r_recompute
+fr1_l_ring_open:
+  jjmp l_ring_open
+fr1_r_busca:
+  jjmp r_busca
 fr1_r_host_eat:
   jjmp r_host_eat
 fr1_r_randmod:
   jjmp r_randmod
-fr1_r_put_num:
-  jjmp r_put_num
-fr1_r_org_rec:
-  jjmp r_org_rec
-fr1_r_read_cand:
-  jjmp r_read_cand
-fr1_r_mus_init:
-  jjmp r_mus_init
-fr1_v_event:
-  jjmp v_event
-fr1_r_put_rec:
-  jjmp r_put_rec
-fr1_r_cable_init:
-  jjmp fr2_r_cable_init
-fr1_r_get_rec:
-  jjmp r_get_rec
-fr1_r_read_max:
-  jjmp r_read_max
-fr1_fr_nomem:
-  jjmp fr_nomem
-fr1_v_init:
-  jjmp v_init
-fr1_r_hash:
-  jjmp r_hash
 fr1_r_read_end:
   jjmp r_read_end
+fr1_r_read_cand:
+  jjmp r_read_cand
+fr1_r_hash:
+  jjmp r_hash
 fr1_v_show:
   jjmp v_show
+fr1_fr_nomem:
+  jjmp fr_nomem
+fr1_v_meal:
+  jjmp v_meal
+fr1_r_read_max:
+  jjmp r_read_max
 pz_f:
   jcall r_self_talk
   jjmp pz_done
@@ -36352,7 +36510,7 @@ dhc_no:
   jret
 th_turn:                        ; he speaks: if she answered by the thread, he answered back (S); the exchange that
   jst j1, j14, 1880
-  jldi j1, 357
+  jldi j1, 358
   jcall fr1_r_cable
                                 ; ended is now the thread, and his words begin another
   ; (WHAT PAYS (the Capitan): that he answers says nothing, he always does; that he follows it says something: a word of
@@ -36467,7 +36625,7 @@ tht_d:
   jjmp th_add
 wy_new:                         ; j1 = a length -> j0 = a word's room of that length, its length set
   jst j1, j14, 1880
-  jldi j1, 471
+  jldi j1, 472
   jcall fr1_r_cable
   jldi j6, 019Fh
   jshi j6, 0
@@ -36488,7 +36646,7 @@ wy_new:                         ; j1 = a length -> j0 = a word's room of that le
   jret
 wy_eq:                          ; j1, j2 = two words -> j0 = 1 if they are the same (uses j3-j5, j10)
   jst j1, j14, 1880
-  jldi j1, 464
+  jldi j1, 465
   jcall fr1_r_cable
   jld j3, j1, 0
   jld j4, j2, 0
@@ -36514,7 +36672,7 @@ wye_n:
   jret
 wy_known:                       ; j1 = a word -> j0 = 1 if it is her way or a way she kept (uses j2-j5, j7-j9)
   jst j1, j14, 1880
-  jldi j1, 466
+  jldi j1, 467
   jcall fr1_r_cable
   jadd j7, j1, j14
   jldi j6, 019Fh
@@ -36549,7 +36707,7 @@ wyk_r:
   jret
 wy_arch:                        ; j1 = a way, j2 = why it lost: kept, never tried again (nothing is discarded)
   jst j1, j14, 1880
-  jldi j1, 460
+  jldi j1, 461
   jcall fr1_r_cable
   jldi j6, 019Fh
   jshi j6, 0
@@ -36651,7 +36809,7 @@ wyar_in:
   jret
 wy_vadd:                        ; j1 = a way that won: a letter of her alphabet from now on
   jst j1, j14, 1880
-  jldi j1, 478
+  jldi j1, 479
   jcall fr1_r_cable
   jldi j6, 019Fh
   jshi j6, 0
@@ -36742,7 +36900,7 @@ wyva_in:
   jret
 wy_push:                        ; j1 = a word, walked from its first letter (a way may hold ways)
   jst j1, j14, 1880
-  jldi j1, 473
+  jldi j1, 474
   jcall fr1_r_cable
   jldi j6, 019Fh
   jshi j6, 0
@@ -36834,7 +36992,7 @@ wyps_in:
   jret
 wy_babble:                      ; -> j0 = 1 with a way she never tried in WY_C (her way, one letter of her whole
   jst j1, j14, 1880
-  jldi j1, 461
+  jldi j1, 462
   jcall fr1_r_cable
                                 ; alphabet put in, changed or taken out), or 0 if her tries found none
   jcall wy_seed
@@ -37056,7 +37214,7 @@ wyb_no:
   jret
 wy_sil:                         ; THE SILHOUETTE of WY_SX (WY_SXL bytes) against WY_SR (WY_SRL): each word of it taken
   jst j1, j14, 1880
-  jldi j1, 477
+  jldi j1, 478
   jcall fr1_r_cable
                                 ; (in WY_SR) or brought. With WY_SS a step, that step learns it; with 0, WY_CB = what it
                                 ; costs told by each step, in 64ths of a bit
@@ -37807,7 +37965,7 @@ wsl_r:
   jret
 wy_learn:                       ; her step WY_ST just said D_OUT to his words (D_RP): it learns its own silhouette
   jst j1, j14, 1880
-  jldi j1, 467
+  jldi j1, 468
   jcall fr1_r_cable
   jldi j6, 019Fh
   jshi j6, 0
@@ -37874,7 +38032,7 @@ wyln_r:
   jret
 wy_eol:                         ; j7 = a room, j8 = its bytes, j9 = where -> j9 = its line's end (or j8)
   jst j1, j14, 1880
-  jldi j1, 463
+  jldi j1, 464
   jcall fr1_r_cable
 wyeo_l:
   jsub j10, j9, j8
@@ -37891,7 +38049,7 @@ wyeo_r:
   jret
 wy_seed:                        ; -> j0 = 1 with a SEED in WY_C: two lines of a book of hers by her luck, the second's
   jst j1, j14, 1880
-  jldi j1, 476
+  jldi j1, 477
   jcall fr1_r_cable
                                 ; silhouette against the first told in her steps, the shortest first; 0 if none, or
                                 ; if she already tried it
@@ -38405,7 +38563,7 @@ wysd_no:
   jret
 wy_msave:                       ; her steps' silhouettes into "siluetas", if they learned
   jst j1, j14, 1880
-  jldi j1, 470
+  jldi j1, 471
   jcall fr1_r_cable
   jldi j6, 019Fh
   jshi j6, 0
@@ -38452,7 +38610,7 @@ wyms_r:
   jret
 wy_mload:                       ; her steps' silhouettes, from "siluetas" (kept only if read whole)
   jst j1, j14, 1880
-  jldi j1, 469
+  jldi j1, 470
   jcall fr1_r_cable
   jldi j6, 019Fh
   jshi j6, 0
@@ -39932,7 +40090,7 @@ wk_cut:
   jjmp wy_choose
 wy_cand:                        ; what she says now (D_OUT), by the step WY_ST, kept among her answers (up to 12; its
   jst j1, j14, 1880
-  jldi j1, 462
+  jldi j1, 463
   jcall r_cable
                                 ; bytes, its step, its words, then its text); and what she had before it is hers again
   jld j1, j14, 0620h
@@ -40566,7 +40724,7 @@ wf_nl:
   jjmp dse_has
 wy_pay:                         ; j0 = 1 if her frame in most harmony paid what waited: her way is judged; keeps j0
   jst j1, j14, 1880
-  jldi j1, 472
+  jldi j1, 473
   jcall r_cable
   jldi j6, 019Fh
   jshi j6, 0
@@ -40707,7 +40865,7 @@ wyy_r:
   jret
 wy_put:                         ; j1 = a word, written as it is (its length, its letters)
   jst j1, j14, 1880
-  jldi j1, 474
+  jldi j1, 475
   jcall r_cable
   jadd j11, j1, j14
   jld j12, j1, 0
@@ -40720,7 +40878,7 @@ wy_put:                         ; j1 = a word, written as it is (its length, its
   jret
 wy_save:                        ; her ways into "caminos" (and her steps' silhouettes into "siluetas", if they learned)
   jst j1, j14, 1880
-  jldi j1, 475
+  jldi j1, 476
   jcall r_cable
   jcall wy_msave
   jldi j6, 019Fh
@@ -40871,7 +41029,7 @@ wysv_r:
   jret
 wy_get:                         ; -> j0 = a word read as it is (its length, its letters), or 0
   jst j1, j14, 1880
-  jldi j1, 465
+  jldi j1, 466
   jcall r_cable
   jldi j6, 019Fh
   jshi j6, 0
@@ -40929,7 +41087,7 @@ wyg2_no:
   jret
 wy_load:                        ; her ways, from "caminos"; with none, the way she had
   jst j1, j14, 1880
-  jldi j1, 468
+  jldi j1, 469
   jcall r_cable
   jcall wy_mload
   jldi j6, 019Fh
@@ -42116,7 +42274,7 @@ mc_r:
   jret
 th_new:                         ; -> j0 = 1 if he brought something new: a word of his now (four letters or more, not her
   jst j1, j14, 1880
-  jldi j1, 356
+  jldi j1, 357
   jcall r_cable
                                 ; name) that was not in the exchange that ended
   jldi j6, 019Fh
@@ -42173,7 +42331,7 @@ thn_r:
   jret
 th_follows:                     ; -> j0 = 1 if a word of his now (D_IN, four letters or more) was in the exchange that ended
   jst j1, j14, 1880
-  jldi j1, 355
+  jldi j1, 356
   jcall r_cable
   jldi j6, 019Fh
   jshi j6, 0
@@ -42243,7 +42401,7 @@ thf_r:
   jret
 th_add:                         ; j1 (j2 bytes): its words of four letters or more into the exchange beginning, once each
   jst j1, j14, 1880
-  jldi j1, 354
+  jldi j1, 355
   jcall r_cable
   jldi j6, 019Fh
   jshi j6, 0
@@ -42400,7 +42558,7 @@ dhn_r:
   jret
 tm_heart:                       ; j1 = a book of her heart -> it is her theme (its label)
   jst j1, j14, 1880
-  jldi j1, 358
+  jldi j1, 359
   jcall r_cable
   jldi j10, 24
   jmul j1, j1, j10
@@ -42437,7 +42595,7 @@ tmh_d:
   jret
 tm_pick:                        ; a theme of her own: of the books of her shelf (and their talk), each by her taste
   jst j1, j14, 1880
-  jldi j1, 359
+  jldi j1, 360
   jcall r_cable
                                 ; against her luck; entered where her luck lands, from the next line
   jcall lj_pass                  ; (each book's signature against what he writes)
@@ -50671,6 +50829,17 @@ r_char:                         ; j3 = a character typed (its Unicode code point
   jcall fr2_r_tocar
   jjmp ch_r
 ch_nc:
+  ; (while she asks her name its letters are hers at once: she asks it as she is born, before her thinker is ready;
+  ; the Capitan, 2026-11-29, typing a name in a newborn Luma: "no estas escribiendo")
+  jldi j6, 019Fh
+  jshi j6, 0
+  jld j1, j6, 01D58h
+  jjz j1, ch_wk
+  jldi j6, 019Fh
+  jshi j6, 0
+  jld j1, j6, 01D50h
+  jjnz j1, ch_ok
+ch_wk:
   jld j1, j14, 0538h
   jjz j1, ch_ok
   jld j1, j14, 05A0h
@@ -51984,7 +52153,7 @@ ddr_r:
   jret
 r_splot:                        ; the cell j1, j2 of her host's shared screen in the colour PR PG PB (uses j10, j11): above
   jst j1, j14, 1880
-  jldi j1, 336
+  jldi j1, 337
   jcall r_cable
                                 ; her panel, a dot of it; on her panel, K x K of its fine dots (see gen_luma.py: K)
   jjn j1, spl_o
@@ -52078,7 +52247,7 @@ fsp_o:
   jret
 r_panel_clear:                  ; her panel, black (its fine dots, 8 bytes at a time)
   jst j1, j14, 1880
-  jldi j1, 291
+  jldi j1, 292
   jcall r_cable
   jldi j1, 018Ch
   jshi j1, 09A60h
@@ -52093,7 +52262,7 @@ pcl_l:
   jret
 r_panel:                        ; HER PANEL (see gen_luma.py): drawn again only when what it shows changed (its print:
   jst j1, j14, 1880
-  jldi j1, 290
+  jldi j1, 291
   jcall r_cable
                                 ; how many thoughts came, how long her words, what is typed and her thoughts are, the
                                 ; first and last letter of each, where her words are scrolled). Nothing new: nothing done
@@ -52760,7 +52929,7 @@ lnf_r:
   jret
 rc_said:                        ; SHE DOES NOT SAY AGAIN WHAT SHE SAID (the Capitan, 2026-11-26: "estan buenas las
   jst j1, j14, 1880
-  jldi j1, 352
+  jldi j1, 353
   jcall r_cable
                                 ; respuestas pero siempre responde lo mismo"): j1 (j2 bytes) -> j0 = 1 if the last
                                 ; of their talk holds it already. Her rule of not being an echo (lj_said: what she
@@ -53928,7 +54097,7 @@ rno_r:
   jret
 r_rain_init:                    ; her rain's rooms, once: no digit anywhere, no drop in any column, its picture black
   jst j1, j14, 1880
-  jldi j1, 304
+  jldi j1, 305
   jcall r_cable
   jld j1, j14, 06C0h
   jjnz j1, rqi_r
@@ -53976,7 +54145,7 @@ rqi_r:
   jret
 r_rain_px:                      ; a dot of her rain, j1, j2 on her screen, in PR PG PB: above her panel on its picture,
   jst j1, j14, 1880
-  jldi j1, 307
+  jldi j1, 308
   jcall r_cable
                                 ; on her panel on its own dots (r_splot). Uses j10, j11
   jldi j10, 200
@@ -54006,7 +54175,7 @@ rqx_o:
   jret
 r_rain_cell:                    ; the cell of the column RCX, the row RCY, drawn again as RCK says (0 the drop, white; 1
   jst j1, j14, 1880
-  jldi j1, 302
+  jldi j1, 303
   jcall r_cable
                                 ; bright; 2 its trail): its place black, then its digit
   jld j7, j14, 06C0h
@@ -54107,7 +54276,7 @@ rqc_r:
   jret
 r_rain_dice:                    ; HER RAIN IS HER DICE (the Capitan, 2026-11-26: "que los dados sean la propia lluvia
   jst j1, j14, 1880
-  jldi j1, 303
+  jldi j1, 304
   jcall r_cable
                                 ; hexadecimal que cae al costado"): her rain as it is now, every digit of it, left in
                                 ; "dados" when what he said goes to her thinker. Her school's song draws with it:
@@ -54156,7 +54325,7 @@ rdi_r:
   jret
 r_rain_life:                    ; j2 = her creatures' records, j3 = their bytes: 26 of them, further on each time, fall
   jst j1, j14, 1880
-  jldi j1, 305
+  jldi j1, 306
   jcall r_cable
   jldi j10, 26
   jsub j4, j3, j10
@@ -54177,7 +54346,7 @@ rnl_r:
   jret
 r_rain_push:                    ; the bytes at j2 (j3 of them) fall: a step of her rain for every 26 of them
   jst j1, j14, 1880
-  jldi j1, 306
+  jldi j1, 307
   jcall r_cable
   jst j2, j14, 06D0h
   jst j3, j14, 06D8h
@@ -54312,7 +54481,7 @@ rnp_r:
   jret
 r_rain_top:                     ; above her panel, the right side: her rain's picture, as it is (her creatures live on
   jst j1, j14, 1880
-  jldi j1, 308
+  jldi j1, 309
   jcall r_cable
                                 ; under it, unseen: what is seen of them is their bytes)
   jldi j6, 019Fh
@@ -54346,7 +54515,7 @@ rnt_r:
   jret
 r_rain_bottom:                  ; on her panel, the right side: only when her panel was drawn again (RBAD: its dots were
   jst j1, j14, 1880
-  jldi j1, 301
+  jldi j1, 302
   jcall r_cable
                                 ; cleared), her rain's last rows whole; else they are there already
   jldi j6, 019Fh
@@ -58067,7 +58236,7 @@ rwc_r:
   jret
 r_winfo:                        ; j4 = a word's print, j0 = its letters -> j0 = how much the talk of her books goes on
   jst j1, j14, 1880
-  jldi j1, 349
+  jldi j1, 350
   jcall r_cable
                                 ; by it beyond chance: how often the next line kept it, (S + 1/2) / (L + 1), over how often
                                 ; any line has it, (L + 1/2) / (all lines + 1); in thousandths, at least 1. A word her books
@@ -58126,7 +58295,7 @@ rwi_r:
   jret
 rwi_log:                        ; j1 > 0 -> j0 = log2 j1 in 64ths of a bit (the bit length, and the next six bits as
   jst j1, j14, 1880
-  jldi j1, 353
+  jldi j1, 354
   jcall r_cable
                                 ; its fraction); uses j1, j2, j10, j11
   jldi j0, 0
@@ -59970,7 +60139,7 @@ bzx_b:
   jret
 r_read_max:                     ; -> j0 = the best reading among her forms and with no organ at all, in
   jst j1, j14, 1880
-  jldi j1, 318
+  jldi j1, 319
   jcall r_cable
                                 ; thousandths of a bit (0 if nothing was read yet); each form's own is kept in
                                 ; it (8000000000000000h: never read), BESTF = which form reads best (-1: none does)
@@ -60114,7 +60283,7 @@ rm_ret:
   jret
 r_read_cand:                    ; the same with the candidate CAND in the place of form JF (r_judge)
   jst j1, j14, 1880
-  jldi j1, 313
+  jldi j1, 314
   jcall r_cable
   jldi j6, 019Fh
   jshi j6, 0
@@ -60251,7 +60420,7 @@ rc2_next:
   jjmp rm_out
 r_read_pick:                    ; what she reads now -> j0 = 1 (RREC the recipe, RLO RHI its name, RGEN the instincts,
   jst j1, j14, 1880
-  jldi j1, 319
+  jldi j1, 320
   jcall r_cable
                                 ; RKIND 0 a form of hers or no organ, 1 a thought, 2 an instinct), or 0: nothing new
   jldi j6, 019Fh
@@ -60656,7 +60825,7 @@ rp_i_org:
   jret
 r_tramos:                       ; j9 = a recipe, JD = which statement is wanted (-1: none) -> j0 = how many statements it
   jst j1, j14, 1880
-  jldi j1, 344
+  jldi j1, 345
   jcall r_cable
                                 ; has (each ends after its hole; a word or a cell is never cut), JA and JB where the
                                 ; wanted one starts and ends. Uses j3-j5, j7, j10-j12
@@ -60746,7 +60915,7 @@ tr_ret:
   jret
 r_tramo_add:                    ; j9 = a recipe: one statement of it, by her luck, added to the recipe she is making
   jst j1, j14, 1880
-  jldi j1, 343
+  jldi j1, 344
   jcall r_cable
                                 ; -> j0 = 1, or 0 if it has none or there is no room (a recipe has room for 31)
   jldi j6, 019Fh
@@ -61062,6 +61231,75 @@ rp_l_up:
   jldi j10, 1
   jsub j4, j4, j10
   jjmp rp_l_up
+; ---- station 2: references that do not reach from where they are (gen_leer.py, reach)
+fr2_r_receta:
+  jjmp fr1_r_receta
+fr2_r_plot:
+  jjmp fr1_r_plot
+fr2_r_flat:
+  jjmp fr1_r_flat
+fr2_r_colour:
+  jjmp fr1_r_colour
+fr2_r_put_rec:
+  jjmp fr1_r_put_rec
+fr2_r_read_place:
+  jjmp fr1_r_read_place
+fr2_r_open:
+  jjmp fr1_r_open
+fr2_r_put_num:
+  jjmp fr1_r_put_num
+fr2_r_set_hue:
+  jjmp fr1_r_set_hue
+fr2_r_get_num:
+  jjmp fr1_r_get_num
+fr2_r_org_rec:
+  jjmp fr1_r_org_rec
+fr2_r_judge:
+  jjmp fr1_r_judge
+fr2_r_dlg_write:
+  jjmp fr1_r_dlg_write
+fr2_r_gesture:
+  jjmp fr1_r_gesture
+fr2_r_get_hex:
+  jjmp fr1_r_get_hex
+fr2_r_tocar:
+  jjmp fr1_r_tocar
+fr2_r_rec_org:
+  jjmp fr1_r_rec_org
+fr2_r_read_add:
+  jjmp fr1_r_read_add
+fr2_r_file:
+  jjmp fr1_r_file
+fr2_r_read_get:
+  jjmp fr1_r_read_get
+fr2_r_rec_key:
+  jjmp fr1_r_rec_key
+fr2_r_tried:
+  jjmp fr1_r_tried
+fr2_r_cable:
+  jjmp r_cable
+fr2_r_cable_init:
+  jjmp r_cable_init
+fr2_r_get_rec:
+  jjmp fr1_r_get_rec
+fr2_r_randmod:
+  jjmp fr1_r_randmod
+fr2_l_ring:
+  jjmp fr1_l_ring
+fr2_r_hash:
+  jjmp fr1_r_hash
+fr2_r_alloc:
+  jjmp fr1_r_alloc
+fr2_r_fit_cost:
+  jjmp fr1_r_fit_cost
+fr2_ul_cmp:
+  jjmp fr1_ul_cmp
+fr2_r_recompute:
+  jjmp fr1_r_recompute
+fr2_l_ring_open:
+  jjmp fr1_l_ring_open
+fr2_r_cable_flush:
+  jjmp r_cable_flush
 rp_l_put:
   jadd j5, j7, j0
   jldi j10, 14
@@ -61162,75 +61400,6 @@ rp_l_cnt:
   jst j1, j6, 01698h
   jldi j0, 1
   jret
-; ---- station 2: references that do not reach from where they are (gen_leer.py, reach)
-fr2_r_open:
-  jjmp fr1_r_open
-fr2_r_judge:
-  jjmp fr1_r_judge
-fr2_r_get_hex:
-  jjmp fr1_r_get_hex
-fr2_r_plot:
-  jjmp fr1_r_plot
-fr2_r_tried:
-  jjmp fr1_r_tried
-fr2_r_read_add:
-  jjmp fr1_r_read_add
-fr2_r_receta:
-  jjmp fr1_r_receta
-fr2_r_alloc:
-  jjmp fr1_r_alloc
-fr2_r_colour:
-  jjmp fr1_r_colour
-fr2_r_tocar:
-  jjmp fr1_r_tocar
-fr2_r_rec_org:
-  jjmp fr1_r_rec_org
-fr2_r_gesture:
-  jjmp fr1_r_gesture
-fr2_ul_cmp:
-  jjmp fr1_ul_cmp
-fr2_r_get_num:
-  jjmp fr1_r_get_num
-fr2_r_dlg_write:
-  jjmp fr1_r_dlg_write
-fr2_r_read_get:
-  jjmp fr1_r_read_get
-fr2_r_flat:
-  jjmp fr1_r_flat
-fr2_r_rec_key:
-  jjmp fr1_r_rec_key
-fr2_r_recompute:
-  jjmp fr1_r_recompute
-fr2_r_set_hue:
-  jjmp fr1_r_set_hue
-fr2_l_ring_open:
-  jjmp fr1_l_ring_open
-fr2_r_read_place:
-  jjmp fr1_r_read_place
-fr2_l_ring:
-  jjmp fr1_l_ring
-fr2_r_put_rec:
-  jjmp fr1_r_put_rec
-fr2_r_get_rec:
-  jjmp fr1_r_get_rec
-fr2_r_fit_cost:
-  jjmp fr1_r_fit_cost
-fr2_r_randmod:
-  jjmp fr1_r_randmod
-fr2_r_put_num:
-  jjmp fr1_r_put_num
-fr2_r_org_rec:
-  jjmp fr1_r_org_rec
-fr2_r_file:
-  jjmp fr1_r_file
-fr2_r_hash:
-  jjmp fr1_r_hash
-fr2_r_cable:
-  jjmp r_cable
-fr2_r_cable_flush:
-  jjmp r_cable_flush
-fr2_r_cable_init:
-  jjmp r_cable_init
 rp_l_next:
   jldi j6, 019Fh
   jshi j6, 0
@@ -61568,7 +61737,7 @@ rb_done:
   jret
 r_read_launch:                  ; her reader: herself, with the recipe in its initial data (pulso.datos with the
   jst j1, j14, 1880
-  jldi j1, 317
+  jldi j1, 318
   jcall r_cable
                                 ; candidate's words: 18h and 30h its letters, 20h that it is one, 28h the instincts),
                                 ; rowing in the gaps (42). No cage (34): any string of letters is an organ and none
@@ -61719,7 +61888,7 @@ b_rn_no:
   jret
 r_read_end:                     ; her window closes: her reader ends with her (33)
   jst j1, j14, 1880
-  jldi j1, 314
+  jldi j1, 315
   jcall r_cable
   jldi j6, 019Fh
   jshi j6, 0
@@ -61737,7 +61906,7 @@ re_done:
   jret
 r_read_poll:                    ; her doorbell (her reader asks for a signature, says a word or ends), or a frame
   jst j1, j14, 1880
-  jldi j1, 321
+  jldi j1, 322
   jcall r_cable
                                 ; while it reads: what waits is signed, its words are heard (the shelf it read,
                                 ; then its score), and when it ended what it read is settled
@@ -64226,7 +64395,7 @@ f_put_rec:
 ; Ends when the window is closed: j0 = the pieces kept in this run. Generated by gen_vida.py.
 v_init:                         ; the creatures' world, inside Luma's program
   jst j1, j14, 1880
-  jldi j1, 372
+  jldi j1, 373
   jcall r_cable
 ; ---- the screen's cloud: its header and every cell set, once
   jldi j1, 0157h
@@ -65969,7 +66138,7 @@ v_order_done:
 ; ---- the creatures inside Luma: a frame, the shared picture, alive or not, the calm, an event, a meal
 v_r_contour:                      ; (see contour_routine in gen_luma.py)
   jst j1, j14, 1880
-  jldi j1, 386
+  jldi j1, 387
   jcall r_cable
   jldi j2, 0
 v_ct_y:
@@ -66150,7 +66319,7 @@ v_ct_e:
   jret
 v_frame:
   jst j1, j14, 1880
-  jldi j1, 370
+  jldi j1, 371
   jcall r_cable
   jld j1, j14, 02228h
   jjz j1, v_vf_ret
@@ -66294,7 +66463,7 @@ v_vf_ret:
   jret
 v_show:                         ; the ground, her forms at twice their size on the left, the creatures on the right
   jst j1, j14, 1880
-  jldi j1, 454
+  jldi j1, 455
   jcall r_cable
   jcall r_mus_frame              ; (her school's song goes on; with Tab it is shown instead: gen_leer.py)
   jjnz j0, v_vs_show
@@ -66394,7 +66563,7 @@ v_va_ret:
   jret
 v_calm:                         ; calming (or closing): the lexicons to the folder
   jst j1, j14, 1880
-  jldi j1, 367
+  jldi j1, 368
   jcall r_cable
   jld j1, j14, 02228h
   jjz j1, v_vc_ret
@@ -66403,7 +66572,7 @@ v_vc_ret:
   jret
 v_event:                        ; an event on the shared screen -> j0 = 1 if it was the creatures' (taken)
   jst j1, j14, 1880
-  jldi j1, 369
+  jldi j1, 370
   jcall r_cable
   jld j9, j14, 0140h
   jldi j10, 5
@@ -66468,7 +66637,7 @@ v_ve_forms:
   jret
 v_ve_gesture:                     ; the creatures walk one period of the slowest gait, and a search opens
   jst j1, j14, 1880
-  jldi j1, 458
+  jldi j1, 459
   jcall r_cable
   jld j1, j14, 02228h
   jjz j1, v_vg_ret
@@ -66485,7 +66654,7 @@ v_vg_ret:
   jret
 v_meal:                         ; Luma began to eat the pantry's entry MIDX: if it is a creature, it is born
   jst j1, j14, 1880
-  jldi j1, 374
+  jldi j1, 375
   jcall r_cable
   jld j1, j14, 02228h
   jjz j1, v_vm_ret
@@ -66525,7 +66694,7 @@ v_vm_ret:
   jret
 v_remember:
   jst j1, j14, 1880
-  jldi j1, 449
+  jldi j1, 450
   jcall r_cable
   jcall v_save
   ; its identity, once: the recipe she kept for that meal, drawn as its form (the drawing that judged the meal)
@@ -66783,7 +66952,7 @@ v_vr_done:
   jret
 v_save:                         ; the forms' and the meals' state, kept while the creatures draw with their tools
   jst j1, j14, 1880
-  jldi j1, 451
+  jldi j1, 452
   jcall r_cable
   jldi j1, 0200h
   jldi j2, 05000h
@@ -66838,7 +67007,7 @@ v_vsvt:
   jret
 v_restore:
   jst j1, j14, 1880
-  jldi j1, 450
+  jldi j1, 451
   jcall r_cable
   jldi j1, 05000h
   jldi j2, 0200h
@@ -66893,7 +67062,7 @@ v_vrst:
   jret
 v_bcost_raw:                    ; j1 = a recipe -> j0 = its cost against TI's identity (bits x100; DBMP = its drawing)
   jst j1, j14, 1880
-  jldi j1, 365
+  jldi j1, 366
   jcall r_cable
   jst j1, j14, 02748h
   jld j9, j14, 02380h
@@ -66916,7 +67085,7 @@ v_vb_cp:
   jret
 v_size:                         ; TI's side from what it learned: isqrt(B^2 + B bits), at most 2B (each bit learned
   jst j1, j14, 1880
-  jldi j1, 457
+  jldi j1, 458
   jcall r_cable
                                 ; adds a row of B cells to its area; criterion)
   jld j9, j14, 02380h
@@ -66938,7 +67107,7 @@ v_vz_ok:
   jret
 v_attend:                       ; news of j1 bits (x100) at TI: stronger news (or as strong) takes the camera
   jst j1, j14, 1880
-  jldi j1, 364
+  jldi j1, 365
   jcall r_cable
   jld j2, j14, 02728h
   jsub j10, j1, j2
@@ -66956,7 +67125,7 @@ v_va2_ret:
   jret
 v_camera:                       ; a frame of the camera: interest decays, zoom and place ease towards the news
   jst j1, j14, 1880
-  jldi j1, 368
+  jldi j1, 369
   jcall r_cable
   jld j1, j14, 02728h
   jldi j10, 7
@@ -67046,7 +67215,7 @@ v_vcm_y2:
   jret
 v_born:                         ; TI landed: news (its description / 16), a body offered to the forms
   jst j1, j14, 1880
-  jldi j1, 366
+  jldi j1, 367
   jcall r_cable
   jld j9, j14, 02380h
   jld j1, j9, 72
@@ -67065,7 +67234,7 @@ v_vbo_ret:
   jret
 v_learned:                      ; TI kept a piece of gait worth LBITS: it grows, its body may change, the forms hear
   jst j1, j14, 1880
-  jldi j1, 373
+  jldi j1, 374
   jcall r_cable
   jld j9, j14, 02380h
   jld j1, j9, 304
@@ -67088,7 +67257,7 @@ v_vl_ret:
   jret
 v_morph:                        ; every one-letter mutation of its body (change, delete, insert), the best kept if its
   jst j1, j14, 1880
-  jldi j1, 375
+  jldi j1, 376
   jcall r_cable
                                 ; cost against its identity does not go up (it keeps or shortens its description)
   jcall v_save
@@ -67184,7 +67353,7 @@ v_vmo_lost:
   jret
 v_mut_build:                    ; XI (position x kind) and XN (a letter) on TI's body -> TMPB; j0 = 0 if no candidate
   jst j1, j14, 1880
-  jldi j1, 376
+  jldi j1, 377
   jcall r_cable
   jld j9, j14, 02380h
   jld j1, j9, 288
@@ -67276,7 +67445,7 @@ v_vmb_none:
   jret
 v_rebody:                       ; TI's body drawn again at its size (her own cloud rewritten), growing from its centre
   jst j1, j14, 1880
-  jldi j1, 448
+  jldi j1, 449
   jcall r_cable
   jcall v_size
   jcall v_remember
@@ -67305,7 +67474,7 @@ v_vrb_ret:
   jret
 v_shrink:                       ; a frame: who learned nothing for a world-crossing time forgets a bit and shrinks
   jst j1, j14, 1880
-  jldi j1, 455
+  jldi j1, 456
   jcall r_cable
   jld j1, j14, 02668h
   jjz j1, v_vsh_ret
@@ -67358,7 +67527,7 @@ v_vsh_ret:
   jret
 v_shuffle:                      ; j1 = a recipe -> SHUF: its letters shuffled by the generator (used by the control)
   jst j1, j14, 1880
-  jldi j1, 456
+  jldi j1, 457
   jcall r_cable
   jldb j2, j1, 0
   jstb j2, j14, 064C0h
@@ -67398,7 +67567,7 @@ v_vsf_done:
   jret
 v_offer_forms:                  ; TI's body offered to a form at random: its first letters to a cut, then the body
   jst j1, j14, 1880
-  jldi j1, 378
+  jldi j1, 379
   jcall r_cable
   jldi j1, 8
   jcall v_r_randmod
@@ -67475,7 +67644,7 @@ v_vof_ret:
   jret
 v_offer_creature:               ; a form won: its recipe offered to a creature at random (the body to a cut, then it)
   jst j1, j14, 1880
-  jldi j1, 377
+  jldi j1, 378
   jcall r_cable
   jld j1, j14, 0280h
   jld j2, j14, 02778h
@@ -67599,7 +67768,7 @@ v_voc_ret:
   jret
 v_gift_to:                      ; her gift to the creature j1 (its number): the form JF's recipe offered to it as a win's
   jst j1, j14, 1880
-  jldi j1, 371
+  jldi j1, 372
   jcall r_cable
                                 ; is (the body to a cut, then the form). Says in her block: 2 it is not there, 0 offered
                                 ; and not taken, 1 taken (it shortened its own description: the other's gain).
@@ -67628,13 +67797,13 @@ v_vgt_ret:
   jret
 v_seen:                         ; j0 = how many creatures she sees
   jst j1, j14, 1880
-  jldi j1, 453
+  jldi j1, 454
   jcall r_cable
   jld j0, j14, 02228h
   jret
 v_xlog:                         ; "vida-intercambios": frame, F (to a form) / C (to a creature) / M (a mutation),
   jst j1, j14, 1880
-  jldi j1, 459
+  jldi j1, 460
   jcall r_cable
                                 ; the creature, the form, the candidate, W won / L lost / K kept (65 bytes)
   jst j1, j14, 02758h
@@ -67700,7 +67869,7 @@ v_vx_done:
   jret
 v_save_bodies:                  ; "vida-cuerpos": every creature's body recipe and the bits it learned (rewritten whole)
   jst j1, j14, 1880
-  jldi j1, 452
+  jldi j1, 453
   jcall r_cable
   jld j1, j14, 02790h
   jjz j1, v_vsb_ret
@@ -67803,7 +67972,7 @@ v_vsb_ret:
 ;      "<.nube bytes 9> <.oido bytes 9> <.nube path>TAB<.oido path>"; every table sized from it (plastic)
 v_r_load_list:
   jst j1, j14, 1880
-  jldi j1, 417
+  jldi j1, 418
   jcall r_cable
   jst j14, j14, 02228h
   jst j14, j14, 02668h
@@ -68234,7 +68403,7 @@ v_ll_ret:
 ;      " <P 5> <q 2> <s 2>". Read at birth (each model waits in its creature for the arrival)
 v_r_load_learned:
   jst j1, j14, 1880
-  jldi j1, 416
+  jldi j1, 417
   jcall r_cable
   jldi j11, 03410h
   jldi j12, 14
@@ -68405,7 +68574,7 @@ v_la_none:
   jret
 v_r_save_learned:                 ; rewritten whole, padded with spaces to the longest it ever was (no leftovers)
   jst j1, j14, 1880
-  jldi j1, 433
+  jldi j1, 434
   jcall r_cable
   jld j3, j14, 022C0h
   jldi j10, 18
@@ -68591,7 +68760,7 @@ v_sl_done:
   jret
 v_r_open_archive:                 ; "archivo": kept open, its position at its end (only appended)
   jst j1, j14, 1880
-  jldi j1, 421
+  jldi j1, 422
   jcall r_cable
   jldi j11, 03420h
   jldi j12, 12
@@ -68604,7 +68773,7 @@ v_oa_done:
   jret
 v_r_fsize:                        ; FH open at its start -> j0 = its bytes, the position left at its end
   jst j1, j14, 1880
-  jldi j1, 401
+  jldi j1, 402
   jcall r_cable
   jst j14, j14, 02378h
 v_fz_lap:
@@ -68623,7 +68792,7 @@ v_fz_done:
   jret
 v_r_archive:                      ; a line: frame, pupil, teacher, the piece (P q s), verdict, DL now, DL with it
   jst j1, j14, 1880
-  jldi j1, 380
+  jldi j1, 381
   jcall r_cable
                                 ; j1 = the piece, j2 = the verdict (0..3), j3 = DL with it; TI pupil, TJ teacher
   jst j1, j14, 02358h
@@ -68732,7 +68901,7 @@ v_ar_done:
 ; ---- an arrival: creature IDX reads its gait and its cloud where they live (37), and falls in -> j0 = 1
 v_r_arrive:
   jst j1, j14, 1880
-  jldi j1, 381
+  jldi j1, 382
   jcall r_cable
   jld j1, j14, 02460h
   jldi j10, 384
@@ -68928,7 +69097,7 @@ v_av_bad:
   jret
 v_r_parse_oido:                   ; OIDB (ends in 0) -> the creature TI's rhythmic limbs, quantized
   jst j1, j14, 1880
-  jldi j1, 425
+  jldi j1, 426
   jcall r_cable
   jld j9, j14, 02380h
   jst j14, j9, 48
@@ -69079,7 +69248,7 @@ v_po_q_done:
   jret
 v_r_skipsp:                       ; j1 -> past spaces, tabs, line ends
   jst j1, j14, 1880
-  jldi j1, 437
+  jldi j1, 438
   jcall r_cable
   jldb j2, j1, 0
   jjz j2, v_ss_done
@@ -69093,7 +69262,7 @@ v_ss_done:
   jret
 v_r_skiptok:                      ; j1 -> past the next token
   jst j1, j14, 1880
-  jldi j1, 438
+  jldi j1, 439
   jcall r_cable
   jcall v_r_skipsp
 v_sk_lap:
@@ -69108,7 +69277,7 @@ v_sk_done:
   jret
 v_r_dec:                          ; j1 -> j0 = the decimal there x 1e5 (5 decimals, the file's own), j1 past it
   jst j1, j14, 1880
-  jldi j1, 390
+  jldi j1, 391
   jcall r_cable
   jcall v_r_skipsp
   jldi j0, 0
@@ -69180,7 +69349,7 @@ v_dc_done:
   jret
 v_r_body:                         ; NUBB -> TI's body: its finest level fitted relative to its own size into B x B,
   jst j1, j14, 1880
-  jldi j1, 383
+  jldi j1, 384
   jcall r_cable
                                 ; a particle per cell where at least half is particle, its mean colour -> j0 = 1
   jld j9, j14, 02290h
@@ -69454,7 +69623,7 @@ v_bd_bad:
 ; ---- the judge: the description length of a gait, in whole bits
 v_r_gam:                          ; j10 = n >= 0 -> j12 = 2 bitlen(n + 1) - 1, the Elias gamma code (uses j13)
   jst j1, j14, 1880
-  jldi j1, 405
+  jldi j1, 406
   jcall r_cable
   jldi j13, 1
   jadd j13, j10, j13
@@ -69471,7 +69640,7 @@ v_gm_done:
   jret
 v_r_bitlen:                       ; j10 = n >= 0 -> j12 = its bits (the bits to name one of n + 1; uses j13)
   jst j1, j14, 1880
-  jldi j1, 382
+  jldi j1, 383
   jcall r_cable
   jadd j13, j10, j14
   jldi j12, 0
@@ -69485,7 +69654,7 @@ v_bl_done:
   jret
 v_r_zz:                           ; j10 = a difference -> its zigzag (0, -1, 1, -2... -> 0, 1, 2, 3...; uses j13)
   jst j1, j14, 1880
-  jldi j1, 447
+  jldi j1, 448
   jcall r_cable
   jjn j10, v_zz_neg
   jadd j10, j10, j10
@@ -69498,7 +69667,7 @@ v_zz_neg:
   jret
 v_r_mcost:                        ; j11 = a rhythm -> j15 = its bits said whole: gamma(P) + gamma(q) + 4
   jst j1, j14, 1880
-  jldi j1, 418
+  jldi j1, 419
   jcall r_cable
   jld j10, j11, 0
   jcall v_r_gam
@@ -69511,7 +69680,7 @@ v_r_mcost:                        ; j11 = a rhythm -> j15 = its bits said whole:
   jret
 v_r_dist:                         ; j6 = a limb, j9 = a motif -> j15 = the bits to say the limb from the motif
   jst j1, j14, 1880
-  jldi j1, 392
+  jldi j1, 393
   jcall r_cable
   jld j10, j6, 0
   jld j13, j9, 0
@@ -69542,7 +69711,7 @@ v_ds_s:
   jret
 v_r_dl:                           ; j1 = a model, j2 = K, j3 = the limbs, j4 = L -> j0 = DL (j1..j4 kept)
   jst j1, j14, 1880
-  jldi j1, 393
+  jldi j1, 394
   jcall r_cable
   jadd j10, j2, j14
   jcall v_r_gam
@@ -69596,7 +69765,7 @@ v_dl_done:
   jret
 v_r_copym:                        ; j1 -> j2, j3 rhythms (uses j10)
   jst j1, j14, 1880
-  jldi j1, 388
+  jldi j1, 389
   jcall r_cable
 v_cm_lap:
   jjz j3, v_cm_done
@@ -69616,7 +69785,7 @@ v_cm_done:
   jret
 v_r_inlist:                       ; j1 = a rhythm, j2 = a list, j3 = its count -> j0 = 1 if the rhythm is in it
   jst j1, j14, 1880
-  jldi j1, 410
+  jldi j1, 411
   jcall r_cable
 v_il_lap:
   jjz j3, v_il_no
@@ -69645,7 +69814,7 @@ v_il_no:
   jret
 v_r_own:                          ; TI's first model: add the own limb that shortens DL most, while one does
   jst j1, j14, 1880
-  jldi j1, 423
+  jldi j1, 424
   jcall r_cable
   jld j9, j14, 02380h
   jst j14, j9, 56
@@ -69726,7 +69895,7 @@ v_ow_done:
   jret
 v_r_eff:                          ; TI's limbs as its model says them (the motion), and the list of distinct ones
   jst j1, j14, 1880
-  jldi j1, 396
+  jldi j1, 397
   jcall r_cable
   jld j9, j14, 02380h
   jst j14, j9, 64
@@ -69800,7 +69969,7 @@ v_ef_done:
   jret
 v_r_try:                          ; the piece PP in TI's model: added (if K < L), or in place of each motif ->
   jst j1, j14, 1880
-  jldi j1, 444
+  jldi j1, 445
   jcall r_cable
                                 ; TBEST = the shortest DL, TBK its K, TBR the motif replaced (-1: added), PIECEM it
   jldi j10, 0100h
@@ -69880,7 +70049,7 @@ v_tr_done:
   jret
 v_r_gain:                         ; TI learning from TJ -> j0 = the bits the best piece of TJ's gait saves (0: none)
   jst j1, j14, 1880
-  jldi j1, 403
+  jldi j1, 404
   jcall r_cable
   jldi j10, 0100h
   jshi j10, 0
@@ -69926,7 +70095,7 @@ v_gn_ret:
   jret
 v_r_rowcol:                       ; TI changed (or arrived): its row and its column of the gains, then the count
   jst j1, j14, 1880
-  jldi j1, 432
+  jldi j1, 433
   jcall r_cable
   jld j9, j14, 02380h
   jst j9, j14, 02360h
@@ -69985,7 +70154,7 @@ v_rc_done:
   jret
 v_r_gaddr:                        ; j1 = pupil, j2 = teacher -> j3 = the address of its gain (uses j10)
   jst j1, j14, 1880
-  jldi j1, 402
+  jldi j1, 403
   jcall r_cable
   jld j3, j14, 02228h
   jmul j3, j3, j1
@@ -69997,7 +70166,7 @@ v_r_gaddr:                        ; j1 = pupil, j2 = teacher -> j3 = the address
   jret
 v_r_count:                        ; TEACH = the pairs here with a lesson to give, that can meet (one of them moves)
   jst j1, j14, 1880
-  jldi j1, 389
+  jldi j1, 390
   jcall r_cable
   jst j14, j14, 022F8h
   jldi j1, 0
@@ -70051,7 +70220,7 @@ v_ct_done:
   jret
 v_r_share:                        ; TI and TJ touch and TJ has something for TI: TI tries every piece of TJ's gait,
   jst j1, j14, 1880
-  jldi j1, 436
+  jldi j1, 437
   jcall r_cable
                                 ; keeps the best only if it shortens its description; the rest go to the archive
   jldi j10, 0100h
@@ -70230,7 +70399,7 @@ v_sh_done:
 ; ---- the walk: every creature here steps by its gait and steers by its neighbours (local rules only)
 v_r_welcome:                      ; TI just landed: every one here within its radius dreams of it (a mixed dream in
   jst j1, j14, 1880
-  jldi j1, 446
+  jldi j1, 447
   jcall r_cable
                                 ; its last slot) and has something pending: to go and meet it
   jld j9, j14, 02380h
@@ -70302,7 +70471,7 @@ v_wl_done:
   jret
 v_r_tdist:                        ; j8, j9 = two creatures -> j0 = their distance on the torus (cells x 256)
   jst j1, j14, 1880
-  jldi j1, 441
+  jldi j1, 442
   jcall r_cable
   jld j3, j8, 16
   jld j10, j9, 16
@@ -70353,7 +70522,7 @@ v_td_ok_4:
   jret
 v_r_coming:                       ; j0 = nonzero while one falls in or one is still to come
   jst j1, j14, 1880
-  jldi j1, 385
+  jldi j1, 386
   jcall r_cable
   jld j0, j14, 022F0h
   jld j1, j14, 02660h
@@ -70361,7 +70530,7 @@ v_r_coming:                       ; j0 = nonzero while one falls in or one is st
   jret
 v_r_searching:                    ; j0 = 1 while a lesson (seen, or a newcomer to meet) is pending and its search has
   jst j1, j14, 1880
-  jldi j1, 435
+  jldi j1, 436
   jcall r_cable
                                 ; time left (QUIET 0: fresh)
   jldi j0, 0
@@ -70380,7 +70549,7 @@ v_se_done:
   jret
 v_r_walk_all:
   jst j1, j14, 1880
-  jldi j1, 445
+  jldi j1, 446
   jcall r_cable
   ; the buckets: every creature here in the list of its grid cell
   jld j1, j14, 024E8h
@@ -70465,7 +70634,7 @@ v_wa_done:
   jret
 v_r_cell:                         ; j9 = a creature -> j2, j3 = its grid cell, j4 = its index (uses j10)
   jst j1, j14, 1880
-  jldi j1, 384
+  jldi j1, 385
   jcall r_cable
   jld j2, j9, 16
   jldi j10, 8
@@ -70497,7 +70666,7 @@ v_cl_y:
   jret
 v_r_gait:                         ; TI's limbs advance one frame. Gotching's rule (razar/jueces/marcha_regla.py): the
   jst j1, j14, 1880
-  jldi j1, 404
+  jldi j1, 405
   jcall r_cable
                                 ; limbs that step on the floor and those that do not are two groups, and the one
                                 ; with the larger amplitude sum moves the body -> its lean (the group's mean limb
@@ -70621,7 +70790,7 @@ v_gt_store:
   jret
 v_r_steer:                        ; TI looks at those within its radius: drawn to one with a lesson either way, away
   jst j1, j14, 1880
-  jldi j1, 440
+  jldi j1, 441
   jcall r_cable
                                 ; from one without (more when closer); a touch with a lesson for it is a share
   jst j14, j14, 02420h
@@ -71066,7 +71235,7 @@ v_wrap_hi_8:
 ; ---- dreams and dialogues (documentacion/razar/datos/vida-dialogos-preregistro.txt says how, and what is bet)
 v_r_dream:                        ; TI dreams into its slot DSLOT: a piece of its body, mutated, that it does not hold
   jst j1, j14, 1880
-  jldi j1, 395
+  jldi j1, 396
   jcall r_cable
   jldi j10, 010h
   jst j10, j14, 025F8h
@@ -71236,7 +71405,7 @@ v_dm_none:
   jret
 v_r_tried:                        ; TI and the piece TMPD: j1 = 0 look, 1 write -> j0 = 1 it was tried (uses j1..j7)
   jst j1, j14, 1880
-  jldi j1, 443
+  jldi j1, 444
   jcall r_cable
   jld j2, j14, 026D8h
   jjnz j2, v_tr_have
@@ -71306,7 +71475,7 @@ v_tr_yes:
   jret
 v_r_first_dream:                  ; j9 = a creature -> j0 = its first dream's slot (-1: none), j2 = its address
   jst j1, j14, 1880
-  jldi j1, 399
+  jldi j1, 400
   jcall r_cable
   jld j2, j9, 0
   jldi j10, 128
@@ -71331,7 +71500,7 @@ v_fd_done:
   jret
 v_r_lex_piece:                    ; j1 = a lexicon, j2 = a piece -> j0 = its entry of highest score > 0 (0: none)
   jst j1, j14, 1880
-  jldi j1, 414
+  jldi j1, 415
   jcall r_cable
   jldi j0, 0
   jldi j3, 0
@@ -71366,7 +71535,7 @@ v_lp_done:
   jret
 v_r_lex_mel:                      ; j1 = a lexicon, j2 = a melody -> j0 = its entry of highest score > 0 (0: none)
   jst j1, j14, 1880
-  jldi j1, 413
+  jldi j1, 414
   jcall r_cable
   jldi j0, 0
   jldi j3, 0
@@ -71392,7 +71561,7 @@ v_lm_done:
   jret
 v_r_lex_add:                      ; j1 = a lexicon, j2 = a melody, j3 = a piece -> j0 = the new entry, score 1, in the
   jst j1, j14, 1880
-  jldi j1, 412
+  jldi j1, 413
   jcall r_cable
                                 ; place of the lowest score (a free place has score 0 or less)
   jadd j8, j1, j14
@@ -71427,7 +71596,7 @@ v_la2_put:
   jret
 v_r_dialogue:                     ; DSP names one of its dreams to DLIS with a melody; DLIS rebuilds a piece from the
   jst j1, j14, 1880
-  jldi j1, 391
+  jldi j1, 392
   jcall r_cable
                                 ; melody alone, tries it on its body (MDL), keeps it only if it shortens its description
   jld j9, j14, 025B8h
@@ -71947,7 +72116,7 @@ v_dc_none:                        ; it does not read as a piece: not understood
   jjmp v_dg_none
 v_r_load_code:                    ; "vida-codigo": the common code (codigo_comun.py writes it); without it, melodies
   jst j1, j14, 1880
-  jldi j1, 415
+  jldi j1, 416
   jcall r_cable
   jst j14, j14, 02670h
   jldi j11, 048F0h
@@ -72089,7 +72258,7 @@ v_lc_done:
   jret
 v_r_dlog:                         ; "dialogos": frame speaker listener dream(P q s) spoken sent guess(P q s) K/U/N exact DL DL
   jst j1, j14, 1880
-  jldi j1, 394
+  jldi j1, 395
   jcall r_cable
   jldi j1, 04780h
   jldi j2, 02020h
@@ -72198,7 +72367,7 @@ v_dl2_done:
   jret
 v_r_open_dialogs:                 ; "dialogos" kept open at its end; "lexico": its length, to pad over it
   jst j1, j14, 1880
-  jldi j1, 422
+  jldi j1, 423
   jcall r_cable
   jldi j11, 04840h
   jldi j12, 13
@@ -72222,7 +72391,7 @@ v_od_done:
   jret
 v_r_save_lex:                     ; "lexico": every entry with score > 0 of every creature, rewritten whole, padded
   jst j1, j14, 1880
-  jldi j1, 434
+  jldi j1, 435
   jcall r_cable
   jld j1, j14, 02588h
   jld j2, j14, 02590h
@@ -72408,7 +72577,7 @@ v_sx_done:
   jret
 v_r_spawn:                        ; a packet from j8 to j9 (records) with the piece PP; j3 = 1: it waits one flight
   jst j1, j14, 1880
-  jldi j1, 439
+  jldi j1, 440
   jcall r_cable
   jld j1, j14, 02550h
   jldi j2, 64
@@ -72539,7 +72708,7 @@ v_sp_none:
   jret
 v_r_packets:                      ; every packet one frame on; FLIVE = how many fly
   jst j1, j14, 1880
-  jldi j1, 424
+  jldi j1, 425
   jcall r_cable
   jst j14, j14, 02558h
   jld j1, j14, 02550h
@@ -72888,7 +73057,7 @@ v_dk_done:
 ; ---- the particles: each to its place in its body (leaning with the mean limb angle), a quarter of the way
 v_r_particles:
   jst j1, j14, 1880
-  jldi j1, 426
+  jldi j1, 427
   jcall r_cable
   jst j14, j14, 02308h
   jst j14, j14, 02338h
@@ -73007,7 +73176,7 @@ v_pa_done:
   jret
 v_r_fill:                         ; the ground
   jst j1, j14, 1880
-  jldi j1, 398
+  jldi j1, 399
   jcall r_cable
   jldi j1, 0157h
   jshi j1, 06D30h
@@ -73114,7 +73283,7 @@ v_fb_done:
   jret
 v_r_mode:                         ; TI's mode from its limbs (Gotching's rule): 0 flies, 1 walks, 2 crawls
   jst j1, j14, 1880
-  jldi j1, 419
+  jldi j1, 420
   jcall r_cable
   ; the two groups' amplitude sums
   jld j9, j14, 02380h
@@ -73258,7 +73427,7 @@ v_md_store:
   jret
 v_r_in_band:                      ; TI's height kept inside its stratum (it wraps there, as the world wraps)
   jst j1, j14, 1880
-  jldi j1, 409
+  jldi j1, 410
   jcall r_cable
   jld j9, j14, 02380h
   jld j1, j14, 026D0h
@@ -73289,7 +73458,7 @@ v_ib_ret:
   jret
 v_r_habitats:                     ; at the start, with her memory: every creature's mode, the strata sized by how
   jst j1, j14, 1880
-  jldi j1, 408
+  jldi j1, 409
   jcall r_cable
                                 ; many live in each (as the world was sized by how many there are), written down
   jst j14, j14, 02698h
@@ -73684,7 +73853,7 @@ v_dr_done:
 ; ---- small things
 v_r_isqrt:                        ; j1 = n >= 0 (< 2^62) -> j0 = floor sqrt n (uses j1, j2, j3, j10)
   jst j1, j14, 1880
-  jldi j1, 411
+  jldi j1, 412
   jcall r_cable
   jldi j0, 0
   jldi j2, 1
@@ -73718,7 +73887,7 @@ v_is_done:
   jret
 v_r_alloc:                        ; j1 = bytes -> j0 = a new environment of that size (request 2), its address
   jst j1, j14, 1880
-  jldi j1, 379
+  jldi j1, 380
   jcall r_cable
   jldi j10, 8
   jsub j10, j1, j10
@@ -73736,7 +73905,7 @@ v_alloc_ok:
   jret
 v_r_read_all:                     ; FH, j11 = where, j12 = bytes -> j0 = bytes read (reads until all or none)
   jst j1, j14, 1880
-  jldi j1, 431
+  jldi j1, 432
   jcall r_cable
   jst j11, j14, 02368h
   jst j12, j14, 02370h
@@ -73762,7 +73931,7 @@ v_ra_done:
   jret
 v_r_fnv:                          ; j1 = bytes, j2 = how many -> j0 = their FNV-1a print, never 0 (uses j3, j4, j10)
   jst j1, j14, 1880
-  jldi j1, 400
+  jldi j1, 401
   jcall r_cable
   jldi j0, -13326
   jshi j0, 09CE4h
@@ -73786,7 +73955,7 @@ v_fnv_done:
   jret
 v_r_put_hex:                      ; j1 = a number, j2 = hex digits, j3 = where (uses j4, j5, j10)
   jst j1, j14, 1880
-  jldi j1, 427
+  jldi j1, 428
   jcall r_cable
 v_ph_lap:
   jldi j10, 1
@@ -73811,7 +73980,7 @@ v_ph_done:
   jret
 v_r_get_hex:                      ; j1 = where, j2 = hex digits -> j0 (uses j3, j10)
   jst j1, j14, 1880
-  jldi j1, 406
+  jldi j1, 407
   jcall r_cable
   jldi j0, 0
 v_gh_lap:
@@ -73838,7 +74007,7 @@ v_gh_done:
   jret
 v_r_put_num:                      ; j1 = a number >= 0, j2 = digits, j3 = where (uses j4, j5, j10)
   jst j1, j14, 1880
-  jldi j1, 428
+  jldi j1, 429
   jcall r_cable
 v_pn_lap:
   jldi j10, 1
@@ -73858,7 +74027,7 @@ v_pn_done:
   jret
 v_r_get_num:                      ; j1 = where, j2 = digits -> j0 (a non-digit counts as 0; uses j3, j10)
   jst j1, j14, 1880
-  jldi j1, 407
+  jldi j1, 408
   jcall r_cable
   jldi j0, 0
 v_gnm_lap:
@@ -73882,7 +74051,7 @@ v_gnm_done:
   jret
 v_r_open:                         ; j11 = a label, j12 = its bytes -> FH = the handle (or -1)
   jst j1, j14, 1880
-  jldi j1, 420
+  jldi j1, 421
   jcall r_cable
   jldi j10, 4
   jcall v_r_tocar
@@ -73890,7 +74059,7 @@ v_r_open:                         ; j11 = a label, j12 = its bytes -> FH = the h
   jret
 v_r_file:                         ; j10 = request (5 read, 6 write, 7 close, 38 go to), FH = the handle, j11, j12 -> j13
   jst j1, j14, 1880
-  jldi j1, 397
+  jldi j1, 398
   jcall r_cable
   jldi j9, 32
   jld j8, j14, 02328h
@@ -73900,7 +74069,7 @@ v_r_file:                         ; j10 = request (5 read, 6 write, 7 close, 38 
   jret
 v_r_coprime:                      ; j1 = a total > 0 -> j0 = a random stride coprime to it
   jst j1, j14, 1880
-  jldi j1, 387
+  jldi j1, 388
   jcall r_cable
   jst j1, j14, 02360h
   jcall v_r_randmod
@@ -73934,7 +74103,7 @@ v_cp_go:
   jret
 v_r_randmod:                      ; j1 = n > 0 -> j0 in [0, n) from the generator (uses j10..j12)
   jst j1, j14, 1880
-  jldi j1, 430
+  jldi j1, 431
   jcall r_cable
   jcall v_r_rand
   jldi j11, 1
@@ -73945,7 +74114,7 @@ v_r_randmod:                      ; j1 = n > 0 -> j0 in [0, n) from the generato
   jret
 v_r_rand:                         ; j10 = the next of the generator (xorshift64); uses j11, j12
   jst j1, j14, 1880
-  jldi j1, 429
+  jldi j1, 430
   jcall r_cable
   jld j10, j14, 02220h
   jldi j12, 13
@@ -73961,7 +74130,7 @@ v_r_rand:                         ; j10 = the next of the generator (xorshift64)
   jret
 v_r_tocar:                        ; one request (j10 type, j11 a, j12 b) -> j13 answer, j12 = b as it came back
   jst j1, j14, 1880
-  jldi j1, 442
+  jldi j1, 443
   jcall r_cable
   jldi j13, 100h
   jldi j15, 1
@@ -73973,7 +74142,7 @@ v_r_tocar:                        ; one request (j10 type, j11 a, j12 b) -> j13 
   jld j12, j13, 24
   jld j13, j13, 32
   jret
-; ---- HER LIVING CABLES (gen_leer.py, cables_vivos): 479 routines
+; ---- HER LIVING CABLES (gen_leer.py, cables_vivos): 480 routines
 r_cable:                        ; j1 = the routine that came (its S1 kept j1): one bit for the cable from the last one
   jst j2, j14, 1888
   jst j3, j14, 1896
@@ -73993,7 +74162,7 @@ r_cable:                        ; j1 = the routine that came (its S1 kept j1): o
   jjz j3, rc_out
   jldi j4, 1
   jsub j2, j2, j4
-  jldi j4, 479
+  jldi j4, 480
   jmul j2, j2, j4
   jadd j1, j2, j1
   jldi j4, 3
@@ -74215,7 +74384,7 @@ ci_cl:
   jcall fr2_r_file
   jjz j7, ci_no
   jjn j7, ci_no
-  jldi j1, 01DF8h
+  jldi j1, 01E08h
   jcall fr2_r_alloc
   jst j0, j14, 1992
   jld j1, j14, 2024
@@ -74229,7 +74398,7 @@ ci_n:
   jldi j10, 10
   jsub j10, j5, j10
   jjnz j10, ci_nn
-  jldi j10, 479
+  jldi j10, 480
   jsub j10, j4, j10
   jjnn j10, ci_no
   jld j6, j14, 1992
@@ -74247,14 +74416,14 @@ ci_nn:
   jadd j1, j1, j10
   jjmp ci_n
 ci_nd:
-  jldi j10, 479
+  jldi j10, 480
   jsub j10, j4, j10
   jjnz j10, ci_no
   ; (the matrix: as her house kept it, if it is of these routines; else new)
-  jldi j1, 07018h
+  jldi j1, 07088h
   jcall fr2_r_alloc
   jst j0, j14, 2008
-  jldi j2, 07018h
+  jldi j2, 07088h
   jadd j3, j0, j2
 ci_z:
   jst j14, j0, 0
@@ -74271,17 +74440,17 @@ ci_z:
   jjn j9, ci_mx
   jldi j10, 5
   jld j11, j14, 2008
-  jldi j12, 07018h
+  jldi j12, 07088h
   jcall fr2_r_file
   jldi j10, 7
   jcall fr2_r_file
 ci_mx:
   jld j1, j14, 2008
   jld j2, j1, 0
-  jldi j10, 479
+  jldi j10, 480
   jsub j10, j2, j10
   jjz j10, ci_mk
-  jldi j2, 07018h
+  jldi j2, 07088h
   jadd j3, j1, j2
 ci_z2:
   jst j14, j1, 0
@@ -74290,7 +74459,7 @@ ci_z2:
   jsub j10, j3, j1
   jjnz j10, ci_z2
   jld j1, j14, 2008
-  jldi j10, 479
+  jldi j10, 480
   jst j10, j1, 0
 ci_mk:
   jldi j1, 04000h
@@ -74343,7 +74512,7 @@ cf_l:
   jsub j10, j8, j1
   jjnn j10, cf_w
   jld j1, j8, 0
-  jldi j10, 479
+  jldi j10, 480
   jdiv j2, j1, j10
   jmul j3, j2, j10
   jsub j3, j1, j3
@@ -74420,7 +74589,7 @@ cf_w:
   jjn j9, cf_done
   jldi j10, 6
   jld j11, j14, 2008
-  jldi j12, 07018h
+  jldi j12, 07088h
   jcall fr2_r_file
   jldi j10, 7
   jcall fr2_r_file

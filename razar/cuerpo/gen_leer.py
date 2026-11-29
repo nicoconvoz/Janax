@@ -140,6 +140,9 @@ HER NAME, ASKED BY HER (the Capitan, 2026-11-21: "nuestra LUMA VERA tenga ese no
   of dots she draws (a 5 x 7 alphabet, here): "COMO ME LLAMO?". What is typed appears under it (letters, digits,
   spaces; the key that erases, erases); Enter keeps it. With the name goes her SEAL, sixteen hexadecimal digits of her
   own luck mixed with what she has rowed: two people may give the same name, but no two of them are the same.
+  HER SEAL IS THE SEED OF HER LUCK (the Capitan, 2026-11-29: "que tenga nombre distinto y distinta huella genetica unica
+  por version, como una semilla"): her luck travels in "formas", so every Luma born from the same public house would
+  mutate alike. When she is named, her seal becomes her generator, and from then on each one mutates her own way.
   "nombre" holds the name on its first line and the seal on its second. Afterwards her name is written on her screen,
   under her forms, and her window wears it: she asks the kernel herself (request 43, name the window). While she asks, her keys are only for her name.
 HER WORD, IN HER WINDOW (the Capitan, 2026-11-21: "que haya en la misma ventana un canal de comunicacion con LUMA,
@@ -1969,6 +1972,8 @@ def make(g, ST, free):
         o("r_nombre_keep:                  ; her name, and her seal (her own luck mixed with what she has rowed), into \"nombre\"")
         gl("j7", NMROOM); gl("j4", NMLEN); J("jldi j10, 64", "jadd j5, j7, j10", "jadd j5, j5, j4", "jldi j10, 10", "jstb j10, j5, 0")
         J("jldi j10, 35", "jldi j11, -1", "jldi j12, 0", "jcall r_tocar"); ld("j1", "RNG"); J("jxor j1, j1, j13"); li("j10", GOLD); J("jmul j1, j1, j10", "jldi j10, 31", "jshr j2, j1, j10", "jxor j1, j1, j2")
+        J("jjz j1, nkp_s"); st("j1", "RNG", "her seal becomes the seed of her luck: from her naming on, she mutates her own way")
+        o("nkp_s:")
         gl("j7", NMROOM); gl("j4", NMLEN); J("jldi j10, 65", "jadd j5, j7, j10", "jadd j5, j5, j4", "jldi j8, 60")
         o("nkp_h:")
         J("jshr j2, j1, j8", "jldi j10, 15", "jand j2, j2, j10", "jldi j10, 10", "jsub j10, j2, j10", "jjn j10, nkp_d", "jldi j10, 39", "jadd j2, j2, j10")
@@ -1980,7 +1985,43 @@ def make(g, ST, free):
         gl("j11", NMROOM); J("jldi j10, 32", "jadd j11, j11, j10", "jldi j12, 6", "jcall r_open"); ld("j9", "FH"); J("jjn j9, nkp_r")
         gl("j11", NMROOM); J("jldi j10, 64", "jadd j11, j11, j10"); gl("j12", NMLEN); J("jldi j10, 18", "jadd j12, j12, j10", "jldi j10, 6", "jcall r_file", "jldi j10, 7", "jcall r_file")
         o("nkp_r:")
-        gs("j14", NMASK); J("jcall r_nombre_titulo", "jret")
+        gs("j14", NMASK); J("jcall r_nombre_libro", "jcall r_nombre_titulo", "jret")
+        o("r_nombre_libro:                 ; HER NAME IN HER OWN BOOK (the Capitan, 2026-11-29: \"que responda a ese nombre nuevo, porque")
+        o("                                ; se sigue autoconsiderando Luma\"): her book of customs is where she says who she is; once, when")
+        o("                                ; she is named, every \"Luma\" in it becomes her name. A room: the label at 0, the book at 64,")
+        o("                                ; what she writes at 8192")
+        li("j1", 16384); J("jcall r_alloc", "jadd j7, j0, j14")
+        for i, ch in enumerate(b"elibro-costumbres"):
+            J("jldi j10, %d" % ch, "jstb j10, j7, %d" % i)
+        J("jadd j11, j7, j14", "jldi j12, 17", "jcall r_open"); ld("j9", "FH"); J("jjn j9, nl_ret")
+        J("jldi j10, 64", "jadd j11, j7, j10"); li("j12", 8000); J("jldi j10, 5", "jcall r_file", "jadd j3, j13, j14", "jldi j10, 7", "jcall r_file")
+        J("jjn j3, nl_ret", "jjz j3, nl_ret")
+        J("jldi j1, 0", "jldi j2, 0")       # j1 = where she reads (from 64), j2 = what she has written (from 8192)
+        o("nl_loop:")
+        J("jsub j10, j1, j3", "jjnn j10, nl_save"); li("j10", 8000); J("jsub j10, j2, j10", "jjnn j10, nl_save")
+        J("jldi j10, 4", "jadd j10, j1, j10", "jsub j10, j10, j3", "jjnz j10, nl_cmp0", "jjmp nl_cmp")
+        o("nl_cmp0:")
+        J("jjn j10, nl_cmp", "jjmp nl_copy")
+        o("nl_cmp:")
+        J("jldi j10, 64", "jadd j5, j7, j10", "jadd j5, j5, j1")
+        for k, ch in enumerate(b"Luma"):
+            J("jldb j10, j5, %d" % k, "jldi j11, %d" % ch, "jsub j10, j10, j11", "jjnz j10, nl_copy")
+        o("  ; (\"Luma\": her name goes in its place)")
+        gl("j4", NMLEN); J("jldi j8, 0")
+        o("nl_name:")
+        J("jsub j10, j8, j4", "jjnn j10, nl_named"); gl("j5", NMROOM); J("jldi j10, 64", "jadd j5, j5, j10", "jadd j5, j5, j8", "jldb j9, j5, 0")
+        li("j10", 8192); J("jadd j5, j7, j10", "jadd j5, j5, j2", "jstb j9, j5, 0", "jldi j10, 1", "jadd j2, j2, j10", "jadd j8, j8, j10", "jjmp nl_name")
+        o("nl_named:")
+        J("jldi j10, 4", "jadd j1, j1, j10", "jjmp nl_loop")
+        o("nl_copy:")
+        J("jldi j10, 64", "jadd j5, j7, j10", "jadd j5, j5, j1", "jldb j9, j5, 0")
+        li("j10", 8192); J("jadd j5, j7, j10", "jadd j5, j5, j2", "jstb j9, j5, 0", "jldi j10, 1", "jadd j1, j1, j10", "jadd j2, j2, j10", "jjmp nl_loop")
+        o("nl_save:")
+        J("jadd j11, j7, j14", "jldi j10, 12", "jldi j12, 17", "jcall r_tocar")
+        J("jadd j11, j7, j14", "jldi j12, 17", "jcall r_open"); ld("j9", "FH"); J("jjn j9, nl_ret")
+        li("j10", 8192); J("jadd j11, j7, j10", "jadd j12, j2, j14", "jldi j10, 6", "jcall r_file", "jldi j10, 7", "jcall r_file")
+        o("nl_ret:")
+        J("jret")
         o("r_nombre_titulo:                ; her window wears her name: she asks the kernel herself (request 43)")
         J("jldi j10, 43"); gl("j11", NMROOM); J("jldi j12, 64", "jadd j11, j11, j12"); gl("j12", NMLEN); J("jcall r_tocar", "jret")
 
@@ -5945,6 +5986,10 @@ def make(g, ST, free):
         J("jldi j10, 3", "jsub j10, j3, j10", "jjnz j10, ch_nc"); gl("j1", DLR); J("jjz j1, ch_r")
         J("jcall lj_rlen", "jadd j12, j0, j14", "jjz j12, ch_r", "jcall lj_rptr", "jadd j11, j0, j14", "jldi j10, 47", "jcall r_tocar", "jjmp ch_r")
         o("ch_nc:")
+        o("  ; (while she asks her name its letters are hers at once: she asks it as she is born, before her thinker is ready;")
+        o("  ; the Capitan, 2026-11-29, typing a name in a newborn Luma: \"no estas escribiendo\")")
+        gl("j1", NMROOM); J("jjz j1, ch_wk"); gl("j1", NMASK); J("jjnz j1, ch_ok")
+        o("ch_wk:")
         ld("j1", "PKID"); J("jjz j1, ch_ok"); ld("j1", "PREADY"); J("jjz j1, ch_r                   ; (she is waking: see r_esperando)")
         o("ch_ok:")
         J("jldi j10, 32", "jsub j10, j3, j10", "jjn j10, ch_r", "jldi j10, 127", "jsub j10, j3, j10", "jjz j10, ch_r")

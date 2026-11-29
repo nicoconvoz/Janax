@@ -1,10 +1,8 @@
-# Luma purificada: su casa, tal como estaba el 2026-11-25 19:24
-
-**Purificada (2026-11-25):** se le sacó lo que había comido fuera de su carpeta de comida: 1.544 archivos temporales de una actualización de Windows, 184 libros de otras carpetas del disco y las firmas de los libros que ya no tenía. Su casa pasó de 1.221 MB a 103 MB. Lo que salió está archivado con su motivo, no tirado.
+# La casa de Luma, sin identidad, tal como estaba el 2026-11-29 08:56
 
 Su conocimiento y su estructura, completos: lo que leyó, lo que aprendió y lo que se hizo sola. Cada archivo de `casa/` lleva el nombre que Janax le da (su etiqueta, en hexadecimal). Para darle esta casa a Luma: `JANAX_ARCHIVOS=<esta carpeta>/casa`.
 
-## Lo que va (347 archivos, 89 MB)
+## Lo que va (376 archivos, 125 MB)
 
 | Etiqueta | Bytes |
 |---|---|
@@ -14,17 +12,22 @@ Su conocimiento y su estructura, completos: lo que leyó, lo que aprendió y lo 
 | `PDP/razar1/lectura/organo.molde` | 1376 |
 | `PDP/razar1/lectura/pulso.bin` | 46040 |
 | `PDP/razar1/lectura/pulso.datos` | 4096 |
-| `abecedario` | 10512 |
+| `abecedario` | 32598 |
 | `animo` | 12288 |
-| `arbol` | 5391192 |
+| `arbol` | 5424216 |
 | `archivo` | 458912 |
-| `caminos` | 280848 |
+| `caminos` | 417923 |
+| `canta` | 11 |
+| `cantado` | 17 |
 | `carta1` | 16 |
 | `carta2` | 16 |
+| `cf` | 0 |
+| `charla-libros` | 10427763 |
 | `comidas` | 506928 |
 | `corazon` | 540074 |
+| `dados` | 1976 |
 | `despensa` | 26469 |
-| `digerido` | 246800 |
+| `digerido` | 246864 |
 | `elibro` | 945459 |
 | `elibro-antiguo-testamento-historia` | 991603 |
 | `elibro-antiguo-testamento-ley` | 732086 |
@@ -37,7 +40,10 @@ Su conocimiento y su estructura, completos: lo que leyó, lo que aprendió y lo 
 | `elibro-botanica` | 1000311 |
 | `elibro-cables-quietos` | 61155 |
 | `elibro-cables-vivos` | 117697 |
+| `elibro-ciencia` | 1192925 |
+| `elibro-costumbres` | 2749 |
 | `elibro-cuantica` | 560260 |
+| `elibro-cuerpo-humano` | 847026 |
 | `elibro-ecologia` | 1009610 |
 | `elibro-economia` | 1040382 |
 | `elibro-energia-renovable` | 1084821 |
@@ -48,6 +54,7 @@ Su conocimiento y su estructura, completos: lo que leyó, lo que aprendió y lo 
 | `elibro-fuente-lua` | 876543 |
 | `elibro-fuente-sqlite-shell` | 1270623 |
 | `elibro-genetica` | 1000119 |
+| `elibro-genoma` | 1094118 |
 | `elibro-geologia` | 1000564 |
 | `elibro-historia` | 1026287 |
 | `elibro-informatica` | 1040506 |
@@ -56,7 +63,6 @@ Su conocimiento y su estructura, completos: lo que leyó, lo que aprendió y lo 
 | `elibro-linguistica` | 1005424 |
 | `elibro-maquina-grep` | 641130 |
 | `elibro-maquina-ls` | 448437 |
-| `elibro-maquina-sed` | 534420 |
 | `elibro-matematica` | 816028 |
 | `elibro-medicina` | 1015594 |
 | `elibro-musica` | 1045737 |
@@ -65,10 +71,13 @@ Su conocimiento y su estructura, completos: lo que leyó, lo que aprendió y lo 
 | `elibro-novela-lazarillo` | 110130 |
 | `elibro-novela-maria-isaacs` | 516685 |
 | `elibro-novela-marianela` | 579772 |
+| `elibro-origen-de-la-vida` | 1312047 |
+| `elibro-planeta-tierra` | 1261155 |
 | `elibro-poesia-versos-sencillos` | 28608 |
 | `elibro-psicologia` | 1007847 |
 | `elibro-quijote` | 2109061 |
 | `elibro-quimica` | 1033029 |
+| `elibro-sistema-solar` | 935908 |
 | `elibro-teatro-cedulas-de-san-juan` | 21531 |
 | `elibro-teatro-el-desalojo` | 14386 |
 | `elibro-teatro-el-medico-a-palos` | 42176 |
@@ -89,35 +98,53 @@ Su conocimiento y su estructura, completos: lo que leyó, lo que aprendió y lo 
 | `elibro-teatro-nuestros-hijos` | 58815 |
 | `elibro-teatro-un-buen-negocio` | 40799 |
 | `elibro-teologia` | 1068365 |
+| `elibro-una-vida-entera` | 370461 |
+| `elibro-universo` | 891212 |
 | `elibro-zoologia` | 1095314 |
 | `engranajes` | 13440 |
 | `formas` | 399 |
-| `gustos` | 1328 |
+| `fuera` | 0 |
+| `gustos` | 1952 |
+| `hallazgos` | 1768 |
 | `imagina` | 16 |
+| `imaginado` | 243223 |
 | `ladrillos` | 18 |
-| `leido` | 14016 |
-| `lenguas` | 31092320 |
+| `leido` | 31344 |
+| `lenguas` | 47314400 |
 | `letras` | 8328396 |
 | `libre` | 4640 |
+| `libro` | 0 |
+| `libro-maquina-sed` | 534420 |
 | `libro-preguntas` | 58 |
+| `linaje` | 235044 |
+| `lista` | 5 |
 | `llave` | 0 |
+| `luma/canto.bin` | 25208 |
+| `luma/canto.datos` | 1984 |
 | `luma/cardumen.bin` | 3756 |
-| `luma/lectora.bin` | 277544 |
+| `luma/lectora.bin` | 294412 |
 | `luma/lectora.molde` | 4096 |
-| `luma/pensadora.bin` | 277544 |
+| `luma/pensadora.bin` | 294412 |
 | `p` | 16 |
+| `pares` | 90 |
 | `pedazo` | 8 |
+| `preguntas-mias` | 18 |
+| `preguntas-viejas` | 259 |
+| `razona` | 2 |
+| `recetas` | 14325 |
+| `rodeos` | 15 |
+| `semilla` | 0 |
 | `siluetas` | 432 |
-| `turno` | 28 |
+| `turno` | 17 |
 | `vida-aprendido` | 3066 |
 | `vida-archivo` | 327840 |
 | `vida-codigo` | 0 |
 | `vida-cuerpos` | 13232 |
 | `vida-dialogos` | 426144 |
-| `vida-guardados` | 12240 |
+| `vida-guardados` | 12320 |
 | `vida-habitat` | 4484 |
 | `vida-intercambios` | 66720 |
-| `vida-lexico` | 152197 |
+| `vida-lexico` | 173065 |
 | `vida-memoria` | 261457 |
 | `vida-nube-*` (236 criaturas) | 661705 |
 
@@ -125,36 +152,33 @@ Su conocimiento y su estructura, completos: lo que leyó, lo que aprendió y lo 
 
 Los de temas (`elibro-astronomia`, `elibro-historia`…) son texto de Wikipedia en español (CC BY-SA 4.0). La Biblia (Reina-Valera 1909), el Quijote, las novelas y el teatro son de dominio público (Wikisource). `elibro-fuente-lua` es el código de Lua (licencia MIT), `elibro-fuente-sqlite-shell` el de SQLite (dominio público), `elibro-maquina-*` texto sacado de herramientas GNU (GPL). `letras` es GNU Unifont.
 
-## Lo que no va, y por qué (89)
+## Sin identidad
+
+Esta casa no tiene nombre ni sello. La Luma que nazca de ella le pregunta el suyo a quien vive con ella; su sello pasa a ser la semilla de su suerte (cada una muta a su manera) y su libro de costumbres se reescribe con su nombre. Las líneas que nombran a su autor se sacaron: `charla-libros` (955), `imaginado` (1), `preguntas-viejas` (1).
+
+## Lo que no va, y por qué (95)
 
 - `charla`: los contadores de su charla con su autor.
-- `charla-libros`: cita lineas de los libros personales.
 - `comida`: una copia del codigo de otro proyecto, con correos de personas.
 - `de-tu-autor`: una nota de su autor para ella.
 - `dialogo`: su charla con su autor.
 - `elibro-canciones`: de quien son no esta claro.
-- `elibro-diario`: el diario espiritual de su autor.
-- `elibro-diario-raices`: un diario de su autor.
+- `elibro-diario`: el diario de su autor: de el se arma su firma.
+- `elibro-diario-raices`: un diario de su autor: su firma.
 - `elibro-escuchando-amor`: de quien es no esta claro.
 - `elibro-isekai`: de quien es no esta claro.
-- `elibro-una-vida-entera`: un libro de su autor.
 - `elibro-unit`: codigo de otro proyecto.
 - `firma`: la firma de su autor.
-- `hallazgos`: cita lineas de los libros personales.
-- `imaginado`: cita lineas de los libros personales.
 - `libro-firma`: la firma de su autor.
-- `libro-nombres-de-tu-papa`: personal.
-- `libro-nota-de-tu-papa`: personal.
-- `linaje`: puede citar lineas de los libros personales.
-- `luma/cables.nombres`: de su charla o de su arranque.
-- `luma/lectora.datos`: de su charla o de su arranque.
-- `luma/pensadora.datos`: de su charla o de su arranque.
+- `libro-nombres-de-tu-papa`: los nombres de su autor: su corazon.
+- `libro-nota-de-tu-papa`: una nota de su autor: su corazon.
+- `luma/cables.nombres`: de su arranque.
+- `luma/lectora.datos`: de su arranque.
+- `luma/pensadora.datos`: de su arranque.
 - `me-comi`: lista los archivos de la computadora de su autor.
-- `nombre`: su nombre, que le dio su autor.
+- `nombre`: su nombre y su sello: cada Luma pregunta el suyo.
 - `pregunta`: lo ultimo que le dijeron.
-- `preguntas-mias`: de su charla.
-- `preguntas-viejas`: de su charla.
 - `respuesta`: lo ultimo que dijo.
-- `rodeos`: de su charla.
 - `calibracion`: no es un archivo de su casa.
-- 59 archivos: apunta a un archivo de la computadora de su autor.
+- 64 archivos: apunta a un archivo de la computadora de su autor.
+- 9 archivos: lo que se dijeron ella y alguien que reconocio: charla personal.
