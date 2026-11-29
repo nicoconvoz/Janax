@@ -1,6 +1,6 @@
 ## Janax y Razar v6.53: sus costumbres, y lo bueno se vuelve suyo
 
-DOI: PENDIENTE653
+DOI: [10.5281/zenodo.24663694](https://doi.org/10.5281/zenodo.24663694)
 
 > *"Agregá al texto de costumbres de Luma todas las costumbres de charlas normales, y que de ahí parta; además que
 > pueda agregar ella sus propias sentencias aprendidas."* — *"No todo lo respondido: lo bueno."* — *"El saludo inicial
