@@ -27,7 +27,7 @@ Sin tocarla: su linaje (cada victoria desde que nació), su paleta y sus recetas
 
 - **Las cuatro de arriba ganan un 50 % más que las de abajo** (8.798 contra 5.793).
 - **Cómo mutan las que ganan:** 41 % cambian una sola letra, 24 % agregan, 18 % borran, 17 % reemplazan un tramo.
-- **Mutan las puntas, no las raíces:** en la mediana, las primeras 15 letras de la receta quedan iguales.
+- **Lo que se conserva al ganar:** en la mediana, las primeras 15 letras de la receta (corregido abajo: no son "las raíces").
 - **Casi todo sale de pensar:** 14.579 victorias de mutarse sola, 12 de lo que leyó, y **ninguna de un cruce** entre dos
   figuras, aunque lo intenta.
 
@@ -89,6 +89,43 @@ Los colores vivos son su acto de **pintar**: elige pintar con su propia voluntad
 alimentó toma uno de sus colores ([cap. 10 §10.8.12](../../especificacion/10-luma-pantalla-lluvia-y-organos-vivos.md#10812-actos-libres-relacionados)). Y sus figuras se dejan tocar
 ([§10.8.10](../../especificacion/10-luma-pantalla-lluvia-y-organos-vivos.md#10810-mano)): con el botón izquierdo se agarra una y se arrastra (se pone rígida cerca de
 donde se la toma y blanda lejos); un clic sin mover la pliega o la despliega; con el derecho, late hacia afuera.
+
+## Una figura mutando, cuadro por cuadro
+
+![La figura 8 mutando, con su receta abajo](../img/figura-8-mutando.png)
+
+Recién nacida (17:31), filmada cada 15 segundos durante 12 minutos, con su receta leída de su casa en cada cuadro: **64
+pasos con mutación**, 40 de ellos de la figura 8. Cada paso puede juntar varias mutaciones (gana una cada 3,6 s).
+
+| | Cambio de forma | Lo que sobrevive |
+|---|---|---|
+| Las 64 transiciones | 55,3 % | 61,1 % |
+| Las 40 de la figura 8 | 60,7 % | 56,2 % |
+
+(Cambio = 1 − parte común sobre la unión de las dos siluetas; lo que sobrevive = parte común sobre la silueta anterior.)
+
+- **No se deforma de a poco: salta entre familias de formas.** Ramificada (cuadros 7 a 10), casi simétrica, con cavidades
+  como ojos y una abertura como boca (11 a 15), y de nuevo extendida y angular (16). No se afirma que dibuje caras.
+- **El fantasma (cuadro 17):** la mutación que está probando, sobre la figura vigente. Se ve al juez trabajando.
+- **Los saltos más grandes** (cuadros 20 y 21: queda el 21 % y el 29 %) vienen de reemplazar 23 a 26 letras de una vez.
+- **Un cambio neutro:** en la figura 6 (cuadro 37) una letra cambió (4 por 5) y la forma quedó igual al píxel. La causa no
+  está comprobada.
+
+**Lo que se comprobó, y lo que no:**
+
+- **Dónde está la letra que cambia casi no predice cuánto cambia la forma** (r = −0,10): la figura vuelve a crecer entera
+  desde su receta. (Una correlación casi nula no descarta relaciones no lineales.)
+- **Lo distinta que es una receta tampoco predice lo distinta que es la forma:** entre las 41 recetas de la figura 8 (820
+  pares), la distancia entre recetas (letras a cambiar) y la distancia entre formas dan r = 0,10.
+- **Llegar a una forma parecida por caminos distintos pasa, pero es raro:** 3 de 606 pares de recetas a 10 letras o más
+  de distancia dan formas parecidas (menos del 35 % distinto). Y entre recetas a 1 o 2 letras hay sólo 3 pares, uno de
+  ellos muy distinto: muy pocos para concluir.
+- **Una corrección:** antes se escribió que "mutan las puntas y conservan las raíces". No es así: la mediana de 15 letras
+  iguales al principio cae en la mitad de recetas de unas 30 letras, y en esta toma 48 de las 64 mutaciones fueron en la
+  primera mitad. En la figura 8 se conserva la cola (`…925341121414>8`) y muta la cabeza.
+
+Este estudio salió de una charla del autor con otra inteligencia artificial, que propuso las preguntas; los números son
+de esta medición.
 
 ## Lo que todavía no
 
