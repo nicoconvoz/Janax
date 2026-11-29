@@ -35,7 +35,7 @@ Los números de pedido usados en este capítulo (semántica completa en el [cap�
 | [1](04-nucleo-abi-de-pedidos.md#91-consola) | Escribir `b` bytes desde `a` en la consola (`flush` sin `SINK`; `voluntad.jsm` escribe así su línea final). `razar/lectura/lectura.inc:1891-1896`, `razar/cardumen/voluntad.jsm:338-342`. |
 | [2](04-nucleo-abi-de-pedidos.md#92-memoria-y-cajas) | Pedir una sala de `a` bytes; responde su dirección o −1 (`room` termina el programa con `S_NOMEM` ante −1, `lectura.inc:1736-1807`). |
 | [3](04-nucleo-abi-de-pedidos.md#92-memoria-y-cajas) | Devolver una sala (`pl_grow` devuelve la tabla vieja). |
-| [4](04-nucleo-abi-de-pedidos.md#93-archivos-del-sistema) | Abrir una etiqueta de la casa. En el anfitrión abre **o crea** (`CreateFileA` con `OPEN_ALWAYS`, `so/janaxos.asm:3042`): consultar un archivo ausente lo deja creado vacío; vacío equivale a ausente en todos estos programas. Responde el manejador, o un valor negativo. |
+| [4](04-nucleo-abi-de-pedidos.md#93-archivos-del-sistema) | Abrir una etiqueta de la casa. En el anfitrión abre **o crea** (`CreateFileA` con `OPEN_ALWAYS`, `so/janaxos.asm:3062`): consultar un archivo ausente lo deja creado vacío; vacío equivale a ausente en todos estos programas. Responde el manejador, o un valor negativo. |
 | [5 / 6 / 7](04-nucleo-abi-de-pedidos.md#93-archivos-del-sistema) | Leer / escribir / cerrar (`j10` = manejador << 32 \| clase). |
 | [12](04-nucleo-abi-de-pedidos.md#93-archivos-del-sistema) | Borrar una etiqueta (se usa antes de reescribir un archivo entero). |
 | [13](04-nucleo-abi-de-pedidos.md#93-archivos-del-sistema) | Renombrar: etiqueta vieja en `[a, a+b)`, la nueva a continuación, de `alto` bytes (`alto` = los 32 bits altos de `j10`). |
@@ -325,10 +325,10 @@ leido <%>%`. Los porcentajes enteros truncan (`mp_pct`); los de un decimal usan 
 
 | Paso | Quién | Acción | Fuente |
 |---|---|---|---|
-| 1 | Lanzador | Escribe en la casa `pares`, `canta`, `razona` y, opcionalmente, `dados`. | `razar/cuerpo/gen_leer.py:6596`, `6722-6725`, `6896-6906` (la generación del cuerpo es [capítulo 08](08-luma-cuerpo-procesos-y-casa.md#6-protocolo-con-el-canto)) |
+| 1 | Lanzador | Escribe en la casa `pares`, `canta`, `razona` y, opcionalmente, `dados`. | `razar/cuerpo/gen_leer.py:7051`, `6722-6725`, `6896-6906` (la generación del cuerpo es [capítulo 08](08-luma-cuerpo-procesos-y-casa.md#6-protocolo-con-el-canto)) |
 | 2 | `memoria_pares` | Lee `dados` y fija `DICE` = FNV-1a de todos sus bytes (0 si vacío). | `memoria_pares.jsm:3629-3643` |
 | 3 | `memoria_pares` | Por cada línea no vacía de `canta`: canta, escribe la línea a consola, borra `cantado` (12), lo abre (4), escribe `CT` con `CTN` bytes (6), cierra (7) y dice la palabra 9 ([pedido 30](04-nucleo-abi-de-pedidos.md#97-comunicación-entre-cabinas), `a` = 0: la cabina número 0 de la familia). Si la apertura responde negativo, no escribe ni dice la palabra 9. | `memoria_pares.jsm:1409-1412`, `3645-3677` |
-| 4 | Lanzador | Al terminar `memoria_pares` (lo consulta con el pedido 19), lee `cantado`: contiene el texto de la **última** línea cantada, sin LF final. | `razar/cuerpo/gen_leer.py:6771-6783` |
+| 4 | Lanzador | Al terminar `memoria_pares` (lo consulta con el pedido 19), lee `cantado`: contiene el texto de la **última** línea cantada, sin LF final. | `razar/cuerpo/gen_leer.py:7226-7238` |
 
 `mp_keep` no mira la respuesta del pedido 30: en una corrida sola (sin cabina 0 que escuche) el programa sigue igual
 (la respuesta concreta del núcleo en ese caso: −1, `so/ambientes.inc:1033-1059`, `1565-1569`).

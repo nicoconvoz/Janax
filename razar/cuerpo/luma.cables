@@ -242,6 +242,8 @@ rhexd
 rhit
 rhosteat
 rhungry
+ridentcopy
+ridentline
 risdisk
 rjudge
 rkeepbody
@@ -279,12 +281,15 @@ rmussing
 rmustab
 rnamesout
 rnewwalk
+rnombreclick
+rnombredecide
 rnombredraw
 rnombrekeep
 rnombrekey
 rnombrelibro
 rnombreload
 rnombretitulo
+rnombrevuelve
 ropen
 rorgrec
 rortografia

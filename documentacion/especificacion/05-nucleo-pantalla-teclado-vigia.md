@@ -17,8 +17,8 @@ código que sustenta cada afirmación.
 | Término | Definición |
 |---|---|
 | Cabina | Un proceso de JanaxOS. Su estructura se describe en el [capítulo 03](03-nucleo-arranque-memoria-procesos.md#52-bloque-de-proceso); aquí se usan los campos `P_*` de la [§2.3](#23-campos-de-cabina-usados). |
-| Toque | Una ejecución de [`jsys`](01-idioma-janax.md#58-jsys-janax-os) sobre una [cola de pedidos](04-nucleo-abi-de-pedidos.md#4-formato-de-la-cola-de-pedidos), atendida por la rutina `ventanilla` (`so/janaxos.asm:2224-2451`). |
-| Pantalla de la ventanilla | Servidor interno sintonizado a una clase de pedido (`tune`, `nscreens`, `so/janaxos.asm:174-176`). No tiene relación con la imagen; el contador `pantallas=` del informe final (`so/janaxos.asm:1143-1164`) se refiere a ellos. Detalle en el [capítulo 04](04-nucleo-abi-de-pedidos.md#5-procesamiento-de-un-toque). |
+| Toque | Una ejecución de [`jsys`](01-idioma-janax.md#58-jsys-janax-os) sobre una [cola de pedidos](04-nucleo-abi-de-pedidos.md#4-formato-de-la-cola-de-pedidos), atendida por la rutina `ventanilla` (`so/janaxos.asm:2244-2471`). |
+| Pantalla de la ventanilla | Servidor interno sintonizado a una clase de pedido (`tune`, `nscreens`, `so/janaxos.asm:174-176`). No tiene relación con la imagen; el contador `pantallas=` del informe final (`so/janaxos.asm:1163-1184`) se refiere a ellos. Detalle en el [capítulo 04](04-nucleo-abi-de-pedidos.md#5-procesamiento-de-un-toque). |
 | Pantalla de Janax | La imagen que los programas muestran y la ventana del anfitrión que la presenta (`so/pantalla.inc`). En este capítulo "pantalla" significa siempre esto. |
 | Nube | Archivo o bloque de memoria en formato `.nube` versión 3 ([§4.1](#41-formato-nube-versión-3-lo-que-lee-el-núcleo)). El núcleo dibuja el primer nivel de una nube. |
 | Celda | Un elemento de la rejilla de un nivel de nube. Una celda es un píxel lógico de la pantalla. |
@@ -32,7 +32,7 @@ código que sustenta cada afirmación.
 | Cerrojo de pantalla | Sección crítica `scr_lock` (`so/pantalla.inc:27`), compartida entre el núcleo y el hilo de la ventana. |
 
 Convenciones: los números en hexadecimal llevan sufijo `h`. "ms" son milisegundos de `GetTickCount64`
-(`now_ms`, `so/janaxos.asm:3006-3014`). Las constantes `WM_*`, `SW_*`, `WS_*` y similares tienen los valores
+(`now_ms`, `so/janaxos.asm:3026-3034`). Las constantes `WM_*`, `SW_*`, `WS_*` y similares tienen los valores
 estándar de Win32 que provee `win64a.inc` (`so/janaxos.asm:33`); se indican entre paréntesis.
 
 ## 2. Integración en el núcleo
@@ -44,7 +44,7 @@ estándar de Win32 que provee `win64a.inc` (`so/janaxos.asm:33`); se indican ent
 | Inclusión | Valor de `PANTALLA_PARTE` | Contenido | Fuente |
 |---|---|---|---|
 | Sección de datos | 0 | Estado de la pantalla ([§5.1](#51-estado-pantalla_parte--0)). | `so/janaxos.asm:571-572`, `so/pantalla.inc:12-66` |
-| Sección de código | 1 | Rutinas. | `so/janaxos.asm:2018-2019`, `so/pantalla.inc:68-1027` |
+| Sección de código | 1 | Rutinas. | `so/janaxos.asm:2038-2039`, `so/pantalla.inc:68-1027` |
 
 El archivo se declara como implementación Windows de un puerto: otro anfitrión debe proveer un `pantalla.inc` con los
 mismos puntos de entrada y respuestas (`so/pantalla.inc:1-2`; no existe otra implementación en el repositorio). El
@@ -52,13 +52,13 @@ núcleo usa exactamente esta interfaz:
 
 | Punto de entrada | Entrada | Salida | Llamado desde |
 |---|---|---|---|
-| `screen_show` | `rsi` = nube, `rcx` = bytes | `rax` = partículas, o -1 | `serve_show`, `so/janaxos.asm:2701` |
-| `screen_title` | `rsi` = texto, `rcx` = bytes | `rax` = letras del título | `serve_title`, `so/janaxos.asm:2735` |
-| `screen_copy` | `rsi` = texto UTF-8, `rcx` = bytes | `rax` = unidades, 0, o -1 | `serve_copy`, `so/janaxos.asm:2769` |
-| `screen_sound` | `rax` = mensaje MIDI | `rax` = 1, 0 o -1 | `serve_note`, `so/janaxos.asm:2796` |
-| `screen_take` | `rdi` = registro de 32 bytes | `eax` = 1 o 0 | `serve_wait_event`, `so/janaxos.asm:2829` |
-| `screen_waitable` | — | `eax` = 1 si se puede dormir | `so/janaxos.asm:2892`, `2909`, `2930` |
-| `screen_end` | — | — | fin del sistema, `so/janaxos.asm:1182` |
+| `screen_show` | `rsi` = nube, `rcx` = bytes | `rax` = partículas, o -1 | `serve_show`, `so/janaxos.asm:2721` |
+| `screen_title` | `rsi` = texto, `rcx` = bytes | `rax` = letras del título | `serve_title`, `so/janaxos.asm:2755` |
+| `screen_copy` | `rsi` = texto UTF-8, `rcx` = bytes | `rax` = unidades, 0, o -1 | `serve_copy`, `so/janaxos.asm:2789` |
+| `screen_sound` | `rax` = mensaje MIDI | `rax` = 1, 0 o -1 | `serve_note`, `so/janaxos.asm:2816` |
+| `screen_take` | `rdi` = registro de 32 bytes | `eax` = 1 o 0 | `serve_wait_event`, `so/janaxos.asm:2849` |
+| `screen_waitable` | — | `eax` = 1 si se puede dormir | `so/janaxos.asm:2912`, `2909`, `2930` |
+| `screen_end` | — | — | fin del sistema, `so/janaxos.asm:1202` |
 | `scr_event` (dato) | — | campana de eventos | `so/ambientes.inc:1738` |
 
 Bibliotecas del anfitrión importadas para estos servicios: `USER32.DLL`, `GDI32.DLL`, `WINMM.DLL`, `SHELL32.DLL`,
@@ -68,7 +68,7 @@ Bibliotecas del anfitrión importadas para estos servicios: `USER32.DLL`, `GDI32
 
 Formato de la entrada de cola: [capítulo 04 §4.2](04-nucleo-abi-de-pedidos.md#42-entrada-32-bytes) (32 bytes: `kind` dword en +0, `a` en +8, `b` en +16, `respuesta`
 en +24). La ventanilla copia las entradas enteras de vuelta a la cola al final, de modo que una reescritura de `b`
-llega al programa (`so/janaxos.asm:2432-2441`).
+llega al programa (`so/janaxos.asm:2452-2461`).
 
 | Clase | Nombre | Puerta | Derecho | Importante | Servidor | Fuente de la tabla |
 |---|---|---|---|---|---|---|
@@ -83,7 +83,7 @@ llega al programa (`so/janaxos.asm:2432-2441`).
 "Importante" = 1 significa que el pedido de una cabina que no es hija del núcleo requiere la firma del padre
 ([capítulo 04 §7.3](04-nucleo-abi-de-pedidos.md#73-pedidos-importantes-y-firma-del-padre)). La asignación de servidores está en `serve_table` (`so/janaxos.asm:210-216`). Para 27 y 39 la
 entrada de `serve_table` es `serve_assoc` y `serve_hostnew`, generadas por la macro `serve_gate`
-(`so/janaxos.asm:3861-3882`, `4387`, `4421`), que recorre las entradas de esa clase y llama, para cada una, a
+(`so/janaxos.asm:3881-3902`, `4387`, `4421`), que recorre las entradas de esa clase y llama, para cada una, a
 `gate_assoc` o `gate_hostnew` con `r13` = desplazamiento de la entrada en el libro del toque. `R_SCREEN` = 1,
 `R_MEM` = 2, `R_READ` = 4 (`so/janaxos.asm:118-121`).
 
@@ -100,8 +100,8 @@ Resumen de argumentos y respuestas (detalle en las secciones citadas):
 | 47 | dirección del texto UTF-8 | bytes | unidades UTF-16, 0, o -1 | [§7.4](#74-copiar-pedido-47) |
 
 En 40, 43 y 47 el bloque `[a, a+b)` debe estar entero dentro de una sala de la cabina (`cabin_at`, [capítulo 04
-§6.3](04-nucleo-abi-de-pedidos.md#63-validación-de-punteros-cabin_at)); si no, la respuesta es -1 (`so/janaxos.asm:2697-2698`, `2731-2732`, `2765-2766`). El pedido 44 no valida
-`a` como dirección (`so/janaxos.asm:2795-2797`).
+§6.3](04-nucleo-abi-de-pedidos.md#63-validación-de-punteros-cabin_at)); si no, la respuesta es -1 (`so/janaxos.asm:2717-2718`, `2731-2732`, `2765-2766`). El pedido 44 no valida
+`a` como dirección (`so/janaxos.asm:2815-2817`).
 
 ### 2.3 Campos de cabina usados
 
@@ -369,7 +369,7 @@ fuera de ella.
   `SetEvent(scr_event)` para despertar a quien duerma (`so/pantalla.inc:386-392`). Lo mismo ocurre si
   `GetMessageW` devuelve −1 o si la ventana no pudo crearse.
 - `screen_end` (`so/pantalla.inc:302-309`), llamado al final del núcleo cuando todas las cabinas terminaron
-  (`so/janaxos.asm:1181-1182`): si alguna vez se creó el hilo, espera indefinidamente a que termine
+  (`so/janaxos.asm:1201-1202`): si alguna vez se creó el hilo, espera indefinidamente a que termine
   (`WaitForSingleObject(scr_thread, INFINITE)`). Consecuencia: con ventana abierta, el proceso del núcleo no sale
   hasta que el usuario la cierra. Sin ventana (o con `JANAX_SIN_VENTANA`) retorna de inmediato.
 
@@ -564,7 +564,7 @@ como letras tecleadas ([§7.3](#73-pegado-ctrlv)).
 
 ### 8.3 Marcación del toque (`event_must_wait`)
 
-Al marcar cada entrada de clase 41 de un toque (`so/janaxos.asm:2308-2312`, `2878-2923`):
+Al marcar cada entrada de clase 41 de un toque (`so/janaxos.asm:2328-2332`, `2878-2923`):
 
 - Si `P_SCRW` = 2: no duerme.
 - Si `P_SCRW` = 0: duerme sólo si (a) `cabin_at(a, 32)` es válido, (b) `b` ≠ 0 y (c) `screen_waitable` = 1 (ventana
@@ -574,16 +574,16 @@ Al marcar cada entrada de clase 41 de un toque (`so/janaxos.asm:2308-2312`, `287
   `P_SCRDL`, pasa a 2 y `scr_nwait` −= 1; si no, sigue durmiendo.
 
 Si alguna entrada del toque duerme, ningún pedido del toque se atiende: `P_WAITING` = número de esperas y el `jsys` se
-reejecuta al despertar (`so/janaxos.asm:2348-2355`, `2201-2207`; [capítulo 04 §3.4](04-nucleo-abi-de-pedidos.md#34-suspensión-y-reejecución)).
+reejecuta al despertar (`so/janaxos.asm:2368-2375`, `2201-2207`; [capítulo 04 §3.4](04-nucleo-abi-de-pedidos.md#34-suspensión-y-reejecución)).
 
 ### 8.4 Despertadores
 
-`event_wake` (`so/janaxos.asm:2998-3003`): `P_SCRW` = 2, `scr_nwait` −= 1, `P_WAITING` −= 1, `q_wake` (la cabina
+`event_wake` (`so/janaxos.asm:3018-3023`): `P_SCRW` = 2, `scr_nwait` −= 1, `P_WAITING` −= 1, `q_wake` (la cabina
 vuelve a la fila si `P_WAITING` = 0, `so/remos.inc:406-418`). Lo invocan:
 
 | Quién | Condición | Fuente |
 |---|---|---|
-| `screen_due` | Para cada cabina con `P_SCRW` = 1: si `screen_waitable` = 0 (hay evento, hay letras pegadas o la ventana murió), o la cabina terminó, o `now` ≥ `P_SCRDL`. | `so/janaxos.asm:2928-2958` |
+| `screen_due` | Para cada cabina con `P_SCRW` = 1: si `screen_waitable` = 0 (hay evento, hay letras pegadas o la ventana murió), o la cabina terminó, o `now` ≥ `P_SCRDL`. | `so/janaxos.asm:2948-2978` |
 | `greet` | La cabina recibe un saludo ([pedido 28](04-nucleo-abi-de-pedidos.md#97-comunicación-entre-cabinas), o una palabra 30 que lo usa) mientras duerme sobre la pantalla. | `so/ambientes.inc:1481-1484` |
 | `hw_wake` | La cabina tiene `P_HOSTW` ≠ 0 y hay algo nuevo del anfitrión ([§10.9](#109-protocolo-de-un-consumidor)). | `so/vigia.inc:146-153` |
 
@@ -592,7 +592,7 @@ vuelve a la fila si `P_WAITING` = 0, `so/remos.inc:406-418`). Lo invocan:
 
 ### 8.5 Servicio (`serve_wait_event`)
 
-`so/janaxos.asm:2812-2873`. Sea `s` el valor de `P_SCRW` al entrar (0 o 2); `P_SCRW` pasa a 0.
+`so/janaxos.asm:2832-2893`. Sea `s` el valor de `P_SCRW` al entrar (0 o 2); `P_SCRW` pasa a 0.
 
 1. Si `cabin_at(a, 32)` falla: respuesta −1; `b` no se modifica.
 2. `r` = `screen_take(a)`; respuesta `r`.
@@ -778,7 +778,7 @@ agrega. Entrada:
 
 1. `prefix_allows` del portero de archivos (`P_GATES + 2·8`) con etiqueta vacía (`norm_len` = 0): si algún portero de
    la cadena hasta la raíz tiene prefijo de etiqueta, el prefijo no cabe en la etiqueta vacía y la respuesta es −1
-   (`so/janaxos.asm:3105-3132`). Es decir, sólo una cabina sin restricción de prefijo puede asomarse al anfitrión.
+   (`so/janaxos.asm:3125-3152`). Es decir, sólo una cabina sin restricción de prefijo puede asomarse al anfitrión.
 2. Si `hw_n` = 0 (nada vigilado): −1.
 3. `P_HOSTW` = 1 (permanente).
 4. Si la lista de listos está vacía: respuesta 0.
@@ -816,7 +816,7 @@ Si responde 0, el remero pasa a `nobody_signs` ([capítulo 03](03-nucleo-arranqu
 4. Si `hw_watched`: `hw_read(k)` para `k` = 2..`hw_n`+1, y `nc` = `hw_n` + 2 (los fallos individuales no cambian
    `nc`; la campana de un índice sin lectura nunca suena).
 5. Plazo `T` = min(`hw_wait_ms`, plazo más próximo de las cabinas con `P_SCRW` = 1 y `P_SCRDL` finito)
-   (`screen_wait_ms`, `so/janaxos.asm:2962-2994`), comparado sin signo (−1 = infinito).
+   (`screen_wait_ms`, `so/janaxos.asm:2982-3014`), comparado sin signo (−1 = infinito).
 6. Si `scr_nwait` > 0: `watch_set` = `watch_event[0..nc)` + `scr_event`, `watch_scr` = `nc`, total `nc` + 1. Si no,
    se espera sobre `watch_event[0..nc)` y `watch_scr` = −1.
 7. Liberar el cerrojo del núcleo; `WaitForMultipleObjects(total, conjunto, FALSE, T)`; retomar el cerrojo.
@@ -956,7 +956,7 @@ Estructuras globales `assoc_va`, `assoc_vb` (adaptadores) y `assoc_vq` (selecci�
 ### 11.6 Protocolo de asociación: pedido 27
 
 1. Cabina `A` pide 27 con `a` = número de cabina de su familia `B`, `b` = palabra Venn (`gate_assoc`,
-   `so/janaxos.asm:4387-4394`).
+   `so/janaxos.asm:4407-4414`).
 2. `rooms_associate` (`so/ambientes.inc:1276-1300`): −1 si `b` tiene bits fuera de `VENN_KNOWN`, si el criterio
    (bits 4–7) no está en `CARTEL_CRITS`, o si `a` no es una cabina de la familia (`cabin_family`, [capítulo 03](03-nucleo-arranque-memoria-procesos.md#91-relaciones)). Si no,
    `A.P_PARTNER` = `B`, `A.P_ASSOC` = `b`; respuesta 0. Una nueva petición reemplaza la anterior.
@@ -969,7 +969,7 @@ Estructuras globales `assoc_va`, `assoc_vb` (adaptadores) y `assoc_vq` (selecci�
    `(RE_PLACE >> 48) & 3` de su entrada; si tiene pareja (caja compartida), con el AND de ese valor y el de la
    pareja.
 
-El comentario de `gate_assoc` (`so/janaxos.asm:4385-4386`) describe `b` como "0 compartidas, 1 mías, 2 suyas, 3
+El comentario de `gate_assoc` (`so/janaxos.asm:4405-4406`) describe `b` como "0 compartidas, 1 mías, 2 suyas, 3
 todas"; el código interpreta `b` como palabra Venn ([§11.2](#112-palabra-venn)), donde 1 = compartidas, 2 = sólo de `A`, 4 = sólo de `B`,
 7 = todas, y 0 no selecciona nada. Prevalece el código.
 
@@ -981,7 +981,7 @@ todas"; el código interpreta `b` como palabra Venn ([§11.2](#112-palabra-venn)
 un bloque y `rd` recibe la respuesta. En el escalón 0 la ejecutan el intérprete (`op_host`,
 `escalon0/janax.asm:31`, `359-368`) y el traductor (`e_host`, `escalon0/traductor.asm:105`, `533-537`; la
 dirección de `host_service` se guarda en `C_HOST` del contexto, `escalon0/traductor.asm:46`, `999-1000`); el código
-16h ([`jsys`](01-idioma-janax.md#58-jsys-janax-os)) es inválido allí (`fail_op` en el intérprete, `e_bad` en el traductor). En JanaxOS la ejecuta `op_jhost` (`so/janaxos.asm:2166-2172`).
+16h ([`jsys`](01-idioma-janax.md#58-jsys-janax-os)) es inválido allí (`fail_op` en el intérprete, `e_bad` en el traductor). En JanaxOS la ejecuta `op_jhost` (`so/janaxos.asm:2186-2192`).
 
 ### 12.2 Bloque
 
@@ -1021,7 +1021,7 @@ desactiva nada.
 `so/anfitrion.inc:6-30`. Un proceso de JanaxOS se comunica con el sistema por la ventanilla; la ventanita le ofrece un
 catálogo vacío. `cabin_at(bloque, 32)` inválido → código 5; bloque no alineado a 8 → 6. Pedido 0: si `a` no está
 alineado a 8 → 6; respuesta 0. Otro pedido: −1. Con código ≠ 0 el proceso termina por `ended` con ese código
-(`so/janaxos.asm:2169-2170`; semántica de `ended` en el [capítulo 03](03-nucleo-arranque-memoria-procesos.md#96-fin-de-una-cabina-secuencia-completa)).
+(`so/janaxos.asm:2189-2190`; semántica de `ended` en el [capítulo 03](03-nucleo-arranque-memoria-procesos.md#96-fin-de-una-cabina-secuencia-completa)).
 
 ## 13. Observaciones del código
 
@@ -1065,7 +1065,7 @@ Hechos comprobados en el código que un reimplementador debe conocer:
 | Casillas del anillo de eventos | 256 × 32 bytes | `so/pantalla.inc:50`, `66` |
 | Tipos de evento | 1..8 | `so/pantalla.inc:496-505` |
 | Mensajes privados de ventana | 8001h título, 8002h copiar | `so/pantalla.inc:407`, `415` |
-| Espera infinita en 41 | `b` ≥ FFFFFFFFh | `so/janaxos.asm:2895-2899` |
+| Espera infinita en 41 | `b` ≥ FFFFFFFFh | `so/janaxos.asm:2915-2919` |
 | Carpetas de `JANAX_VIGIA` | 61 | `so/janaxos.asm:308` |
 | Quietud | 67803 ms | `so/janaxos.asm:314` |
 | Búfer por carpeta del anfitrión | 65536 bytes | `so/janaxos.asm:313` |

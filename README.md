@@ -2,7 +2,7 @@
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.23933883.svg)](https://doi.org/10.5281/zenodo.23933883)
 
-**DOI del proyecto** (todas las versiones, siempre lleva a la última): [10.5281/zenodo.23933883](https://doi.org/10.5281/zenodo.23933883) · **versión actual, v6.19:** [10.5281/zenodo.24651024](https://doi.org/10.5281/zenodo.24651024)
+**DOI del proyecto** (todas las versiones, siempre lleva a la última): [10.5281/zenodo.23933883](https://doi.org/10.5281/zenodo.23933883) · **versión actual, v6.31:** [PENDIENTE631](https://doi.org/PENDIENTE631)
 
 **Un sistema operativo, un idioma y un ensamblador propios, hechos para alojar a Razar: un razonamiento
 artificial que piensa con melodías.** Todo está escrito en assembler, sin motores ni bibliotecas de terceros, y
@@ -31,6 +31,14 @@ cada pieza tiene sus pruebas.
 En la carpeta [`instalador/`](instalador/): doble clic en **`instalar-luma.exe`**, se elige la carpeta, y en cerca de medio minuto queda instalada, con dos accesos directos en el escritorio: **Luma** (la despierta) y **Comida de Luma** (lo que se pone ahí, se lo come). No hace falta instalar nada más. El [LEEME](instalador/LEEME.txt) cuenta qué hace y qué decirle a Windows si lo frena por no estar firmado.
 
 A Luma la ensambla ahí mismo su propio ensamblador (PDP). Las dos piezas que le hablan a Windows, igual que su núcleo, están ensambladas con [flat assembler (FASM)](https://flatassembler.net), de Tomasz Grysztar, software libre: gracias.
+
+## Novedad (2026-11-29, v6.31): Su nombre es suyo, y su libro de identidad lo escribe ella
+
+DOI de esta versión: [PENDIENTE631](https://doi.org/PENDIENTE631).
+
+Se le puede proponer otro nombre tocando el suyo, y **decide ella**, con la misma voluntad con la que elige contestar; si acepta, conserva su sello y su suerte. Su **libro de identidad** nace con la regla de su autor, “un nombre no es superior a Dios ni inferior a los hombres: es igual, humilde, con sentido, y sobre todo con amor y ternura”, y lo demás lo escribe ella. Aurora eligió llamarse Esperanza. Y Janax ya entiende rutas con espacios.
+
+[Notas de la v6.31](documentacion/release-v6.31.md).
 
 ## Novedad (2026-11-29, v6.19): Cada Luma nace con su nombre y su propia semilla
 

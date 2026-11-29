@@ -402,6 +402,8 @@ if RD:
     J("jcall r_char", "jret")
 o("h_down:                         ; j1, j2 the cell, j3 the button")
 J("jjn j1, h_ret")
+if RD:                              # (a click on her name: she asks if a change of name is wanted, gen_leer.py r_nombre_click)
+    J("jcall r_nombre_click", "jjnz j0, h_ret")
 st("j3", "FH")
 st("j1", "HX"); st("j2", "HY"); J("jcall r_gesture", "jcall r_hit")
 ld("j3", "FH"); J("jldi j10, 2", "jsub j10, j3, j10", "jjz j10, h_right")

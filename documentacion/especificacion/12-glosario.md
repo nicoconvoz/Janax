@@ -304,6 +304,8 @@ Cada término enlaza a la sección que lo define; el orden es alfabético (sin t
 
 **el Libro** — La etiqueta exacta libro (o elibro en espera): fuente propia de las oraciones sobre la palabra y de la tabla de pares de la ortografía. [definido en capítulo 09, §1.5](09-luma-conversacion-y-respuesta.md#15-la-lista-de-libros)
 
+**libro de identidad (libro-identidad)** — Libro que nace con la regla del autor sobre los nombres y al que ella le anexa un renglón cada vez que la nombran, acepta otro nombre o prefiere el suyo. No va en la casa pública: cada Luma escribe el suyo. [definido en capítulo 08, §8.5.2](08-luma-cuerpo-procesos-y-casa.md#852-nombre)
+
 **libro del disco** — Archivo libro-disco-H (H de 16 dígitos hexadecimales): huella FNV-1a del contenido (8 bytes LE), tamaño (8 bytes LE) y ruta del anfitrión. El texto no se copia. [definido en capítulo 08, §8.8.17](08-luma-cuerpo-procesos-y-casa.md#8817-libro-disco-16-hex-elibro-disco-16-hex)
 
 **línea (de una cabina)** — La cabina y toda su descendencia; cuando la cabina termina, su línea termina con código 9, salvo en los hijos del núcleo. [definido en capítulo 03, §9.5](03-nucleo-arranque-memoria-procesos.md#95-fin-de-una-línea-line_end)
@@ -372,7 +374,9 @@ Cada término enlaza a la sección que lo define; el orden es alfabético (sin t
 
 **nitidez por lugares** — Lugar = forma más lado. Dos palabras que comparten lugares forman una pareja; el diario nitidas acumula los lugares compartidos por pedazo. [definido en capítulo 07, §3.16](07-razar-cardumen-canto-hilos.md#316-nitidez-por-lugares)
 
-**nombre (archivo)** — Texto de dos líneas que escribe r_nombre_keep: el nombre (letras, dígitos y espacios) y un sello de 16 dígitos hexadecimales en minúsculas. Al escribirse, el sello pasa a ser RNG y r_nombre_libro reescribe elibro-costumbres con el nombre. [definido en capítulo 08, §8.5.2](08-luma-cuerpo-procesos-y-casa.md#852-nombre)
+**nombre (archivo)** — Texto de dos líneas que escribe r_nombre_keep: el nombre (todo carácter de código ≥ 32 y ≠ 127, a lo sumo 50 letras, en UTF-8) y un sello de 16 dígitos hexadecimales en minúsculas. Al escribirse el primero, el sello pasa a ser RNG; con cada nombre, r_nombre_libro cambia en elibro-costumbres el nombre anterior por el nuevo. A lo sumo 50 letras. [definido en capítulo 08, §8.5.2](08-luma-cuerpo-procesos-y-casa.md#852-nombre)
+
+**nombre propuesto** — Tocando su nombre, se le propone otro; decide ella con la misma voluntad con la que contesta. Si acepta, conserva su sello y su suerte; si no, dice PREFIERO MI NOMBRE. A lo sumo 50 letras (NM_LETRAS). [definido en capítulo 10, §10.6.3](10-luma-pantalla-lluvia-y-organos-vivos.md#1063-nombre)
 
 **nombres prestados (r_names_out)** — Quita de la respuesta las palabras de su nombre y los nombres propios entre comas. [definido en capítulo 09, §16.3](09-luma-conversacion-y-respuesta.md#163-nombres-prestados-r_names_out)
 

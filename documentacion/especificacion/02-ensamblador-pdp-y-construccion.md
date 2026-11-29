@@ -23,7 +23,7 @@ cada afirmación. Lo que no se pudo comprobar en el código está marcado "(no v
 |---|---|
 | Palabra | Unidad de instrucción: 32 bits, *little-endian*. |
 | Etiqueta (de archivo) | Nombre de un archivo en la carpeta del sistema de Janax OS: una cadena de bytes UTF-8 que puede contener `/` (ej. `PDP/so/pdp/ensamblador/ensamblador.jsm`). No hay directorios reales: la jerarquía es sólo el texto de la etiqueta. |
-| Carpeta del sistema | Carpeta del anfitrión indicada por la variable de entorno `JANAX_ARCHIVOS` (`so/janaxos.asm:283`; valor por omisión `janax_archivos`, `so/janaxos.asm:284`). Cada etiqueta se guarda como un archivo cuyo nombre es la forma normal C (NFC) de la etiqueta escrita en hexadecimal en minúsculas, dos dígitos por byte (`so/janaxos.asm:3155-3216`). Excepción: si la variable `JANAX_TABLERO` está definida (`so/janaxos.asm:290`, `:709`), una etiqueta normalizada de 8 bytes o más que empieza con `tablero/` (`so/janaxos.asm:293`) se guarda en esa otra carpeta (`so/janaxos.asm:3180-3193`), y el listado ([pedido 14](04-nucleo-abi-de-pedidos.md#93-archivos-del-sistema)) recorre las dos carpetas, primero la propia (`so/janaxos.asm:3347-3354`). |
+| Carpeta del sistema | Carpeta del anfitrión indicada por la variable de entorno `JANAX_ARCHIVOS` (`so/janaxos.asm:283`; valor por omisión `janax_archivos`, `so/janaxos.asm:284`). Cada etiqueta se guarda como un archivo cuyo nombre es la forma normal C (NFC) de la etiqueta escrita en hexadecimal en minúsculas, dos dígitos por byte (`so/janaxos.asm:3175-3236`). Excepción: si la variable `JANAX_TABLERO` está definida (`so/janaxos.asm:290`, `:709`), una etiqueta normalizada de 8 bytes o más que empieza con `tablero/` (`so/janaxos.asm:293`) se guarda en esa otra carpeta (`so/janaxos.asm:3200-3213`), y el listado ([pedido 14](04-nucleo-abi-de-pedidos.md#93-archivos-del-sistema)) recorre las dos carpetas, primero la propia (`so/janaxos.asm:3367-3374`). |
 | Ambiente | Bloque de memoria de un proceso. El ambiente 0 se crea con la [primera orden](04-nucleo-abi-de-pedidos.md#32-primera-orden-construcción-de-la-sala-0) (`jfirst`). |
 | Pedido | Una entrada de la cola de la ventanilla `jsys`: 32 bytes `{tipo, a, b, resultado}` ([capítulo 04](04-nucleo-abi-de-pedidos.md#42-entrada-32-bytes)). |
 | Pasada | Un recorrido completo de una fuente por el ensamblador. PDP hace exactamente dos por fuente. |
@@ -196,7 +196,7 @@ terminal: 960 bytes.
 
 El núcleo, al lanzar un programa cuya ruta de anfitrión es `X.ext`, busca el archivo [`X.datos`](04-nucleo-abi-de-pedidos.md#104-datos-iniciales-datos) (se reemplaza la
 última extensión; si el nombre no tiene, se agrega `.datos`) junto al programa (`so/datos.inc:10-42`,
-`so/janaxos.asm:1078-1094`), lo lee entero (hasta `MAX_PROGRAM` = 1 MiB, `so/janaxos.asm:35`;
+`so/janaxos.asm:1098-1114`), lo lee entero (hasta `MAX_PROGRAM` = 1 MiB, `so/janaxos.asm:35`;
 `so/datos.inc:60`) y lo guarda en `P_INIT`/`P_INITLEN` del proceso (`so/janaxos.asm:70-71`, `:1093-1094`). La
 [primera orden](03-nucleo-arranque-memoria-procesos.md#63-primera-orden-la-sala-0) (`rooms_first`, `so/ambientes.inc:710-770`) redondea el tamaño pedido hacia arriba a múltiplo de 8
 (`:715-717`), falla si los datos iniciales no caben en ese tamaño (`:721-722`), copia los datos al comienzo del
@@ -489,7 +489,7 @@ Los textos de una pasada no se liberan hasta que termina. Para las copias de `ti
 expansiones de macro, no caber en la zona es error (`copy_text` `:2479-2496`, `text_room_at` `:2499-2509`). Para
 un archivo incluido no hay error: se lee con el [pedido 5](04-nucleo-abi-de-pedidos.md#93-archivos-del-sistema) con lugar = `text_room` (`:1180-1184`), que es lo que
 queda hasta 640000h menos 8, y un archivo más grande queda **truncado sin aviso** (el pedido 5 lee a lo sumo ese
-lugar, `so/janaxos.asm:3477-3520`).
+lugar, `so/janaxos.asm:3497-3540`).
 
 ### 12.2 Formato de la ruta de `include`
 
@@ -513,10 +513,10 @@ cierre (antes de LF o del fin de texto), es error.
      más, es error. El búfer `INCLBL` (1800h) tiene 512 bytes.
    - El resto de la línea DEBE estar vacío o ser comentario (`rest_of_line`, `:1336-1347`).
    - Se lee el archivo de esa etiqueta en la zona de textos ([pedidos 4, 5, 7](04-nucleo-abi-de-pedidos.md#93-archivos-del-sistema); [§15.4](#154-una-fuente-do_file-ensambladorjsm404-545)); si el pedido 4 o el 5
-     responden negativo, error. El pedido 4 abre con `OPEN_ALWAYS` (`so/janaxos.asm:3042`): un archivo que **no
+     responden negativo, error. El pedido 4 abre con `OPEN_ALWAYS` (`so/janaxos.asm:3062`): un archivo que **no
      existe no es error**, se crea vacío en la carpeta del sistema y el `include` aporta un texto vacío. El
      pedido 4 sólo falla si la etiqueta no es UTF-8 válido, no cabe en la ruta del anfitrión, no está permitida
-     al proceso o no hay manija libre (`so/janaxos.asm:3034-3055`).
+     al proceso o no hay manija libre (`so/janaxos.asm:3054-3075`).
    - En la primera pasada, sus bytes se agregan a la huella ([§16](#16-huella-huella)).
    - La lectura entra en el texto ([§12.1](#121-mecanismo-común)). Un archivo incluido puede incluir otros; todas las rutas se resuelven
      contra la carpeta de la fuente principal.
@@ -698,15 +698,15 @@ Todos con una [cola](04-nucleo-abi-de-pedidos.md#4-formato-de-la-cola-de-pedidos
 |---|---|---|---|---|---|
 | [2](04-nucleo-abi-de-pedidos.md#92-memoria-y-cajas) | `serve_grow` | tamaño | 0 | dirección del ambiente nuevo (negativo: fallo) | ambiente de la fuente (`:470-477`) |
 | 3 | `serve_destroy` | dirección | 0 | — | devolver ese ambiente (`:538-543`) |
-| [4](04-nucleo-abi-de-pedidos.md#93-archivos-del-sistema) | `serve_open` | etiqueta | bytes | manija (negativo: fallo) | abrir; con `OPEN_ALWAYS` crea el archivo vacío si no existe y no trunca uno existente (`so/janaxos.asm:3042`) |
+| [4](04-nucleo-abi-de-pedidos.md#93-archivos-del-sistema) | `serve_open` | etiqueta | bytes | manija (negativo: fallo) | abrir; con `OPEN_ALWAYS` crea el archivo vacío si no existe y no trunca uno existente (`so/janaxos.asm:3062`) |
 | 5 | `serve_fread` | destino | lugar | bytes leídos (una sola lectura del anfitrión de a lo sumo `lugar` bytes desde la posición del archivo; −1: fallo) | leer |
 | 6 | `serve_fwrite` | origen | bytes | bytes escritos (−1: fallo; PDP no lo mira) | escribir |
 | 7 | `serve_close` | — | — | — | cerrar |
 | 12 | `serve_delete` | etiqueta | bytes | — | borrar antes de escribir |
 | 14 | `serve_list` | destino | lugar | cantidad de entradas (negativo: fallo) | listar la carpeta |
-| 38 | `serve_seek` | −1 (= al final) | 0 | posición | medir el tamaño (`:198-204`; `so/janaxos.asm:2641-2670`) |
+| 38 | `serve_seek` | −1 (= al final) | 0 | posición | medir el tamaño (`:198-204`; `so/janaxos.asm:2661-2690`) |
 
-[Formato del listado](04-nucleo-abi-de-pedidos.md#103-del-nombre-de-archivo-a-la-etiqueta-listado) (`so/janaxos.asm:3394-3407`): por cada archivo visible, un qword con la cantidad de bytes de
+[Formato del listado](04-nucleo-abi-de-pedidos.md#103-del-nombre-de-archivo-a-la-etiqueta-listado) (`so/janaxos.asm:3414-3427`): por cada archivo visible, un qword con la cantidad de bytes de
 la etiqueta, los bytes de la etiqueta y relleno hasta múltiplo de 8 (el relleno no se escribe). Si el lugar no
 alcanza, el listado se corta en silencio y la cantidad refleja lo que entró (`:3397-3400`). El orden es el que
 entrega el anfitrión (`FindFirstFileA`/`FindNextFileA`, `:3374`, `:3409`).

@@ -917,6 +917,8 @@ start:
         jmp     .scan_args
 .in_token:
         inc     rbx                     ; a token: count it and walk to its end
+        cmp     al, '"'                 ; a quoted token is one argument, its spaces with it (Windows' own rule: a path
+        je      .quoted_start           ; like "E:\Seres Digitales\..." is one path); the quotes are cut, not kept
         jmp     .token_end
 .token_end_lap:
         inc     rsi
@@ -926,6 +928,24 @@ start:
         je      .scan_args
         test    al, al
         jnz     .token_end_lap
+        jmp     .scan_args
+.quoted_start:
+        mov     byte [rsi], 0
+        inc     rsi
+        jmp     .quoted_tok
+.quoted_tok_lap:
+        cmp     al, '"'
+        je      .quoted_end
+        inc     rsi
+.quoted_tok:                            ; while the closing quote has not come (no closing quote: the text's end)
+        mov     al, [rsi]
+        test    al, al
+        jnz     .quoted_tok_lap
+        jmp     .scan_args
+.quoted_end:
+        mov     byte [rsi], 0
+        inc     rsi
+        jmp     .scan_args
 .scan_args:                             ; while there is text
         mov     al, [rsi]
         test    al, al

@@ -22,7 +22,7 @@ pudo verificarse en el código se marca "(no verificado)".
 | Término | Definición |
 |---|---|
 | Cabina | Un proceso de JanaxOS: [su bloque de control](03-nucleo-arranque-memoria-procesos.md#52-bloque-de-proceso) de `PROC_SIZE` = 688 bytes (`so/janaxos.asm:44-115`), sus 16 registros, su programa, su pila de retorno y sus salas. |
-| Número de proceso | `P_ID`: el índice de la cabina en la tabla global `procs` (`so/janaxos.asm:1339-1343`). Los hijos del núcleo reciben 0, 1, 2… en el orden de la línea de comandos; los nacidos por el [pedido 16](#96-familia) reciben el siguiente índice libre. Los números no se reutilizan (la tabla sólo crece). |
+| Número de proceso | `P_ID`: el índice de la cabina en la tabla global `procs` (`so/janaxos.asm:1359-1363`). Los hijos del núcleo reciben 0, 1, 2… en el orden de la línea de comandos; los nacidos por el [pedido 16](#96-familia) reciben el siguiente índice libre. Los números no se reutilizan (la tabla sólo crece). |
 | Padre | `P_PARENT`: puntero a la cabina que lo lanzó; 0 = el núcleo (`so/janaxos.asm:60`). |
 | Familia de X | Para los pedidos que nombran "una cabina de la familia": su padre, uno de sus hijos o un hermano (mismo `P_PARENT`), que no sea X y no haya terminado (`so/ambientes.inc:1033-1059`). Todos los hijos del núcleo son hermanos entre sí (comparten `P_PARENT` = 0). |
 | Sala | Región de memoria de datos de una cabina. Ver [§6](#6-direcciones-salas-y-validación-de-punteros). |
@@ -50,11 +50,11 @@ Un programa sólo tiene dos instrucciones que salen de su propio cómputo:
 | `17h` (23) | `jhost rd, ra` | ídem | Ventana al anfitrión: bloque de 32 bytes en `ra`; respuesta en `rd` ([§11](#11-la-ventana-al-anfitrión-jhost)). |
 
 Fuentes: tabla de despacho `optable` (`so/janaxos.asm:523-526`, posiciones 22 y 23), decodificación del intérprete
-(`so/janaxos.asm:1841-1854`: opcódigo = byte bajo, rd = bits 8-11, ra = bits 12-15), [macros de notación](01-idioma-janax.md#810-notación-fasm-escalon0janaxinc)
+(`so/janaxos.asm:1861-1874`: opcódigo = byte bajo, rd = bits 8-11, ra = bits 12-15), [macros de notación](01-idioma-janax.md#810-notación-fasm-escalon0janaxinc)
 `jsys`/`jhost` (`escalon0/janax.inc:99`, `escalon0/janax.inc:104`).
 
 [Los tres motores](03-nucleo-arranque-memoria-procesos.md#53-motores-de-ejecución) (intérprete, rutinas, traductor) implementan `jsys` con la misma secuencia: `op_sys`
-(`so/janaxos.asm:2175-2207`) y `t_sys` (`so/rutinas.inc:612-644`). El traductor no genera código nativo para los
+(`so/janaxos.asm:2195-2227`) y `t_sys` (`so/rutinas.inc:612-644`). El traductor no genera código nativo para los
 opcódigos 16h y 17h (`native_kind` = 0 en esas posiciones, `so/nativo.inc:554-558`): ejecuta la rutina `t_sys` /
 `t_jhost` de la tabla.
 
@@ -67,21 +67,21 @@ opcódigos 16h y 17h (`native_kind` = 0 en esas posiciones, `so/nativo.inc:554-5
 | Registro | Entrada | Salida |
 |---|---|---|
 | `ra` | Dirección Janax de la cola ([§4](#4-formato-de-la-cola-de-pedidos)). En la primera orden ([§3.2](#32-primera-orden-construcción-de-la-sala-0)): tamaño en bytes de la sala 0. | Sin cambios (salvo que `ra` = `rd`). |
-| `rd` | Ignorado. | Número de entradas que tenía la cola (no el número de pedidos exitosos): `so/janaxos.asm:2187-2188`, `so/janaxos.asm:2442`. En la primera orden: 0. |
+| `rd` | Ignorado. | Número de entradas que tenía la cola (no el número de pedidos exitosos): `so/janaxos.asm:2207-2208`, `so/janaxos.asm:2462`. En la primera orden: 0. |
 | `j15` | — | Sólo en la primera orden: tamaño de la sala 0 (redondeado a 8). En las demás, sin cambios. |
 | Resto | — | Preservados. El núcleo no escribe ningún otro registro Janax. |
 
 No existe una convención de "número de pedido en un registro": el número de pedido viaja en cada entrada de la cola,
 y una sola instrucción `jsys` puede llevar pedidos de varias clases. La elección de `rd` y `ra` es libre (cualquiera
 de j0..j15). Si `rd` = `j15` en la primera orden, `j15` termina en 0, porque `rd` se escribe después que `j15`
-(`so/ambientes.inc:758`, luego `so/janaxos.asm:2188`).
+(`so/ambientes.inc:758`, luego `so/janaxos.asm:2208`).
 
 Las respuestas individuales de cada pedido se escriben en la propia cola (campo `+24` de cada entrada, [§4.2](#42-entrada-32-bytes)).
 
 ### 3.2 Primera orden: construcción de la sala 0
 
-Una cabina nace sin memoria de datos (`P_DATA` apunta al ["cajón muerto"](03-nucleo-arranque-memoria-procesos.md#62-caja-vista-cajón-y-cartel), `so/janaxos.asm:1284-1285`). Mientras
-`P_ROOM0` = 0, cualquier `jsys` se interpreta como primera orden (`so/janaxos.asm:2228-2233`, `rooms_first` en
+Una cabina nace sin memoria de datos (`P_DATA` apunta al ["cajón muerto"](03-nucleo-arranque-memoria-procesos.md#62-caja-vista-cajón-y-cartel), `so/janaxos.asm:1304-1305`). Mientras
+`P_ROOM0` = 0, cualquier `jsys` se interpreta como primera orden (`so/janaxos.asm:2248-2253`, `rooms_first` en
 `so/ambientes.inc:710-771`):
 
 1. El valor de `ra` es el tamaño pedido `s`. Debe ser `s` > 0; se redondea hacia arriba a múltiplo de 8; debe ser
@@ -92,11 +92,11 @@ Una cabina nace sin memoria de datos (`P_DATA` apunta al ["cajón muerto"](03-nu
 4. Respuesta: `rd` = 0 (la dirección de la sala 0).
 
 Si cualquiera de las condiciones falla, `rooms_first` devuelve −1 y el proceso termina con código 5
-(`so/janaxos.asm:2183-2184`, `so/janaxos.asm:2198-2200`). Antes de la primera orden todo acceso a memoria termina el
+(`so/janaxos.asm:2203-2204`, `so/janaxos.asm:2218-2220`). Antes de la primera orden todo acceso a memoria termina el
 proceso con código 5 (no hay sala que lo contenga; `room_package`, `so/ambientes.inc:76-77`).
 
 La primera orden no pasa por porteros ni firmas. Una cabina rehecha ([pedido 36](#96-familia)) vuelve a `P_ROOM0` = 0
-(`so/janaxos.asm:4868`) y debe emitir de nuevo su primera orden.
+(`so/janaxos.asm:4888`) y debe emitir de nuevo su primera orden.
 
 ### 3.3 Toque normal y fallos fatales
 
@@ -106,7 +106,7 @@ Con `P_ROOM0` = 1, `jsys` llama a `ventanilla` con la dirección de la cola bajo
 | Resultado de `ventanilla` | Efecto en la cabina |
 |---|---|
 | `n` ≥ 0 | `rd` = `n`; la ejecución sigue en la instrucción siguiente. |
-| −1 | La cola es inválida ([§4.4](#44-validación-de-la-cola-fallo--código-5)) o la cabina es un ayudante interno del núcleo: el proceso termina con código 5 (`so/janaxos.asm:2198-2200`; `so/rutinas.inc:636-638`). |
+| −1 | La cola es inválida ([§4.4](#44-validación-de-la-cola-fallo--código-5)) o la cabina es un ayudante interno del núcleo: el proceso termina con código 5 (`so/janaxos.asm:2218-2220`; `so/rutinas.inc:636-638`). |
 | −2 | El toque se suspende ([§3.4](#34-suspensión-y-reejecución)). |
 
 Un pedido individual inválido **no** es fatal: se responde −1 (u otro código) en su entrada y el toque continúa.
@@ -115,9 +115,9 @@ Un pedido individual inválido **no** es fatal: se responde −1 (u otro código
 
 Si durante el marcado ([§5](#5-procesamiento-de-un-toque), paso 2) algún pedido debe esperar (firma del padre, saludo del [pedido 29](#97-comunicación-entre-cabinas) o evento de
 pantalla del [pedido 41](#98-pantalla-sonido-y-portapapeles)), **ningún pedido del toque se atiende**: el núcleo guarda en `P_WAITING` cuántas esperas
-quedaron abiertas, descuenta los pedidos del contador global y devuelve −2 (`so/janaxos.asm:2347-2355`). Entonces:
+quedaron abiertas, descuenta los pedidos del contador global y devuelve −2 (`so/janaxos.asm:2367-2375`). Entonces:
 
-- El contador de programa retrocede a la propia `jsys` (`dec r12`, `so/janaxos.asm:2202`; `sub r12, R_SIZE`,
+- El contador de programa retrocede a la propia `jsys` (`dec r12`, `so/janaxos.asm:2222`; `sub r12, R_SIZE`,
   `so/rutinas.inc:640`) y el turno termina.
 - `rd` no se escribe y la cola no se modifica (las respuestas −1 provisionales del marcado quedan en la copia
   privada del núcleo y se descartan).
@@ -135,14 +135,14 @@ exige).
 El marcado tiene efectos aunque el toque se suspenda: crea registros de firma y toca el timbre del padre ([§5](#5-procesamiento-de-un-toque),
 paso 2.5), fija `P_GWAIT` = 1 (29) o `P_SCRW` = 1 y el plazo (41), y suma `denied`. En particular, una decisión de
 firma (estado 1 ó 2) encontrada durante el marcado pasa a estado 3 (usado) en ese mismo momento
-(`so/janaxos.asm:4042`); si otra entrada del mismo toque obliga a suspenderlo, esa decisión queda consumida y en la
+(`so/janaxos.asm:4062`); si otra entrada del mismo toque obliga a suspenderlo, esa decisión queda consumida y en la
 reejecución se crea un registro nuevo que vuelve a pedir la firma (derivado del código; no verificado en ejecución).
 
 ### 3.5 Efecto en el turno
 
 Si en el toque nació un proceso ([pedido 16](#96-familia)) o se resolvió una firma ([pedido 17](#96-familia)), el núcleo marca `sched_dirty` y
 corta el turno de quien pidió al terminar el toque, contando sólo lo realmente ejecutado
-(`so/janaxos.asm:2189-2194`, `so/janaxos.asm:4487`, `so/janaxos.asm:4518`).
+(`so/janaxos.asm:2209-2214`, `so/janaxos.asm:4507`, `so/janaxos.asm:4538`).
 
 ---
 
@@ -152,36 +152,36 @@ corta el turno de quien pidió al terminar el toque, contando sólo lo realmente
 
 | Desplazamiento | Tamaño | Campo | Descripción |
 |---|---|---|---|
-| +0 | 8 | `N` | Número de entradas. Al terminar un toque con `N` > 0, el núcleo lo deja en 0 (`so/janaxos.asm:2436`). Con `N` = 0 el toque responde 0 y no escribe nada (`so/janaxos.asm:2254-2255`, `so/janaxos.asm:2444-2446`). |
+| +0 | 8 | `N` | Número de entradas. Al terminar un toque con `N` > 0, el núcleo lo deja en 0 (`so/janaxos.asm:2456`). Con `N` = 0 el toque responde 0 y no escribe nada (`so/janaxos.asm:2274-2275`, `so/janaxos.asm:2464-2466`). |
 | +8 | 32·`N` | Entradas | `N` entradas consecutivas ([§4.2](#42-entrada-32-bytes)). |
 
 ### 4.2 Entrada (32 bytes)
 
 | Desplazamiento | Tamaño | Campo | Descripción |
 |---|---|---|---|
-| +0 | 4 | `kind` | Número de pedido, 1..47. Se lee como dword sin signo (`so/janaxos.asm:2287`). |
+| +0 | 4 | `kind` | Número de pedido, 1..47. Se lee como dword sin signo (`so/janaxos.asm:2307`). |
 | +4 | 4 | `alto` | Argumento auxiliar ("mitad alta del tipo"); su uso depende de la clase ([§4.3](#43-uso-del-campo-alto)). |
 | +8 | 8 | `a` | Primer argumento. |
 | +16 | 8 | `b` | Segundo argumento. El pedido 41 lo reescribe ([§9.8](#98-pantalla-sonido-y-portapapeles)). |
 | +24 | 8 | `respuesta` | Escrito por el núcleo. El valor de entrada se ignora. |
 
 La ventanilla copia las entradas a un libro privado al empezar y las vuelve a copiar enteras sobre la cola al final
-(`so/janaxos.asm:2263-2272`, `so/janaxos.asm:2432-2441`). Por eso un pedido que escriba datos sobre la zona de la
+(`so/janaxos.asm:2283-2292`, `so/janaxos.asm:2452-2461`). Por eso un pedido que escriba datos sobre la zona de la
 propia cola (por ejemplo, una lectura de archivo con destino solapado) queda sobrescrito por esa copia final.
 
 ### 4.3 Uso del campo `alto`
 
 | Clase | Significado de `alto` | Fuente |
 |---|---|---|
-| 5, 6, 7, 38 | Número de manejador de archivo (índice en la tabla de la cabina). | `file_handle`, `so/janaxos.asm:3557-3566` |
-| 13 | Longitud en bytes de la etiqueta nueva. | `so/janaxos.asm:3286` |
-| 16 | Derechos del hijo (bits `R_*`, [§7.1](#71-porteros)). | `so/janaxos.asm:4471-4472` |
-| 24 | Trato con que la cabina destino verá la sala (0, 1 ó 3). | `so/janaxos.asm:4357` |
+| 5, 6, 7, 38 | Número de manejador de archivo (índice en la tabla de la cabina). | `file_handle`, `so/janaxos.asm:3577-3586` |
+| 13 | Longitud en bytes de la etiqueta nueva. | `so/janaxos.asm:3306` |
+| 16 | Derechos del hijo (bits `R_*`, [§7.1](#71-porteros)). | `so/janaxos.asm:4491-4492` |
+| 24 | Trato con que la cabina destino verá la sala (0, 1 ó 3). | `so/janaxos.asm:4377` |
 | Demás | Ignorado. | — |
 
 ### 4.4 Validación de la cola (fallo = código 5)
 
-En este orden (`so/janaxos.asm:2234-2266`):
+En este orden (`so/janaxos.asm:2254-2286`):
 
 1. La dirección de la cola es múltiplo de 8.
 2. Los 8 bytes de `N` están dentro de sus salas.
@@ -195,15 +195,15 @@ Si alguno falla, el proceso termina con código 5.
 
 ## 5. Procesamiento de un toque
 
-Algoritmo de `ventanilla` (`so/janaxos.asm:2224-2451`), ejecutado con el candado global tomado:
+Algoritmo de `ventanilla` (`so/janaxos.asm:2244-2471`), ejecutado con el candado global tomado:
 
 1. **Copia.** Las `N` entradas se copian al libro privado.
 2. **Marcado**, entrada por entrada en orden de cola, con `k` = `kind`:
-   1. Si `k` ∉ [1, 47]: respuesta −1 y siguiente (`so/janaxos.asm:2288-2290`).
+   1. Si `k` ∉ [1, 47]: respuesta −1 y siguiente (`so/janaxos.asm:2308-2310`).
    2. Si `kind_door[k]` ≠ 0: el portero de la cabina para esa puerta debe permitir algún derecho de
       `kind_right[k]` (`gate_allows`, [§7.1](#71-porteros)). Si no: contador `denied` +1, respuesta −1.
    3. Si `k` = 29 y nadie la saludó todavía (`greet_must_wait`, `so/ambientes.inc:1529-1538`): espera.
-   4. Si `k` = 41 y debe dormir sobre la pantalla ([`event_must_wait`](05-nucleo-pantalla-teclado-vigia.md#83-marcación-del-toque-event_must_wait), `so/janaxos.asm:2878-2923`): espera.
+   4. Si `k` = 41 y debe dormir sobre la pantalla ([`event_must_wait`](05-nucleo-pantalla-teclado-vigia.md#83-marcación-del-toque-event_must_wait), `so/janaxos.asm:2898-2943`): espera.
    5. Si `kind_important[k]` = 1, la cabina no es hija del núcleo y su línea no le heredó la firma de `k`
       (`born_signed`, [§7.4](#74-firmas-heredadas)): se consulta la firma (`signature`, [§7.5](#75-registro-de-pedidos-en-espera)). Firmada: sigue. Rechazada: `denied` +1,
       respuesta −1. Pendiente: se toca el timbre del padre (un saludo de la cabina al padre, [pedido 28](#97-comunicación-entre-cabinas)) y espera.
@@ -212,10 +212,10 @@ Algoritmo de `ventanilla` (`so/janaxos.asm:2224-2451`), ejecutado con el candado
 4. **Asignación de pantallas.** Una "pantalla" es un servidor interno sintonizado a una clase. Primero cada clase
    presente que ya tiene pantalla sintonizada la conserva; luego cada clase presente sin pantalla toma una pantalla
    que no recibió nada en este toque (cambiándole la sintonía, contador `retunes`) o, si no hay, se abre una nueva
-   (`so/janaxos.asm:2358-2415`). El estado de las pantallas (`tune`, `nscreens`) es global a todo el sistema.
+   (`so/janaxos.asm:2378-2435`). El estado de las pantallas (`tune`, `nscreens`) es global a todo el sistema.
 5. **Servicio.** Se recorren las pantallas por índice creciente; cada pantalla ocupada llama a su servidor
    (`serve_table[k−1]`, `so/janaxos.asm:210-216`), que recorre todas las entradas de su clase en orden de cola
-   (`so/janaxos.asm:2417-2429`).
+   (`so/janaxos.asm:2437-2449`).
 6. **Devolución.** El libro se copia sobre la cola, `N` queda en 0 y la respuesta del toque es `N`.
 
 **Orden garantizado.** Dentro de una misma clase, los pedidos se atienden en el orden de la cola. Entre clases
@@ -296,37 +296,37 @@ Nodos fijos creados al arrancar (`so/janaxos.asm:841-856`): 0 raíz (`R_ALL`), 1
 
 Cada cabina tiene un portero por puerta (`P_GATES`, 3 qwords, `so/janaxos.asm:58`). Al nacer, el portero de la
 puerta `p` es un nodo nuevo hijo del portero `p` de su padre (o del nodo `p` si el padre es el núcleo), con
-derechos = derechos de ese nodo ∧ derechos pedidos ([`make_process`](03-nucleo-arranque-memoria-procesos.md#51-creación-make_process), `so/janaxos.asm:1291-1315`). El portero de
+derechos = derechos de ese nodo ∧ derechos pedidos ([`make_process`](03-nucleo-arranque-memoria-procesos.md#51-creación-make_process), `so/janaxos.asm:1311-1335`). El portero de
 archivos lleva el prefijo de lanzamiento, si lo hay.
 
-**Comprobación** (`gate_allows`, `so/janaxos.asm:3808-3828`): desde el nodo hasta la raíz, cada nodo debe estar vivo
+**Comprobación** (`gate_allows`, `so/janaxos.asm:3828-3848`): desde el nodo hasta la raíz, cada nodo debe estar vivo
 y tener **al menos uno** de los derechos pedidos. Revocar un nodo inhabilita toda su rama.
 
-**Pertenencia** (`mine`, `so/janaxos.asm:3832-3858`): un nodo es "de" la cabina si subiendo desde él, todos vivos, se
+**Pertenencia** (`mine`, `so/janaxos.asm:3852-3878`): un nodo es "de" la cabina si subiendo desde él, todos vivos, se
 llega al portero propio de la cabina para la puerta del nodo (el propio portero cuenta).
 
 ### 7.2 Prefijo de etiqueta
 
-`prefix_allows` (`so/janaxos.asm:3105-3132`): subiendo desde el portero de archivos hasta la raíz, cada nodo con
+`prefix_allows` (`so/janaxos.asm:3125-3152`): subiendo desde el portero de archivos hasta la raíz, cada nodo con
 prefijo (`N_PLEN` > 0) debe ser prefijo, byte a byte, de la etiqueta normalizada ([§10.2](#102-de-etiqueta-a-nombre-de-archivo)). No comprueba si el nodo
 está vivo. Una etiqueta vacía (longitud 0) es rechazada por cualquier nodo con prefijo; los pedidos 37 y 39 usan esa
-propiedad para exigir "ningún prefijo en el camino" (`so/janaxos.asm:2587-2591`, `so/vigia.inc:659-663`).
+propiedad para exigir "ningún prefijo en el camino" (`so/janaxos.asm:2607-2611`, `so/vigia.inc:659-663`).
 
 ### 7.3 Pedidos importantes y firma del padre
 
 Una clase importante ([§8](#8-tabla-resumen-de-pedidos), columna "Imp.") pedida por una cabina cuyo padre no es el núcleo requiere la firma del
 padre, salvo herencia ([§7.4](#74-firmas-heredadas)). Los hijos del núcleo nunca esperan firma: el núcleo firma "a través de los porteros"
-(`so/janaxos.asm:2316-2317`). Puerta y firma son independientes: un pedido firmado igual debe pasar su portero.
+(`so/janaxos.asm:2336-2337`). Puerta y firma son independientes: un pedido firmado igual debe pasar su portero.
 
 ### 7.4 Firmas heredadas
 
 Cada cabina tiene `P_SIGNED` (máscara de clases firmadas de nacimiento, bit k = clase k) y `P_SIGNNEXT` (la máscara
 que recibirá su próximo hijo) (`so/janaxos.asm:113-114`).
 
-`signed_mask(X)` (`so/janaxos.asm:4308-4318`): parte de `KINDS_ALL` = 2^48 − 2 (bits 1..47,
+`signed_mask(X)` (`so/janaxos.asm:4328-4338`): parte de `KINDS_ALL` = 2^48 − 2 (bits 1..47,
 `so/janaxos.asm:170`) y, subiendo desde X mientras la cabina actual tenga padre distinto del núcleo, hace AND con su
 `P_SIGNED`. Un hijo del núcleo tiene `signed_mask` = `KINDS_ALL`. Un pedido importante de clase k no espera firma si
-el bit k de `signed_mask(X)` está en 1 (`born_signed`, `so/janaxos.asm:4298-4303`). Quitar un bit en cualquier
+el bit k de `signed_mask(X)` está en 1 (`born_signed`, `so/janaxos.asm:4318-4323`). Quitar un bit en cualquier
 ancestro lo quita para toda la línea de abajo en el acto.
 
 ### 7.5 Registro de pedidos en espera
@@ -342,7 +342,7 @@ Tabla global `recs` de entradas de `REC_SIZE` = 40 bytes (`so/janaxos.asm:242-24
 | +24 | `R_SIGNER` | Cabina que debe firmar (el padre al crearse). |
 | +32 | `R_STATE` | 0 en espera, 1 firmado, 2 rechazado, 3 usado. |
 
-Ciclo de vida (`signature`, `so/janaxos.asm:4018-4055`; `new_record`, `so/janaxos.asm:4059-4104`):
+Ciclo de vida (`signature`, `so/janaxos.asm:4038-4075`; `new_record`, `so/janaxos.asm:4079-4124`):
 
 1. En el marcado, el núcleo busca un registro con el mismo (`R_CHILD`, `R_INDEX`, `R_KIND`) y estado ≠ 3. Si su
    estado es 1 ó 2, lo pasa a 3 (usado) y aplica la decisión. Si es 0, sigue esperando. Si no existe, crea uno en
@@ -351,34 +351,34 @@ Ciclo de vida (`signature`, `so/janaxos.asm:4018-4055`; `new_record`, `so/janaxo
    posición con esa clase cuando la `jsys` se reejecute. La decisión se consume en el primer marcado que la
    encuentra, aunque ese toque termine suspendido por otra entrada ([§3.4](#34-suspensión-y-reejecución)).
 3. Resoluciones posibles: el padre firma o rechaza ([pedido 17](#96-familia)); el padre termina ([§7.6](#76-cuando-el-firmante-termina)); quien pide termina
-   (`end_records`, rechazados, `so/janaxos.asm:5173-5195`); nadie que pueda firmar sigue corriendo
-   (`nobody_signs`, rechazados, `so/janaxos.asm:4228-4253`, llamado desde `so/remos.inc:204`).
+   (`end_records`, rechazados, `so/janaxos.asm:5193-5215`); nadie que pueda firmar sigue corriendo
+   (`nobody_signs`, rechazados, `so/janaxos.asm:4248-4273`, llamado desde `so/remos.inc:204`).
 
 ### 7.6 Cuando el firmante termina
 
 - Padre que no es hijo del núcleo: su línea entera termina con él (código 9 para los hijos, `line_end`,
-  `so/janaxos.asm:5142-5165`); los pedidos que esos hijos tenían en espera se rechazan al terminar ellos.
+  `so/janaxos.asm:5162-5185`); los pedidos que esos hijos tenían en espera se rechazan al terminar ellos.
 - Padre hijo del núcleo: sus hijos vivos pasan a ser hijos del núcleo (`P_PARENT` = 0) y lo que esperaba su firma
   se decide en el acto con los permisos del padre que termina (`shadow_decides`: firmado si su portero permite la
-  puerta y el derecho de la clase, o si la clase no tiene puerta; rechazado si no) (`so/janaxos.asm:5097-5141`,
-  `so/janaxos.asm:4211-4225`).
-- El mecanismo de ["sombra"](03-nucleo-arranque-memoria-procesos.md#105-sombra) (`orphans`, `P_SHADOW`) sigue en el código (`so/janaxos.asm:4115-4175`) pero, con las dos
+  puerta y el derecho de la clase, o si la clase no tiene puerta; rechazado si no) (`so/janaxos.asm:5117-5161`,
+  `so/janaxos.asm:4231-4245`).
+- El mecanismo de ["sombra"](03-nucleo-arranque-memoria-procesos.md#105-sombra) (`orphans`, `P_SHADOW`) sigue en el código (`so/janaxos.asm:4135-4195`) pero, con las dos
   reglas anteriores, no queda descendencia viva debajo de un padre que termina; sólo se activa si esa condición
   cambia.
 
 ### 7.7 Derechos de los hijos del núcleo
 
-Los procesos de la [línea de comandos](03-nucleo-arranque-memoria-procesos.md#35-línea-de-comandos) (`so/janaxos.asm:949-1048`) reciben:
+Los procesos de la [línea de comandos](03-nucleo-arranque-memoria-procesos.md#35-línea-de-comandos) (`so/janaxos.asm:969-1068`) reciben:
 
 | Sintaxis del argumento | Efecto |
 |---|---|
 | `prog` | Derechos `R_ALL`, sin prefijo, bolita `PRIO_DEFAULT` = 64881 (criterio documentado como 0,99; `so/janaxos.asm:464`). |
 | `prog@letras` | Derechos = unión de las letras: `p` pantalla, `m` memoria, `l` leer archivos, `g` escribir archivos. Otras letras se ignoran. |
-| `prog!f` o `prog@…!f` | Bolita = fracción `f` ∈ [0, 1] con hasta 9 decimales, en 1/65536 redondeado (`read_bolita`, `so/janaxos.asm:1193-1238`). |
-| `prog@…:hex` | Prefijo de etiqueta en hexadecimal (mayúsculas o minúsculas, `hex_digit`, `so/janaxos.asm:1241-1256`), normalizado NFC; debe ser no vacío, de menos de `HOST_PATH` = 260 bytes antes de normalizar (`so/janaxos.asm:1024-1026`), UTF-8 válido y lo último del argumento (todo lo que sigue a `:` se lee como pares hexadecimales). |
-| `prog!f…` | Tras `!f` (fuera de la lista de permisos) sólo puede venir el fin del argumento o `@`; otra cosa es argumento mal formado (`so/janaxos.asm:965-968`). La parte entera de `f` es un solo dígito 0 ó 1, o se omite empezando por `.`. |
+| `prog!f` o `prog@…!f` | Bolita = fracción `f` ∈ [0, 1] con hasta 9 decimales, en 1/65536 redondeado (`read_bolita`, `so/janaxos.asm:1213-1258`). |
+| `prog@…:hex` | Prefijo de etiqueta en hexadecimal (mayúsculas o minúsculas, `hex_digit`, `so/janaxos.asm:1261-1276`), normalizado NFC; debe ser no vacío, de menos de `HOST_PATH` = 260 bytes antes de normalizar (`so/janaxos.asm:1044-1046`), UTF-8 válido y lo último del argumento (todo lo que sigue a `:` se lee como pares hexadecimales). |
+| `prog!f…` | Tras `!f` (fuera de la lista de permisos) sólo puede venir el fin del argumento o `@`; otra cosa es argumento mal formado (`so/janaxos.asm:985-988`). La parte entera de `f` es un solo dígito 0 ó 1, o se omite empezando por `.`. |
 
-Un argumento mal formado termina el núcleo con código 4 (`fail_args`, `so/janaxos.asm:5287-5288`).
+Un argumento mal formado termina el núcleo con código 4 (`fail_args`, `so/janaxos.asm:5307-5308`).
 
 ---
 
@@ -445,7 +445,7 @@ Observaciones transversales:
   existe ([§9.3](#93-archivos-del-sistema)).
 - La respuesta −2 sólo la usan pedidos de familia para "no es mi hijo/descendiente" (19, 33, 34, 35, 42, 45, 46).
 - Un pedido rechazado por portero o por firma responde −1 aunque su clase use −2 para otros errores
-  (`so/janaxos.asm:2299-2300`, `so/janaxos.asm:2326-2327`, `so/janaxos.asm:2341`).
+  (`so/janaxos.asm:2319-2320`, `so/janaxos.asm:2346-2347`, `so/janaxos.asm:2361`).
 
 ---
 
@@ -456,7 +456,7 @@ validaciones de punteros usan [§6.3](#63-validación-de-punteros-cabin_at).
 
 ### 9.1 Consola
 
-**1 — escribir** (`serve_write`, `so/janaxos.asm:2455-2523`)
+**1 — escribir** (`serve_write`, `so/janaxos.asm:2475-2543`)
 
 1. Para cada entrada de clase 1, en orden: si `[E.a, E.a + E.b)` está dentro de sus salas, `E.r` = `E.b` y se suma
    `E.b` al total; si no, inválido.
@@ -548,17 +548,17 @@ Es importante: un hijo de un proceso necesita [firma](#73-pedidos-importantes-y-
 ### 9.3 Archivos del sistema
 
 Todas las clases de esta sección que reciben una etiqueta la convierten con `label_path` ([§10.2](#102-de-etiqueta-a-nombre-de-archivo)) y exigen que el
-portero de archivos permita la etiqueta normalizada (`files_prefix_ok`, `so/janaxos.asm:3136-3145`; un rechazo suma
+portero de archivos permita la etiqueta normalizada (`files_prefix_ok`, `so/janaxos.asm:3156-3165`; un rechazo suma
 `denied`). El manejador es un índice en la tabla de archivos de la cabina ([§9.3.1](#931-tabla-de-manejadores)).
 
-**4 — abrir** (`serve_open`, `so/janaxos.asm:3023-3066`)
+**4 — abrir** (`serve_open`, `so/janaxos.asm:3043-3086`)
 
 - `E.a`, `E.b` = etiqueta.
 - `CreateFileA(ruta, GENERIC_READ|GENERIC_WRITE, FILE_SHARE_READ|FILE_SHARE_WRITE, OPEN_ALWAYS)`: abre o crea.
 - `E.r` = manejador; −1 si la etiqueta es inválida, el prefijo la rechaza, el anfitrión falla o no hay memoria para
   la tabla.
 
-**5 — leer** y **6 — escribir en archivo** (macro `serve_io`, `so/janaxos.asm:3477-3521`)
+**5 — leer** y **6 — escribir en archivo** (macro `serve_io`, `so/janaxos.asm:3497-3541`)
 
 - `E.alto` = manejador; `[E.a, E.a + E.b)` dentro de sus salas.
 - `ReadFile`/`WriteFile` desde la posición actual del archivo, que avanza. `E.r` = bytes transferidos (0 = fin de
@@ -566,32 +566,32 @@ portero de archivos permita la etiqueta normalizada (`files_prefix_ok`, `so/jana
 - `E.b` se pasa al anfitrión en un parámetro de 32 bits; con `E.b` = 2^32 exactos se transfieren 0 bytes
   (consecuencia del ABI del anfitrión; no verificado en ejecución).
 
-**7 — cerrar** (`serve_close`, `so/janaxos.asm:3524-3554`)
+**7 — cerrar** (`serve_close`, `so/janaxos.asm:3544-3574`)
 
 - `E.alto` = manejador. `CloseHandle`, la ranura vuelve a 0. `E.r` = 0; −1 si no estaba abierto. No pasa por
   portero.
 
-**12 — borrar** (`serve_delete`, `so/janaxos.asm:3225-3260`): `DeleteFileA`. `E.r` = 0 / −1.
+**12 — borrar** (`serve_delete`, `so/janaxos.asm:3245-3280`): `DeleteFileA`. `E.r` = 0 / −1.
 
-**13 — renombrar** (`serve_rename`, `so/janaxos.asm:3264-3310`)
+**13 — renombrar** (`serve_rename`, `so/janaxos.asm:3284-3330`)
 
 - Etiqueta vieja en `[E.a, E.a + E.b)`; la nueva empieza en `E.a + E.b` y mide `E.alto` bytes. Ambas pasan por
   `label_path` y por el prefijo.
 - `MoveFileA` sin opciones: falla si la nueva ya existe. `E.r` = 0 / −1.
 
-**14 — listar** (`list_one`, `so/janaxos.asm:3337-3363`; `list_folder`, `so/janaxos.asm:3367-3419`)
+**14 — listar** (`list_one`, `so/janaxos.asm:3357-3383`; `list_folder`, `so/janaxos.asm:3387-3439`)
 
 - `[E.a, E.a + E.b)` dentro de sus salas: zona de destino.
 - Recorre la carpeta propia y después, si existe, la del tablero (`FindFirstFileA`/`FindNextFileA`). Omite
   directorios y nombres que no decodifican ([§10.3](#103-del-nombre-de-archivo-a-la-etiqueta-listado)). Sólo incluye etiquetas que el prefijo permite.
 - Formato de cada etiqueta escrita: qword con la longitud `L`, seguida de los `L` bytes; el registro ocupa
-  `8 + redondeo_a_8(L)` bytes (`so/janaxos.asm:3395-3396`). Los bytes de relleno no se escriben.
+  `8 + redondeo_a_8(L)` bytes (`so/janaxos.asm:3415-3416`). Los bytes de relleno no se escriben.
 - Cuando un registro no cabe, se deja de listar esa carpeta y se pasa a la siguiente (la del tablero puede aportar
   registros más cortos que sí quepan).
 - `E.r` = cantidad de etiquetas escritas; −1 si la zona es inválida. El orden es el que entregue el anfitrión
-  (`so/janaxos.asm:3374-3413`).
+  (`so/janaxos.asm:3394-3433`).
 
-**38 — ir a** (`serve_seek`, `so/janaxos.asm:2641-2681`)
+**38 — ir a** (`serve_seek`, `so/janaxos.asm:2661-2701`)
 
 - `E.alto` = manejador; `E.a` = posición absoluta ≥ 0, o −1 para el final.
 - `SetFilePointerEx` desde el inicio (o `FILE_END` con desplazamiento 0). `E.r` = la posición nueva; −1 si el
@@ -602,13 +602,13 @@ portero de archivos permita la etiqueta normalizada (`files_prefix_ok`, `so/jana
 
 `P_FILES`/`P_NFILES` (`so/janaxos.asm:56-57`). Un manejador es el índice de la primera ranura libre (valor 0); el
 primer manejador es 0. Si no hay ranura libre la tabla se duplica (1, 2, 4, …) (`file_slot`,
-`so/janaxos.asm:3569-3611`). Una ranura ≥ `P_NFILES` o con valor 0 es "no abierto". Al terminar la cabina, o al
-rehacerse, se cierran todos sus archivos (`close_files`, `so/janaxos.asm:3614-3635`; `so/remos.inc:274`;
-`so/janaxos.asm:4846`). Las clases 5, 6, 7 y 38 aceptan cualquier manejador abierto, venga de 4 o de 37.
+`so/janaxos.asm:3589-3631`). Una ranura ≥ `P_NFILES` o con valor 0 es "no abierto". Al terminar la cabina, o al
+rehacerse, se cierran todos sus archivos (`close_files`, `so/janaxos.asm:3634-3655`; `so/remos.inc:274`;
+`so/janaxos.asm:4866`). Las clases 5, 6, 7 y 38 aceptan cualquier manejador abierto, venga de 4 o de 37.
 
 ### 9.4 Salidas al anfitrión
 
-**37 — abrir en el anfitrión** (`serve_host_open`, `so/janaxos.asm:2577-2636`)
+**37 — abrir en el anfitrión** (`serve_host_open`, `so/janaxos.asm:2597-2656`)
 
 - Requiere `R_READ` y que **ningún** portero en el camino del portero de archivos tenga prefijo ([§7.2](#72-prefijo-de-etiqueta)); si no, `denied`
   +1 y −1.
@@ -633,19 +633,19 @@ rehacerse, se cierran todos sus archivos (`close_files`, `so/janaxos.asm:3614-36
 
 ### 9.5 Porteros
 
-**8 — ceder** (`gate_cede`, `so/janaxos.asm:3890-3903`): `E.a` = nodo de la cabina ([§7.1](#71-porteros), `mine`); `E.b` = derechos.
+**8 — ceder** (`gate_cede`, `so/janaxos.asm:3910-3923`): `E.a` = nodo de la cabina ([§7.1](#71-porteros), `mine`); `E.b` = derechos.
 Crea un nodo hijo de `E.a`, de la misma puerta, con derechos `E.b` ∧ derechos de `E.a`. `E.r` = número del nodo.
 
-**9 — usar** (`gate_use`, `so/janaxos.asm:3906-3917`): `E.a` = nodo de la cabina. Pasa a ser su portero para la
+**9 — usar** (`gate_use`, `so/janaxos.asm:3926-3937`): `E.a` = nodo de la cabina. Pasa a ser su portero para la
 puerta de ese nodo. Como el nodo debe estar por debajo del portero actual, sólo se puede descender. `E.r` = 0.
 
-**10 — revocar** (`gate_revoke`, `so/janaxos.asm:3920-3933`): `E.a` = nodo de la cabina distinto de su portero actual
+**10 — revocar** (`gate_revoke`, `so/janaxos.asm:3940-3953`): `E.a` = nodo de la cabina distinto de su portero actual
 para esa puerta. `N_ALIVE` = 0: el nodo y su rama dejan de permitir. `E.r` = 0.
 
-**11 — consultar** (`gate_consult`, `so/janaxos.asm:3936-3946`): `E.a` = puerta 1..3. `E.r` = número del portero
+**11 — consultar** (`gate_consult`, `so/janaxos.asm:3956-3966`): `E.a` = puerta 1..3. `E.r` = número del portero
 actual de la cabina para esa puerta; −1 si la puerta no existe.
 
-**15 — ceder con etiqueta** (`gate_cede_label`, `so/janaxos.asm:3953-4005`)
+**15 — ceder con etiqueta** (`gate_cede_label`, `so/janaxos.asm:3973-4025`)
 
 - `E.a` = nodo de la cabina; `E.b` = dirección de un bloque {qword derechos, qword longitud `L`, `L` bytes de
   prefijo}, entero (16 + `L` bytes) dentro de sus salas, con `L` > 0.
@@ -653,15 +653,15 @@ actual de la cabina para esa puerta; −1 si la puerta no existe.
   por la cadena de prefijos que sube desde `E.a`: un hijo nunca escapa del prefijo de su padre.
 - Crea un nodo hijo de `E.a` con derechos ∧ y ese prefijo. `E.r` = número del nodo.
 - Errores: bloque fuera de sus salas, `L` = 0, `L` + 16 desborda, o prefijo no UTF-8 / demasiado largo: −1 sin sumar
-  `denied`. Prefijo no permitido por la cadena: −1 y `denied` +1 (`gate_refused`, `so/janaxos.asm:3984-3989`).
+  `denied`. Prefijo no permitido por la cadena: −1 y `denied` +1 (`gate_refused`, `so/janaxos.asm:4004-4009`).
 
 En 8, 9, 10 y 15, un nodo que no es de la cabina responde −1 y suma `denied` (`gate_refused`,
-`so/janaxos.asm:5209-5212`). Los nodos se numeran globalmente en orden de creación; la tabla se duplica al llenarse
-(`new_node`, `so/janaxos.asm:3718-3804`).
+`so/janaxos.asm:5229-5232`). Los nodos se numeran globalmente en orden de creación; la tabla se duplica al llenarse
+(`new_node`, `so/janaxos.asm:3738-3824`).
 
 ### 9.6 Familia
 
-**16 — lanzar** (`family_launch`, `so/janaxos.asm:4442-4495`)
+**16 — lanzar** (`family_launch`, `so/janaxos.asm:4462-4515`)
 
 1. `E.a`, `E.b` = etiqueta del programa; pasa por `label_path` y el prefijo.
 2. Se lee el archivo (`OPEN_EXISTING`, sólo lectura) hasta `MAX_PROGRAM` = 2^20 bytes; palabras = bytes / 4 (los
@@ -672,53 +672,53 @@ En 8, 9, 10 y 15, un nodo que no es de la cabina responde −1 y suma `denied` (
 4. Datos iniciales: el archivo de la etiqueta con extensión `.datos` ([§10.4](#104-datos-iniciales-datos)), si el prefijo lo permite.
 5. `E.r` = número del hijo; −1 si la etiqueta o el prefijo fallan, si `CreateFileA` no abre el archivo o si no hay
    memoria para el búfer de carga (`program_buffer`). El resultado de `ReadFile` no se comprueba
-   (`so/janaxos.asm:4463-4469`): un error de lectura produce un hijo con las palabras leídas hasta ese momento
+   (`so/janaxos.asm:4483-4489`): un error de lectura produce un hijo con las palabras leídas hasta ese momento
    (posiblemente 0), no −1.
 
 Un programa con las mismas palabras que otro ya cargado comparte su texto y su tabla decodificada
-(`share_program`, `so/janaxos.asm:1371-1432`).
+(`share_program`, `so/janaxos.asm:1391-1452`).
 
-**17 — firmar** (`family_sign`, `so/janaxos.asm:4498-4523`)
+**17 — firmar** (`family_sign`, `so/janaxos.asm:4518-4543`)
 
 - `E.a` = número de registro ([§7.5](#75-registro-de-pedidos-en-espera)); debe ser < `nrecs`, tener `R_SIGNER` = quien pide y estado 0.
 - `E.b` ≠ 0 firma (estado 1); `E.b` = 0 rechaza (estado 2). Decrementa `P_BLOCKS` del firmante y `P_WAITING` del
   hijo; si este llega a 0, el hijo vuelve a la fila.
 - `E.r` = 0; −1 si el registro no es válido para quien pide.
 
-**18 — pendientes** (`family_pending`, `so/janaxos.asm:4527-4565`)
+**18 — pendientes** (`family_pending`, `so/janaxos.asm:4547-4585`)
 
 - `[E.a, E.a + E.b)` dentro de sus salas. Escribe, por cada registro con `R_SIGNER` = quien pide y estado 0, tres
   qwords {número de registro, número del hijo, clase}, mientras queden ≥ 24 bytes.
 - `E.r` = cantidad escrita (si la zona se llena, la cantidad hasta ahí, no −1); −1 si la zona es inválida.
 
-**19 — estado** (`family_state`, `so/janaxos.asm:4569-4585`): `E.a` = hijo. `E.r` = su código de salida si terminó;
+**19 — estado** (`family_state`, `so/janaxos.asm:4589-4605`): `E.a` = hijo. `E.r` = su código de salida si terminó;
 −1 si sigue; −2 si no es hijo de quien pide.
 
-**20 — bolita** (`family_bolita`, `so/janaxos.asm:5199-5207`)
+**20 — bolita** (`family_bolita`, `so/janaxos.asm:5219-5227`)
 
 - `E.a` = bolita deseada en 1/65536 (comparación sin signo). Se recorta a `P_PRIO_TOP` (la bolita con que nació).
 - `P_PRIO` = ese valor y se [recalcula el turno](03-nucleo-arranque-memoria-procesos.md#123-turno-por-prioridad-cuanto) (`plan_quantum`, `so/ayudantes.inc:96-125`).
 - `E.r` = la bolita fijada.
 
-**33 — terminar hijo** (`family_end`, `so/janaxos.asm:4593-4625`)
+**33 — terminar hijo** (`family_end`, `so/janaxos.asm:4613-4645`)
 
 - `E.a` = hijo. Si ya terminó: `E.r` = su código. Si otro remero lo está ejecutando: se marca `P_KILL` y termina al
   acabar ese turno con código 9; `E.r` = −1. Si no: termina ya, con toda su línea, código `CODE_ENDED` = 9; se
   rechazan sus pedidos en espera, se toca el timbre del padre, se cierran sus archivos y se liberan sus salas
-  (`cabin_end`, `so/janaxos.asm:5069-5090`); `E.r` = 9.
+  (`cabin_end`, `so/janaxos.asm:5089-5110`); `E.r` = 9.
 - −2 si no es hijo.
 
-**34 — presupuesto** (`family_budget`, `so/janaxos.asm:4719-4742`)
+**34 — presupuesto** (`family_budget`, `so/janaxos.asm:4739-4762`)
 
 - `E.a` = hijo; `E.b` = instrucciones adicionales (0 = sin límite). `P_LIMIT` = `P_SERVED` + `E.b` (o 0).
 - Al final de cada turno, si `P_SERVED` ≥ `P_LIMIT` ≠ 0, el hijo termina con su línea y código `CODE_SPENT` = 10
   (`so/remos.inc:243-253`). El límite se controla por turno: puede excederse hasta en un turno.
 - `E.r` = 0; el código si ya terminó; −2 si no es hijo.
 
-**35 — remado** (`family_rowed`, `so/janaxos.asm:4747-4764`): `E.a` = −1 (sí mismo) o hijo. `E.r` = `P_SERVED`
+**35 — remado** (`family_rowed`, `so/janaxos.asm:4767-4784`): `E.a` = −1 (sí mismo) o hijo. `E.r` = `P_SERVED`
 (instrucciones ejecutadas; la propia cuenta hasta el turno anterior). −2 si no es ninguno.
 
-**36 — rehacer** (`family_remake`, `so/janaxos.asm:4772-4837`; `cabin_remake`, `so/janaxos.asm:4841-4879`)
+**36 — rehacer** (`family_remake`, `so/janaxos.asm:4792-4857`; `cabin_remake`, `so/janaxos.asm:4861-4899`)
 
 - `E.a`, `E.b` = etiqueta del programa, como en 16. Se lee y se guarda una copia; un segundo pedido reemplaza al
   primero. Los datos iniciales pasan a ser los `.datos` de la nueva etiqueta (o ninguno).
@@ -729,24 +729,24 @@ Un programa con las mismas palabras que otro ya cargado comparte su texto y su t
 - Una terminación con código ≠ 0 termina normalmente.
 - `E.r` = 0; −1 si la etiqueta o el prefijo fallan, si el archivo no se abre o si falta memoria (búfer de carga o
   copia propia). Como en 16, el resultado de `ReadFile` no se comprueba. La copia de un pedido 36 anterior se libera
-  antes de reservar la nueva (`so/janaxos.asm:4797-4811`): si esa reserva falla, el pedido responde −1 y la cabina
+  antes de reservar la nueva (`so/janaxos.asm:4817-4831`): si esa reserva falla, el pedido responde −1 y la cabina
   queda sin rehacer pendiente.
 
-**42 — remar en los huecos** (`family_gaps`, `so/janaxos.asm:4694-4713`)
+**42 — remar en los huecos** (`family_gaps`, `so/janaxos.asm:4714-4733`)
 
 - `E.a` = hijo o la propia cabina; `E.b` ≠ 0 activa, 0 desactiva (`P_GAPS`).
 - Mientras un remero ejecuta esa cabina, su hilo usa `THREAD_PRIORITY_IDLE` (−15) del anfitrión; el cambio se pide al
   anfitrión sólo cuando difiere de la cabina anterior (`so/remos.inc:222-227`, `gaps_set`, `so/remos.inc:114-130`).
 - `E.r` = 0; −2 si no es hijo ni ella misma.
 
-**45 — heredar firmas** (`family_inherit`, `so/janaxos.asm:4273-4294`)
+**45 — heredar firmas** (`family_inherit`, `so/janaxos.asm:4293-4314`)
 
 - `m` = `signed_mask(quien pide)` ∧ `E.b`.
 - `E.a` = 0: `P_SIGNNEXT` = `m` (lo toma el próximo pedido 16). `E.a` = hijo: `P_SIGNED` del hijo = `m` de inmediato
   (también sirve para retirar firmas).
 - `E.r` = `m`; −2 si `E.a` no es 0 ni un hijo.
 
-**46 — nombrar** (`family_name`, `so/janaxos.asm:4634-4686`)
+**46 — nombrar** (`family_name`, `so/janaxos.asm:4654-4706`)
 
 - `E.a` = número de una cabina viva X cuyo padre P no es el núcleo ni quien pide, y tal que quien pide es el padre
   de P o un ancestro más alto.
@@ -764,7 +764,7 @@ Un programa con las mismas palabras que otro ya cargado comparte su texto y su t
   (41) también se despierta (`event_wake`), y su pedido 41 responde 0 salvo que al atenderse ya haya un evento
   guardado (entonces 1).
 - `E.r` = 0; −1 si no es familia, terminó o falta memoria.
-- El núcleo también saluda: al padre cuando un hijo termina (`ring_parent`, `so/janaxos.asm:4884-4898`) o pide una
+- El núcleo también saluda: al padre cuando un hijo termina (`ring_parent`, `so/janaxos.asm:4904-4918`) o pide una
   firma ([§5 paso 2.5](#5-procesamiento-de-un-toque)).
 
 **29 — esperar un saludo** (`greeting`, `so/ambientes.inc:1504-1525`)
@@ -808,14 +808,14 @@ Contratos observables; la ventana, su hilo y el formato de nube se especifican e
 respuesta de 40, 43, 44 y 47 provienen de las cabeceras de `so/pantalla.inc` y de los servidores; el detalle interno
 no se verifica en este capítulo.
 
-**40 — mostrar** (`serve_show`, `so/janaxos.asm:2685-2714`): `[E.a, E.a + E.b)` = [nube `.nube` versión 3](05-nucleo-pantalla-teclado-vigia.md#41-formato-nube-versión-3-lo-que-lee-el-núcleo). Dibuja su
+**40 — mostrar** (`serve_show`, `so/janaxos.asm:2705-2734`): `[E.a, E.a + E.b)` = [nube `.nube` versión 3](05-nucleo-pantalla-teclado-vigia.md#41-formato-nube-versión-3-lo-que-lee-el-núcleo). Dibuja su
 primer nivel. `E.r` = partículas dibujadas; −1 si el rango es inválido o la nube está mal formada. Según la cabecera
 de `screen_show` (`so/pantalla.inc:138-140`), mal formada es: firma o versión incorrectas, ningún nivel, un tamaño
 que excede los bytes, o un lado 0 o mayor que `SCR_SIDE` = 4096 (`so/pantalla.inc:14`) (la lista proviene de la
 cabecera; el formato se especifica en el [capítulo 05 §4.1](05-nucleo-pantalla-teclado-vigia.md#41-formato-nube-versión-3-lo-que-lee-el-núcleo)).
 
-**41 — esperar un evento** (`serve_wait_event`, `so/janaxos.asm:2812-2873`; `event_must_wait`,
-`so/janaxos.asm:2878-2923`)
+**41 — esperar un evento** (`serve_wait_event`, `so/janaxos.asm:2832-2893`; `event_must_wait`,
+`so/janaxos.asm:2898-2943`)
 
 - `E.a` = registro de 32 bytes {kind, x, y, extra} (cuatro qwords, copiados por `screen_take`,
   `so/pantalla.inc:991-1025`); `E.b` = espera máxima en ms: 0 sin espera; ≥ `0FFFFFFFFh` para siempre.
@@ -830,16 +830,16 @@ cabecera; el formato se especifica en el [capítulo 05 §4.1](05-nucleo-pantalla
 - Tipos de evento (cabecera, `so/pantalla.inc:496-505`): 1 movimiento, 2 botón abajo, 3 botón arriba, 4 tecla, 5
   ventana cerrada, 6 nuevo tamaño, 7 carácter, 8 foco; detalle en el [capítulo 05](05-nucleo-pantalla-teclado-vigia.md#62-tipos-de-evento).
 
-**43 — título** (`serve_title`, `so/janaxos.asm:2719-2747`; `screen_title`, `so/pantalla.inc:109-136`):
+**43 — título** (`serve_title`, `so/janaxos.asm:2739-2767`; `screen_title`, `so/pantalla.inc:109-136`):
 `[E.a, E.a + E.b)` = texto. `E.r` = min(`E.b`, `SCR_TITLE_MAX` = 512, `so/pantalla.inc:22`); −1 si el rango es
 inválido. Cada byte se convierte en una unidad UTF-16 de igual valor (no se decodifica UTF-8: un texto no ASCII se
 ve como Latin-1). No requiere ventana viva: sin ventana el título se guarda para cuando la ventana nazca y la
 respuesta es la misma.
 
-**44 — nota** (`serve_note`, `so/janaxos.asm:2785-2805`): `E.a` = mensaje MIDI de tres bytes en sus 24 bits bajos.
+**44 — nota** (`serve_note`, `so/janaxos.asm:2805-2825`): `E.a` = mensaje MIDI de tres bytes en sus 24 bits bajos.
 `E.r` = 1 sonó; 0 sin ventana; −1 el anfitrión no tiene sintetizador.
 
-**47 — copiar** (`serve_copy`, `so/janaxos.asm:2753-2781`): `[E.a, E.a + E.b)` = texto UTF-8; va al portapapeles del
+**47 — copiar** (`serve_copy`, `so/janaxos.asm:2773-2801`): `[E.a, E.a + E.b)` = texto UTF-8; va al portapapeles del
 anfitrión. `E.r` = número de unidades UTF-16 resultantes (`MultiByteToWideChar` con `MB_ERR_INVALID_CHARS`,
 `so/pantalla.inc:858-919`); 0 sin ventana (se comprueba antes que el texto); −1 rango inválido, no UTF-8, `E.b` = 0
 con ventana viva, o falta de memoria. Pegar no es un pedido: Ctrl+V llega como
@@ -864,11 +864,11 @@ anfitrión; no verificado en ejecución).
 
 ### 10.2 De etiqueta a nombre de archivo
 
-`label_path` (`so/janaxos.asm:3155-3222`) con `normalize_bytes` (`so/janaxos.asm:3074-3101`):
+`label_path` (`so/janaxos.asm:3175-3242`) con `normalize_bytes` (`so/janaxos.asm:3094-3121`):
 
 1. La etiqueta `[a, a + b)` debe estar dentro de sus salas y `b` ≥ 1.
 2. `b` ≤ `WIDE_CAP` = 1024 bytes.
-3. UTF-8 estricto (`utf8_ok`, `so/janaxos.asm:3639-3708`): secuencias de 1 a 4 bytes; primer byte `00-7F`, `C2-DF`,
+3. UTF-8 estricto (`utf8_ok`, `so/janaxos.asm:3659-3728`): secuencias de 1 a 4 bytes; primer byte `00-7F`, `C2-DF`,
    `E0-EF` o `F0-F4`; sin formas sobrelargas (tras `E0` el segundo byte ≥ `A0`; tras `F0` ≥ `90`), sin sustitutos
    (tras `ED` el segundo ≤ `9F`), nada por encima de U+10FFFF (tras `F4` el segundo ≤ `8F`); bytes de continuación
    `80-BF`; sin secuencias truncadas.
@@ -879,8 +879,8 @@ anfitrión; no verificado en ejecución).
    `tablero/`; en otro caso, la propia. La etiqueta completa (incluido `tablero/`) se codifica.
 6. Ruta = carpeta + `\` + cada byte normalizado como dos dígitos hexadecimales en **minúscula** (nibble alto primero)
    + NUL. Debe cumplirse `longitud_carpeta_propia + 2n + 2` ≤ 260 (`HOST_PATH`) para toda etiqueta; para una
-   etiqueta del tablero se exige además `longitud_tablero + 2n + 2` ≤ 260 (`so/janaxos.asm:3172-3176`,
-   `so/janaxos.asm:3189-3193`).
+   etiqueta del tablero se exige además `longitud_tablero + 2n + 2` ≤ 260 (`so/janaxos.asm:3192-3196`,
+   `so/janaxos.asm:3209-3213`).
 7. Cualquier fallo: la etiqueta es inválida.
 
 Ejemplos: la etiqueta `a/b` (bytes `61 2F 62`) es el archivo `612f62`; `ñ` escrita como `n` + U+0303 (`6E CC 83`) se
@@ -892,17 +892,17 @@ Propiedades que resultan del algoritmo:
   del tablero por etiquetas, ni crear subcarpetas.
 - Los nombres son siempre válidos en el anfitrión e insensibles al problema de mayúsculas/minúsculas.
 - Los archivos internos del núcleo en la carpeta propia que no son hexadecimal en minúscula (por ejemplo
-  `calibracion`, `so/janaxos.asm:482`, `so/janaxos.asm:1641-1649`) no son alcanzables por etiqueta ni aparecen en el
+  `calibracion`, `so/janaxos.asm:482`, `so/janaxos.asm:1661-1669`) no son alcanzables por etiqueta ni aparecen en el
   listado.
 - La etiqueta máxima depende de la carpeta: `n` ≤ ⌊(258 − longitud_carpeta_propia) / 2⌋ bytes normalizados; para
   una etiqueta del tablero, `n` ≤ ⌊(258 − max(longitud_carpeta_propia, longitud_tablero)) / 2⌋.
 
 ### 10.3 Del nombre de archivo a la etiqueta (listado)
 
-`list_decode` (`so/janaxos.asm:3423-3473`): el nombre ANSI devuelto por el anfitrión (`cFileName` en el desplazamiento
+`list_decode` (`so/janaxos.asm:3443-3493`): el nombre ANSI devuelto por el anfitrión (`cFileName` en el desplazamiento
 `FIND_NAME` = 44 de `WIN32_FIND_DATAA`, `so/janaxos.asm:382`) debe ser una secuencia no vacía de pares de dígitos
 `0-9a-f` en minúscula, de hasta 4095 bytes decodificados (al llegar a `NORM_CAP` = 4096 se rechaza,
-`so/janaxos.asm:3439-3441`), cuyo resultado sea UTF-8 válido. En otro caso se omite. El resultado no se vuelve a
+`so/janaxos.asm:3459-3461`), cuyo resultado sea UTF-8 válido. En otro caso se omite. El resultado no se vuelve a
 normalizar.
 
 ### 10.4 Datos iniciales (`.datos`)
@@ -939,7 +939,7 @@ anfitrión para escritura.
 
 ## 11. La ventana al anfitrión: `jhost`
 
-[`host_window`](05-nucleo-pantalla-teclado-vigia.md#124-janaxos-host_window) (`so/anfitrion.inc:6-30`), llamada por `op_jhost` (`so/janaxos.asm:2166-2172`) y `t_jhost`
+[`host_window`](05-nucleo-pantalla-teclado-vigia.md#124-janaxos-host_window) (`so/anfitrion.inc:6-30`), llamada por `op_jhost` (`so/janaxos.asm:2186-2192`) y `t_jhost`
 (`so/rutinas.inc:601-609`):
 
 | Desplazamiento del bloque | Campo |
@@ -964,29 +964,29 @@ firmas.
 
 | Código | Causa | Fuente |
 |---|---|---|
-| 0 | `jhalt` | `so/janaxos.asm:1883-1885` |
-| 1 | Opcódigo inválido | `so/janaxos.asm:1886-1888` |
-| 2 | Fuera del programa | `so/janaxos.asm:1889-1891` |
-| 5 | Memoria fuera de sus salas; cola inválida; primera orden imposible; `jhost` con bloque fuera | `so/janaxos.asm:1892-1894`, `so/janaxos.asm:2198-2200`, `so/anfitrion.inc:25-27` |
-| 6 | Acceso desalineado; `jhost` desalineado | `so/janaxos.asm:1895-1897`, `so/anfitrion.inc:28-30` |
-| 7 | Demasiadas llamadas anidadas | `so/janaxos.asm:1898-1900` |
-| 8 | `jret` sin `jcall` | `so/janaxos.asm:1901-1902` |
-| 9 | Terminado por el padre (33) o por fin de línea | `so/janaxos.asm:4593`, `so/janaxos.asm:5077` |
-| 10 | Presupuesto agotado (34) | `so/janaxos.asm:4594`, `so/remos.inc:248` |
+| 0 | `jhalt` | `so/janaxos.asm:1903-1905` |
+| 1 | Opcódigo inválido | `so/janaxos.asm:1906-1908` |
+| 2 | Fuera del programa | `so/janaxos.asm:1909-1911` |
+| 5 | Memoria fuera de sus salas; cola inválida; primera orden imposible; `jhost` con bloque fuera | `so/janaxos.asm:1912-1914`, `so/janaxos.asm:2218-2220`, `so/anfitrion.inc:25-27` |
+| 6 | Acceso desalineado; `jhost` desalineado | `so/janaxos.asm:1915-1917`, `so/anfitrion.inc:28-30` |
+| 7 | Demasiadas llamadas anidadas | `so/janaxos.asm:1918-1920` |
+| 8 | `jret` sin `jcall` | `so/janaxos.asm:1921-1922` |
+| 9 | Terminado por el padre (33) o por fin de línea | `so/janaxos.asm:4613`, `so/janaxos.asm:5097` |
+| 10 | Presupuesto agotado (34) | `so/janaxos.asm:4614`, `so/remos.inc:248` |
 
 El núcleo mismo sale con 0, con 3 (un programa no puede leerse, o falta memoria) o con 4 (sin programas o argumento
-mal formado) (`so/janaxos.asm:5286-5290`).
+mal formado) (`so/janaxos.asm:5306-5310`).
 
 La salida con 3 por falta de memoria también puede provocarla un pedido: `new_node` (pedidos 8, 15 y el nacimiento
 por 16), `new_record` (un pedido importante que crea su registro de firma), `make_process` y `share_program` (16, 36)
-saltan a `fail_file` si `VirtualAlloc` falla (`so/janaxos.asm:3735`, `so/janaxos.asm:3765`, `so/janaxos.asm:4073`,
-`so/janaxos.asm:1279`, `so/janaxos.asm:1408`), lo que termina el núcleo entero, no sólo la cabina.
+saltan a `fail_file` si `VirtualAlloc` falla (`so/janaxos.asm:3755`, `so/janaxos.asm:3785`, `so/janaxos.asm:4093`,
+`so/janaxos.asm:1299`, `so/janaxos.asm:1428`), lo que termina el núcleo entero, no sólo la cabina.
 
 ---
 
 ## 13. Contadores observables
 
-Al terminar, el núcleo informa por la salida estándar (`so/janaxos.asm:1141-1180`):
+Al terminar, el núcleo informa por la salida estándar (`so/janaxos.asm:1161-1200`):
 
 - Si hubo pedidos: `ventanilla: pantallas=<nscreens> resintonias=<retunes> llamadas al anfitrion=<hostcalls> pedidos=<requests>`.
 - Si hubo rechazos: `porteros: nodos=<nnodes> negados=<denied>`.

@@ -164,8 +164,9 @@ Consecuencias del código del núcleo sobre estas rutas:
 ### 11.2.5 Línea de comando del núcleo y carpeta de trabajo
 
 El núcleo toma su [línea de comando](03-nucleo-arranque-memoria-procesos.md#35-línea-de-comandos) con `GetCommandLineA`, salta el nombre del programa (entre comillas si empieza con
-`"`) y parte el resto en cada espacio, sin interpretar comillas: cada fragmento no vacío es la ruta de un programa
-(`so/janaxos.asm:858-930`). Por eso el lanzador:
+`"`) y parte el resto en cada espacio; un fragmento que empieza con `"` llega hasta la `"` siguiente, con sus espacios,
+y las comillas se cortan (desde la v6.31): cada fragmento no vacío es la ruta de un programa (`so/janaxos.asm:858-952`).
+El lanzador, escrito antes de eso:
 
 - pone entre comillas sólo la ruta del ejecutable del núcleo, que puede contener espacios;
 - pasa el programa como nombre relativo sin espacios, `luma.bin`;
@@ -804,7 +805,7 @@ archivos, 125 MB; `casa.paquete` de 23 MB.
 
 ### 11.7.5 Contenido de `instalador/` (medido)
 
-Medido el 2026-11-29, en la v6.19.
+Medido el 2026-11-29, en la v6.31.
 
 | Archivo | Bytes |
 |---|---|
@@ -814,7 +815,7 @@ Medido el 2026-11-29, en la v6.19.
 | `instalador/datos/ensamblador.bin` | 8 664 |
 | `instalador/datos/ensamblador.datos` | 960 |
 | `instalador/datos/planificador.bin` | 740 |
-| `instalador/datos/fuentes.paquete` | 409 558 |
+| `instalador/datos/fuentes.paquete` | 412 256 |
 | `instalador/datos/casa.paquete` | 22 858 707 |
 | `instalador/LEEME.txt` | escrito a mano |
 | `instalador/.gitattributes` | `*.exe`, `*.paquete`, `*.bin`, `*.datos` con `-delta binary` |
@@ -830,8 +831,8 @@ minuto" de duración que menciona no está medido en el código (no verificado).
 - Formato `vM.mm` (o `v0.n`). El número de versión `N` es la concatenación de los dígitos: `N = 100·M + mm` para
   `M ≥ 1` (por ejemplo `v6.17` → 617, `v1.01` → 101) y `N = n` para `v0.n` (por ejemplo `v0.11` → 11).
 - Regla observada en el repositorio: a partir de `v0.11`, cada versión es primo y las versiones son los primos
-  consecutivos. Verificación: las 116 versiones distintas que aparecen como `documentacion/release-v*.md` o en los
-  títulos `## Novedad (fecha, vX.YY)` de `README.md` son 0.3, 0.4, 0.5, 0.6, 0.7, 0.8 y los 110 primos de 11 a 619
+  consecutivos. Verificación: las 117 versiones distintas que aparecen como `documentacion/release-v*.md` o en los
+  títulos `## Novedad (fecha, vX.YY)` de `README.md` son 0.3, 0.4, 0.5, 0.6, 0.7, 0.8 y los 111 primos de 11 a 631
   sin huecos (medido el 2026-11-29). Las versiones 0.4, 0.6 y 0.8 no son primos.
 - Ningún programa del repositorio calcula ni valida la versión: la regla se aplica a mano (no hay código que la
   imponga).
