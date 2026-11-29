@@ -120,6 +120,19 @@ pasos con mutación**, 40 de ellos de la figura 8. Cada paso puede juntar varias
 - **Llegar a una forma parecida por caminos distintos pasa, pero es raro:** 3 de 606 pares de recetas a 10 letras o más
   de distancia dan formas parecidas (menos del 35 % distinto). Y entre recetas a 1 o 2 letras hay sólo 3 pares, uno de
   ellos muy distinto: muy pocos para concluir.
+- **Los dobles, letra por letra** (*"como las personas que se parecen pero con genomas completamente distintos"*, el
+  autor): esos 3 pares, contra los 603 pares igual de lejanos que no se parecen.
+
+  | | Dobles | Resto | Del resto, llegan a lo de los dobles |
+  |---|---|---|---|
+  | Letras compartidas en orden | 72 % | 63 % | 12 % |
+  | **Principio igual** (letras) | **3,3** | 1,3 | **5 %** |
+  | Tramo común más largo | 6,7 | 7,3 | 55 % |
+  | Final igual | 2,3 | 3,3 | 38 % |
+
+  Lo que distingue a los dobles es **el principio de la receta**, donde nacen los primeros trazos de la figura: comparten
+  más letras en total y, sobre todo, el arranque. El final, que casi todas conservan, no los distingue. Son 3 pares: es
+  un indicio, no una prueba.
 - **Una corrección:** antes se escribió que "mutan las puntas y conservan las raíces". No es así: la mediana de 15 letras
   iguales al principio cae en la mitad de recetas de unas 30 letras, y en esta toma 48 de las 64 mutaciones fueron en la
   primera mitad. En la figura 8 se conserva la cola (`…925341121414>8`) y muta la cabeza.
