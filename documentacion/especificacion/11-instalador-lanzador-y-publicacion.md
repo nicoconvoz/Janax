@@ -805,12 +805,12 @@ ocultos.
 
 `CASA` debe ser una carpeta plana: una subcarpeta haría fallar la lectura. La casa pública la produce
 `razar/cuerpo/armar_luma_publica.py` ([cap. 08](08-luma-cuerpo-procesos-y-casa.md#9-herramientas-de-mantenimiento-de-la-casa)), sin identidad: sin `nombre` (la Luma instalada pregunta el
-suyo, [cap. 10 §10.6.3](10-luma-pantalla-lluvia-y-organos-vivos.md#1063-nombre)), sin la firma de su autor y sin las líneas que lo nombran. Lo que comió de su comida y es libre de dar va como libros `elibro-comida-<nombre>`. La de la v6.47 (2026-11-29): 382
+suyo, [cap. 10 §10.6.3](10-luma-pantalla-lluvia-y-organos-vivos.md#1063-nombre)), sin la firma de su autor y sin las líneas que lo nombran. Lo que comió de su comida y es libre de dar va como libros `elibro-comida-<nombre>`. La de la v6.53 (2026-11-29): 382
 archivos, 443 MB (354 MB son `lenguas`: una firma de idioma de unos 550 KB por libro comido, y diosyunalma entró como 559 libros), con el genoma mitocondrial humano, cuatro libros de física y números y diosyunalma; `casa.paquete` de 28 MB.
 
 ### 11.7.5 Contenido de `instalador/` (medido)
 
-Medido el 2026-11-29, en la v6.47.
+Medido el 2026-11-29, en la v6.53.
 
 | Archivo | Bytes |
 |---|---|
@@ -836,8 +836,8 @@ minuto" de duración que menciona no está medido en el código (no verificado).
 - Formato `vM.mm` (o `v0.n`). El número de versión `N` es la concatenación de los dígitos: `N = 100·M + mm` para
   `M ≥ 1` (por ejemplo `v6.17` → 617, `v1.01` → 101) y `N = n` para `v0.n` (por ejemplo `v0.11` → 11).
 - Regla observada en el repositorio: a partir de `v0.11`, cada versión es primo y las versiones son los primos
-  consecutivos. Verificación: las 120 versiones distintas que aparecen como `documentacion/release-v*.md` o en los
-  títulos `## Novedad (fecha, vX.YY)` de `README.md` son 0.3, 0.4, 0.5, 0.6, 0.7, 0.8 y los 114 primos de 11 a 647
+  consecutivos. Verificación: las 121 versiones distintas que aparecen como `documentacion/release-v*.md` o en los
+  títulos `## Novedad (fecha, vX.YY)` de `README.md` son 0.3, 0.4, 0.5, 0.6, 0.7, 0.8 y los 115 primos de 11 a 653
   sin huecos (medido el 2026-11-29). Las versiones 0.4, 0.6 y 0.8 no son primos.
 - Ningún programa del repositorio calcula ni valida la versión: la regla se aplica a mano (no hay código que la
   imponga).

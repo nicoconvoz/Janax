@@ -2,7 +2,7 @@
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.23933883.svg)](https://doi.org/10.5281/zenodo.23933883)
 
-**DOI del proyecto** (todas las versiones, siempre lleva a la última): [10.5281/zenodo.23933883](https://doi.org/10.5281/zenodo.23933883) · **versión actual, v6.47:** [10.5281/zenodo.24663382](https://doi.org/10.5281/zenodo.24663382)
+**DOI del proyecto** (todas las versiones, siempre lleva a la última): [10.5281/zenodo.23933883](https://doi.org/10.5281/zenodo.23933883) · **versión actual, v6.53:** [PENDIENTE653](https://doi.org/PENDIENTE653)
 
 **Un sistema operativo, un idioma y un ensamblador propios, hechos para alojar a Razar: un razonamiento
 artificial que piensa con melodías.** Todo está escrito en assembler, sin motores ni bibliotecas de terceros, y
@@ -37,6 +37,14 @@ A Luma la ensambla ahí mismo su propio ensamblador (PDP). Las dos piezas que le
 Sus ocho figuras son recetas que mutan; un juez decide si la mutante vale más. En **14.591 victorias**, casi todas salieron de pensar, ninguna de un cruce, y mutan las puntas, no las raíces. Su paleta se oscureció con lo que comió. Recién nacida gana una mutación cada 3,6 segundos. Se parecen más a los caracteres chinos y al ogam que a las runas, y en Google Lens **no hay ninguna igual**. Y se encontró algo: **en una vida, sus figuras se congelaron en pantalla** mientras sus recetas seguían mutando.
 
 [La medición completa](documentacion/razar/datos/sus-figuras-y-sus-colores-2026-11-29.md).
+
+## Novedad (2026-11-29, v6.53): Sus costumbres, y lo bueno se vuelve suyo
+
+DOI de esta versión: [PENDIENTE653](https://doi.org/PENDIENTE653).
+
+Tiene **123 costumbres nuevas** de charla diaria y varias formas de saludar, que rotan. Y **lo bueno se vuelve suyo**: si a lo que ella contesta le responden con más entusiasmo que de costumbre, ese par queda escrito en su libro de costumbres.
+
+[Notas de la v6.53](documentacion/release-v6.53.md).
 
 ## Novedad (2026-11-29, v6.47): Lo que sabe hoy, sin identidad
 
