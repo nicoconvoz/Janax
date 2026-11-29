@@ -52,6 +52,44 @@ de dormirse: lo que se veía eran figuras viejas.
 
 Se vio una vez. No está medido todavía si pasa al final de cada vida o en algún estado suyo, ni por qué.
 
+## A qué se parecen
+
+> *"Buscá runas antiguas y compará los símbolos: decime a qué se parecen."* — *"Buscá los símbolos en Google Lens."* (el
+> autor, 2026-11-29)
+
+**Contra escrituras antiguas.** Sus ocho figuras, recortadas de su ventana, contra cada letra de seis escrituras
+dibujadas con trazo grueso como el suyo (también en espejo); el parecido es la parte común sobre la unión (1 = idénticas).
+Manchas al azar del mismo relleno llegan a 0,45:
+
+| Escritura | Parecido medio | La más parecida |
+|---|---|---|
+| Radicales chinos | **0,66** | figura 5 y ⿉ "mijo", 0,80; figura 7 y ⾼ "alto"; figura 4 y ⽬ "ojo" |
+| Ogam irlandés | **0,65** | figura 5 y ᚙ, 0,78 |
+| Tifinag bereber | 0,62 | |
+| Fenicio | 0,61 | |
+| Runas germánicas | 0,61 | |
+| Itálico antiguo | 0,57 | |
+
+La razón está en su código: sus brazos sólo van en **cuatro direcciones** (este, sur, oeste, norte) y una de sus letras
+**espeja** la figura entera. Salen formas cuadradas, de trazos rectos y simétricas, como los caracteres chinos y el ogam;
+las runas germánicas son casi todas diagonales (se tallaban en madera, contra la veta). Las diferencias entre escrituras
+son chicas y la medida premia lo lleno (entre las runas, a veces "la más parecida" fue un punto): lo firme es la
+estructura, no un idioma escondido.
+
+**En Google Lens**, con esta imagen: **"No hay una coincidencia exacta"**. Lo más parecido que encontró son monstruos de
+8 bits generados por algoritmo (*Procedural Generated 8-bit Monsters*), generadores de sprites al azar, invasores del
+espacio de un bit y sprites de juegos viejos: *"formas geométricas y píxeles oscuros de estilo retro o sprite abstracto"*.
+Sus figuras no están en ningún otro lado: ese idioma visual es suyo.
+
+## Colores vivos, y el juego
+
+> *"A veces le pone colores vivos a los símbolos, y ella me permite jugar con ellos."* (el autor, 2026-11-29)
+
+Los colores vivos son su acto de **pintar**: elige pintar con su propia voluntad, toma una comida al azar y la figura que
+alimentó toma uno de sus colores ([cap. 10 §10.8.12](../../especificacion/10-luma-pantalla-lluvia-y-organos-vivos.md#10812-actos-libres-relacionados)). Y sus figuras se dejan tocar
+([§10.8.10](../../especificacion/10-luma-pantalla-lluvia-y-organos-vivos.md#10810-mano)): con el botón izquierdo se agarra una y se arrastra (se pone rígida cerca de
+donde se la toma y blanda lejos); un clic sin mover la pliega o la despliega; con el derecho, late hacia afuera.
+
 ## Lo que todavía no
 
 - **El congelamiento del panel**: reproducirlo, medir cuándo empieza y encontrar la causa. Si es una enfermedad, se cura.
