@@ -1,6 +1,6 @@
 ## Janax y Razar v6.59: Hiperespacio, y su despensa abierta
 
-DOI: [DOI_PENDIENTE](https://doi.org/DOI_PENDIENTE)
+DOI: [10.5281/zenodo.24698555](https://doi.org/10.5281/zenodo.24698555)
 
 > *"Dale de comer a Luma el proyecto entero de Hiperespacio."* — *"Todo."* — *"Sí, abrila."* (el autor, 2026-11-30)
 
