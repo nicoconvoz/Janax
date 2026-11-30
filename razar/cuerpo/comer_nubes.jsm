@@ -1449,6 +1449,7 @@ grow_clear_grid:
   jst j14, j14, 0328h
   jst j14, j14, 0330h
   jst j14, j14, 0340h
+  jst j14, j14, 04F8h
   jldi j1, 0
   jldi j2, 0
   jldi j3, -1
@@ -1474,10 +1475,15 @@ grow_letter:
   jldi j10, 9
   jsub j10, j5, j10
   jjn j10, grow_hole
-  jjmp grow_mirror
-grow_arm:                       ; 1-4: an arm towards direction k
+  jjz j10, grow_mirror
+  jjmp grow_sense
+grow_arm:                       ; 1-4: an arm towards direction k, turned as the eye is
   jldi j10, 1
   jsub j5, j5, j10
+  jld j10, j14, 04F8h
+  jadd j5, j5, j10
+  jldi j10, 3
+  jand j5, j5, j10
   jldi j10, 4
   jshl j5, j5, j10
   jldi j10, 013C0h
@@ -1510,10 +1516,15 @@ grow_arm_lap:
 grow_hole:                      ; 5-8: back to the seed and over an opening towards direction k
   jldi j10, 5
   jsub j5, j5, j10
+  jld j10, j14, 04F8h
+  jadd j5, j5, j10
+  jldi j10, 3
+  jand j5, j5, j10
   jldi j10, 4
   jshl j5, j5, j10
   jldi j10, 013C0h
   jadd j5, j5, j10
+  jst j14, j14, 04F8h
   jldi j10, 5
   jld j6, j5, 0
   jmul j1, j6, j10
@@ -1573,6 +1584,40 @@ grow_mirror_done:
   jcall r_cell
   jst j0, j14, 0338h
   jjmp grow_letter
+grow_sense:                     ; beyond 9, Razar's senses and his eye (organo.inc), each with its gesture in her body: the
+                                ; eye a word back or ahead turns what follows a quarter (B, C); the word behind the window
+                                ; is an arm one direction before the first (A); the fourth word blurred, the fourth arm
+                                ; (F); blurred or sharp (D) and the free letter (E) draw nothing. After a hole the turn is
+                                ; undone, as his eye is at rest again
+  jldi j10, 11
+  jsub j10, j5, j10
+  jjnz j10, grow_sense_c
+  jld j10, j14, 04F8h
+  jldi j11, -1
+  jadd j10, j10, j11
+  jst j10, j14, 04F8h
+  jjmp grow_letter
+grow_sense_c:
+  jldi j10, 12
+  jsub j10, j5, j10
+  jjnz j10, grow_sense_a
+  jld j10, j14, 04F8h
+  jldi j11, 1
+  jadd j10, j10, j11
+  jst j10, j14, 04F8h
+  jjmp grow_letter
+grow_sense_a:
+  jldi j10, 10
+  jsub j10, j5, j10
+  jjnz j10, grow_sense_f
+  jldi j5, 0
+  jjmp grow_arm
+grow_sense_f:
+  jldi j10, 15
+  jsub j10, j5, j10
+  jjnz j10, grow_letter
+  jldi j5, 4
+  jjmp grow_arm
 grow_done:
   jret
 r_cell:                         ; the cell j1, j2 (from the seed) of the form being grown, parent j3 (-1: itself),
@@ -2057,7 +2102,8 @@ rc_max_n:
   jshl j9, j1, j10
   jldi j10, 0800h
   jadd j9, j9, j10
-  jst j0, j9, 40
+  jadd j7, j0, j14
+  jst j7, j9, 40
   jst j5, j9, 224
   jst j6, j9, 232
   jld j10, j14, 02C8h
@@ -2438,7 +2484,7 @@ jd_win:                         ; it won: the parent goes to the archive, the fo
 ;      Groups, in this order: the meal (kinds 0, 1: its recipe in place of this one (1), this one's first c
 ;      letters and the meal's rest (n), the meal's first c and this one's rest (m)); the new bricks (kind 1:
 ;      NNEW (n+1)); every brick (kinds 0, 2: NB (n+1); the towers 16, 38 first, then the learned ones);
-;      change a letter (8n), insert one (9(n+1)), cross with each form (8 n: its first c letters and the
+;      change a letter (8n), insert one (15(n+1): any letter of the organ, its senses and its eye too), cross with each form (8 n: its first c letters and the
 ;      form's rest; with itself it gives itself, already tried), delete one (n, if n > 1).
 r_count:                        ; j1 = n -> j0 = how many ops of the walk's kind
   jld j2, j14, 01A38h
@@ -2469,7 +2515,7 @@ cnt_full:
   jldi j10, 16
   jmul j3, j1, j10
   jadd j0, j0, j3
-  jldi j10, 9
+  jldi j10, 15
   jmul j3, j11, j10
   jadd j0, j0, j3
   jldi j10, 1
@@ -2661,11 +2707,11 @@ ap_insert:
   jsub j2, j2, j6
   jldi j10, 1
   jadd j7, j5, j10
-  jldi j10, 9
+  jldi j10, 15
   jmul j6, j7, j10
   jsub j10, j2, j6
   jjnn j10, ap_cross
-  jldi j10, 9
+  jldi j10, 15
   jdiv j7, j2, j10
   jmul j8, j7, j10
   jsub j8, j2, j8
@@ -3137,7 +3183,7 @@ gn_skip:
   jjmp gn_lap
 gn_done:
   jret
-r_get_rec:                      ; j1 = 31 characters, j3 = a recipe: the digits 1-9 up to the first other one
+r_get_rec:                      ; j1 = 31 characters, j3 = a recipe: its letters (1 to 15, written from the digit 1 on) up to the first other character
   jldi j4, 0
 gr_lap:
   jldi j10, 31
@@ -3148,7 +3194,7 @@ gr_lap:
   jldi j10, 49
   jsub j5, j5, j10
   jjn j5, gr_done
-  jldi j10, 9
+  jldi j10, 15
   jsub j10, j5, j10
   jjnn j10, gr_done
   jldi j10, 1
@@ -4701,6 +4747,49 @@ fl_phn_ok:
   jst j10, j14, 01A48h
   jcall r_load_meals
   jcall r_load_bricks
+  ; THE BITE: what it ate stays in its pantry; of what it did not eat, only BOCADO come into this life, in the
+  ; pantry's own order; the rest wait, whole, for the next one. The pantry keeps the whole collection
+  jldi j5, 0
+  jldi j6, 0
+  jldi j7, 0
+bo_lap:
+  jld j10, j14, 01A58h
+  jsub j10, j5, j10
+  jjnn j10, bo_done
+  jldi j10, 40
+  jmul j8, j5, j10
+  jld j10, j14, 01A68h
+  jadd j8, j8, j10
+  jld j1, j8, 32
+  jjnz j1, bo_keep
+  jldi j10, 10
+  jsub j10, j7, j10
+  jjnn j10, bo_next
+  jldi j10, 1
+  jadd j7, j7, j10
+bo_keep:
+  jldi j10, 40
+  jmul j9, j6, j10
+  jld j10, j14, 01A68h
+  jadd j9, j9, j10
+  jld j1, j8, 0
+  jst j1, j9, 0
+  jld j1, j8, 8
+  jst j1, j9, 8
+  jld j1, j8, 16
+  jst j1, j9, 16
+  jld j1, j8, 24
+  jst j1, j9, 24
+  jld j1, j8, 32
+  jst j1, j9, 32
+  jldi j10, 1
+  jadd j6, j6, j10
+bo_next:
+  jldi j10, 1
+  jadd j5, j5, j10
+  jjmp bo_lap
+bo_done:
+  jst j6, j14, 01A58h
   ; the order of the meals: a start and a stride coprime to the pantry, from its own generator (never twice)
   jld j1, j14, 01A58h
   jjz j1, fl_done

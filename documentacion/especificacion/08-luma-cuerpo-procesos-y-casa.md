@@ -33,7 +33,7 @@ Todo lo que no se pudo comprobar en el código queda marcado "(no verificado)".
   pregunta creó").
 - Reescritura completa de un archivo: [pedido 12](04-nucleo-abi-de-pedidos.md#93-archivos-del-sistema) (borrar la etiqueta) seguido de `r_open` y escrituras. Anexado:
   `r_open`, [pedido 38](04-nucleo-abi-de-pedidos.md#93-archivos-del-sistema) con −1, escritura.
-- `r_alloc` (`razar/cuerpo/gen_comer.py:238-247`): pide `max(j1, 8)` bytes con el [pedido 2](04-nucleo-abi-de-pedidos.md#92-memoria-y-cajas) y devuelve la dirección
+- `r_alloc` (`razar/cuerpo/gen_comer.py:241-250`): pide `max(j1, 8)` bytes con el [pedido 2](04-nucleo-abi-de-pedidos.md#92-memoria-y-cajas) y devuelve la dirección
   en `j0`. Si el núcleo responde negativo y el generador tiene el gancho `LUMA.nomem`, salta a `fr_nomem`
   ([§7.2](#72-falta-de-memoria)); si no, termina con [`jhalt`](01-idioma-janax.md#103-salida-de-jhalt) y código `0BADh`.
 
@@ -43,11 +43,11 @@ Todo lo que no se pudo comprobar en el código queda marcado "(no verificado)".
 |---|---|---|
 | `r_put_num` | Decimal de ancho fijo `n`, dígitos ASCII, con ceros a la izquierda; se escribe el valor módulo 10^n (los dígitos altos se pierden). Sólo valores ≥ 0. | `razar/cuerpo/gen_formas.py:1045-1050` |
 | `r_get_num` | Lee `n` caracteres; un carácter que no es dígito vale 0 en su posición. | `razar/cuerpo/gen_formas.py:1057-1065` |
-| `r_put_hex` | Hexadecimal de ancho fijo, minúsculas (`a`–`f`), nibble más significativo primero. | `razar/cuerpo/gen_comer.py:262-269` |
-| `r_get_hex` | Inversa de la anterior; acepta minúsculas. | `razar/cuerpo/gen_comer.py:270-279` |
+| `r_put_hex` | Hexadecimal de ancho fijo, minúsculas (`a`–`f`), nibble más significativo primero. | `razar/cuerpo/gen_comer.py:265-272` |
+| `r_get_hex` | Inversa de la anterior; acepta minúsculas. | `razar/cuerpo/gen_comer.py:273-282` |
 | `r_put_rec` | Receta: 31 caracteres; la letra `v` (1..15) se escribe como el byte `48 + v` (`'1'`..`'9'`, `':'`, `';'`, `'<'`, `'='`, `'>'`, `'?'`); las posiciones sin letra, `'.'`. | `razar/cuerpo/gen_formas.py:1051-1056` |
 | `r_get_rec` | Lee hasta 31 caracteres mientras el byte esté en `[49, 64)`; letra = byte − 48. Guarda la longitud en el byte 0 de la receta. | `razar/cuerpo/gen_formas.py:1066-1073` |
-| `r_fnv` | [FNV-1a de 64 bits](02-ensamblador-pdp-y-construccion.md#161-fnv-1a-de-64-bits-fnv_basis-fnv-ensambladorjsm313-333) (base `CBF29CE484222325h`, primo `100000001B3h`) con el bit 0 forzado a 1 (nunca 0). | `razar/cuerpo/gen_comer.py:256-261` |
+| `r_fnv` | [FNV-1a de 64 bits](02-ensamblador-pdp-y-construccion.md#161-fnv-1a-de-64-bits-fnv_basis-fnv-ensambladorjsm313-333) (base `CBF29CE484222325h`, primo `100000001B3h`) con el bit 0 forzado a 1 (nunca 0). | `razar/cuerpo/gen_comer.py:259-264` |
 
 Una **receta** en memoria ocupa 32 bytes (48 en las zonas de candidatos): byte 0 = longitud `n` (≤ 31, `LMAX`,
 `razar/cuerpo/gen_formas.py:49`), bytes 1..n = letras.
@@ -68,7 +68,7 @@ la variable [`JANAX_ARCHIVOS`](03-nucleo-arranque-memoria-procesos.md#34-variabl
 | Generador | Salida si se ejecuta solo | Papel dentro de `luma.jsm` | Fuente |
 |---|---|---|---|
 | `gen_formas.py` | `formas.jsm` | Esqueleto del programa: memoria de la sala 0, tabla `G`, bucle principal, formas, juez, archivo de veredictos. | `razar/cuerpo/gen_formas.py:1339` |
-| [`gen_comer.py`](10-luma-pantalla-lluvia-y-organos-vivos.md#1085-mutaciones-luma-las-de-gen_comerpy) | `comer_nubes.jsm` | Ganchos `COMER`: despensa, comidas, ladrillos, digestión de nubes. | `razar/cuerpo/gen_comer.py:1143-1147` |
+| [`gen_comer.py`](10-luma-pantalla-lluvia-y-organos-vivos.md#1085-mutaciones-luma-las-de-gen_comerpy) | `comer_nubes.jsm` | Ganchos `COMER`: despensa, comidas, ladrillos, digestión de nubes. | `razar/cuerpo/gen_comer.py:1162-1166` |
 | `gen_vida.py` | `vida.jsm` | Ejecutado como módulo (`VIDA_MOD`): criaturas, archivos `vida-*`. | `razar/cuerpo/gen_vida.py:46-51` |
 | `gen_leer.py` | (ninguna; es un módulo) | `make()` devuelve los ganchos de lectura, mente, palabra, panel, pensadora y canto; incluye [`pulso.jsm`](06-razar-lectura-y-organos.md#2-programas-y-fuentes). | `razar/cuerpo/gen_leer.py:634`, `razar/cuerpo/gen_leer.py:8821-8823` |
 | `gen_luma.py` | `luma.jsm` (y `luma.cables`) | Orquestador: ganchos `LUMA`, libertad, ingesta del disco, cámara, anillos. | `razar/cuerpo/gen_luma.py:1118-1121` |
@@ -84,7 +84,7 @@ cadena de `luma.jsm`.
    (`razar/cuerpo/gen_luma.py:1118-1119`) con `out = "luma.jsm"`, y ejecuta el texto de `gen_comer.py` con
    `LUMA` en su espacio global (`razar/cuerpo/gen_luma.py:1120-1121`).
 2. `gen_comer.py` define `COMER` y ejecuta el texto de `gen_formas.py` en el espacio `NS`, que contiene `COMER` y
-   `LUMA` (`razar/cuerpo/gen_comer.py:26`, `razar/cuerpo/gen_comer.py:1143-1147`).
+   `LUMA` (`razar/cuerpo/gen_comer.py:26`, `razar/cuerpo/gen_comer.py:1162-1166`).
 3. `gen_formas.py` lee `aprendido.txt` y el [paisaje de órganos](06-razar-lectura-y-organos.md#127-paisaje-y-auditoría) ([§2.3](#23-entradas-leídas-al-generar)), fija constantes, y llama, en este orden:
    `COMER.layout()` y `LUMA.layout()` (`razar/cuerpo/gen_formas.py:137-140`); construye la tabla `G`
    (`razar/cuerpo/gen_formas.py:176-183`); `COMER.more_vars()` y `LUMA.more_vars()`
@@ -146,7 +146,7 @@ nombres; el último ocupa `750h`. Restricciones:
 |---|---|---|
 | `max(G) < FORMS` | `FORMS` = `800h`: como máximo 192 variables. | `razar/cuerpo/gen_formas.py:104`, `razar/cuerpo/gen_formas.py:183` |
 | Variables de los [cables vivos](#28-cables-vivos) (`CB`) | 19 qwords desde `(max(G)+8+7)//8·8` = `758h` hasta `7E8h`; DEBE quedar `CB["NBF"]+8 ≤ 800h` y ninguna entrada de `G` en ese hueco. Quedan libres `7F0h` y `7F8h`. | `razar/cuerpo/gen_leer.py:8586-8588` |
-| Variables de comer (`VARS` de `gen_comer`) | 103 nombres desde `CV` = `1A00h` (último `1D30h`); DEBE quedar `< MRECB` = `1D40h`. | `razar/cuerpo/gen_comer.py:82-97` |
+| Variables de comer (`VARS` de `gen_comer`) | 103 nombres desde `CV` = `1A00h` (último `1D30h`); DEBE quedar `< MRECB` = `1D40h`. | `razar/cuerpo/gen_comer.py:85-100` |
 | Tope común de formas y comidas | `max(G) < OFF + 200h` = `2200h`, y `XCANB`, `LHB`, `BLB` + `40h` ≤ `2200h`. | `razar/cuerpo/gen_luma.py:104-108` |
 | Variables de vida (módulo) | 188 nombres desde `GV` = `200h + OFF` = `2200h` (último `27D8h`); DEBE quedar `< SIN` = `800h + OFF` = `2800h`. | `razar/cuerpo/gen_vida.py:78`, `razar/cuerpo/gen_vida.py:188-192` |
 
@@ -186,7 +186,7 @@ sin pensadora), `PBUSY`, `PTASK`, `PQBUF`, `PQLEN`, `PREADY` (`razar/cuerpo/gen_
 | `GRID`, `FBUF`, `HASH`, `PART0` | `10800h`, `14800h`, `20000h`, `80000h` | Mapa celda→partícula, lectura del archivo, tabla de probados, partículas (128 bytes c/u). |
 
 `gen_comer.layout()` reubica regiones a partir de `ROOM` (incluida la [tabla de probados](10-luma-pantalla-lluvia-y-organos-vivos.md#1086-tabla-de-probados) de 2^21 ranuras,
-`HBITS_C` = 21) (`razar/cuerpo/gen_comer.py:52-67`). `gen_luma.layout()` (`razar/cuerpo/gen_luma.py:75-96`) agrega
+`HBITS_C` = 21) (`razar/cuerpo/gen_comer.py:55-70`). `gen_luma.layout()` (`razar/cuerpo/gen_luma.py:75-96`) agrega
 después, cada región alineada a 64 KB más 4 bytes para que los colores queden alineados a 8:
 
 1. La [nube](05-nucleo-pantalla-teclado-vigia.md#41-formato-nube-versión-3-lo-que-lee-el-núcleo) de las formas: 160 × 100 celdas (`FW`, `FH`), cabecera de 28 bytes, 2000 bytes de bits, 48 000 de color.
@@ -282,7 +282,7 @@ que detienen la generación son los `assert`:
 |---|---|
 | Layout de formas (`RGB` alineado, regiones sin superposición, `FORMS_BYTES == 399`) | `razar/cuerpo/gen_formas.py:135-148` |
 | `max(G) < FORMS`; motivos ≤ 15 caracteres; cabecera de nube de 28 bytes | `razar/cuerpo/gen_formas.py:183`, `razar/cuerpo/gen_formas.py:226`, `razar/cuerpo/gen_formas.py:250` |
-| Variables de comer y de Luma bajo sus topes | `razar/cuerpo/gen_comer.py:94`, `razar/cuerpo/gen_luma.py:106-108` |
+| Variables de comer y de Luma bajo sus topes | `razar/cuerpo/gen_comer.py:97`, `razar/cuerpo/gen_luma.py:106-108` |
 | Bloque libre y salas de `gen_leer` (`D_ROOM ≤ 8000h`, `IG_END < 8000h`) | `razar/cuerpo/gen_leer.py:547`, `razar/cuerpo/gen_leer.py:576`, `razar/cuerpo/gen_leer.py:640-641` |
 | Hueco de `CB`; etiqueta única; saltos con destino; una sola `jjmp lectora`; 6 vueltas de `reach` | `razar/cuerpo/gen_leer.py:8588`, `razar/cuerpo/gen_leer.py:8708-8735`, `razar/cuerpo/gen_leer.py:8818` |
 | Contornos a escala 2 | `razar/cuerpo/gen_luma.py:967` |
@@ -366,7 +366,7 @@ remitente sea 0 (`razar/cuerpo/gen_leer.py:4202`, `razar/cuerpo/gen_leer.py:4207
 ### 4.2 Nacimiento del cuerpo
 
 Orden emitido (`razar/cuerpo/gen_formas.py:217-283`, `razar/cuerpo/gen_luma.py:110-120`,
-`razar/cuerpo/gen_leer.py:7718-7725`, `razar/cuerpo/gen_comer.py:113-118`):
+`razar/cuerpo/gen_leer.py:7718-7725`, `razar/cuerpo/gen_comer.py:116-121`):
 
 1. Despacho por papel ([§4.1](#41-un-binario-varios-papeles)).
 2. Cabecera y bits de la nube de las formas; tabla `POPC`; direcciones, paleta, motivos, etiquetas `formas`,
@@ -799,9 +799,9 @@ toma `EPOCH`, `WINS`, `RNG` (si no es 0) y cada receta no vacía.
 | 111 | 1 | `\n` |
 
 Resto: espacios. Motivos por índice: 0 `replaced`, 1 `longer,not-new`, 2 `longer`, 3 `not-new`, 4 `crowds`,
-5 `no-better` (`razar/cuerpo/gen_formas.py:79`), 6 `meal-climb` (`razar/cuerpo/gen_comer.py:116`). Al nacer, las
+5 `no-better` (`razar/cuerpo/gen_formas.py:79`), 6 `meal-climb` (`razar/cuerpo/gen_comer.py:119`). Al nacer, las
 líneas cuya ronda es la `EPOCH` actual se marcan como probadas (`r_load_archive`), y las líneas `replaced` alimentan
-el conjunto de recetas que fueron forma (`r_load_former`, `razar/cuerpo/gen_comer.py:922-937`). [Con anillo](#82-formato-anillo-anillo1), sólo
+el conjunto de recetas que fueron forma (`r_load_former`, `razar/cuerpo/gen_comer.py:941-956`). [Con anillo](#82-formato-anillo-anillo1), sólo
 quedan las últimas 4096.
 
 #### 8.4.3 `despensa`
@@ -809,17 +809,17 @@ quedan las últimas 4096.
 Escrita por `luma.sh` (`razar/cuerpo/luma.sh:71-80`). Cabecera de 37 bytes `despensa1 NNNNNN MMMMMMMMM TTTTTTTTT\n`:
 N = líneas (desp. 10, 6 dígitos), M = mayor tamaño de nube (desp. 17, 9; mínimo 8), T = bytes del texto de líneas
 (desp. 27, 9). Cada línea: `%09d %s\n` = tamaño de la nube y su ruta del anfitrión. En una casa propia la ruta puede
-ser `#` seguido de 16 hex (la huella), sin ruta (`razar/cuerpo/gen_comer.py:333-339`). Entrada en memoria (40
+ser `#` seguido de 16 hex (la huella), sin ruta (`razar/cuerpo/gen_comer.py:336-342`). Entrada en memoria (40
 bytes): +0 dirección de la ruta, +8 su longitud, +16 tamaño del archivo, +24 huella (FNV de la ruta, o la del `#`),
 +32 comida.
 
 Una casa propia no la reescribe `luma.sh`: [`abrir_despensa.py`](#9-herramientas-de-mantenimiento-de-la-casa) le agrega líneas con
-ruta y deja las huellas. Se lee al nacer, así que las nubes nuevas se comen desde el nacimiento siguiente. En la casa pública, una ruta puede ser relativa
+ruta y deja las huellas. Se lee al nacer, así que las nubes nuevas se comen desde el nacimiento siguiente. **Bocado:** la despensa guarda la colección entera, pero cada vida toma a lo sumo `BOCADO` = 10 entradas sin comer (en el orden de la despensa); las demás esperan la vida siguiente ([cap. 10 §10.10.1](10-luma-pantalla-lluvia-y-organos-vivos.md#10101-despensa)). En la casa pública, una ruta puede ser relativa
 (`../casa/<etiqueta>`): el [pedido 37](04-nucleo-abi-de-pedidos.md#94-salidas-al-anfitrión) la resuelve contra el directorio actual del núcleo, que `luma.exe` pone en `bin\`.
 
 #### 8.4.4 `comidas` (líneas de 537 bytes)
 
-`CLINE` = 537 (`razar/cuerpo/gen_comer.py:41`), `r_write_meal` (`razar/cuerpo/gen_comer.py:1091-1120`):
+`CLINE` = 537 (`razar/cuerpo/gen_comer.py:41`), `r_write_meal` (`razar/cuerpo/gen_comer.py:1110-1139`):
 
 | Desp. | Tam. | Campo |
 |---|---|---|
@@ -842,7 +842,7 @@ arma el corpus de recetas y cada lugar alimentado toma su primer color.
 #### 8.4.5 `ladrillos`
 
 Cabecera de 18 bytes `ladrillos1 NNNNNN\n` (cantidad de ladrillos aprendidos, sin contar las torrecitas). Líneas de
-40 bytes: receta (31), espacio, usos (7 dígitos), `\n` (`razar/cuerpo/gen_comer.py:1121-1142`).
+40 bytes: receta (31), espacio, usos (7 dígitos), `\n` (`razar/cuerpo/gen_comer.py:1140-1161`).
 
 ### 8.5 Estado propio
 
@@ -1164,9 +1164,8 @@ Todas operan sobre una casa con la ventana cerrada y nada borran: lo que sale se
 | `desintoxicar_tema.py <casa> <archivo> <trozo> <motivo>` | trozo de ruta | Quita saludos y libros del disco cuya ruta contiene el trozo (ruta desde el byte 16, o 8 si el archivo mide ≤ 16). | `razar/cuerpo/desintoxicar_tema.py:7-42` |
 | `desintoxicar_fuera.py <casa> <archivo> <carpeta> <motivo>` | carpeta de comida | Mueve libros del disco fuera de la carpeta; quita de `me-comi` los avisos de rutas fuera; quita de `dialogo` las líneas `luma: ` con bytes de control (salvo 9, 13) o con una ruta de unidad. | `razar/cuerpo/desintoxicar_fuera.py:14-56` |
 | `desintoxicar_firmas.py <casa> <archivo> [<trozo>]` | — | Exige que `lenguas` sea múltiplo de 270 368; conserva las firmas cuya clave (h·31 + byte sobre la etiqueta hexadecimal decodificada de cada archivo presente) coincide; las demás van a un zip. Con trozo, filtra `me-comi`. | `razar/cuerpo/desintoxicar_firmas.py:17-59` |
-| `armar_luma_publica.py` | `[casa] [salida]` | Copia la casa sin identidad (y lo que comió de su comida que es libre de dar, cada cosa como un libro `elibro-comida-<nombre>`, `COMIDA_LIBRE`): excluye etiquetas con `-disco-`, `trato-*`, una lista de etiquetas de identidad (nombre, firma, charla con su autor) y una lista de libros (diario, corazón, identidad); de lo que va saca las líneas con los nombres de su autor (líneas y palabras de `libro-nombres-de-tu-papa` que ningún otro libro dice); en `despensa`, hasta `NUBES_TANDA` = 10 nubes de una carpeta de `NUBES_LIBRES` viajan (las demás no van) dentro de la casa como archivo `nube-<nombre>` y su línea la nombra `../casa/<etiqueta>` (relativa al directorio del núcleo, `bin\`), y cada otra ruta viaja como su huella (`#` y 16 hex, como `migrar_luma.py`); escribe un índice y un zip. | `razar/cuerpo/armar_luma_publica.py:1-134` |
+| `armar_luma_publica.py` | `[casa] [salida]` | Copia la casa sin identidad (y lo que comió de su comida que es libre de dar, cada cosa como un libro `elibro-comida-<nombre>`, `COMIDA_LIBRE`): excluye etiquetas con `-disco-`, `trato-*`, una lista de etiquetas de identidad (nombre, firma, charla con su autor) y una lista de libros (diario, corazón, identidad); de lo que va saca las líneas con los nombres de su autor (líneas y palabras de `libro-nombres-de-tu-papa` que ningún otro libro dice); en `despensa`, cada nube de una carpeta de `NUBES_LIBRES` viaja dentro de la casa como archivo `nube-<nombre>` y su línea la nombra `../casa/<etiqueta>` (relativa al directorio del núcleo, `bin\`), y cada otra ruta viaja como su huella (`#` y 16 hex, como `migrar_luma.py`); escribe un índice y un zip. | `razar/cuerpo/armar_luma_publica.py:1-132` |
 | `abrir_despensa.py` | `<casa> <carpeta de nubes> [tanda]` | Copia `despensa` en `despensa-copias` (al lado de la casa) y le agrega, hasta `tanda`, una línea `%09d <ruta>` por cada `.nube` de la carpeta que no esté; rehace la cabecera (cantidad, mayor tamaño, bytes). | `razar/cuerpo/abrir_despensa.py:1-26` |
-| `vigia_despensa.py` | `<casa> <carpeta de nubes> <log del lanzador> [tanda]` | Espera el aviso de Windows de que el log de su lanzador cambió (sin reloj): si un proceso murió con código ≠ 0, repone la última copia de `despensa` y termina; si todas las nubes con ruta de su despensa están en `comidas` (por su huella), agrega la tanda siguiente (10); termina cuando la carpeta está dada y comida. | `razar/cuerpo/vigia_despensa.py:1-65` |
 
 `desintoxicar.py` lee la ruta del libro del disco desde el byte 8, que corresponde a un formato anterior al actual
 (16 bytes de cabecera, [§8.8.17](#8817-libro-disco-16-hex-elibro-disco-16-hex)); con el formato actual la ruta leída incluye 8 bytes del tamaño. `desintoxicar_tema.py`

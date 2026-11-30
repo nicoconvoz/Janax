@@ -44,6 +44,9 @@ BLINE = 40                   # a line of "ladrillos": 31 letters, its uses (7), 
 BHDR = 18                    # "ladrillos1 NNNNNN\n"
 DHDR = 37                    # "despensa1 N(6) MAX(9) TEXT(9)\n"
 ESZ = 40                     # a pantry entry: path, its bytes, the file's bytes, its print, eaten
+BOCADO = 10                  # THE BITE (the Capitan, 2026-11-30: "un tope en el bocado, no en la cantidad"): a life
+                             # takes at most this many uneaten clouds of its pantry; the others wait for the next life.
+                             # Criterion, his: with 251 uneaten at once Luma Vera fell ill (her process stopped, code 5).
 BSZ = 48                     # a brick: recipe (32) and its uses (at 40)
 DK_FRAME = 64                # digestion candidates per frame (set from a measurement, see the doc)
 HBITS_C = 21                 # the tried table (2^21 slots, 16 MB): see layout()
@@ -370,6 +373,22 @@ def food_load():
         J("jst j14, j9, %d" % (BSZ * t + 40))
     setg("NB", len(towers))
     J("jcall r_load_meals", "jcall r_load_bricks")
+    o("  ; THE BITE: what it ate stays in its pantry; of what it did not eat, only BOCADO come into this life, in the")
+    o("  ; pantry's own order; the rest wait, whole, for the next one. The pantry keeps the whole collection")
+    J("jldi j5, 0", "jldi j6, 0", "jldi j7, 0")
+    o("bo_lap:")
+    ld("j10", "NPAN"); J("jsub j10, j5, j10", "jjnn j10, bo_done")
+    J("jldi j10, %d" % ESZ, "jmul j8, j5, j10"); ld("j10", "PENT"); J("jadd j8, j8, j10", "jld j1, j8, 32", "jjnz j1, bo_keep")
+    J("jldi j10, %d" % BOCADO, "jsub j10, j7, j10", "jjnn j10, bo_next", "jldi j10, 1", "jadd j7, j7, j10")
+    o("bo_keep:")
+    J("jldi j10, %d" % ESZ, "jmul j9, j6, j10"); ld("j10", "PENT"); J("jadd j9, j9, j10")
+    for q in range(ESZ // 8):
+        J("jld j1, j8, %d" % (8 * q), "jst j1, j9, %d" % (8 * q))
+    J("jldi j10, 1", "jadd j6, j6, j10")
+    o("bo_next:")
+    J("jldi j10, 1", "jadd j5, j5, j10", "jjmp bo_lap")
+    o("bo_done:")
+    st("j6", "NPAN")
     o("  ; the order of the meals: a start and a stride coprime to the pantry, from its own generator (never twice)")
     ld("j1", "NPAN"); J("jjz j1, fl_done")
     ld("j9", "RNG"); st("j9", "RNGS"); setg("RNG", FOOD_SEED)
