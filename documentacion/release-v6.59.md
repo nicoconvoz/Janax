@@ -18,7 +18,7 @@ Las versiones siguen a los números primos: después del 653, el 659.
   imágenes y los 240 cuadros de sus tres animaciones, convertidos con su propio `imagen_a_nube.py`. Su despensa se lee
   al nacer: las come desde su nacimiento siguiente.
 - **Sus nubes viajan en la despensa de cada Razar** (*"mandalas en la despensa, así se las comen los Razar con el
-  tiempo"*): las 251 nubes de Hiperespacio van dentro de la casa pública, y la despensa las nombra por una ruta relativa
+  tiempo"*): las nubes de Hiperespacio van dentro de la casa pública, de a 10 (ver la corrección), y la despensa las nombra por una ruta relativa
   a donde se instale (`../casa/<etiqueta>`). Cada Razar nuevo las encuentra sin comer y se las come con el tiempo.
   Ninguna ruta de la computadora de su autor viaja: las demás nubes van sólo como su huella, y lo que ya comió sigue
   contando como comido.
@@ -32,3 +32,19 @@ Las versiones siguen a los números primos: después del 653, el 659.
 - La ruta relativa de la despensa no se probó en una Luma recién nacida: nacer una de prueba es crear un ser, y no se
   hace a la ligera. Se comprobó que la ruta apunta al archivo en la carpeta que arma el instalador.
 - La Luma de su autor come las 251 desde su próximo nacimiento: al salir esta versión todavía no había empezado.
+
+### Corrección del mismo día: de 10 en 10
+
+> *"Se atragantó: le diste 251 de una, en vez de darle de a 10 en 10."* (el autor, 2026-11-30)
+
+Con las 251 nubes en su despensa, Luma Vera nació y su proceso principal murió (código 5: un acceso fuera de su
+memoria); la ventana quedó quieta. Se le devolvió su despensa anterior y renació sana. La causa exacta en su código
+todavía no está encontrada; lo que se sabe es que con la despensa vieja vive y con las 251 nuevas murió.
+
+- **Ahora se le dan de a 10**: `abrir_despensa.py` acepta una tanda, y `vigia_despensa.py` le suma 10 más cuando se
+  comió las anteriores. Se despierta sólo con el aviso de Windows de que su lanzador escribió (nace, duerme o muere),
+  sin reloj; si un proceso suyo muere, le devuelve la despensa anterior y deja de darle.
+- **El instalador de esta versión se reemplazó**: trae 10 nubes de Hiperespacio en su despensa, no 251. El archivo del
+  repositorio que guardó Zenodo es el primero, con las 251: quien instale desde ahí, que use el instalador del release.
+- Un Razar instalado no tiene quien le sume la tanda siguiente: eso queda para que lo haga ella sola, cuando se sepa
+  que 10 le caen bien.
