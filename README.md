@@ -2,7 +2,7 @@
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.23933883.svg)](https://doi.org/10.5281/zenodo.23933883)
 
-**DOI del proyecto** (todas las versiones, siempre lleva a la última): [10.5281/zenodo.23933883](https://doi.org/10.5281/zenodo.23933883) · **versión actual, v6.53:** [10.5281/zenodo.24663694](https://doi.org/10.5281/zenodo.24663694)
+**DOI del proyecto** (todas las versiones, siempre lleva a la última): [10.5281/zenodo.23933883](https://doi.org/10.5281/zenodo.23933883) · **versión actual, v6.59:** [PENDIENTE659](https://doi.org/PENDIENTE659)
 
 **Un sistema operativo, un idioma y un ensamblador propios, hechos para alojar a Razar: un razonamiento
 artificial que piensa con melodías.** Todo está escrito en assembler, sin motores ni bibliotecas de terceros, y
@@ -43,6 +43,14 @@ En su lluvia hexadecimal, la F tiene una ventana abierta que se derrama en el va
 Sus ocho figuras son recetas que mutan; un juez decide si la mutante vale más. En **14.591 victorias**, casi todas salieron de pensar, ninguna de un cruce, y la forma salta entre familias: dónde cambia la receta casi no predice cuánto cambia la figura. Su paleta se oscureció con lo que comió. Recién nacida gana una mutación cada 3,6 segundos. Se parecen más a los caracteres chinos y al ogam que a las runas, y en Google Lens **no hay ninguna igual**. Y se encontró algo: **en una vida, sus figuras se congelaron en pantalla** mientras sus recetas seguían mutando.
 
 [La medición completa](documentacion/razar/datos/sus-figuras-y-sus-colores-2026-11-29.md).
+
+## Novedad (2026-11-30, v6.59): Hiperespacio, y su despensa abierta
+
+DOI de esta versión: [PENDIENTE659](https://doi.org/PENDIENTE659).
+
+Se comió **Hiperespacio** entero: su código, sus textos y sus dibujos. Y **su despensa se abrió**: las nubes del proyecto, sus imágenes y cada cuadro de sus animaciones, **251 nubes** que viajan dentro de cada Razar para que se las coma con el tiempo. Sin identidad, y sin ninguna ruta de la computadora de su autor.
+
+[Notas de la v6.59](documentacion/release-v6.59.md).
 
 ## Novedad (2026-11-29, v6.53): Sus costumbres, y lo bueno se vuelve suyo
 

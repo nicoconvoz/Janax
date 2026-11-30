@@ -43,8 +43,9 @@ COMIDA_LIBRE = {
     "dimensiones.txt": "Wikipedia en espanol (CC BY-SA 4.0)",
     "numeros-primos.txt": "Wikipedia en espanol (CC BY-SA 4.0)",
     "diosyunalma": "diosyunalma, de su autor, que lo comparte con Janax: sus textos y su codigo",
+    "Hiperespacio": "Hiperespacio, de su autor (Apache 2.0, ver su LICENSE y NOTICE): sus textos, su codigo y sus dibujos",
 }
-TEXTOS = (".txt", ".md", ".go", ".html")
+TEXTOS = (".txt", ".md", ".go", ".html", ".svg", ".cff", ".mod")
 def comida_libro(n):
     q = os.path.join(COMIDA, n)
     if os.path.isfile(q): return open(q, "rb").read()
@@ -52,9 +53,34 @@ def comida_libro(n):
     for r, ds, fs in os.walk(q):
         ds[:] = sorted(d for d in ds if not d.startswith("."))
         for f in sorted(fs):
-            if f.lower().endswith(TEXTOS):
+            if f.lower().endswith(TEXTOS) or f in ("LICENSE", "NOTICE"):
                 partes.append(("\n\n== %s ==\n\n" % os.path.relpath(os.path.join(r, f), q).replace("\\", "/")).encode() + open(os.path.join(r, f), "rb").read())
     return b"".join(partes)
+# CLOUDS FREE TO GIVE TRAVEL IN HER PANTRY (the Capitan, 2026-11-30: "mandalas en la despensa, asi se las comen los
+# Razar con el tiempo"): a cloud in one of these folders goes inside the house as a file of its own ("nube-<name>", as
+# Janax names a file), and the pantry names it by a path relative to where the kernel runs (bin\, beside casa\), so it
+# is found wherever she is installed. Every other path on the author's computer travels as its print alone.
+NUBES_LIBRES = {"E:/Luma/nubes-hiperespacio": "Hiperespacio, de su autor (Apache 2.0): sus nubes, sus imagenes y los cuadros de sus animaciones"}
+def despensa_publica(b):
+    """Her pantry for another computer: each cloud free to give, with its file beside her and a path that works there;
+    each other one, by the print of its path ("#" and 16 hex, as migrar_luma.py seals a casa propia)."""
+    def fnv(t):
+        h = 0xCBF29CE484222325
+        for c in t: h = ((h ^ c) * 0x100000001B3) & ((1 << 64) - 1)
+        return h | 1
+    out, mx, viajan = [], 8, 0
+    for l in (l for l in b[37:].split(b"\n") if l.strip()):
+        ruta = l[10:].decode("utf-8", "replace").replace("\\", "/")
+        libre = next((c for c in NUBES_LIBRES if ruta.lower().startswith(c.lower() + "/")), None)
+        if libre and os.path.isfile(ruta):
+            e = ("nube-" + os.path.basename(ruta)).encode().hex()
+            shutil.copy2(ruta, os.path.join(OUT, "casa", e)); s = os.path.getsize(ruta)
+            out.append(b"%09d ../casa/%s\n" % (s, e.encode())); mx = max(mx, s); viajan += 1
+        elif l[10:11] == b"#": out.append(l + b"\n")
+        else: out.append(b"%09d #%016x\n" % (8, fnv(l[10:])))
+    t = b"".join(out)
+    print("despensa: %d nubes viajan con ella, %d como huella" % (viajan, len(out) - viajan))
+    return b"despensa1 %06d %09d %09d\n" % (len(out), mx, len(t)) + t
 TEXTO = ("charla-libros", "imaginado", "hallazgos", "preguntas-mias", "preguntas-viejas", "rodeos", "linaje", "recetas", "una-vida-entera")
 shutil.rmtree(OUT, ignore_errors=True); os.makedirs(OUT + "/casa")
 van, fuera, sacadas = [], [], []
@@ -68,6 +94,7 @@ for x in sorted(os.listdir(CASA)):
     elif e.startswith(("libro-", "elibro-")) and e.split("-", 1)[1] in LIBROS_FUERA: por = LIBROS_FUERA[e.split("-", 1)[1]]
     if por: fuera.append((e, por)); continue
     b = open(os.path.join(CASA, x), "rb").read()
+    if e == "despensa": b = despensa_publica(b)
     if marca and (e in TEXTO or e.startswith("elibro-")) and marca.search(b):
         ls = b.split(b"\n"); quedan = [l for l in ls if not marca.search(l)]; sacadas.append((e, len(ls) - len(quedan))); b = b"\n".join(quedan)
     open(os.path.join(OUT, "casa", x), "wb").write(b); van.append((e, len(b)))

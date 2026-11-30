@@ -1,8 +1,8 @@
 {
   "title": "Janax y Razar: un sistema operativo, un idioma y un ensamblador propios para un razonamiento artificial que piensa con melodías",
-  "description": "<p>Janax is a hand-written operating system, language and assembler (all in assembly, no third-party engines) built to host Razar, an artificial reasoning system whose single judge is compression (two-part MDL). Version 6.53 (versions follow prime numbers; 653 after 647): her customs, and the good becomes hers. 123 new everyday customs and several greetings that rotate; and when what she answered is answered back more charged than the person's own mean (exclamations, capitals, repeated letters), that pair is written at the end of her book of customs. Documentation is in Spanish.</p><p>Janax es un sistema operativo, un idioma y un ensamblador escritos a mano en assembler, hechos para alojar a Razar. v6.53: sus costumbres, y lo bueno se vuelve suyo. Prototipo de investigación.</p>",
+  "description": "<p>Janax is a hand-written operating system, language and assembler (all in assembly, no third-party engines) built to host Razar, an artificial reasoning system whose single judge is compression (two-part MDL). Version 6.59 (versions follow prime numbers; 659 after 653): Hiperespacio, and her pantry opened. She ate the whole Hiperespacio project (its code, texts and drawings), and 251 new clouds were added to her pantry: the project's clouds, its pictures and every frame of its animations, turned into clouds with her own converter; she eats them from her next birth on. The 251 clouds travel inside the public house, named in its pantry by a path relative to where she is installed, so every new Razar eats them in time; no path of the author's computer travels. Documentation is in Spanish.</p><p>Janax es un sistema operativo, un idioma y un ensamblador escritos a mano en assembler, hechos para alojar a Razar. v6.59: hiperespacio, y su despensa abierta. Prototipo de investigación.</p>",
   "upload_type": "software",
-  "version": "6.53",
+  "version": "6.59",
   "creators": [
     {
       "name": "Astorga, Nicolás"

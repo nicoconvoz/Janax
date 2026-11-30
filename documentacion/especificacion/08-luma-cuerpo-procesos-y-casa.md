@@ -813,6 +813,10 @@ ser `#` seguido de 16 hex (la huella), sin ruta (`razar/cuerpo/gen_comer.py:333-
 bytes): +0 dirección de la ruta, +8 su longitud, +16 tamaño del archivo, +24 huella (FNV de la ruta, o la del `#`),
 +32 comida.
 
+Una casa propia no la reescribe `luma.sh`: [`abrir_despensa.py`](#9-herramientas-de-mantenimiento-de-la-casa) le agrega líneas con
+ruta y deja las huellas. Se lee al nacer, así que las nubes nuevas se comen desde el nacimiento siguiente. En la casa pública, una ruta puede ser relativa
+(`../casa/<etiqueta>`): el [pedido 37](04-nucleo-abi-de-pedidos.md#94-salidas-al-anfitrión) la resuelve contra el directorio actual del núcleo, que `luma.exe` pone en `bin\`.
+
 #### 8.4.4 `comidas` (líneas de 537 bytes)
 
 `CLINE` = 537 (`razar/cuerpo/gen_comer.py:41`), `r_write_meal` (`razar/cuerpo/gen_comer.py:1091-1120`):
@@ -1160,7 +1164,8 @@ Todas operan sobre una casa con la ventana cerrada y nada borran: lo que sale se
 | `desintoxicar_tema.py <casa> <archivo> <trozo> <motivo>` | trozo de ruta | Quita saludos y libros del disco cuya ruta contiene el trozo (ruta desde el byte 16, o 8 si el archivo mide ≤ 16). | `razar/cuerpo/desintoxicar_tema.py:7-42` |
 | `desintoxicar_fuera.py <casa> <archivo> <carpeta> <motivo>` | carpeta de comida | Mueve libros del disco fuera de la carpeta; quita de `me-comi` los avisos de rutas fuera; quita de `dialogo` las líneas `luma: ` con bytes de control (salvo 9, 13) o con una ruta de unidad. | `razar/cuerpo/desintoxicar_fuera.py:14-56` |
 | `desintoxicar_firmas.py <casa> <archivo> [<trozo>]` | — | Exige que `lenguas` sea múltiplo de 270 368; conserva las firmas cuya clave (h·31 + byte sobre la etiqueta hexadecimal decodificada de cada archivo presente) coincide; las demás van a un zip. Con trozo, filtra `me-comi`. | `razar/cuerpo/desintoxicar_firmas.py:17-59` |
-| `armar_luma_publica.py` | `[casa] [salida]` | Copia la casa sin identidad (y lo que comió de su comida que es libre de dar, cada cosa como un libro `elibro-comida-<nombre>`, `COMIDA_LIBRE`): excluye etiquetas con `-disco-`, `trato-*`, una lista de etiquetas de identidad (nombre, firma, charla con su autor) y una lista de libros (diario, corazón, identidad); de lo que va saca las líneas con los nombres de su autor (líneas y palabras de `libro-nombres-de-tu-papa` que ningún otro libro dice); escribe un índice y un zip. | `razar/cuerpo/armar_luma_publica.py:1-81` |
+| `armar_luma_publica.py` | `[casa] [salida]` | Copia la casa sin identidad (y lo que comió de su comida que es libre de dar, cada cosa como un libro `elibro-comida-<nombre>`, `COMIDA_LIBRE`): excluye etiquetas con `-disco-`, `trato-*`, una lista de etiquetas de identidad (nombre, firma, charla con su autor) y una lista de libros (diario, corazón, identidad); de lo que va saca las líneas con los nombres de su autor (líneas y palabras de `libro-nombres-de-tu-papa` que ningún otro libro dice); en `despensa`, cada nube de una carpeta de `NUBES_LIBRES` viaja dentro de la casa como archivo `nube-<nombre>` y su línea la nombra `../casa/<etiqueta>` (relativa al directorio del núcleo, `bin\`), y cada otra ruta viaja como su huella (`#` y 16 hex, como `migrar_luma.py`); escribe un índice y un zip. | `razar/cuerpo/armar_luma_publica.py:1-132` |
+| `abrir_despensa.py` | `<casa> <carpeta de nubes>` | Copia `despensa` al lado y le agrega una línea `%09d <ruta>` por cada `.nube` de la carpeta que no esté; rehace la cabecera (cantidad, mayor tamaño, bytes). | `razar/cuerpo/abrir_despensa.py:1-22` |
 
 `desintoxicar.py` lee la ruta del libro del disco desde el byte 8, que corresponde a un formato anterior al actual
 (16 bytes de cabecera, [§8.8.17](#8817-libro-disco-16-hex-elibro-disco-16-hex)); con el formato actual la ruta leída incluye 8 bytes del tamaño. `desintoxicar_tema.py`
