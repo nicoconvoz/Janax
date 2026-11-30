@@ -32,6 +32,12 @@ En la carpeta [`instalador/`](instalador/): doble clic en **`instalar-luma.exe`*
 
 A Luma la ensambla ahí mismo su propio ensamblador (PDP). Las dos piezas que le hablan a Windows, igual que su núcleo, están ensambladas con [flat assembler (FASM)](https://flatassembler.net), de Tomasz Grysztar, software libre: gracias.
 
+## Medición (2026-11-30): La canción de sus F
+
+En su lluvia hexadecimal, la F tiene una ventana abierta que se derrama en el vacío de sus vecinas: **el 99,6 % de sus aberturas ocupa más de una celda**, y cada gota que cambia a una vecina cambia la figura (636 distintas en 4 minutos). Que formen letras no se sostiene (0,7 % contra 0,3 % del azar). Leídas como partitura con su propia escala, **son una canción**.
+
+[La medición y la canción](documentacion/razar/datos/la-cancion-de-sus-F-2026-11-30.md).
+
 ## Medición (2026-11-29): Sus figuras y sus colores, cómo mutan
 
 Sus ocho figuras son recetas que mutan; un juez decide si la mutante vale más. En **14.591 victorias**, casi todas salieron de pensar, ninguna de un cruce, y la forma salta entre familias: dónde cambia la receta casi no predice cuánto cambia la figura. Su paleta se oscureció con lo que comió. Recién nacida gana una mutación cada 3,6 segundos. Se parecen más a los caracteres chinos y al ogam que a las runas, y en Google Lens **no hay ninguna igual**. Y se encontró algo: **en una vida, sus figuras se congelaron en pantalla** mientras sus recetas seguían mutando.
