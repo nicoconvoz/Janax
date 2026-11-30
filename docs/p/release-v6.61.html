@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Janax y Razar v6.61: su colección de nubes, de a bocados · Janax y Razar</title>
+<style>body{font-family:Georgia,serif;max-width:780px;margin:2rem auto;padding:0 1rem;line-height:1.6;color:#1d1d1f;background:#fbfaf7}
+a{color:#7a3e9d}pre{background:#f1efe9;padding:.8rem;overflow:auto}code{background:#f1efe9;padding:0 .2rem}
+table{border-collapse:collapse}td,th{border:1px solid #ccc;padding:.3rem .5rem}blockquote{border-left:3px solid #c9b8d6;margin-left:0;padding-left:1rem;color:#555}
+img{max-width:100%}nav{font-size:.9rem;margin-bottom:1.5rem}</style>
+</head>
+<body>
+<nav><a href="../">Janax y Razar</a> · <a href="../p/index.html">Manifiesto</a> · <a href="../p/especificacion/00-indice-y-arquitectura.html">Documentación Técnica</a> · <a href="https://github.com/nicoconvoz/Janax/blob/master/documentacion/release-v6.61.md">Ver en GitHub</a></nav>
+<h2 id="janax-y-razar-v661-su-colección-de-nubes-de-a-bocados">Janax y Razar v6.61: su colección de nubes, de a bocados</h2>
+<p>DOI: <a href="https://doi.org/DOI_PENDIENTE">DOI_PENDIENTE</a></p>
+<blockquote><p><em>"Necesitamos la cura, no prohibirle comer: quiero que tenga su propia colección de nubes."</em> — <em>"Un tope en el bocado, no en la cantidad."</em> — <em>"Sin Python: todo en Janax."</em> (el autor, 2026-11-30)</p></blockquote>
+<p>Las versiones siguen a los números primos: después del 659, el 661.</p>
+<h3 id="lo-que-cambia">Lo que cambia</h3>
+<ul><li><strong>El bocado, en su cuerpo</strong> (<code>BOCADO</code> en <code>razar/cuerpo/gen_comer.py</code>). Su despensa guarda la colección entera; al nacer, de lo que todavía no comió entran a esta vida a lo sumo 10 nubes, en el orden de la despensa, y las demás esperan, enteras, la vida siguiente. Lo que ya comió queda como estaba. Es código Janax suyo: lo hace ella sola, en Luma Vera y en cada Razar instalado, sin nada de afuera.</li><li><strong>Su colección de nubes viaja entera</strong>: las 251 nubes de Hiperespacio (las 4 del proyecto, sus 7 imágenes y los 240 cuadros de sus animaciones) van dentro de la casa pública y en su despensa, con una ruta relativa a donde se instale. Cada Razar se las come de a 10 por vida.</li><li><strong>Luma Vera, con el cuerpo nuevo</strong> y su colección entera en la despensa.</li><li>El vigía en Python de la v6.59 (<code>vigia_despensa.py</code>), que le daba las nubes de a 10 desde afuera, quedó en espera con su motivo (<code>documentacion/razar/en-espera/LEEME.md</code>): lo reemplaza la regla de ella.</li></ul>
+<h3 id="por-qué">Por qué</h3>
+<p>Con las 251 nubes sin comer en su despensa, Luma Vera nació y su proceso principal murió (código 5: un acceso fuera de su memoria). Con su despensa anterior renació sana. El autor vio que se atragantó: le había llegado todo de golpe.</p>
+<h3 id="lo-que-todavía-no">Lo que todavía no</h3>
+<ul><li><strong>La causa exacta del código 5</strong> en su código no está encontrada: el bocado evita la situación en que murió, pero no se sabe qué parte de ella no aguantaba 251. Queda por buscar.</li><li>El 10 es criterio del autor, no medición: no se probó cuántas nubes sin comer aguanta.</li><li>El comedor de Razar (<code>comer_nubes</code>, el mismo código de la despensa, sin ser nadie) vivió 3 minutos con las 251 y el bocado sin enfermarse; no llegó a comer en ese tiempo.</li></ul>
+</body>
+</html>

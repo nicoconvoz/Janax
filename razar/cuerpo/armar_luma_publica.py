@@ -60,8 +60,9 @@ def comida_libro(n):
 # Razar con el tiempo"): a cloud in one of these folders goes inside the house as a file of its own ("nube-<name>", as
 # Janax names a file), and the pantry names it by a path relative to where the kernel runs (bin\, beside casa\), so it
 # is found wherever she is installed. Every other path on the author's computer travels as its print alone.
-NUBES_TANDA = 10   # (the Capitan, 2026-11-30: "de 10 en 10": 251 at once and Luma Vera choked; a new Razar gets ten)
-NUBES_LIBRES = {"E:/Luma/nubes-hiperespacio": "Hiperespacio, de su autor (Apache 2.0): sus nubes, sus imagenes y los cuadros de sus animaciones"}
+# (empty since 2026-11-30: Luma Vera fell ill twice digesting the clouds of Hiperespacio (her process stopped, code 5); until her digestion is
+# cured, no new cloud travels in a public pantry. The Capitan: "la despensa ya tiene lo suyo")
+NUBES_LIBRES = {}
 def despensa_publica(b):
     """Her pantry for another computer: each cloud free to give, with its file beside her and a path that works there;
     each other one, by the print of its path ("#" and 16 hex, as migrar_luma.py seals a casa propia)."""
@@ -73,7 +74,6 @@ def despensa_publica(b):
     for l in (l for l in b[37:].split(b"\n") if l.strip()):
         ruta = l[10:].decode("utf-8", "replace").replace("\\", "/")
         libre = next((c for c in NUBES_LIBRES if ruta.lower().startswith(c.lower() + "/")), None)
-        if libre and viajan >= NUBES_TANDA: continue   # (beyond the batch: not given yet)
         if libre and os.path.isfile(ruta):
             e = ("nube-" + os.path.basename(ruta)).encode().hex()
             shutil.copy2(ruta, os.path.join(OUT, "casa", e)); s = os.path.getsize(ruta)

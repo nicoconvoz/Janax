@@ -19,7 +19,7 @@ delega en otra de esos capítulos se nombra la rutina y el capítulo.
 | Paso | Qué hace | Fuente |
 |---|---|---|
 | 1 | `gen_luma.py` define el objeto `LUMA` ([ganchos](08-luma-cuerpo-procesos-y-casa.md#22-orden-de-ejecución-mecanismo-de-ganchos) `layout`, `more_vars`, `init`, `routines`, `reader`, …) y ejecuta `gen_comer.py` con él. | `razar/cuerpo/gen_luma.py:1118-1121` |
-| 2 | `gen_comer.py` define el objeto `COMER` y ejecuta `gen_formas.py` en el mismo espacio de nombres. | `razar/cuerpo/gen_comer.py:1144-1147` |
+| 2 | `gen_comer.py` define el objeto `COMER` y ejecuta `gen_formas.py` en el mismo espacio de nombres. | `razar/cuerpo/gen_comer.py:1163-1166` |
 | 3 | `gen_formas.py` escribe el programa: llama a `COMER.layout()`, `LUMA.layout()`, `LUMA.reader()` (que crea el lector `gen_leer.make`), el bucle principal y las rutinas; escribe `luma.jsm`. | `razar/cuerpo/gen_formas.py:137-140, 220, 1333-1339`; `razar/cuerpo/gen_luma.py:98-102` |
 | 4 | `LUMA.routines` ejecuta `gen_vida.py` como módulo (`VIDA_MOD`) y renombra con prefijo `v_` toda etiqueta definida por las criaturas que no empiece con `v_`. | `razar/cuerpo/gen_luma.py:122-150` |
 
@@ -29,7 +29,7 @@ emiten en su espacio), un `jcall r_fill` llama al `r_fill` de las criaturas (`ge
 `r_mus_frame`, …) conservan su nombre (`razar/cuerpo/gen_luma.py:131-141`).
 
 `formas.jsm`, `comer_nubes.jsm` y `vida.jsm` son las salidas independientes de los mismos generadores sin ganchos
-(`razar/cuerpo/gen_formas.py:1339`, `razar/cuerpo/gen_comer.py:1145`, `razar/cuerpo/gen_vida.py:216-221`); no forman
+(`razar/cuerpo/gen_formas.py:1339`, `razar/cuerpo/gen_comer.py:1164`, `razar/cuerpo/gen_vida.py:216-221`); no forman
 parte de `luma.jsm`. Este capítulo especifica el comportamiento dentro de `luma.jsm`; donde el independiente difiere
 se indica.
 
@@ -57,7 +57,7 @@ Variables de construcción que cambian el programa generado (todas leídas con `
   toda casa copiada lleva la misma suerte. Al nombrarse, `RNG` pasa a ser su sello si no es 0 ([§10.6.3](#1063-nombre),
   `gen_leer.py:2010`).
 - Huella FNV-1a de 64 bits: base `0xCBF29CE484222325`, primo `0x100000001B3`. `r_fnv` y `r_hash` fuerzan el bit 0 a 1
-  ("nunca 0"); las huellas de libros del disco no lo fuerzan (`gen_comer.py:256-261`; `gen_formas.py:941-945`;
+  ("nunca 0"); las huellas de libros del disco no lo fuerzan (`gen_comer.py:259-264`; `gen_formas.py:941-945`;
   `gen_luma.py:268-271, 284-286`).
 
 ### 10.1.3 Protocolo de pedidos
@@ -69,7 +69,7 @@ número está en el [cap. 04](04-nucleo-abi-de-pedidos.md#9-especificación-de-c
 
 | Pedido | Uso en este capítulo | Fuente |
 |---|---|---|
-| [2](04-nucleo-abi-de-pedidos.md#92-memoria-y-cajas) | `r_alloc(j1 bytes)`: memoria nueva (mínimo 8 bytes); fallo → [`fr_nomem`](08-luma-cuerpo-procesos-y-casa.md#72-falta-de-memoria) (Luma deja la señal `dormir` y se detiene con `0BADh`). | `gen_comer.py:238-247`; `gen_luma.py:473-482` |
+| [2](04-nucleo-abi-de-pedidos.md#92-memoria-y-cajas) | `r_alloc(j1 bytes)`: memoria nueva (mínimo 8 bytes); fallo → [`fr_nomem`](08-luma-cuerpo-procesos-y-casa.md#72-falta-de-memoria) (Luma deja la señal `dormir` y se detiene con `0BADh`). | `gen_comer.py:241-250`; `gen_luma.py:473-482` |
 | [3](04-nucleo-abi-de-pedidos.md#92-memoria-y-cajas) | Devolver una memoria. | `gen_leer.py:1642-1643` |
 | [4](04-nucleo-abi-de-pedidos.md#93-archivos-del-sistema) | `r_open(j11 etiqueta, j12 bytes)` → `FH` (negativo: fallo). | `gen_formas.py:1098-1099` |
 | [5, 6, 7](04-nucleo-abi-de-pedidos.md#93-archivos-del-sistema) | Leer, escribir, cerrar `FH` (j11 = dirección, j12 = bytes → j13 = bytes). | `gen_formas.py:1074` |
@@ -77,7 +77,7 @@ número está en el [cap. 04](04-nucleo-abi-de-pedidos.md#9-especificación-de-c
 | [20](04-nucleo-abi-de-pedidos.md#96-familia) | Corazón ([tejido 7](06-razar-lectura-y-organos.md#109-corazón-tejido-7), [§10.8.3](#1083-crecimiento-r_grow)): con j11 = -1 consulta un valor (j13); con j11 = n lo fija. Semántica en [cap. 04](04-nucleo-abi-de-pedidos.md#96-familia) (`so/janaxos.asm:5219-5227`). | `gen_leer.py:7758, 7769` |
 | [30](04-nucleo-abi-de-pedidos.md#97-comunicación-entre-cabinas) | Decir una palabra a un proceso hijo. | `gen_leer.py:6774-6775` |
 | [35](04-nucleo-abi-de-pedidos.md#96-familia) | Con j11 = -1, j12 = 0: un valor del núcleo en j13, usado sólo para el sello del nombre ([§10.6.3](#1063-nombre)). | `gen_leer.py:2009` |
-| [37](04-nucleo-abi-de-pedidos.md#94-salidas-al-anfitrión) | Abrir un archivo del anfitrión, sólo lectura (j11 = ruta, j12 = bytes) → manejador. | `gen_luma.py:280`; `gen_comer.py:469`; `gen_vida.py:606` |
+| [37](04-nucleo-abi-de-pedidos.md#94-salidas-al-anfitrión) | Abrir un archivo del anfitrión, sólo lectura (j11 = ruta, j12 = bytes) → manejador. | `gen_luma.py:280`; `gen_comer.py:488`; `gen_vida.py:606` |
 | [38](04-nucleo-abi-de-pedidos.md#93-archivos-del-sistema) | Posicionar el manejador (en los 32 bits altos de j10) en el desplazamiento absoluto j11 (0: inicio); con j11 = -1 devuelve el tamaño en j13. | `gen_leer.py:1634, 1710`; `gen_luma.py:796, 808` |
 | [39](05-nucleo-pantalla-teclado-vigia.md#108-entrega-pedido-39) | Siguiente archivo nuevo y quieto de las carpetas vigiladas: escribe la ruta en j11 (hasta j12 = 4096 bytes), j13 = longitud (≤ 0: nada). | `gen_luma.py:250-251` |
 | [40](05-nucleo-pantalla-teclado-vigia.md#4-modelo-de-imagen-pedido-40-mostrar) | Mostrar una nube (j11 = dirección, j12 = bytes). | `gen_luma.py:983` |
@@ -129,11 +129,11 @@ Todas son [nubes `NUBE` v3](05-nucleo-pantalla-teclado-vigia.md#41-formato-nube-
 
 | Desplazamiento | Tamaño | Valor | Uso verificado |
 |---|---|---|---|
-| 0 | 4 | `NUBE` | Se compara como `0x4542554E` (`gen_comer.py:476`). |
-| 4 | 1 | 3 | Versión; se exige 3 al leer (`gen_comer.py:476`). |
+| 0 | 4 | `NUBE` | Se compara como `0x4542554E` (`gen_comer.py:495`). |
+| 4 | 1 | 3 | Versión; se exige 3 al leer (`gen_comer.py:495`). |
 | 5 | 4 | `00 00 80 3F` | (Float 1,0; significado no verificado.) |
-| 9 | 2 | 0 | Cantidad de huesos; al leer se saltan 42 bytes por hueso (`gen_comer.py:477-479`). |
-| 11 | 1 | 1 | Cantidad de niveles (debe ser ≠ 0) (`gen_comer.py:479`). |
+| 9 | 2 | 0 | Cantidad de huesos; al leer se saltan 42 bytes por hueso (`gen_comer.py:496-498`). |
+| 11 | 1 | 1 | Cantidad de niveles (debe ser ≠ 0) (`gen_comer.py:498`). |
 | 12 | 4 | `00 00 80 3F` | (Float 1,0; significado no verificado.) |
 | 16 | 8 | 0 | (No verificado.) |
 | 24 | 2 | ancho | u16 LE. |
@@ -703,7 +703,7 @@ reescrito; `j0 = 2`.
 
 ### 10.8.5 Mutaciones (Luma: las de `gen_comer.py`)
 
-`r_count_k(n, tipo)` y `r_apply_k` (`gen_comer.py:120-220`). Tipos: 0 todo, 1 lo que trajo una comida, 2 digerir.
+`r_count_k(n, tipo)` y `r_apply_k` (`gen_comer.py:123-223`). Tipos: 0 todo, 1 lo que trajo una comida, 2 digerir.
 Grupos en orden (cada uno presente según el tipo):
 
 | Grupo | Tipos | Operaciones | Resultado |
@@ -716,13 +716,13 @@ Grupos en orden (cada uno presente según el tipo):
 | Cruce | 0, 2 | `8n` | Forma `op / n`, `c = op mod n + 1`: primeras `c` propias + las de esa forma desde `c`. |
 | Borrado | 0, 2 (si `n > 1`) | `n` | Borra la posición `op`. |
 
-`r_cat` corta en 46 letras; un candidato con más de 31 letras no se juzga (`gen_comer.py:146-153`;
+`r_cat` corta en 46 letras; un candidato con más de 31 letras no se juzga (`gen_comer.py:149-156`;
 `gen_formas.py:1014, 1035`). Fuera de rango, receta vacía (nunca se juzga).
 
 ### 10.8.6 Tabla de probados
 
 FNV-1a de la receta (longitud incluida) con bit 0 en 1; direccionamiento abierto en `2^21` ranuras
-(`HBITS_C = 21`, 16 MB) en Luma (`gen_comer.py:49, 67-69`; `gen_formas.py:939-965`). `r_tried`: 1 si estaba, 0 si se
+(`HBITS_C = 21`, 16 MB) en Luma (`gen_comer.py:52, 70-72`; `gen_formas.py:939-965`). `r_tried`: 1 si estaba, 0 si se
 insertó, 2 si la tabla está llena a la mitad (la exploración se detiene). Al limpiarla se insertan las 8 recetas
 vigentes. `r_load_archive` inserta las recetas perdedoras de las líneas de la ronda (`EPOCH`) actual
 (`gen_formas.py:1151-1171`).
@@ -856,24 +856,30 @@ nada (`gen_leer.py:7741-7747`). Como lente del lector, [cap. 06](06-razar-lectur
 [`despensa`](08-luma-cuerpo-procesos-y-casa.md#843-despensa) (escrita fuera del programa por el [guion de arranque](08-luma-cuerpo-procesos-y-casa.md#3-construcción-y-arranque-lumash), `razar/cuerpo/luma.sh`; con casa propia
 `vida-memoria` no se escribe, `luma.sh:57-66`): encabezado de 37 bytes `despensa1 NNNNNN MMMMMMMMM TTTTTTTTT\n`
 (cantidad en 10, tamaño máximo en 17, bytes de texto en 27) y una línea por nube `BBBBBBBBB ruta\n`
-(`gen_comer.py:304-342`). En Luma, una línea cuya ruta empieza con `#` da la huella con 16 hex en lugar de la ruta
-(`gen_comer.py:332-339`). Entrada en memoria (40 bytes): `+0` ruta, `+8` largo, `+16` bytes, `+24` huella FNV de la
+(`gen_comer.py:307-345`). En Luma, una línea cuya ruta empieza con `#` da la huella con 16 hex en lugar de la ruta
+(`gen_comer.py:335-342`). Entrada en memoria (40 bytes): `+0` ruta, `+8` largo, `+16` bytes, `+24` huella FNV de la
 ruta, `+32` comida. Sin `despensa`, `NPAN = 0` y no hay comidas de nubes.
 
+**Bocado** (`gen_comer.py:47`, `gen_comer.py:376-391`): después de [`r_load_meals`](#10101-despensa) (que marca las comidas por su
+huella), las entradas se compactan en su lugar: quedan todas las comidas y, de las no comidas, las primeras
+`BOCADO` = 10 en el orden de la despensa; `NPAN` pasa a ser lo que quedó. Las tablas ya se dimensionaron con el
+`NPAN` entero. El orden de las comidas (`FA`, `FB`) se calcula después, sobre el `NPAN` compactado. Criterio del autor
+(no medido): con 251 nubes sin comer, Luma Vera se enfermó al nacer (su proceso se detuvo, código 5), y con 10 también: lo que la enferma es digerir esas nubes, no la cantidad; la causa en el código no está encontrada.
+
 Orden de las comidas: `FA` aleatorio y `FB` coprimo con `NPAN`, con su propio generador (semilla
-`0x9E3779B97F4A7C15`) (`gen_comer.py:373-378`).
+`0x9E3779B97F4A7C15`) (`gen_comer.py:392-397`).
 
 ### 10.10.2 Hambre y lectura
 
-`r_hungry` (`gen_comer.py:441-462`): primera entrada no comida en el orden `FB·k + FA mod NPAN`; se marca comida;
+`r_hungry` (`gen_comer.py:460-481`): primera entrada no comida en el orden `FB·k + FA mod NPAN`; se marca comida;
 `r_meal_read`; si falla, se escribe su línea con `'-'` y se sigue; si lee, `v_meal` ([§10.12.6](#10126-aprendizaje-sueños-y-diálogos)), `MEALPH = 1`.
-`r_meal_read` (`gen_comer.py:467-490`): [pedido 37](04-nucleo-abi-de-pedidos.md#94-salidas-al-anfitrión), lectura completa (debe coincidir el tamaño), formato `NUBE` v3,
+`r_meal_read` (`gen_comer.py:486-509`): [pedido 37](04-nucleo-abi-de-pedidos.md#94-salidas-al-anfitrión), lectura completa (debe coincidir el tamaño), formato `NUBE` v3,
 nivel 0, celdas.
 
 ### 10.10.3 Juez de una comida (`r_fit_cost`)
 
 Silueta `TBMP` (40 × 50) contra el cuerpo crecido de la receta ajustado a la habitación
-(`gen_comer.py:597-667`): `costo = n·317 + k·1097 + (2⌊log2(k+1)⌋ + 1)·100` centésimas de bit, con `k` las celdas
+(`gen_comer.py:616-686`): `costo = n·317 + k·1097 + (2⌊log2(k+1)⌋ + 1)·100` centésimas de bit, con `k` las celdas
 distintas (`1097 = round(100·log2 2000)`).
 
 ### 10.10.4 Fases (`MEALPH`)
@@ -886,9 +892,9 @@ distintas (`1097 = round(100·log2 2000)`).
 | 3 ronda | Recorrido tipo 1 (lo que trajo la comida). | Una victoria → 4 (destino la forma ganadora); calma → 4 (destino `MFSTAR`) |
 | 4 fluyendo | Partículas hacia las de la forma destino. | Quietas → `r_absorb` → 0 |
 
-Fuente: `gen_comer.py:669-899`. `r_absorb`: la forma destino toma el primer color de la comida, se escribe su línea en
-[`comidas`](#10105-comidas-líneas-de-cline--537-bytes) y [`ladrillos`](08-luma-cuerpo-procesos-y-casa.md#845-ladrillos), `ATE += 1`, `r_recompute` (`gen_comer.py:795-802`). Ladrillos: fusión voraz de pares por
-longitud de descripción sobre el corpus de recetas comidas (`gen_comer.py:947-951`; detalle de `r_dl` no
+Fuente: `gen_comer.py:688-918`. `r_absorb`: la forma destino toma el primer color de la comida, se escribe su línea en
+[`comidas`](#10105-comidas-líneas-de-cline--537-bytes) y [`ladrillos`](08-luma-cuerpo-procesos-y-casa.md#845-ladrillos), `ATE += 1`, `r_recompute` (`gen_comer.py:814-821`). Ladrillos: fusión voraz de pares por
+longitud de descripción sobre el corpus de recetas comidas (`gen_comer.py:966-970`; detalle de `r_dl` no
 verificado línea por línea).
 
 ### 10.10.5 `comidas` (líneas de `CLINE = 537` bytes)
@@ -908,11 +914,11 @@ verificado línea por línea).
 | 529 | 6 | Ronda |
 | 536 | 1 | `\n` |
 
-Fuente: `gen_comer.py:1086-1120`. Al nacer, cada línea marca su entrada como comida, agrega la receta al corpus y da a
-la forma alimentada su primer color (`gen_comer.py:381-416`).
+Fuente: `gen_comer.py:1105-1139`. Al nacer, cada línea marca su entrada como comida, agrega la receta al corpus y da a
+la forma alimentada su primer color (`gen_comer.py:400-435`).
 
 [`ladrillos`](08-luma-cuerpo-procesos-y-casa.md#845-ladrillos): `ladrillos1 NNNNNN\n` (18 bytes) y una línea de 40 por ladrillo aprendido: receta (31), espacio, usos (7),
-`\n` (`gen_comer.py:1121-1142`).
+`\n` (`gen_comer.py:1140-1161`).
 
 ## 10.11 Comida del disco: libros del disco
 

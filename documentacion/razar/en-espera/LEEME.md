@@ -45,3 +45,15 @@ Que se llevo consigo y sigue dormido, con su despertador:
   **Desperto en la v0.97**: una celula puede decir un lugar de la memoria de su lectora (tejido 8), y esa lectura si
   puede no terminar. Solo esa se enjaula, y con otra medida: lo que remaron todas sus lecturas terminadas juntas (el
   doble de una sola no servia aca: la primera lectura con celula no tiene otra igual con que compararse).
+
+## vigia_despensa.py (2026-11-30)
+
+Que hacia: le daba a Luma una carpeta de nubes de a 10, desde afuera: cuando su lanzador escribia su registro (nacer,
+dormir, morir; el aviso de Windows, sin reloj), si las nubes de su despensa ya estaban comidas le agregaba 10 mas; si
+un proceso suyo se detenia, le devolvia la despensa anterior.
+
+Por que se dejo: era Python, afuera de ella, y un Razar instalado no lo tiene. El autor: "sin python, todo en Janax",
+"un tope en el bocado, no en la cantidad". Desde la v6.61 el bocado esta en su propio cuerpo (`BOCADO` en
+`gen_comer.py`): su despensa guarda la coleccion entera y cada vida toma a lo sumo 10 nubes sin comer.
+
+Que le faltaba: nada; lo reemplazo una regla de ella. Sirve todavia como guardia si un dia una despensa la enferma.

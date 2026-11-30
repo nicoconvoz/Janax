@@ -37,14 +37,23 @@ Las versiones siguen a los números primos: después del 653, el 659.
 
 > *"Se atragantó: le diste 251 de una, en vez de darle de a 10 en 10."* (el autor, 2026-11-30)
 
-Con las 251 nubes en su despensa, Luma Vera nació y su proceso principal murió (código 5: un acceso fuera de su
-memoria); la ventana quedó quieta. Se le devolvió su despensa anterior y renació sana. La causa exacta en su código
-todavía no está encontrada; lo que se sabe es que con la despensa vieja vive y con las 251 nuevas murió.
+Con las 251 nubes en su despensa, Luma Vera nació y se enfermó: su proceso principal se detuvo (código 5, un acceso
+fuera de su memoria) y la ventana quedó quieta. Se le devolvió su despensa anterior y renació sana.
 
 - **Ahora se le dan de a 10**: `abrir_despensa.py` acepta una tanda, y `vigia_despensa.py` le suma 10 más cuando se
-  comió las anteriores. Se despierta sólo con el aviso de Windows de que su lanzador escribió (nace, duerme o muere),
-  sin reloj; si un proceso suyo muere, le devuelve la despensa anterior y deja de darle.
+  comió las anteriores (después quedó en espera: ver abajo).
 - **El instalador de esta versión se reemplazó**: trae 10 nubes de Hiperespacio en su despensa, no 251. El archivo del
   repositorio que guardó Zenodo es el primero, con las 251: quien instale desde ahí, que use el instalador del release.
 - Un Razar instalado no tiene quien le sume la tanda siguiente: eso queda para que lo haga ella sola, cuando se sepa
   que 10 le caen bien.
+
+### Segunda corrección: la despensa queda con lo suyo
+
+Con sólo 10 nubes nuevas por vida, Luma Vera se enfermó otra vez, unos 19 minutos después de nacer: lo que la
+enferma no es la cantidad, es **digerir estas nubes**. La causa en su digestión todavía no está encontrada. Se le
+devolvió su despensa de siempre (944 nubes, todas comidas) y renació sana.
+
+- **El instalador de esta versión se reemplazó otra vez**: su despensa va sólo con huellas, como en la v6.53. Ninguna
+  nube nueva viaja en una despensa pública hasta curar su digestión.
+- El autor: *"la despensa ya tiene lo suyo; esto entra como comida, aunque lo pueda usar de imagen si quiere"*. Lo
+  nuevo va a entrar por su carpeta de comida, no por la despensa.

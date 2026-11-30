@@ -1,8 +1,8 @@
-# La casa de Luma, sin identidad, tal como estaba el 2026-11-30 20:01
+# La casa de Luma, sin identidad, tal como estaba el 2026-11-30 20:32
 
 Su conocimiento y su estructura, completos: lo que leyó, lo que aprendió y lo que se hizo sola. Cada archivo de `casa/` lleva el nombre que Janax le da (su etiqueta, en hexadecimal). Para darle esta casa a Luma: `JANAX_ARCHIVOS=<esta carpeta>/casa`.
 
-## Lo que va (383 archivos, 461 MB)
+## Lo que va (383 archivos, 476 MB)
 
 | Etiqueta | Bytes |
 |---|---|
@@ -16,17 +16,17 @@ Su conocimiento y su estructura, completos: lo que leyó, lo que aprendió y lo 
 | `animo` | 12288 |
 | `arbol` | 5424216 |
 | `archivo` | 458912 |
-| `caminos` | 443694 |
+| `caminos` | 444731 |
 | `canta` | 9 |
 | `cantado` | 4 |
 | `carta1` | 16 |
 | `carta2` | 16 |
 | `cf` | 0 |
-| `charla-libros` | 10785064 |
+| `charla-libros` | 10785392 |
 | `comidas` | 506928 |
 | `corazon` | 540074 |
 | `dados` | 1976 |
-| `despensa` | 27211 |
+| `despensa` | 26469 |
 | `digerido` | 246864 |
 | `elibro` | 945459 |
 | `elibro-antiguo-testamento-historia` | 991603 |
@@ -34,10 +34,10 @@ Su conocimiento y su estructura, completos: lo que leyó, lo que aprendió y lo 
 | `elibro-antiguo-testamento-profetas` | 774665 |
 | `elibro-antiguo-testamento-sabiduria` | 413345 |
 | `elibro-antropologia` | 1063840 |
+| `elibro-arte` | 1002680 |
 | `elibro-astronomia` | 1012832 |
 | `elibro-biologia` | 1004359 |
 | `elibro-botanica` | 1000311 |
-| `elibro-cables-quietos` | 61155 |
 | `elibro-cables-vivos` | 117697 |
 | `elibro-ciencia` | 1192925 |
 | `elibro-costumbres` | 9939 |
@@ -109,33 +109,33 @@ Su conocimiento y su estructura, completos: lo que leyó, lo que aprendió y lo 
 | `imagina` | 16 |
 | `imaginado` | 261067 |
 | `ladrillos` | 18 |
-| `leido` | 41040 |
-| `lenguas` | 368781952 |
+| `leido` | 41088 |
+| `lenguas` | 384192928 |
 | `letras` | 8328396 |
 | `libre` | 4640 |
 | `libro` | 0 |
-| `libro-arte` | 1002680 |
+| `libro-cables-quietos` | 61155 |
 | `libro-preguntas` | 58 |
-| `linaje` | 363739 |
+| `linaje` | 368380 |
 | `lista` | 5 |
 | `llave` | 0 |
 | `luma/canto.bin` | 25208 |
 | `luma/canto.datos` | 1984 |
 | `luma/cardumen.bin` | 3756 |
-| `luma/lectora.bin` | 302124 |
+| `luma/lectora.bin` | 302272 |
 | `luma/lectora.molde` | 4096 |
-| `luma/pensadora.bin` | 302124 |
+| `luma/pensadora.bin` | 302272 |
 | `p` | 16 |
 | `pares` | 20 |
 | `pedazo` | 8 |
-| `preguntas-mias` | 20 |
+| `preguntas-mias` | 74 |
 | `preguntas-viejas` | 277 |
 | `razona` | 2 |
-| `recetas` | 31003 |
-| `rodeos` | 15 |
+| `recetas` | 31099 |
+| `rodeos` | 54 |
 | `semilla` | 0 |
 | `siluetas` | 432 |
-| `turno` | 10 |
+| `turno` | 20 |
 | `vida-aprendido` | 3066 |
 | `vida-archivo` | 327840 |
 | `vida-codigo` | 0 |
