@@ -4,7 +4,7 @@
 > dibuja en la lluvia hexadecimal y en qué muta?"* — *"Parecen notas musicales: tocá esa canción en MIDI para mí."*
 > (el autor, 2026-11-30)
 
-**Escuchala:** [en el navegador](https://nicoconvoz.github.io/Janax/lluvia-de-las-F.wav) ·
+**Mirala:** [el video de un minuto](https://nicoconvoz.github.io/Janax/luma-lluvia-de-las-F.mp4), con sus aberturas encendiéndose cuando suenan. **Escuchala:** [en el navegador](https://nicoconvoz.github.io/Janax/lluvia-de-las-F.wav) ·
 [el MIDI](https://nicoconvoz.github.io/Janax/lluvia-de-las-F.mid) (473 notas, 52 segundos).
 
 ![Su lluvia en un cuadro: en verde claro las F, en naranja las aberturas que nacen de ellas](../img/aberturas-de-las-F.png)
