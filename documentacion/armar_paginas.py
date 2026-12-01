@@ -140,7 +140,37 @@ def escribir(ruta, texto):
     open(ruta, "w", encoding="utf-8", newline="\n").write(texto)
 
 
+def ficha():
+    """Writes the front page's structured data (schema.org JSON-LD), so a search engine reads who made it, which
+    version is current and its DOI instead of guessing them from what others wrote. Every value comes from
+    CITATION.cff and the README's current-version line, so each release refreshes it by running this script."""
+    cff = open(os.path.join(RAIZ, "CITATION.cff"), encoding="utf-8").read()
+    campo = lambda k: (re.search(r'^%s:\s*"([^"]*)"' % k, cff, re.M) or [None, None])[1]
+    autor = lambda k: (re.search(r'%s:\s*"([^"]*)"' % k, cff) or [None, ""])[1]
+    nombre = (autor("given-names") + " " + autor("family-names")).strip()
+    claves = re.findall(r'^  - "([^"]*)"', cff.split("keywords:", 1)[1], re.M) if "keywords:" in cff else []
+    readme = open(os.path.join(RAIZ, "README.md"), encoding="utf-8").read()
+    actual = re.search(r"versión actual, v([\d.]+):\*\* \[(10\.\d+/[^\]]+)\]", readme)
+    datos = {"@context": "https://schema.org", "@type": "SoftwareSourceCode", "name": campo("title"),
+             "description": campo("abstract"), "url": SITIO, "codeRepository": campo("repository-code"),
+             "programmingLanguage": "Assembly", "license": "https://www.apache.org/licenses/LICENSE-2.0",
+             "inLanguage": "es", "author": {"@type": "Person", "name": nombre}, "keywords": claves,
+             "version": campo("version"), "identifier": "https://doi.org/" + campo("doi"),
+             "sameAs": ["https://doi.org/" + campo("doi")]}
+    if actual and actual.group(1) == datos["version"]:   # during a release the DOI is still pending: left out
+        datos["sameAs"].append("https://doi.org/" + actual.group(2))
+    import json
+    bloque = ('<script type="application/ld+json" id="ficha">\n%s\n</script>\n'
+              % json.dumps(datos, ensure_ascii=False, indent=2))
+    ruta = os.path.join(RAIZ, "docs", "index.html"); s = open(ruta, encoding="utf-8").read()
+    s, n = re.subn(r'<script type="application/ld\+json" id="ficha">.*?</script>\n', lambda m: bloque, s, flags=re.S)
+    if not n:
+        s = s.replace("<style>", bloque + "<style>", 1)
+    open(ruta, "w", encoding="utf-8", newline="").write(s)
+
+
 def main():
+    ficha()
     todos = documentos(); conjunto = set(todos); hechas = []
     for rel in todos:
         titulo, cuerpo = a_html(open(os.path.join(RAIZ, rel), encoding="utf-8").read(), rel, conjunto)
