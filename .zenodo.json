@@ -35,5 +35,17 @@
     "pre-registration"
   ],
   "language": "spa",
-  "notes": "Contacto: diosyunalma@gmail.com"
+  "notes": "Contacto: diosyunalma@gmail.com",
+  "related_identifiers": [
+    {
+      "identifier": "https://nicoconvoz.github.io/Janax/",
+      "relation": "isDocumentedBy",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://github.com/nicoconvoz/Janax",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    }
+  ]
 }
