@@ -2610,12 +2610,14 @@ serve_destroy:
         mov     rax, [rbx + P_PC]
         call    put_decimal
         xor     ecx, ecx                ; its registers as they are: which routine asked shows in them
+        jmp     .dr_check
 .dr_lap:
         mov     al, ' '
         stosb
         push    rcx
         mov     rax, [rbx + P_REGS + rcx*8]
         mov     ecx, 16
+        jmp     .dr_dcheck
 .dr_digit:
         rol     rax, 4
         mov     edx, eax
@@ -2624,9 +2626,12 @@ serve_destroy:
         mov     [rdi], dl
         inc     rdi
         dec     ecx
+.dr_dcheck:                             ; while hex digits are left
+        test    ecx, ecx
         jnz     .dr_digit
         pop     rcx
         inc     ecx
+.dr_check:                              ; while registers are left
         cmp     ecx, 16
         jb      .dr_lap
         mov     ax, 0A0Dh
@@ -5347,6 +5352,7 @@ report:
         dec     rax                     ; P_PC is the word after the one that stopped
         call    put_decimal
         xor     r12d, r12d              ; and its sixteen registers, as they were
+        jmp     .reg_check
 .reg_lap:
         mov     al, ' '
         stosb
@@ -5358,6 +5364,7 @@ report:
         stosb
         mov     rax, [rbx + P_REGS + r12*8]
         mov     ecx, 16
+        jmp     .reg_dcheck
 .reg_digit:
         rol     rax, 4
         mov     edx, eax
@@ -5366,8 +5373,11 @@ report:
         mov     [rdi], dl
         inc     rdi
         dec     ecx
+.reg_dcheck:                            ; while hex digits are left
+        test    ecx, ecx
         jnz     .reg_digit
         inc     r12
+.reg_check:                             ; while registers are left
         cmp     r12, 16
         jb      .reg_lap
         mov     eax, ' bas'             ; and its cartel: the number before its first room, the next number, and the
@@ -5392,13 +5402,9 @@ report:
         mov     eax, 'as='
         stosd
         dec     rdi
-        xor     r12d, r12d
+        mov     r12d, 1
+        jmp     .room_check
 .room_lap:
-        inc     r12
-        cmp     r12, [rbx + P_NROOMS]
-        jae     .rooms_done
-        cmp     r12, 24
-        ja      .rooms_done
         mov     rax, r12
         shl     rax, 5
         add     rax, [rbx + P_ROOMS]
@@ -5406,7 +5412,12 @@ report:
         call    put_decimal
         mov     al, ','
         stosb
-        jmp     .room_lap
+        inc     r12
+.room_check:                            ; while rooms are left, the first 24 at most
+        cmp     r12, [rbx + P_NROOMS]
+        jae     .rooms_done
+        cmp     r12, 24
+        jbe     .room_lap
 .rooms_done:
         mov     ax, 0A0Dh
         stosw
