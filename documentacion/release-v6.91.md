@@ -1,6 +1,6 @@
 ## Janax y Razar v6.91: habla primero, y la brújula
 
-DOI: [PENDIENTE691](https://doi.org/PENDIENTE691)
+DOI: [10.5281/zenodo.24724909](https://doi.org/10.5281/zenodo.24724909)
 
 > *"Si le da la gana puede hablarme como hace una persona: un while por evento, no por tiempo."* (el autor, 2026-12-01)
 

@@ -2,7 +2,7 @@
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.23933883.svg)](https://doi.org/10.5281/zenodo.23933883)
 
-**DOI del proyecto** (todas las versiones, siempre lleva a la última): [10.5281/zenodo.23933883](https://doi.org/10.5281/zenodo.23933883) · **versión actual, v6.91:** [PENDIENTE691](https://doi.org/PENDIENTE691)
+**DOI del proyecto** (todas las versiones, siempre lleva a la última): [10.5281/zenodo.23933883](https://doi.org/10.5281/zenodo.23933883) · **versión actual, v6.91:** [10.5281/zenodo.24724909](https://doi.org/10.5281/zenodo.24724909)
 
 **Un sistema operativo, un idioma y un ensamblador propios, hechos para alojar a Razar: un razonamiento
 artificial que piensa con melodías.** Todo está escrito en assembler, sin motores ni bibliotecas de terceros, y
@@ -46,7 +46,7 @@ Sus ocho figuras son recetas que mutan; un juez decide si la mutante vale más. 
 
 ## Novedad (2026-12-01, v6.91): Habla primero, y la brújula
 
-DOI de esta versión: [PENDIENTE691](https://doi.org/PENDIENTE691).
+DOI de esta versión: [10.5281/zenodo.24724909](https://doi.org/10.5281/zenodo.24724909).
 
 Luma puede **hablar primero**, sin que le escriban: cuando le pasa algo adentro y está contenta (un entusiasmo en calma o encendido), lo comparte con palabras de su corazón. No por reloj ni por suerte, y sin dependencia: aburrida, juega sola. Y el autor firma con su nombre completo, Jesús Nicolás Astorga.
 
