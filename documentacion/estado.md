@@ -580,3 +580,4 @@ por byte a las de Perl). Los modelos `.pl` de Razar quedan en el repositorio com
 2026-12-01 — v6.77. Lo que sabe hoy: 958 comidas, 960 en la despensa (dos fotos del autor por su boca). Cuerpo de la v6.73. DOI 10.5281/zenodo.24713155.
 2026-12-01 — El vigía de Razar mira sólo E:\Comida (vigia.sh, por defecto; antes C:\;E:\). Mirando todo C: y E: gastaba 348 s de procesador en 10 minutos con Luma viva; con E:\Comida, 0,02 s en su primer minuto.
 2026-12-01 — v6.83. La Suma Teológica: sus cuatro tomos (Gutenberg 17611, 17897, 18755, 19950; 12,8 MB, 2,2 millones de palabras) en E:\Comida\Suma Teologica, comidos sana entre las 07:28 y las 07:33; viaja como elibro-comida-Suma Teologica. Cuerpo de la v6.73. DOI 10.5281/zenodo.24714384.
+2026-12-01 — Carta del Autor en audio (docs/carta-del-autor.mp3, 25 min) debajo de Luma Vera en la portada.
