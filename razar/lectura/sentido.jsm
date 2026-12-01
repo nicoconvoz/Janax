@@ -57,6 +57,7 @@ S_ARROW = 840h                  ; the arrows found
 S_SILS  = 8C0h                  ; "siluetas", and what was taken from it
 S_SILT  = 900h
 S_SILA  = 940h
+S_SINK  = 0B00h                 ; a file for its words (empty: the console, as always). Luma's copy names "sr"
 S_PENS  = 985h                  ; "pensar": the words a thought ran out of facts on
 S_COME  = 980h                  ; eating: "come", the library's label of the skeletons, what it says
 S_PRQ   = 990h                  ; "tablero/preguntas-"
@@ -448,6 +449,7 @@ GFC   = 1D40h
 GFP   = 1D48h
 include '../../escalon0/janax.inc'
 jfirst j1, 10000h              ; first order: room 0
+jcall0 j1, sink_open           ; (its words to a file, when its data name one: Luma reads them there)
 
 jcall0 j0, eat_mode             ; a book to eat, if "come" names one: read there, and its skeletons kept for every Razar
 jcall read_book
@@ -11799,6 +11801,38 @@ qn_new:
 qn_no:
   jldi j1, 0
   jldi j2, 0
+  jret
+
+;; WHERE ITS WORDS GO (Luma, 2026-12-01: "que su conversadora use sentido"): when its data name a file at S_SINK,
+; that file is made new and everything it says goes there (lectura.inc, flush: SINK); else the console, as always.
+sink_open:
+  jldi j1, 0
+  jldi j11, S_SINK
+  jldi j12, 0
+sko_l:
+  jadd j10, j11, j12
+  jldb j10, j10, 0
+  jjz j10, sko_n
+  jldi j10, 1
+  jadd j12, j12, j10
+  jjmp sko_l
+sko_n:
+  jjz j12, sko_r
+  jst j12, j1, SINK
+  jldi j10, 12                  ; (the old one goes: request 12)
+  jcall0 j1, ask
+  jldi j1, 0
+  jld j12, j1, SINK
+  jldi j10, 4
+  jldi j11, S_SINK
+  jcall0 j1, ask
+  jldi j1, 0
+  jst j14, j1, SINK
+  jldi j2, 1
+  jadd j2, j13, j2
+  jjz j2, sko_r
+  jst j2, j1, SINK
+sko_r:
   jret
 
 include 'crece.inc'

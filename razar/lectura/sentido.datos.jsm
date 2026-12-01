@@ -151,3 +151,5 @@ db ', con nucleo al lado: ', 0
 times 0AE0h - $ db 0
 db 'ensenaron: ', 0
 times 0B00h - $ db 0
+db 0                            ; S_SINK: a file for its words (none: the console)
+times 0B10h - $ db 0

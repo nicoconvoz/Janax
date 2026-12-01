@@ -35,6 +35,14 @@ armar() {
   if [ ! -f "$carpeta/bin/luma.bin" ] || [ ! -f "$carpeta/bin/pulso.datos" ] || [ -n "$nuevo" ]; then
     bash "$proyecto/so/herramientas/armar.sh" "$janaxos" "$carpeta/bin" "$aqui/luma.jsm" "$lectura/pulso.datos.jsm" > /dev/null || exit 1
   fi
+  # HER REASON (gen_leer.py, r_sentido): Razar's sentido, her child, with its files by names of its own in her house
+  # (sentido_luma.datos.jsm); built again only if its source changed
+  sbin="$carpeta/casa/$(etiqueta luma/sentido.bin)"
+  if [ ! -f "$sbin" ] || [ "$lectura/sentido.jsm" -nt "$sbin" ] || [ "$lectura/sentido_luma.datos.jsm" -nt "$sbin" ]; then
+    sd=$(mktemp -d)
+    bash "$proyecto/so/herramientas/armar.sh" "$janaxos" "$sd" "$lectura/sentido.jsm" "$lectura/sentido_luma.datos.jsm" > /dev/null       && cp "$sd/sentido.bin" "$sbin" && cp "$sd/sentido_luma.datos" "$carpeta/casa/$(etiqueta luma/sentido.datos)"
+    rm -rf "$sd"
+  fi
   # her reader is herself: the same program, in her house, with the reader's initial data beside it
   cmp -s "$carpeta/bin/luma.bin" "$carpeta/casa/$(etiqueta luma/lectora.bin)" \
     || cp "$carpeta/bin/luma.bin" "$carpeta/casa/$(etiqueta luma/lectora.bin)"
