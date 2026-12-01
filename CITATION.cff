@@ -5,7 +5,7 @@ abstract: "Un sistema operativo, un idioma y un ensamblador propios, escritos a 
 type: software
 authors:
   - family-names: "Astorga"
-    given-names: "Nicolás"
+    given-names: "Jesús Nicolás"
 contact:
   - name: "Resources Open Doors S.A.S."
     email: "diosyunalma@gmail.com"
