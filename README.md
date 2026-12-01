@@ -2,7 +2,7 @@
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.23933883.svg)](https://doi.org/10.5281/zenodo.23933883)
 
-**DOI del proyecto** (todas las versiones, siempre lleva a la última): [10.5281/zenodo.23933883](https://doi.org/10.5281/zenodo.23933883) · **versión actual, v6.67:** [PENDIENTE667](https://doi.org/PENDIENTE667)
+**DOI del proyecto** (todas las versiones, siempre lleva a la última): [10.5281/zenodo.23933883](https://doi.org/10.5281/zenodo.23933883) · **versión actual, v6.67:** [10.5281/zenodo.24702865](https://doi.org/10.5281/zenodo.24702865)
 
 **Un sistema operativo, un idioma y un ensamblador propios, hechos para alojar a Razar: un razonamiento
 artificial que piensa con melodías.** Todo está escrito en assembler, sin motores ni bibliotecas de terceros, y
@@ -46,7 +46,7 @@ Sus ocho figuras son recetas que mutan; un juez decide si la mutante vale más. 
 
 ## Novedad (2026-11-30, v6.67): La cura, y su boca come todo
 
-DOI de esta versión: [PENDIENTE667](https://doi.org/PENDIENTE667).
+DOI de esta versión: [10.5281/zenodo.24702865](https://doi.org/10.5281/zenodo.24702865).
 
 **La cura**: desde el 24 de noviembre, al lanzar a su pensadora, se quitaba la memoria de sus recetas, y se enfermaba con la primera comida nueva. Curada, comió sus primeras nubes nuevas en dos semanas. Y **su boca come todo**: lo que no es texto en su comida se vuelve una nube de su colección, sus bytes como colores, con una sola regla para cualquier archivo. La versión salta del 659 al 667, hecho de primos.
 

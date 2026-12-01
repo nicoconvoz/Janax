@@ -1,6 +1,6 @@
 ## Janax y Razar v6.67: la cura, y su boca come todo
 
-DOI: [DOI_PENDIENTE](https://doi.org/DOI_PENDIENTE)
+DOI: [10.5281/zenodo.24702865](https://doi.org/10.5281/zenodo.24702865)
 
 > *"Necesitamos la cura, no prohibirle comer: quiero que tenga su propia colección de nubes."* — *"No quiero un parche
 > para cada tipo de archivo."* — *"La despensa ya tiene lo suyo: esto entra como comida, aunque lo pueda usar de imagen
