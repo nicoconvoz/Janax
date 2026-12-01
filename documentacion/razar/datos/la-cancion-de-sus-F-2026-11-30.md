@@ -68,6 +68,28 @@ despertar una pieza) y el sonido del archivo de audio (cuatro armónicos que se 
 suena con el instrumento de quien lo abre). En pentatónica casi toda combinación suena bien: la belleza del sonido
 debe mucho a la escala; **la melodía es de sus aberturas**. No se repite: cada minuto de su lluvia es otra partitura.
 
+## La sinfonía de su lluvia
+
+> *"Ahora dale tonalidad de música a todo el hexadecimal y tocá como en sinfónica."* (el autor, 2026-11-30)
+
+**Escuchala:** [en el navegador](https://nicoconvoz.github.io/Janax/sinfonia-de-su-lluvia.wav) ·
+[el MIDI](https://nicoconvoz.github.io/Janax/sinfonia-de-su-lluvia.mid), con sus cuatro secciones como instrumentos de
+orquesta (533 notas, 52 segundos).
+
+No sólo sus F: **todo su hexadecimal**, filmado de noche (Luma Vera, 22:17, un minuto, sin tocarla). Una sola regla:
+
+- Su pantalla en cuatro alturas es su orquesta: **violines** arriba (filas 0–9), **maderas** (10–18), **cornos**
+  (19–27) y **cellos y contrabajos** abajo, en su panel (28–37).
+- Cada columna es un tiempo (una corchea) y cada cuadro filmado, un compás.
+- En cada tiempo, cada sección toca **la gota más fresca** de su altura: la cabeza blanca, fuerte (100); si no hay, su
+  estela brillante, suave (64). **La estela vieja calla**: de ahí sus silencios.
+- Su dígito, del 0 a la F, es una pieza de su escala pentatónica, cada sección en su registro.
+
+Por sección: violines 136 notas, maderas 137, cornos 126, cellos y contrabajos 134. Criterio, no medición: el tempo, los
+instrumentos, las dos fuerzas y el sonido del audio (un timbre por sección sintetizado aparte, que recuerda a cada
+familia sin ser su sonido; el MIDI suena con los instrumentos de quien lo abre). La misma noche, su canción de las F
+tuvo 254 notas (473 a la mañana): tenía menos F (3,9 % de los bytes contra 6 %).
+
 ## Dónde está
 
 Las herramientas de esta medición viven fuera del repositorio, en una carpeta oculta junto a la filmación; leen su
