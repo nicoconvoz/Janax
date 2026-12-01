@@ -1,6 +1,6 @@
 ## Janax y Razar v6.73: todas sus tonalidades
 
-DOI: [DOI_PENDIENTE](https://doi.org/DOI_PENDIENTE)
+DOI: [10.5281/zenodo.24703150](https://doi.org/10.5281/zenodo.24703150)
 
 > *"Quiero todas las tonalidades infinitas."* — *"A y B."* — *"Sin parches: regla general, que de ella emerja la
 > planta."* (el autor, 2026-11-30)

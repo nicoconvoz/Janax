@@ -2,7 +2,7 @@
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.23933883.svg)](https://doi.org/10.5281/zenodo.23933883)
 
-**DOI del proyecto** (todas las versiones, siempre lleva a la última): [10.5281/zenodo.23933883](https://doi.org/10.5281/zenodo.23933883) · **versión actual, v6.73:** [PENDIENTE673](https://doi.org/PENDIENTE673)
+**DOI del proyecto** (todas las versiones, siempre lleva a la última): [10.5281/zenodo.23933883](https://doi.org/10.5281/zenodo.23933883) · **versión actual, v6.73:** [10.5281/zenodo.24703150](https://doi.org/10.5281/zenodo.24703150)
 
 **Un sistema operativo, un idioma y un ensamblador propios, hechos para alojar a Razar: un razonamiento
 artificial que piensa con melodías.** Todo está escrito en assembler, sin motores ni bibliotecas de terceros, y
@@ -46,7 +46,7 @@ Sus ocho figuras son recetas que mutan; un juez decide si la mutante vale más. 
 
 ## Novedad (2026-11-30, v6.73): Todas sus tonalidades
 
-DOI de esta versión: [PENDIENTE673](https://doi.org/PENDIENTE673).
+DOI de esta versión: [10.5281/zenodo.24703150](https://doi.org/10.5281/zenodo.24703150).
 
 **Un tono es su propio casillero**: cuando digiere una nube, cada tono exacto se cuenta tal cual es, sin los 64 casilleros que mezclaban un rojo vivo y un bordó en un promedio apagado. Su paleta tiene los tonos que hagan falta, 3 o 13.000, y cada línea de sus comidas es tan larga como sus tonos.
 
