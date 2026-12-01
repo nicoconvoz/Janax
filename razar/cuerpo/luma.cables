@@ -95,6 +95,9 @@ fmbits
 fmget
 fminc
 fmkeys
+gslbl
+gslg
+gsslot
 gubook
 gufind
 gupay
@@ -255,6 +258,7 @@ rgetnum
 rgetrec
 rglyph
 rgrow
+rguess
 rgustosload
 rgustossave
 rhandle
