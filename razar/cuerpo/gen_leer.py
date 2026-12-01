@@ -567,7 +567,10 @@ BJ_LET = BJ + 8 * 38              # a word's letters (up to 48)
 BJ_TMP = BJ_LET + 8 * 48          # the same letters, shaken in order
 BJ_ORG = BJ_TMP + 8 * 48         # each answer of her steps (1..12): of her compass (1) or not
 BJ_SLOTS = 65536                  # her compass has 16,290 different words (measured): a quarter of the slots
-IG_END = BJ_ORG + 8 * 13
+# WHAT HIS WORDS SAY OF A CLAUSE (dq_g): where her reading was (BP, BE), which of his words were met, their sum, the entry
+QG = BJ_ORG + 8 * 13
+(QG_P, QG_E, QG_M, QG_S, QG_A) = (QG + 8 * i for i in range(5))
+IG_END = QG + 8 * 5
 assert IG_END < 0x8000, "her tastes' room is reached with offsets under 32768"
 VC = 32 * 32 * 32 * 8             # a signature: how often each sign follows each two (qwords), then how often each two
 VB = VC + 32 * 32 * 8             # came before anything
@@ -595,8 +598,9 @@ PC_E = 384                            # a fact tried (one pass for all): its nex
                                       # words, how many times it went on, the word it went on by, its name (bytes, 48 of it),
                                       # the fact's words (16 prints), the next subject's clause (bytes, 120), the next with its name
 CH_N = 32                             # WHY, AND WHY AGAIN: the subjects her chain went through (prints, in D_QS)
-SQ_N, SQ_E, SQ_C = 32, 160, 120       # her room for it: 32 next words to begin with (PLASTIC: twice as many when it fills),
-                                      # 160 bytes each (print, count, clause bytes, used, the clause up to 120 bytes)
+SQ_N, SQ_E, SQ_C = 32, 168, 120       # her room for it: 32 next words to begin with (PLASTIC: twice as many when it fills),
+                                      # 168 bytes each (print, count, clause bytes, used, the clause up to 120 bytes, its
+                                      # line, and at 160 what his words say of the clause: dq_g)
 assert D_ROOM <= 0x8000, "the room of her word is reached with offsets under 32768"
 assert D_ROOM <= 0x8000, "the room of her word is reached with offsets under 32768"
 MATRIX = ((0, 255, 65), (0, 143, 17), (255, 255, 255))   # the green of the film's code (#00FF41, the colour usually quoted for it), and
@@ -2591,6 +2595,8 @@ def make(g, ST, free):
         J("jldi j10, 3", "jshl j10, j3, j10", "jadd j10, j7, j10", "jst j4, j10, 0", "jldi j10, 1", "jadd j3, j3, j10"); ds("j3", D_NW); J("jjmp dws_l")
         o("dws_d:")
         J("jldi j10, 1", "jadd j1, j1, j10", "jret")
+        def qgb(r, off): dl("j6", D_GBLK); J("jld %s, j6, %d" % (r, off))
+        def qgbs(r, off): dl("j6", D_GBLK); J("jst %s, j6, %d" % (r, off))
         o("r_dlg_quien:                    ; WHO IT IS, BY ALL IT DOES (see D_SX) -> j0 = 1 with her paragraph in D_OUT, or 0")
         J("jldi j0, 0"); gl("j1", WFT); J("jjz j1, dq_r")
         o("  ; (the subject, and the prints of all he said)")
@@ -2613,14 +2619,11 @@ def make(g, ST, free):
         o("dq_pick:")
         dl("j1", D_SCNT); J("jldi j10, 4", "jsub j10, j1, j10", "jjnn j10, dq_done", "jldi j10, -1"); ds("j10", D_SBK); ds("j10", D_SKY); J("jldi j10, 0"); ds("j10", D_SI)
         o("dq_pl:")
-        dl("j1", D_SI); dl("j2", D_SN); J("jsub j10, j1, j2", "jjnn j10, dq_pg", "jldi j10, %d" % SQ_E, "jmul j1, j1, j10"); dl("j2", D_SBR); J("jadd j9, j1, j2", "jld j10, j9, 24", "jjnz j10, dq_pn", "jld j5, j9, 8", "jld j6, j9, 0", "jldi j8, 0")
-        dl("j3", D_SHN); da("j4", D_QH)
-        o("dq_pgd:")
-        J("jjz j3, dq_pgk", "jld j10, j4, 0", "jsub j10, j10, j6", "jjnz j10, dq_pgn", "jldi j8, 1")
-        o("dq_pgn:")
-        J("jldi j10, 8", "jadd j4, j4, j10", "jldi j10, 1", "jsub j3, j3, j10", "jjmp dq_pgd")
-        o("dq_pgk:")
-        J("jldi j10, 40", "jshl j8, j8, j10", "jadd j5, j5, j8"); dl("j1", D_SKY); J("jsub j10, j5, j1", "jjn j10, dq_pn", "jjz j10, dq_pn"); ds("j5", D_SKY); dl("j1", D_SI); ds("j1", D_SBK)
+        dl("j1", D_SI); dl("j2", D_SN); J("jsub j10, j1, j2", "jjnn j10, dq_pg", "jldi j10, %d" % SQ_E, "jmul j1, j1, j10"); dl("j2", D_SBR); J("jadd j9, j1, j2", "jld j10, j9, 24", "jjnz j10, dq_pn", "jld j5, j9, 8", "jld j8, j9, %d" % (SQ_E - 8))
+        o("  ; (WHAT HIS WORDS SAY OF IT FIRST (the Capitan, 2026-12-01: \"ese paso de asociar ya lo hace: se fija si come, si")
+        o("  ;  duerme, si camina, y va llegando sola a la conclusion\"): a next word of his, \"de\" or \"vino\", guided all the same;")
+        o("  ;  now each word of his in the clause weighs how much her books talk on by it (r_winfo), then how often it was read)")
+        J("jldi j10, 32", "jshl j8, j8, j10", "jadd j5, j5, j8"); dl("j1", D_SKY); J("jsub j10, j5, j1", "jjn j10, dq_pn", "jjz j10, dq_pn"); ds("j5", D_SKY); dl("j1", D_SI); ds("j1", D_SBK)
         o("dq_pn:")
         dinc(D_SI); J("jjmp dq_pl")
         o("dq_pg:")
@@ -2916,7 +2919,40 @@ def make(g, ST, free):
         o("dqr_f:")
         J("jsub j10, j1, j2", "jjnn j10, dqr_add", "jldi j10, %d" % SQ_E, "jmul j3, j1, j10", "jadd j3, j3, j9", "jld j10, j3, 0"); dl("j11", D_SV); J("jsub j10, j10, j11", "jjz j10, dqr_one", "jldi j10, 1", "jadd j1, j1, j10", "jjmp dqr_f")
         o("dqr_one:")
-        J("jcall dq_tw", "jld j10, j3, 8", "jadd j10, j10, j11", "jst j10, j3, 8", "jret")
+        J("jcall dq_tw", "jld j10, j3, 8", "jadd j10, j10, j11", "jst j10, j3, 8")
+        o("  ; (the same next word again: its clause is the one his words say most of, not the first one read)")
+        qgbs("j3", QG_A); dl("j1", D_SVS); J("jcall dq_cend", "jcall dq_g"); qgb("j3", QG_A); J("jld j10, j3, %d" % (SQ_E - 8), "jsub j10, j0, j10", "jjn j10, dqr_r", "jjz j10, dqr_r")
+        J("jst j0, j3, %d" % (SQ_E - 8), "jcall dq_copy", "jret")
+        o("dq_cend:                        ; j1 = where a clause begins -> j2 = where it ends: its stop, %d bytes, or the book's end" % SQ_C)
+        gl("j12", BE); J("jldi j4, 0")
+        o("dqce_l:")
+        J("jldi j10, %d" % SQ_C, "jsub j10, j4, j10", "jjnn j10, dqce_e", "jadd j10, j1, j4", "jsub j11, j10, j12", "jjnn j11, dqce_e", "jldb j5, j10, 0")
+        for ch in (46, 59, 63, 33, 58, 10, 13):
+            J("jldi j11, %d" % ch, "jsub j11, j5, j11", "jjz j11, dqce_e")
+        J("jldi j10, 1", "jadd j4, j4, j10", "jjmp dqce_l")
+        o("dqce_e:")
+        J("jadd j2, j1, j4", "jret")
+        o("dq_g:                           ; j1..j2 = a clause -> j0 = what his words say of it: each word of his in it (not the")
+        o("                                ; subject), once, by how much her books talk on by it (r_winfo). Her reading stays where it was")
+        gl("j10", BP); qgbs("j10", QG_P); gl("j10", BE); qgbs("j10", QG_E); gs("j1", BP); gs("j2", BE); qgbs("j14", QG_M); qgbs("j14", QG_S)
+        o("dqg_w:")
+        J("jcall bw_word", "jjz j0, dqg_d"); dl("j1", D_SX); J("jsub j1, j1, j4", "jjz j1, dqg_w"); dl("j3", D_SHN); da("j5", D_QH); J("jldi j2, 0")
+        o("dqg_q:")
+        J("jsub j10, j2, j3", "jjnn j10, dqg_w", "jld j10, j5, 0", "jsub j10, j10, j4", "jjz j10, dqg_f", "jldi j10, 8", "jadd j5, j5, j10", "jldi j10, 1", "jadd j2, j2, j10", "jjmp dqg_q")
+        o("dqg_f:")
+        qgb("j1", QG_M); J("jshr j10, j1, j2", "jldi j11, 1", "jand j10, j10, j11", "jjnz j10, dqg_w", "jshl j11, j11, j2", "jor j1, j1, j11"); qgbs("j1", QG_M)
+        J("jcall r_winfo"); qgb("j1", QG_S); J("jadd j1, j1, j0"); qgbs("j1", QG_S); J("jjmp dqg_w")
+        o("dqg_d:")
+        qgb("j1", QG_P); gs("j1", BP); qgb("j1", QG_E); gs("j1", BE); qgb("j0", QG_S); J("jret")
+        o("dq_copy:                        ; j3 = an entry: the clause at D_SVS into it, and the line it came from")
+        dl("j6", D_GBLK); J("jld j10, j6, 16", "jst j10, j3, 152"); dl("j1", D_SVS); gl("j2", BE); J("jldi j4, 0")
+        o("dqcp_c:")
+        J("jldi j10, %d" % SQ_C, "jsub j10, j4, j10", "jjnn j10, dqcp_e", "jadd j10, j1, j4", "jsub j11, j10, j2", "jjnn j11, dqcp_e", "jldb j5, j10, 0")
+        for ch in (46, 59, 63, 33, 58, 10, 13):
+            J("jldi j11, %d" % ch, "jsub j11, j5, j11", "jjz j11, dqcp_e")
+        J("jadd j11, j3, j4", "jstb j5, j11, 32", "jldi j10, 1", "jadd j4, j4, j10", "jjmp dqcp_c")
+        o("dqcp_e:")
+        J("jst j4, j3, 16", "jret")
         o("dq_tw:                          ; -> j11 = what one more time weighs: her taste for this book, in 1024ths, at least 1 (keeps j3)")
         dl("j6", D_GBLK); J("jld j11, j6, 0", "jldi j10, 10", "jshr j11, j11, j10", "jjnz j11, dqtw_r", "jldi j11, 1")
         o("dqtw_r:")
@@ -2930,15 +2966,9 @@ def make(g, ST, free):
         o("dqr_gd:")
         ds("j0", D_SBR); J("jadd j11, j9, j14", "jldi j10, 3", "jldi j12, 0", "jcall r_tocar"); dl("j9", D_SBR); dl("j2", D_SN)
         o("dqr_in:")
-        J("jldi j10, %d" % SQ_E, "jmul j3, j2, j10", "jadd j3, j3, j9"); dl("j11", D_SV); J("jst j11, j3, 0", "jcall dq_tw", "jst j11, j3, 8", "jst j14, j3, 24"); dl("j6", D_GBLK); J("jld j10, j6, 16", "jst j10, j3, 152")
-        J("jldi j10, 1", "jadd j2, j2, j10"); ds("j2", D_SN); dl("j1", D_SVS); gl("j2", BE); J("jldi j4, 0")
-        o("dqr_c:")
-        J("jldi j10, %d" % SQ_C, "jsub j10, j4, j10", "jjnn j10, dqr_e", "jadd j10, j1, j4", "jsub j11, j10, j2", "jjnn j11, dqr_e", "jldb j5, j10, 0")
-        for ch in (46, 59, 63, 33, 58, 10, 13):
-            J("jldi j11, %d" % ch, "jsub j11, j5, j11", "jjz j11, dqr_e")
-        J("jadd j11, j3, j4", "jstb j5, j11, 32", "jldi j10, 1", "jadd j4, j4, j10", "jjmp dqr_c")
-        o("dqr_e:")
-        J("jst j4, j3, 16")
+        J("jldi j10, %d" % SQ_E, "jmul j3, j2, j10", "jadd j3, j3, j9"); dl("j11", D_SV); J("jst j11, j3, 0", "jcall dq_tw", "jst j11, j3, 8", "jst j14, j3, 24")
+        J("jldi j10, 1", "jadd j2, j2, j10"); ds("j2", D_SN); J("jcall dq_copy")
+        qgbs("j3", QG_A); dl("j1", D_SVS); J("jcall dq_cend", "jcall dq_g"); qgb("j3", QG_A); J("jst j0, j3, %d" % (SQ_E - 8))
         o("dqr_r:")
         J("jret")
         # THE PLACES OF WHAT SHE IS ASKED ABOUT (see dd_go): a room after her examples. Its head; the places of the word,
