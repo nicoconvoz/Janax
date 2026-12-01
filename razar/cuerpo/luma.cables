@@ -84,6 +84,7 @@ gusaid
 gzcanon
 gzcount
 gzins
+hepic
 herecord
 heshut
 igbooks
@@ -245,6 +246,7 @@ rhosteat
 rhungry
 ridentcopy
 ridentline
+rishex
 risdisk
 rjudge
 rkeepbody
@@ -347,6 +349,9 @@ rstiffen
 rtalk
 rtfplot
 rtocar
+rtonecount
+rtoneneed
+rtonepalette
 rtplot
 rtramoadd
 rtramos
