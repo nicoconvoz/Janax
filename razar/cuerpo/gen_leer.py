@@ -5129,7 +5129,7 @@ def make(g, ST, free):
         o("                                ; bytes, its step, its words, then its text); and what she had before it is hers again")
         ld("j1", "CNN"); J("jldi j10, 12", "jsub j10, j1, j10", "jjnn j10, wyc_r", "jldi j10, 1", "jadd j1, j1, j10"); st("j1", "CNN")
         cslot("CNN"); dl("j3", D_OUTL); J("jst j3, j7, 0"); gb("j11", WY_ST); J("jst j11, j7, 8", "jldi j10, 24", "jadd j7, j7, j10"); da("j2", D_OUT); J("jldi j4, 0", "jldi j8, 1000", "jcall brg_cp")
-        ld("j1", "CNN"); J("jldi j10, 3", "jshl j1, j1, j10"); dl("j6", D_GBLK); J("jadd j1, j1, j6"); dl("j2", D_BRJO); J("jst j2, j1, %d" % BJ_ORG, "jld j2, j6, %d" % VZ, "jst j2, j1, %d" % VZ_A)
+        ld("j1", "CNN"); J("jldi j10, 3", "jshl j1, j1, j10"); dl("j6", D_GBLK); J("jadd j1, j1, j6"); dl("j2", D_BRJO); J("jst j2, j1, %d" % BJ_ORG); dl("j6", D_GBLK); J("jld j2, j6, %d" % VZ, "jst j2, j1, %d" % VZ_A)
         o("wyc_r:")
         ld("j2", "CNR"); J("jld j3, j2, 0"); ds("j3", D_OUTL); J("jldi j10, 24", "jadd j2, j2, j10"); da("j7", D_OUT); J("jldi j4, 0", "jldi j8, 1000", "jcall brg_cp", "jret")
         o("wy_choose:                      ; THE HARMONY AMONG HER HARMONIES (the Capitan, 2026-11-25: \"estamos buscando la armonia")
