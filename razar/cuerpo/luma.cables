@@ -19,6 +19,7 @@ bjcres
 bjct
 bjhis
 bjix
+bjkey
 bjlbl
 bjletters
 bjmark
@@ -161,6 +162,8 @@ orpairs
 ortry
 orvar
 pnasend
+qwcover
+qwfill
 rabsorb
 ralloc
 ranchor

@@ -326,6 +326,7 @@ D_THK = 0x3480
 # does not resonate with it (the north is not measured by the north), so it is hers only when it agrees most with the rest
 D_BRJ = 0x1900 + 8 * 68
 D_BRJO = 0x1900 + 8 * 69     # what the step speaking now found came from her compass (1): the north is not measured by the north
+D_CNTW = 0x1900 + 8 * 70     # a line: what his words in it inform (each by QW), beside how many they are (D_CNT)
 D_B, D_AM, D_CM, D_C, D_BEST = 0x2000, 0x2400, 0x2800, 0x2C00, 0x3000   # her second line; what her first one says of what
                              # was said to her; what a cross says of it; the cross; the best cross (each up to 1000 bytes)
 # HER PANEL (when her host gives her one, g["PANEL"]: gen_luma.py): her thoughts as they come (D_FLB, D_FL bytes, each
@@ -570,7 +571,11 @@ BJ_SLOTS = 65536                  # her compass has 16,290 different words (meas
 # WHAT HIS WORDS SAY OF A CLAUSE (dq_g): where her reading was (BP, BE), which of his words were met, their sum, the entry
 QG = BJ_ORG + 8 * 13
 (QG_P, QG_E, QG_M, QG_S, QG_A) = (QG + 8 * i for i in range(5))
-IG_END = QG + 8 * 5
+# WHAT EACH OF HIS WORDS INFORMS (qw_fill): for each word said to her (D_WORDS, up to 120), how much her books talk on by
+# it (r_winfo). ONE WEIGHT FOR ALL HER VOICES (the Capitan, 2026-12-01: "regla general, nada de parches")
+QW_I = QG + 8 * 5
+QW = QW_I + 8
+IG_END = QW + 8 * 120
 assert IG_END < 0x8000, "her tastes' room is reached with offsets under 32768"
 VC = 32 * 32 * 32 * 8             # a signature: how often each sign follows each two (qwords), then how often each two
 VB = VC + 32 * 32 * 8             # came before anything
@@ -2597,6 +2602,28 @@ def make(g, ST, free):
         J("jldi j10, 1", "jadd j1, j1, j10", "jret")
         def qgb(r, off): dl("j6", D_GBLK); J("jld %s, j6, %d" % (r, off))
         def qgbs(r, off): dl("j6", D_GBLK); J("jst %s, j6, %d" % (r, off))
+        o("qw_fill:                        ; WHAT EACH WORD SAID TO HER INFORMS (QW): how much her books talk on by it (r_winfo)")
+        dl("j6", D_GBLK); J("jst j14, j6, %d" % QW_I)
+        o("qwf_l:")
+        dl("j6", D_GBLK); J("jld j1, j6, %d" % QW_I); dl("j2", D_NW); J("jsub j10, j1, j2", "jjnn j10, qwf_r", "jldi j10, 3", "jshl j1, j1, j10"); da("j4", D_WORDS); J("jadd j4, j4, j1", "jld j4, j4, 0", "jldi j0, 4", "jcall r_winfo")
+        dl("j6", D_GBLK); J("jld j1, j6, %d" % QW_I, "jldi j10, 3", "jshl j2, j1, j10", "jadd j2, j2, j6", "jst j0, j2, %d" % QW, "jldi j10, 1", "jadd j1, j1, j10", "jst j1, j6, %d" % QW_I, "jjmp qwf_l")
+        o("qwf_r:")
+        J("jret")
+        o("qw_cover:                       ; j1 = a text, j2 its bytes -> j0 = what it carries of what he asked: each word said to")
+        o("                                ; her (D_WORDS) that it has, once, by what it informs (QW). Her reading stays where it was")
+        gl("j10", BP); qgbs("j10", QG_P); gl("j10", BE); qgbs("j10", QG_E); J("jadd j2, j1, j2"); gs("j1", BP); gs("j2", BE); qgbs("j14", QG_M); qgbs("j14", QG_S)
+        o("qwc_w:")
+        J("jcall bw_word", "jjz j0, qwc_d"); dl("j3", D_NW); da("j5", D_WORDS); J("jldi j2, 0")
+        o("qwc_q:")
+        J("jsub j10, j2, j3", "jjnn j10, qwc_w", "jld j10, j5, 0", "jsub j10, j10, j4", "jjz j10, qwc_f", "jldi j10, 8", "jadd j5, j5, j10", "jldi j10, 1", "jadd j2, j2, j10", "jjmp qwc_q")
+        o("qwc_f:                          ; (j2 = which word: its bit among 120, in QG_M (64) and QG_A (the rest))")
+        J("jldi j11, 64", "jsub j10, j2, j11", "jjnn j10, qwc_h"); qgb("j1", QG_M); J("jshr j10, j1, j2", "jldi j11, 1", "jand j10, j10, j11", "jjnz j10, qwc_w", "jshl j11, j11, j2", "jor j1, j1, j11"); qgbs("j1", QG_M); J("jjmp qwc_a")
+        o("qwc_h:")
+        J("jldi j11, 64", "jsub j12, j2, j11"); qgb("j1", QG_A); J("jshr j10, j1, j12", "jldi j11, 1", "jand j10, j10, j11", "jjnz j10, qwc_w", "jshl j11, j11, j12", "jor j1, j1, j11"); qgbs("j1", QG_A)
+        o("qwc_a:")
+        J("jldi j10, 3", "jshl j10, j2, j10"); dl("j6", D_GBLK); J("jadd j10, j10, j6", "jld j10, j10, %d" % QW); qgb("j1", QG_S); J("jadd j1, j1, j10"); qgbs("j1", QG_S); J("jjmp qwc_w")
+        o("qwc_d:")
+        qgb("j1", QG_P); gs("j1", BP); qgb("j1", QG_E); gs("j1", BE); qgb("j0", QG_S); J("jret")
         o("r_dlg_quien:                    ; WHO IT IS, BY ALL IT DOES (see D_SX) -> j0 = 1 with her paragraph in D_OUT, or 0")
         J("jldi j0, 0"); gl("j1", WFT); J("jjz j1, dq_r")
         o("  ; (the subject, and the prints of all he said)")
@@ -3120,7 +3147,7 @@ def make(g, ST, free):
         o("dan_mz:")
         J("jjz j3, dan_m1", "jst j14, j9, 0", "jldi j10, 8", "jadd j9, j9, j10", "jldi j10, 1", "jsub j3, j3, j10", "jjmp dan_mz")
         o("dan_m1:")
-        dl("j1", D_NW); J("jjz j1, dan_r")
+        dl("j1", D_NW); J("jjz j1, dan_r", "jcall qw_fill")
         J("jcall ar_load                  ; (her tree: where she is, and the books she placed)")
         ld("j6", "ARR"); J("jldi j10, -1", "jst j10, j6, %d" % AR_SKIP, "jst j14, j6, %d" % AR_BK)
         J("jcall lj_pass                  ; (each book's signature against what he writes: his words count where his voice is)")
@@ -3212,7 +3239,7 @@ def make(g, ST, free):
         ld("j1", "CNB"); J("jldi j10, 2", "jand j10, j1, j10", "jjz j10, dd_nl"); ld("j9", "EXR"); J("jjz j9, dd_nl"); plr("j9")
         J("jst j14, j9, %d" % PL_PVP, "jst j14, j9, %d" % PL_PVX, "jst j14, j9, %d" % PL_PVS, "jst j14, j9, %d" % PL_PVE, "jst j14, j9, %d" % PL_PPS, "jst j14, j9, %d" % PL_PPP)
         o("dd_nl:")
-        gl("j1", BP); gl("j2", BE); J("jsub j10, j1, j2", "jjnn j10, dan_free"); ds("j1", D_LS); J("jldi j10, 0"); ds("j10", D_CNT); dinc(D_ID); st("j14", "LNW")
+        gl("j1", BP); gl("j2", BE); J("jsub j10, j1, j2", "jjnn j10, dan_free"); ds("j1", D_LS); J("jldi j10, 0"); ds("j10", D_CNT); ds("j10", D_CNTW); dinc(D_ID); st("j14", "LNW")
         o("dan_w:")
         J("jcall bw_word", "jjz j0, dan_eol"); J("jldi j10, 4", "jsub j10, j0, j10", "jjn j10, dan_w")
         o("  ; ONE RULE (the Capitan, 2026-11-27: \"no te pido que construyas una estructura sino una regla general de donde")
@@ -3396,7 +3423,8 @@ def make(g, ST, free):
         o("dan_hs:")
         J("jldi j12, 1"); dl("j11", D_MODE); J("jjz j11, dan_h0", "jldi j10, %d" % (D_AM - D_WORDS), "jadd j10, j8, j10", "jld j10, j10, 0", "jjnz j10, dan_h0", "jldi j12, 2")
         o("dan_h0:")
-        J("jldi j10, 1024", "jadd j8, j8, j10", "jld j10, j8, 0"); dl("j11", D_ID); J("jsub j10, j10, j11", "jjz j10, dan_w"); dl("j11", D_ID); J("jst j11, j8, 0"); dl("j1", D_CNT); J("jadd j1, j1, j12"); ds("j1", D_CNT); J("jjmp dan_w")
+        J("jldi j10, 1024", "jadd j8, j8, j10", "jld j10, j8, 0"); dl("j11", D_ID); J("jsub j10, j10, j11", "jjz j10, dan_w"); dl("j11", D_ID); J("jst j11, j8, 0"); dl("j1", D_CNT); J("jadd j1, j1, j12"); ds("j1", D_CNT)
+        da("j10", D_WORDS + 1024); J("jsub j11, j8, j10"); dl("j6", D_GBLK); J("jadd j11, j11, j6", "jld j10, j11, %d" % QW, "jmul j10, j10, j12"); dl("j1", D_CNTW); J("jadd j1, j1, j10"); ds("j1", D_CNTW); J("jjmp dan_w")
         o("dan_eol:")
         o("  ; (WHAT FOLLOWS, SIGM: only a line that is mostly what he said, both ways, by her heart's own half: it says at")
         o("  ; least half of his words, and his words are at least half of its own. Such a line is somebody saying what he")
@@ -3425,7 +3453,9 @@ def make(g, ST, free):
         o("dan_xd2:")
         ld("j1", "EXN"); J("jldi j10, 1", "jadd j1, j1, j10"); st("j1", "EXN")
         o("dan_e0:")
-        dl("j1", D_CNT); dl("j6", D_GBLK); J("jld j2, j6, 0", "jmul j1, j1, j2"); dl("j6", D_GBLK); J("jld j2, j6, 8", "jsub j10, j1, j2", "jjn j10, dan_nl", "jjz j10, dan_nl")
+        o("  ; (WHAT IT INFORMS, NOT HOW MANY (the Capitan, 2026-12-01: \"cuando apunte a informacion puede decirlo con sus")
+        o("  ;  palabras pero con la informacion que existe\"): a line weighs what his words in it inform (QW), by her wish)")
+        dl("j1", D_CNTW); dl("j6", D_GBLK); J("jld j2, j6, 0", "jmul j1, j1, j2"); dl("j6", D_GBLK); J("jld j2, j6, 8", "jsub j10, j1, j2", "jjn j10, dan_nl", "jjz j10, dan_nl")
         o("  ; (NOT AN ECHO: a line that holds what she said last is not her answer to what he says now)")
         J("jcall lj_said", "jjnz j0, dan_nl")
         o("  ; (the second way: never her first line itself)")
@@ -3436,7 +3466,7 @@ def make(g, ST, free):
         J("jsub j10, j5, j3", "jjnn j10, dan_nl", "jadd j10, j1, j5", "jldb j10, j10, 0", "jadd j11, j7, j5", "jldb j11, j11, 0", "jsub j10, j10, j11", "jjnz j10, dan_na", "jldi j10, 1", "jadd j5, j5, j10", "jjmp dan_aq")
         o("dan_na:")
         dl("j1", D_BRJ); ds("j1", D_BRJO)
-        dl("j1", D_CNT); ds("j1", D_BS); dl("j6", D_GBLK); J("jld j2, j6, 0", "jmul j1, j1, j2"); dl("j6", D_GBLK); J("jst j1, j6, 8")
+        dl("j1", D_CNT); ds("j1", D_BS); dl("j1", D_CNTW); dl("j6", D_GBLK); J("jld j2, j6, 0", "jmul j1, j1, j2"); dl("j6", D_GBLK); J("jst j1, j6, 8")
         ld("j6", "ARR"); J("jld j1, j6, %d" % AR_K, "jst j1, j6, %d" % AR_BK)
         dl("j1", D_MODE); J("jjnz j1, dan_nab"); dl("j6", D_GBLK); J("jld j1, j6, 16", "jst j1, j6, 24")
         o("dan_nab:")
@@ -5000,10 +5030,14 @@ def make(g, ST, free):
         o("  ; New Testament and his diary are the compass, never said as they are, see D_BRJ): of what her steps said, she starts")
         o("  ; her sentence from the one that resonates most with it (bj_res); a tie keeps the one that agrees most")
         ld("j1", "CNN"); J("jldi j10, 2", "jsub j10, j1, j10", "jjn j10, bjc_d")
-        ld("j1", "CNB"); gbs("j1", BJ_BX); J("jcall bj_cres"); gbs("j0", BJ_BEST)
+        o("  ; (WITH THE INFORMATION THAT EXISTS (the Capitan, 2026-12-01: \"cuando apunte a informacion puede decirlo con sus")
+        o("  ;  palabras pero con la informacion que existe\"): what an answer carries of what he asked comes first; among those")
+        o("  ;  that carry the same, the compass orients)")
+        J("jcall qw_fill")
+        ld("j1", "CNB"); gbs("j1", BJ_BX); J("jcall bj_key"); gbs("j0", BJ_BEST)
         J("jldi j1, 1"); gbs("j1", BJ_CI)
         o("bjc_l:")
-        gb("j1", BJ_CI); ld("j2", "CNN"); J("jsub j10, j2, j1", "jjn j10, bjc_e", "jcall bj_cres")
+        gb("j1", BJ_CI); ld("j2", "CNN"); J("jsub j10, j2, j1", "jjn j10, bjc_e", "jcall bj_key")
         gb("j1", BJ_BEST); J("jsub j10, j0, j1", "jjn j10, bjc_n", "jjz j10, bjc_n"); gbs("j0", BJ_BEST); gb("j1", BJ_CI); gbs("j1", BJ_BX)
         o("bjc_n:")
         gb("j1", BJ_CI); J("jldi j10, 1", "jadd j1, j1, j10"); gbs("j1", BJ_CI); J("jjmp bjc_l")
@@ -5558,6 +5592,10 @@ def make(g, ST, free):
         J("jldi j10, 10", "jshl j7, j1, j10"); ld("j9", "CNR"); J("jadd j7, j7, j9", "jld j2, j7, 0", "jldi j10, 24", "jadd j1, j7, j10", "jcall bj_res")
         o("bjcr_r:")
         J("jret")
+        o("bj_key:                         ; j1 = the number of an answer of her steps -> j0 = what it carries of what he asked")
+        o("                                ; (qw_cover), then how it resonates with her compass (bj_cres, under 1024)")
+        gbs("j1", BJ_HH); J("jldi j10, 10", "jshl j7, j1, j10"); ld("j9", "CNR"); J("jadd j7, j7, j9", "jld j2, j7, 0", "jldi j10, 24", "jadd j1, j7, j10", "jcall qw_cover"); gbs("j0", BJ_NN)
+        gb("j1", BJ_HH); J("jcall bj_cres"); gb("j1", BJ_NN); J("jldi j10, 10", "jshl j1, j1, j10", "jadd j0, j0, j1", "jret")
         o("r_dlg_heart_on:                 ; going on from what he said: her heart with his words, else she plays on -> j0")
         J("jcall r_dlg_heart", "jjnz j0, dho_r", "jcall r_dlg_heart_own")
         o("dho_r:")
