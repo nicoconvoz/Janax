@@ -115,7 +115,14 @@ igcp
 igisbook
 igmark
 igsave
+imbody
+imbooks
+imcim
 imimagine
+imjudge
+imlg
+imsent
+imslot
 lring
 lringhead
 lringopen
@@ -271,6 +278,7 @@ rhosteat
 rhungry
 ridentcopy
 ridentline
+rimage
 rishex
 risdisk
 rjudge
