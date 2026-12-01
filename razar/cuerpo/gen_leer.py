@@ -322,8 +322,10 @@ D_THK = 0x3480
 # HER COMPASS (the Capitan, 2026-12-01: "mis libros, el NT y el diario, son la brujula, pero su corazon lee y analiza
 # todo y devuelve una respuesta suya"; "que la orienten a como debe pensar pero que no sean la respuesta literal"): the
 # book being read is of her compass (1) or not. Her compass: her first book (label "libro": the New Testament) and her
-# author's diary (labels starting "libro-diario"). It orients; it is never said as it is
+# author's diary (labels starting "libro-diario"). It orients, with no rule against saying it: an answer of it
+# does not resonate with it (the north is not measured by the north), so it is hers only when it agrees most with the rest
 D_BRJ = 0x1900 + 8 * 68
+D_BRJO = 0x1900 + 8 * 69     # what the step speaking now found came from her compass (1): the north is not measured by the north
 D_B, D_AM, D_CM, D_C, D_BEST = 0x2000, 0x2400, 0x2800, 0x2C00, 0x3000   # her second line; what her first one says of what
                              # was said to her; what a cross says of it; the cross; the best cross (each up to 1000 bytes)
 # HER PANEL (when her host gives her one, g["PANEL"]: gen_luma.py): her thoughts as they come (D_FLB, D_FL bytes, each
@@ -563,8 +565,9 @@ BJ = WY_SLB + 16
  BJ_II) = (BJ + 8 * i for i in range(37))
 BJ_LET = BJ + 8 * 38              # a word's letters (up to 48)
 BJ_TMP = BJ_LET + 8 * 48          # the same letters, shaken in order
+BJ_ORG = BJ_TMP + 8 * 48         # each answer of her steps (1..12): of her compass (1) or not
 BJ_SLOTS = 65536                  # her compass has 16,290 different words (measured): a quarter of the slots
-IG_END = BJ_TMP + 8 * 48
+IG_END = BJ_ORG + 8 * 13
 assert IG_END < 0x8000, "her tastes' room is reached with offsets under 32768"
 VC = 32 * 32 * 32 * 8             # a signature: how often each sign follows each two (qwords), then how often each two
 VB = VC + 32 * 32 * 8             # came before anything
@@ -3316,6 +3319,8 @@ def make(g, ST, free):
         o("dan_hc:")
         J("jsub j10, j5, j4", "jjnn j10, dan_hd", "jadd j10, j3, j5", "jldb j10, j10, 0", "jadd j11, j7, j5", "jstb j10, j11, 16", "jldi j10, 1", "jadd j5, j5, j10", "jjmp dan_hc")
         o("dan_hd:")
+        dl("j1", D_BRJ); J("jjz j1, dan_hd2"); ds("j1", D_BRJO)
+        o("dan_hd2:")
         ld("j1", "EXN"); J("jldi j10, 1", "jadd j1, j1, j10"); st("j1", "EXN"); J("jjmp dan_hx")
         o("dan_hC:                         ; THE LOOSE WORDS ARE CLUES (the Capitan, 2026-11-27: \"da palabras sueltas pero son pistas")
         o("                                ; para armar oraciones\"). What came out of the rule, the words of its kind and the")
@@ -3386,10 +3391,10 @@ def make(g, ST, free):
         o("dan_xm:")
         J("jsub j10, j5, j3", "jjnn j10, dan_xd", "jadd j10, j1, j5", "jldb j10, j10, 0", "jadd j11, j7, j5", "jstb j10, j11, 516", "jldi j10, 1", "jadd j5, j5, j10", "jjmp dan_xm")
         o("dan_xd:")
+        dl("j1", D_BRJ); J("jjz j1, dan_xd2"); ds("j1", D_BRJO)
+        o("dan_xd2:")
         ld("j1", "EXN"); J("jldi j10, 1", "jadd j1, j1, j10"); st("j1", "EXN")
         o("dan_e0:")
-        o("  ; (HER COMPASS IS NOT SAID: a line of it orients her, it is never her answer as it is)")
-        dl("j1", D_BRJ); J("jjnz j1, dan_nl")
         dl("j1", D_CNT); dl("j6", D_GBLK); J("jld j2, j6, 0", "jmul j1, j1, j2"); dl("j6", D_GBLK); J("jld j2, j6, 8", "jsub j10, j1, j2", "jjn j10, dan_nl", "jjz j10, dan_nl")
         o("  ; (NOT AN ECHO: a line that holds what she said last is not her answer to what he says now)")
         J("jcall lj_said", "jjnz j0, dan_nl")
@@ -3400,6 +3405,7 @@ def make(g, ST, free):
         o("dan_aq:")
         J("jsub j10, j5, j3", "jjnn j10, dan_nl", "jadd j10, j1, j5", "jldb j10, j10, 0", "jadd j11, j7, j5", "jldb j11, j11, 0", "jsub j10, j10, j11", "jjnz j10, dan_na", "jldi j10, 1", "jadd j5, j5, j10", "jjmp dan_aq")
         o("dan_na:")
+        dl("j1", D_BRJ); ds("j1", D_BRJO)
         dl("j1", D_CNT); ds("j1", D_BS); dl("j6", D_GBLK); J("jld j2, j6, 0", "jmul j1, j1, j2"); dl("j6", D_GBLK); J("jst j1, j6, 8")
         ld("j6", "ARR"); J("jld j1, j6, %d" % AR_K, "jst j1, j6, %d" % AR_BK)
         dl("j1", D_MODE); J("jjnz j1, dan_nab"); dl("j6", D_GBLK); J("jld j1, j6, 16", "jst j1, j6, 24")
@@ -4709,6 +4715,7 @@ def make(g, ST, free):
         gb("j3", WY_SN); J("jldi j10, 1", "jsub j3, j3, j10"); gbs("j3", WY_SN); J("jjmp wyg_l")
         o("wyg_st:")
         ld("j11", "WVS"); J("jshr j10, j11, j2", "jldi j12, 1", "jand j10, j10, j12", "jjnz j10, wyg_l", "jshl j12, j12, j2", "jor j11, j11, j12"); st("j11", "WVS")
+        J("jldi j10, 0"); ds("j10", D_BRJO)
         for k, name in enumerate(WY_STEPS, 1):
             J("jldi j10, %d" % k, "jsub j10, j2, j10", "jjz j10, wys_%s" % name)
         J("jjmp wyg_l")
@@ -4926,6 +4933,7 @@ def make(g, ST, free):
         o("                                ; bytes, its step, its words, then its text); and what she had before it is hers again")
         ld("j1", "CNN"); J("jldi j10, 12", "jsub j10, j1, j10", "jjnn j10, wyc_r", "jldi j10, 1", "jadd j1, j1, j10"); st("j1", "CNN")
         cslot("CNN"); dl("j3", D_OUTL); J("jst j3, j7, 0"); gb("j11", WY_ST); J("jst j11, j7, 8", "jldi j10, 24", "jadd j7, j7, j10"); da("j2", D_OUT); J("jldi j4, 0", "jldi j8, 1000", "jcall brg_cp")
+        ld("j1", "CNN"); J("jldi j10, 3", "jshl j1, j1, j10"); dl("j6", D_GBLK); J("jadd j1, j1, j6"); dl("j2", D_BRJO); J("jst j2, j1, %d" % BJ_ORG)
         o("wyc_r:")
         ld("j2", "CNR"); J("jld j3, j2, 0"); ds("j3", D_OUTL); J("jldi j10, 24", "jadd j2, j2, j10"); da("j7", D_OUT); J("jldi j4, 0", "jldi j8, 1000", "jcall brg_cp", "jret")
         o("wy_choose:                      ; THE HARMONY AMONG HER HARMONIES (the Capitan, 2026-11-25: \"estamos buscando la armonia")
@@ -4962,10 +4970,10 @@ def make(g, ST, free):
         o("  ; New Testament and his diary are the compass, never said as they are, see D_BRJ): of what her steps said, she starts")
         o("  ; her sentence from the one that resonates most with it (bj_res); a tie keeps the one that agrees most")
         ld("j1", "CNN"); J("jldi j10, 2", "jsub j10, j1, j10", "jjn j10, bjc_d")
-        ld("j1", "CNB"); gbs("j1", BJ_BX); J("jldi j10, 10", "jshl j7, j1, j10"); ld("j9", "CNR"); J("jadd j7, j7, j9", "jld j2, j7, 0", "jldi j10, 24", "jadd j1, j7, j10", "jcall bj_res"); gbs("j0", BJ_BEST)
+        ld("j1", "CNB"); gbs("j1", BJ_BX); J("jcall bj_cres"); gbs("j0", BJ_BEST)
         J("jldi j1, 1"); gbs("j1", BJ_CI)
         o("bjc_l:")
-        gb("j1", BJ_CI); ld("j2", "CNN"); J("jsub j10, j2, j1", "jjn j10, bjc_e", "jldi j10, 10", "jshl j7, j1, j10"); ld("j9", "CNR"); J("jadd j7, j7, j9", "jld j2, j7, 0", "jldi j10, 24", "jadd j1, j7, j10", "jcall bj_res")
+        gb("j1", BJ_CI); ld("j2", "CNN"); J("jsub j10, j2, j1", "jjn j10, bjc_e", "jcall bj_cres")
         gb("j1", BJ_BEST); J("jsub j10, j0, j1", "jjn j10, bjc_n", "jjz j10, bjc_n"); gbs("j0", BJ_BEST); gb("j1", BJ_CI); gbs("j1", BJ_BX)
         o("bjc_n:")
         gb("j1", BJ_CI); J("jldi j10, 1", "jadd j1, j1, j10"); gbs("j1", BJ_CI); J("jjmp bjc_l")
@@ -5511,6 +5519,14 @@ def make(g, ST, free):
         J("jldi j0, 0", "jjz j8, bjr_r", "jldi j10, 1000", "jmul j0, j9, j10", "jdiv j0, j0, j8")
         o("bjr_r:")
         J("jret")
+        o("bj_cres:                        ; j1 = the number of an answer of her steps -> j0 = how it resonates with her compass; an")
+        o("                                ; answer that came from her compass has none: the north is not measured by the north. It")
+        o("                                ; may still be hers when it agrees most with the others (the Capitan, 2026-12-01: \"a veces")
+        o("                                ; si y a veces no; que haga lo que quiere, no quiero directivas, solo orientarla\")")
+        J("jldi j10, 3", "jshl j2, j1, j10"); dl("j6", D_GBLK); J("jadd j2, j2, j6", "jld j2, j2, %d" % BJ_ORG, "jldi j0, 0", "jjnz j2, bjcr_r")
+        J("jldi j10, 10", "jshl j7, j1, j10"); ld("j9", "CNR"); J("jadd j7, j7, j9", "jld j2, j7, 0", "jldi j10, 24", "jadd j1, j7, j10", "jcall bj_res")
+        o("bjcr_r:")
+        J("jret")
         o("r_dlg_heart_on:                 ; going on from what he said: her heart with his words, else she plays on -> j0")
         J("jcall r_dlg_heart", "jjnz j0, dho_r", "jcall r_dlg_heart_own")
         o("dho_r:")
@@ -5556,11 +5572,6 @@ def make(g, ST, free):
         o("tmp_lb2:")
         for i, ch in enumerate(b"libro"):
             J("jldb j10, j1, %d" % i, "jldi j11, %d" % ch, "jsub j10, j10, j11", "jjnz j10, tmp_n")
-        o("  ; (HER COMPASS IS NOT HER THEME: a theme is read aloud, and her compass orients, it is not said; see D_BRJ)")
-        J("jldi j10, 5", "jsub j10, j3, j10", "jjz j10, tmp_n", "jldi j10, 12", "jsub j10, j3, j10", "jjn j10, tmp_ok")
-        for i, ch in enumerate(b"-diario"):
-            J("jldb j10, j1, %d" % (5 + i), "jldi j11, %d" % ch, "jsub j10, j10, j11", "jjnz j10, tmp_ok")
-        J("jjmp tmp_n")
         o("tmp_ok:                         ; (its print, as her tastes know it; her wish for it; kept by it against her luck)")
         J("jldi j2, 0")
         o("tmp_h:")
