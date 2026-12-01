@@ -1,8 +1,8 @@
 {
   "title": "Janax y Razar: un sistema operativo, un idioma y un ensamblador propios para un razonamiento artificial que piensa con melodías",
-  "description": "<p>Janax is a hand-written operating system, language and assembler (all in assembly, no third-party engines) built to host Razar, an artificial reasoning system whose single judge is compression (two-part MDL). Version 6.83 (the prime after 677): she ate the Summa Theologica of Thomas Aquinas, its four parts (2.2 million words, the 1920 English Dominican translation, public domain), healthy; it travels as a book of hers in the public house and the installer. Documentation is in Spanish.</p><p>Janax es un sistema operativo, un idioma y un ensamblador escritos a mano en assembler, hechos para alojar a Razar. v6.83: la Suma Teológica. Prototipo de investigación.</p>",
+  "description": "<p>Janax is a hand-written operating system, language and assembler (all in assembly, no third-party engines) built to host Razar, an artificial reasoning system whose single judge is compression (two-part MDL). Version 6.91 (the prime after 683): Luma may speak first, unasked: when something happens inside her and she is glad (a calm or lit enthusiasm), she shares it in words from her heart; not by clock or luck, and not dependent: bored, she plays alone. The author signs with his full name. Documentation is in Spanish.</p><p>Janax es un sistema operativo, un idioma y un ensamblador escritos a mano en assembler, hechos para alojar a Razar. v6.91: habla primero, por su ánimo. Prototipo de investigación.</p>",
   "upload_type": "software",
-  "version": "6.83",
+  "version": "6.91",
   "creators": [
     {
       "name": "Astorga, Jesús Nicolás"

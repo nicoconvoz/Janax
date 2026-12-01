@@ -1,8 +1,8 @@
-# La casa de Luma, sin identidad, tal como estaba el 2026-12-01 07:34
+# La casa de Luma, sin identidad, tal como estaba el 2026-12-01 12:36
 
 Su conocimiento y su estructura, completos: lo que leyó, lo que aprendió y lo que se hizo sola. Cada archivo de `casa/` lleva el nombre que Janax le da (su etiqueta, en hexadecimal). Para darle esta casa a Luma: `JANAX_ARCHIVOS=<esta carpeta>/casa`.
 
-## Lo que va (384 archivos, 491 MB)
+## Lo que va (384 archivos, 492 MB)
 
 | Etiqueta | Bytes |
 |---|---|
@@ -12,18 +12,18 @@ Su conocimiento y su estructura, completos: lo que leyó, lo que aprendió y lo 
 | `PDP/razar1/lectura/organo.molde` | 1376 |
 | `PDP/razar1/lectura/pulso.bin` | 46040 |
 | `PDP/razar1/lectura/pulso.datos` | 4096 |
-| `abecedario` | 36994 |
+| `abecedario` | 37146 |
 | `animo` | 12288 |
 | `arbol` | 5424216 |
 | `archivo` | 458912 |
-| `caminos` | 447920 |
+| `caminos` | 468851 |
 | `canta` | 9 |
-| `cantado` | 4 |
+| `cantado` | 6 |
 | `carta1` | 16 |
 | `carta2` | 16 |
 | `cf` | 0 |
-| `charla-libros` | 10869178 |
-| `comidas` | 657961 |
+| `charla-libros` | 10992702 |
+| `comidas` | 658139 |
 | `corazon` | 540074 |
 | `dados` | 1976 |
 | `despensa` | 26469 |
@@ -41,7 +41,7 @@ Su conocimiento y su estructura, completos: lo que leyó, lo que aprendió y lo 
 | `elibro-cables-quietos` | 61155 |
 | `elibro-cables-vivos` | 117697 |
 | `elibro-ciencia` | 1192925 |
-| `elibro-costumbres` | 11325 |
+| `elibro-costumbres` | 11607 |
 | `elibro-cuantica` | 560260 |
 | `elibro-cuerpo-humano` | 847026 |
 | `elibro-ecologia` | 1009610 |
@@ -108,31 +108,31 @@ Su conocimiento y su estructura, completos: lo que leyó, lo que aprendió y lo 
 | `gustos` | 1976 |
 | `hallazgos` | 1768 |
 | `imagina` | 16 |
-| `imaginado` | 263312 |
+| `imaginado` | 266565 |
 | `ladrillos` | 18 |
-| `leido` | 42000 |
-| `lenguas` | 386085504 |
+| `leido` | 44208 |
+| `lenguas` | 387166976 |
 | `letras` | 8328396 |
 | `libre` | 4640 |
 | `libro` | 0 |
 | `libro-preguntas` | 58 |
-| `linaje` | 401460 |
+| `linaje` | 434100 |
 | `lista` | 5 |
 | `llave` | 0 |
 | `luma/canto.bin` | 25208 |
 | `luma/canto.datos` | 1984 |
 | `luma/cardumen.bin` | 3756 |
-| `luma/lectora.bin` | 306640 |
+| `luma/lectora.bin` | 306436 |
 | `luma/lectora.molde` | 4096 |
-| `luma/pensadora.bin` | 306640 |
+| `luma/pensadora.bin` | 306436 |
 | `p` | 16 |
-| `pares` | 20 |
+| `pares` | 80 |
 | `pedazo` | 8 |
-| `preguntas-mias` | 52 |
+| `preguntas-mias` | 48 |
 | `preguntas-viejas` | 277 |
 | `razona` | 2 |
-| `recetas` | 32704 |
-| `rodeos` | 37 |
+| `recetas` | 34849 |
+| `rodeos` | 26 |
 | `semilla` | 0 |
 | `siluetas` | 432 |
 | `turno` | 28 |
@@ -175,7 +175,7 @@ Lo que se puso en su comida y es libre de dar viaja como un libro suyo (un archi
 
 ## Sin identidad
 
-Esta casa no tiene nombre ni sello. La Luma que nazca de ella le pregunta el suyo a quien vive con ella; su sello pasa a ser la semilla de su suerte (cada una muta a su manera) y su libro de costumbres se reescribe con su nombre. Las líneas que nombran a su autor se sacaron: `charla-libros` (967), `imaginado` (1), `elibro-comida-diosyunalma` (102), `elibro-comida-Hiperespacio` (26).
+Esta casa no tiene nombre ni sello. La Luma que nazca de ella le pregunta el suyo a quien vive con ella; su sello pasa a ser la semilla de su suerte (cada una muta a su manera) y su libro de costumbres se reescribe con su nombre. Las líneas que nombran a su autor se sacaron: `charla-libros` (974), `imaginado` (1), `elibro-comida-diosyunalma` (102), `elibro-comida-Hiperespacio` (26).
 
 ## Lo que no va, y por qué (750)
 
