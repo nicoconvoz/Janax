@@ -586,7 +586,8 @@ GS_WL = GS_W + 8 * 8
 # 2 her examples' song, 3 the Book, 4 her heart, 5 sentences about it, 6 her guess, 7 his words back), and each answer's
 VZ = GS_WL + 8 * 8
 VZ_A = VZ + 8
-IG_END = VZ_A + 8 * 13
+QW_B = VZ_A + 8 * 13             # which word said to her informs most (qw_fill): what he asks about
+IG_END = QW_B + 8
 assert IG_END < 0x8000, "her tastes' room is reached with offsets under 32768"
 VC = 32 * 32 * 32 * 8             # a signature: how often each sign follows each two (qwords), then how often each two
 VB = VC + 32 * 32 * 8             # came before anything
@@ -2614,10 +2615,13 @@ def make(g, ST, free):
         def qgb(r, off): dl("j6", D_GBLK); J("jld %s, j6, %d" % (r, off))
         def qgbs(r, off): dl("j6", D_GBLK); J("jst %s, j6, %d" % (r, off))
         o("qw_fill:                        ; WHAT EACH WORD SAID TO HER INFORMS (QW): how much her books talk on by it (r_winfo)")
-        dl("j6", D_GBLK); J("jst j14, j6, %d" % QW_I)
+        dl("j6", D_GBLK); J("jst j14, j6, %d" % QW_I, "jst j14, j6, %d" % QW_B)
         o("qwf_l:")
         dl("j6", D_GBLK); J("jld j1, j6, %d" % QW_I); dl("j2", D_NW); J("jsub j10, j1, j2", "jjnn j10, qwf_r", "jldi j10, 3", "jshl j1, j1, j10"); da("j4", D_WORDS); J("jadd j4, j4, j1", "jld j4, j4, 0", "jldi j0, 4", "jcall r_winfo")
-        dl("j6", D_GBLK); J("jld j1, j6, %d" % QW_I, "jldi j10, 3", "jshl j2, j1, j10", "jadd j2, j2, j6", "jst j0, j2, %d" % QW, "jldi j10, 1", "jadd j1, j1, j10", "jst j1, j6, %d" % QW_I, "jjmp qwf_l")
+        dl("j6", D_GBLK); J("jld j1, j6, %d" % QW_I, "jldi j10, 3", "jshl j2, j1, j10", "jadd j2, j2, j6", "jst j0, j2, %d" % QW)
+        J("jld j3, j6, %d" % QW_B, "jldi j10, 3", "jshl j3, j3, j10", "jadd j3, j3, j6", "jld j3, j3, %d" % QW, "jsub j10, j0, j3", "jjn j10, qwf_n", "jjz j10, qwf_n", "jst j1, j6, %d" % QW_B)
+        o("qwf_n:")
+        J("jldi j10, 1", "jadd j1, j1, j10", "jst j1, j6, %d" % QW_I, "jjmp qwf_l")
         o("qwf_r:")
         J("jret")
         o("qw_cover:                       ; j1 = a text, j2 its bytes -> j0 = what it carries of what he asked: each word said to")
@@ -3475,6 +3479,9 @@ def make(g, ST, free):
         o("  ;  leche' was answered 'donde se encontraba un hombre...'): a word of the half is said everywhere and is no one's")
         o("  ;  subject; only a sharp word of his has sentences about it)")
         J("jcall dh_half"); ld("j8", "RDC"); J("jld j4, j8, 0", "jcall dh_wl"); dl("j6", D_GBLK); J("jld j1, j6, %d" % HF_T, "jsub j10, j0, j1", "jjnn j10, dan_hx")
+        o("  ; (WHAT HE ASKS ABOUT is the word of his that informs most (QW_B, by her r_winfo, as her quien chooses its subject):")
+        o("  ;  to \"de donde viene la leche\" a sentence about \"viene\" is not about what he asks)")
+        ld("j8", "RDC"); da("j10", D_WORDS); J("jsub j8, j8, j10", "jldi j10, 3", "jshr j8, j8, j10"); dl("j6", D_GBLK); J("jld j1, j6, %d" % QW_B, "jsub j10, j8, j1", "jjnz j10, dan_hx")
         gl("j1", BWS); dl("j2", D_LS); J("jadd j3, j1, j14", "jldi j4, 0")
         o("dan_hb:                         ; (back from the word to where its sentence starts)")
         J("jsub j10, j2, j3", "jjnn j10, dan_hk", "jldi j10, 1", "jsub j3, j3, j10", "jldb j5, j3, 0")
