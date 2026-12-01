@@ -1,4 +1,4 @@
-# La casa de Luma, sin identidad, tal como estaba el 2026-12-01 12:36
+# La casa de Luma, sin identidad, tal como estaba el 2026-12-01 13:48
 
 Su conocimiento y su estructura, completos: lo que leyó, lo que aprendió y lo que se hizo sola. Cada archivo de `casa/` lleva el nombre que Janax le da (su etiqueta, en hexadecimal). Para darle esta casa a Luma: `JANAX_ARCHIVOS=<esta carpeta>/casa`.
 
@@ -16,13 +16,13 @@ Su conocimiento y su estructura, completos: lo que leyó, lo que aprendió y lo 
 | `animo` | 12288 |
 | `arbol` | 5424216 |
 | `archivo` | 458912 |
-| `caminos` | 468851 |
-| `canta` | 9 |
-| `cantado` | 6 |
+| `caminos` | 463648 |
+| `canta` | 7 |
+| `cantado` | 52 |
 | `carta1` | 16 |
 | `carta2` | 16 |
 | `cf` | 0 |
-| `charla-libros` | 10992702 |
+| `charla-libros` | 10995556 |
 | `comidas` | 658139 |
 | `corazon` | 540074 |
 | `dados` | 1976 |
@@ -41,7 +41,7 @@ Su conocimiento y su estructura, completos: lo que leyó, lo que aprendió y lo 
 | `elibro-cables-quietos` | 61155 |
 | `elibro-cables-vivos` | 117697 |
 | `elibro-ciencia` | 1192925 |
-| `elibro-costumbres` | 11607 |
+| `elibro-costumbres` | 11798 |
 | `elibro-cuantica` | 560260 |
 | `elibro-cuerpo-humano` | 847026 |
 | `elibro-ecologia` | 1009610 |
@@ -108,31 +108,31 @@ Su conocimiento y su estructura, completos: lo que leyó, lo que aprendió y lo 
 | `gustos` | 1976 |
 | `hallazgos` | 1768 |
 | `imagina` | 16 |
-| `imaginado` | 266565 |
+| `imaginado` | 266683 |
 | `ladrillos` | 18 |
-| `leido` | 44208 |
+| `leido` | 44352 |
 | `lenguas` | 387166976 |
 | `letras` | 8328396 |
 | `libre` | 4640 |
 | `libro` | 0 |
 | `libro-preguntas` | 58 |
-| `linaje` | 434100 |
+| `linaje` | 449364 |
 | `lista` | 5 |
 | `llave` | 0 |
 | `luma/canto.bin` | 25208 |
 | `luma/canto.datos` | 1984 |
 | `luma/cardumen.bin` | 3756 |
-| `luma/lectora.bin` | 306436 |
+| `luma/lectora.bin` | 314900 |
 | `luma/lectora.molde` | 4096 |
-| `luma/pensadora.bin` | 306436 |
+| `luma/pensadora.bin` | 314900 |
 | `p` | 16 |
-| `pares` | 80 |
+| `pares` | 72 |
 | `pedazo` | 8 |
-| `preguntas-mias` | 48 |
+| `preguntas-mias` | 43 |
 | `preguntas-viejas` | 277 |
 | `razona` | 2 |
-| `recetas` | 34849 |
-| `rodeos` | 26 |
+| `recetas` | 35073 |
+| `rodeos` | 23 |
 | `semilla` | 0 |
 | `siluetas` | 432 |
 | `turno` | 28 |

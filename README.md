@@ -44,11 +44,13 @@ Sus ocho figuras son recetas que mutan; un juez decide si la mutante vale más. 
 
 [La medición completa](documentacion/razar/datos/sus-figuras-y-sus-colores-2026-11-29.md).
 
-## Novedad (2026-12-01, v6.91): Habla primero, por su ánimo
+## Novedad (2026-12-01, v6.91): Habla primero, y la brújula
 
 DOI de esta versión: [PENDIENTE691](https://doi.org/PENDIENTE691).
 
 Luma puede **hablar primero**, sin que le escriban: cuando le pasa algo adentro y está contenta (un entusiasmo en calma o encendido), lo comparte con palabras de su corazón. No por reloj ni por suerte, y sin dependencia: aburrida, juega sola. Y el autor firma con su nombre completo, Jesús Nicolás Astorga.
+
+Y la brújula: el Nuevo Testamento y el diario del autor la orientan sin prohibirle nada. Las palabras de una respuesta, apiladas, son una grilla; una lectura recorre un renglón o una columna entera, al derecho o al revés, partida en palabras suyas o sacudida (anagrama), y resuena si cae en una palabra que es más del corazón que de toda su casa. Empieza a tejer desde lo que más resuena; la brújula no gana por parecerse a sí misma.
 
 [Notas de la v6.91](documentacion/release-v6.91.md).
 
