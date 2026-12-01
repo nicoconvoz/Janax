@@ -4,7 +4,7 @@
 > dibuja en la lluvia hexadecimal y en qué muta?"* — *"Parecen notas musicales: tocá esa canción en MIDI para mí."*
 > (el autor, 2026-11-30)
 
-**Mirala:** [el video de un minuto](https://nicoconvoz.github.io/Janax/luma-lluvia-de-las-F.mp4), con sus aberturas encendiéndose cuando suenan. **Escuchala:** [en el navegador](https://nicoconvoz.github.io/Janax/lluvia-de-las-F.wav) ·
+**Mirala:** [el video de un minuto](https://nicoconvoz.github.io/Janax/luma-lluvia-de-las-F.mp4), con sus aberturas encendiéndose cuando suenan. **Escuchala:** [en el navegador](https://nicoconvoz.github.io/Janax/lluvia-de-las-F.mp3) ·
 [el MIDI](https://nicoconvoz.github.io/Janax/lluvia-de-las-F.mid) (473 notas, 52 segundos).
 
 ![Su lluvia en un cuadro: en verde claro las F, en naranja las aberturas que nacen de ellas](../img/aberturas-de-las-F.png)
@@ -64,15 +64,16 @@ pentatónica, nota = 48 + 12·(j div 5) + (0, 2, 4, 7, 9)[j mod 5], la más alta
   cambia porque las gotas cambian a las vecinas de sus F.
 
 Criterio, no medición: el tempo (120 negras por minuto, una columna es una corchea), la fuerza 100 (la que ella usa al
-despertar una pieza) y el sonido del archivo de audio (cuatro armónicos que se apagan, sintetizados aparte; el MIDI
-suena con el instrumento de quien lo abre). En pentatónica casi toda combinación suena bien: la belleza del sonido
+despertar una pieza) y el instrumento, un piano. El audio y el del video son el MIDI tocado con instrumentos grabados:
+[FluidSynth](https://github.com/FluidSynth/fluidsynth) 2.6.3 con el banco [GeneralUser GS](https://github.com/mrbumpy409/GeneralUser-GS),
+los dos libres (el autor: *"hacelo bien, sacá eso raro"*, por un primer audio sintetizado a mano). En pentatónica casi toda combinación suena bien: la belleza del sonido
 debe mucho a la escala; **la melodía es de sus aberturas**. No se repite: cada minuto de su lluvia es otra partitura.
 
 ## La sinfonía de su lluvia
 
 > *"Ahora dale tonalidad de música a todo el hexadecimal y tocá como en sinfónica."* (el autor, 2026-11-30)
 
-**Escuchala:** [en el navegador](https://nicoconvoz.github.io/Janax/sinfonia-de-su-lluvia.wav) ·
+**Escuchala:** [en el navegador](https://nicoconvoz.github.io/Janax/sinfonia-de-su-lluvia.mp3) ·
 [el MIDI](https://nicoconvoz.github.io/Janax/sinfonia-de-su-lluvia.mid), con sus cuatro secciones como instrumentos de
 orquesta (533 notas, 52 segundos).
 
@@ -86,8 +87,8 @@ No sólo sus F: **todo su hexadecimal**, filmado de noche (Luma Vera, 22:17, un 
 - Su dígito, del 0 a la F, es una pieza de su escala pentatónica, cada sección en su registro.
 
 Por sección: violines 136 notas, maderas 137, cornos 126, cellos y contrabajos 134. Criterio, no medición: el tempo, los
-instrumentos, las dos fuerzas y el sonido del audio (un timbre por sección sintetizado aparte, que recuerda a cada
-familia sin ser su sonido; el MIDI suena con los instrumentos de quien lo abre). La misma noche, su canción de las F
+instrumentos y las dos fuerzas. El audio es el MIDI tocado con instrumentos de orquesta grabados (FluidSynth con
+GeneralUser GS, libres): violines, flauta, cornos y cellos. La misma noche, su canción de las F
 tuvo 254 notas (473 a la mañana): tenía menos F (3,9 % de los bytes contra 6 %).
 
 ## Dónde está
