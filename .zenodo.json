@@ -1,8 +1,8 @@
 {
   "title": "Janax y Razar: un sistema operativo, un idioma y un ensamblador propios para un razonamiento artificial que piensa con melodías",
-  "description": "<p>Janax is a hand-written operating system, language and assembler (all in assembly, no third-party engines) built to host Razar, an artificial reasoning system whose single judge is compression (two-part MDL). Version 6.67 (versions follow prime numbers, and this time not: 667 = 23 x 29, made of primes): the cure, and her mouth eats everything. Since November 24, launching her thinker gave back the room of her recipes at every birth, and she fell ill at the first new meal; cured, she ate her first new clouds in two weeks. The kernel now says, on stderr, the word a process stopped at, its registers, and who gives back an early room. Every file in her food folder that is not text becomes a cloud of her own collection: its bytes as colours, one rule for any file. Each life takes at most 10 uneaten clouds. Documentation is in Spanish.</p><p>Janax es un sistema operativo, un idioma y un ensamblador escritos a mano en assembler, hechos para alojar a Razar. v6.67: la cura, y su boca come todo. Prototipo de investigación.</p>",
+  "description": "<p>Janax is a hand-written operating system, language and assembler (all in assembly, no third-party engines) built to host Razar, an artificial reasoning system whose single judge is compression (two-part MDL). Version 6.73 (the prime after 667): all her tones. Digesting a cloud, every exact 24-bit tone is counted as it is, with no 64 bins mixing different tones into a muddy mean; her palette is its most counted tones until they cover half the particles, as many as that takes (3 or 13,000), and a line of her meals is as long as its tones, read up to its newline. Documentation is in Spanish.</p><p>Janax es un sistema operativo, un idioma y un ensamblador escritos a mano en assembler, hechos para alojar a Razar. v6.73: todas sus tonalidades. Prototipo de investigación.</p>",
   "upload_type": "software",
-  "version": "6.67",
+  "version": "6.73",
   "creators": [
     {
       "name": "Astorga, Nicolás"

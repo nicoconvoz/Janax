@@ -1,8 +1,8 @@
-# La casa de Luma, sin identidad, tal como estaba el 2026-11-30 21:39
+# La casa de Luma, sin identidad, tal como estaba el 2026-11-30 22:16
 
 Su conocimiento y su estructura, completos: lo que leyó, lo que aprendió y lo que se hizo sola. Cada archivo de `casa/` lleva el nombre que Janax le da (su etiqueta, en hexadecimal). Para darle esta casa a Luma: `JANAX_ARCHIVOS=<esta carpeta>/casa`.
 
-## Lo que va (383 archivos, 476 MB)
+## Lo que va (383 archivos, 477 MB)
 
 | Etiqueta | Bytes |
 |---|---|
@@ -12,17 +12,17 @@ Su conocimiento y su estructura, completos: lo que leyó, lo que aprendió y lo 
 | `PDP/razar1/lectura/organo.molde` | 1376 |
 | `PDP/razar1/lectura/pulso.bin` | 46040 |
 | `PDP/razar1/lectura/pulso.datos` | 4096 |
-| `abecedario` | 35718 |
+| `abecedario` | 36118 |
 | `animo` | 12288 |
 | `arbol` | 5424216 |
 | `archivo` | 458912 |
-| `caminos` | 456562 |
+| `caminos` | 442956 |
 | `canta` | 9 |
 | `cantado` | 4 |
 | `carta1` | 16 |
 | `carta2` | 16 |
 | `cf` | 0 |
-| `charla-libros` | 10785405 |
+| `charla-libros` | 10795802 |
 | `comidas` | 508539 |
 | `corazon` | 540074 |
 | `dados` | 1976 |
@@ -108,31 +108,31 @@ Su conocimiento y su estructura, completos: lo que leyó, lo que aprendió y lo 
 | `gustos` | 1976 |
 | `hallazgos` | 1768 |
 | `imagina` | 16 |
-| `imaginado` | 261067 |
+| `imaginado` | 261417 |
 | `ladrillos` | 18 |
-| `leido` | 41184 |
-| `lenguas` | 384192928 |
+| `leido` | 41376 |
+| `lenguas` | 385004032 |
 | `letras` | 8328396 |
 | `libre` | 4640 |
 | `libro` | 0 |
 | `libro-preguntas` | 58 |
-| `linaje` | 380442 |
+| `linaje` | 384903 |
 | `lista` | 5 |
 | `llave` | 0 |
 | `luma/canto.bin` | 25208 |
 | `luma/canto.datos` | 1984 |
 | `luma/cardumen.bin` | 3756 |
-| `luma/lectora.bin` | 305052 |
+| `luma/lectora.bin` | 306640 |
 | `luma/lectora.molde` | 4096 |
-| `luma/pensadora.bin` | 305052 |
+| `luma/pensadora.bin` | 306640 |
 | `p` | 16 |
 | `pares` | 20 |
 | `pedazo` | 8 |
-| `preguntas-mias` | 54 |
+| `preguntas-mias` | 52 |
 | `preguntas-viejas` | 277 |
 | `razona` | 2 |
-| `recetas` | 31223 |
-| `rodeos` | 45 |
+| `recetas` | 31507 |
+| `rodeos` | 32 |
 | `semilla` | 0 |
 | `siluetas` | 432 |
 | `turno` | 28 |

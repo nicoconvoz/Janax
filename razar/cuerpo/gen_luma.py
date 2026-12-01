@@ -196,7 +196,9 @@ def free_routine(g):
         gl("j4", RSEL); J("jldi j10, 4", "jshl j7, j4, j10"); li("j10", B + TAB); J("jadd j7, j7, j10")
         J("jld j1, j7, %d" % field, "jldi j10, %d" % by, "jadd j1, j1, j10", "jst j1, j7, %d" % field)
     PAL = g["PAL"]
-    CLINE = int(re.search(r"^CLINE = (\d+)", open(COMER_SRC, encoding="utf-8").read(), re.M).group(1))   # a line of "comidas"
+    _cs = open(COMER_SRC, encoding="utf-8").read()
+    CHEAD = int(re.search(r"^CHEAD = (\d+)", _cs, re.M).group(1))                  # a line of "comidas": its fields, then its tones
+    TN_LIDX, TN_LNUM = (int(x) for x in re.search(r"^TN_KEYS, TN_TMP, TN_PAL, TN_LIDX, TN_LNUM.*= \d+, \d+, \d+, (\d+), (\d+)", _cs, re.M).groups())
     F_WORTH, F_GROWN = g["F_WORTH"], g["F_GROWN"]
     st, setg, incg = g["st"], g["setg"], g["incg"]
     def gl(r, off): li("j6", B); J("jld %s, j6, %d" % (r, off))
@@ -642,10 +644,12 @@ def free_routine(g):
     o("                                ; luck too (a form used to wear only the first, the most counted: often a dark outline).")
     o("                                ; Nothing pays for it: its wish is 1/2 over (times + 1), never 0. Kept in \"libre\".")
     inc(N3)
-    ld("j1", "ATE"); J("jjz j1, fr_p_done", "jcall r_randmod", "jldi j10, %d" % CLINE, "jmul j9, j0, j10"); ld("j10", "COMB"); J("jadd j9, j9, j10"); gs("j9", TMPA)
+    o("  ; (a line of hers, read at her birth, found where it begins: a line is as long as its tones)")
+    ld("j9", "TONR"); J("jjz j9, fr_p_done", "jld j1, j9, %d" % TN_LNUM, "jjz j1, fr_p_done", "jcall r_randmod")
+    ld("j9", "TONR"); J("jld j10, j9, %d" % TN_LIDX, "jldx j9, j10, j0"); ld("j10", "COMB"); J("jadd j9, j9, j10"); gs("j9", TMPA)
     J("jldb j1, j9, 76", "jldi j10, 48", "jsub j1, j1, j10", "jjn j1, fr_p_done", "jldi j10, %d" % NF, "jsub j10, j1, j10", "jjnn j10, fr_p_done"); gs("j1", TMPB)
-    gl("j9", TMPA); J("jldi j10, 78", "jadd j1, j9, j10", "jldi j2, 2", "jcall r_get_num", "jjz j0, fr_p_done")
-    J("jadd j1, j0, j14", "jcall r_randmod", "jldi j10, 7", "jmul j0, j0, j10", "jldi j10, 81", "jadd j0, j0, j10")
+    gl("j9", TMPA); J("jadd j1, j9, j14", "jcall r_tone_count", "jjz j0, fr_p_done")
+    J("jadd j1, j0, j14", "jcall r_randmod", "jldi j10, 7", "jmul j0, j0, j10", "jldi j10, %d" % CHEAD, "jadd j0, j0, j10")
     gl("j9", TMPA); J("jadd j1, j9, j0", "jldi j2, 6", "jcall r_get_hex")
     gl("j1", TMPB); J("jcall r_set_hue")
     gl("j1", TMPB); J("jldi j10, 8", "jshl j9, j1, j10"); li("j10", FORMS); J("jadd j9, j9, j10", "jcall r_colour")

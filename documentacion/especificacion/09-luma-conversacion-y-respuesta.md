@@ -41,7 +41,7 @@ su número, su semántica es la del [capítulo 04](04-nucleo-abi-de-pedidos.md#8
 | `r_tocar(j10=pedido, j11=a, j12=b)` | [Un pedido al núcleo](04-nucleo-abi-de-pedidos.md#8-tabla-resumen-de-pedidos); respuesta en `j13`, `b` devuelto en `j12`. | `razar/cuerpo/gen_formas.py:1329-1331` |
 | `r_file(j10)` | 5 leer, 6 escribir, 7 cerrar, 38 posicionar, sobre el manejador `FH`. `38` con `j11 = -1` deja en `j13` el tamaño del archivo (posición final). | `razar/cuerpo/gen_vida.py:1898`, [capítulo 04](04-nucleo-abi-de-pedidos.md#93-archivos-del-sistema) |
 | `r_open(j11=etiqueta, j12=bytes)` | Abre por etiqueta ([pedido 4](04-nucleo-abi-de-pedidos.md#93-archivos-del-sistema)); el manejador queda en `FH`, negativo si falla. | `razar/cuerpo/gen_formas.py:1098-1099` |
-| `r_alloc(j1=bytes)` | Pide una sala nueva ([pedido 2](04-nucleo-abi-de-pedidos.md#92-memoria-y-cajas)); dirección en `j0`. Una sala se devuelve con el [pedido 3](04-nucleo-abi-de-pedidos.md#92-memoria-y-cajas). | `razar/cuerpo/gen_comer.py:241` |
+| `r_alloc(j1=bytes)` | Pide una sala nueva ([pedido 2](04-nucleo-abi-de-pedidos.md#92-memoria-y-cajas)); dirección en `j0`. Una sala se devuelve con el [pedido 3](04-nucleo-abi-de-pedidos.md#92-memoria-y-cajas). | `razar/cuerpo/gen_comer.py:250` |
 
 ### 1.3 Letras, palabras y huellas
 
