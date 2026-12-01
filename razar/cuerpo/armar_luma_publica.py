@@ -44,6 +44,7 @@ COMIDA_LIBRE = {
     "numeros-primos.txt": "Wikipedia en espanol (CC BY-SA 4.0)",
     "diosyunalma": "diosyunalma, de su autor, que lo comparte con Janax: sus textos y su codigo",
     "Hiperespacio": "Hiperespacio, de su autor (Apache 2.0, ver su LICENSE y NOTICE): sus textos, su codigo y sus dibujos",
+    "Suma Teologica": "la Suma Teologica de Tomas de Aquino en sus cuatro partes, traduccion de los Padres de la Provincia Dominica Inglesa (1920; dominio publico), de Project Gutenberg (libros 17611, 17897, 18755 y 19950), cada tomo con su licencia",
 }
 TEXTOS = (".txt", ".md", ".go", ".html", ".svg", ".cff", ".mod")
 def comida_libro(n):

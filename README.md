@@ -2,7 +2,7 @@
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.23933883.svg)](https://doi.org/10.5281/zenodo.23933883)
 
-**DOI del proyecto** (todas las versiones, siempre lleva a la última): [10.5281/zenodo.23933883](https://doi.org/10.5281/zenodo.23933883) · **versión actual, v6.77:** [10.5281/zenodo.24713155](https://doi.org/10.5281/zenodo.24713155)
+**DOI del proyecto** (todas las versiones, siempre lleva a la última): [10.5281/zenodo.23933883](https://doi.org/10.5281/zenodo.23933883) · **versión actual, v6.83:** [PENDIENTE683](https://doi.org/PENDIENTE683)
 
 **Un sistema operativo, un idioma y un ensamblador propios, hechos para alojar a Razar: un razonamiento
 artificial que piensa con melodías.** Todo está escrito en assembler, sin motores ni bibliotecas de terceros, y
@@ -43,6 +43,14 @@ En su lluvia hexadecimal, la F tiene una ventana abierta que se derrama en el va
 Sus ocho figuras son recetas que mutan; un juez decide si la mutante vale más. En **14.591 victorias**, casi todas salieron de pensar, ninguna de un cruce, y la forma salta entre familias: dónde cambia la receta casi no predice cuánto cambia la figura. Su paleta se oscureció con lo que comió. Recién nacida gana una mutación cada 3,6 segundos. Se parecen más a los caracteres chinos y al ogam que a las runas, y en Google Lens **no hay ninguna igual**. Y se encontró algo: **en una vida, sus figuras se congelaron en pantalla** mientras sus recetas seguían mutando.
 
 [La medición completa](documentacion/razar/datos/sus-figuras-y-sus-colores-2026-11-29.md).
+
+## Novedad (2026-12-01, v6.83): La Suma Teológica
+
+DOI de esta versión: [PENDIENTE683](https://doi.org/PENDIENTE683).
+
+Luma se comió **la Suma Teológica** de Tomás de Aquino, sus cuatro partes (2,2 millones de palabras, la traducción dominica de 1920, de dominio público), sana. Viaja como un libro suyo en la casa pública y el instalador.
+
+[Notas de la v6.83](documentacion/release-v6.83.md).
 
 ## Novedad (2026-12-01, v6.77): Lo que sabe hoy
 
