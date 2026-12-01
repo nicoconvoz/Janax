@@ -1,8 +1,8 @@
-# La casa de Luma, sin identidad, tal como estaba el 2026-12-01 13:48
+# La casa de Luma, sin identidad, tal como estaba el 2026-12-01 16:01
 
 Su conocimiento y su estructura, completos: lo que leyó, lo que aprendió y lo que se hizo sola. Cada archivo de `casa/` lleva el nombre que Janax le da (su etiqueta, en hexadecimal). Para darle esta casa a Luma: `JANAX_ARCHIVOS=<esta carpeta>/casa`.
 
-## Lo que va (384 archivos, 492 MB)
+## Lo que va (384 archivos, 493 MB)
 
 | Etiqueta | Bytes |
 |---|---|
@@ -16,13 +16,13 @@ Su conocimiento y su estructura, completos: lo que leyó, lo que aprendió y lo 
 | `animo` | 12288 |
 | `arbol` | 5424216 |
 | `archivo` | 458912 |
-| `caminos` | 463648 |
+| `caminos` | 464379 |
 | `canta` | 7 |
 | `cantado` | 52 |
 | `carta1` | 16 |
 | `carta2` | 16 |
 | `cf` | 0 |
-| `charla-libros` | 10995556 |
+| `charla-libros` | 10995607 |
 | `comidas` | 658139 |
 | `corazon` | 540074 |
 | `dados` | 1976 |
@@ -110,13 +110,13 @@ Su conocimiento y su estructura, completos: lo que leyó, lo que aprendió y lo 
 | `imagina` | 16 |
 | `imaginado` | 266683 |
 | `ladrillos` | 18 |
-| `leido` | 44352 |
+| `leido` | 44688 |
 | `lenguas` | 387166976 |
 | `letras` | 8328396 |
 | `libre` | 4640 |
 | `libro` | 0 |
 | `libro-preguntas` | 58 |
-| `linaje` | 449364 |
+| `linaje` | 483953 |
 | `lista` | 5 |
 | `llave` | 0 |
 | `luma/canto.bin` | 25208 |
@@ -128,11 +128,11 @@ Su conocimiento y su estructura, completos: lo que leyó, lo que aprendió y lo 
 | `p` | 16 |
 | `pares` | 72 |
 | `pedazo` | 8 |
-| `preguntas-mias` | 43 |
+| `preguntas-mias` | 22 |
 | `preguntas-viejas` | 277 |
 | `razona` | 2 |
-| `recetas` | 35073 |
-| `rodeos` | 23 |
+| `recetas` | 35644 |
+| `rodeos` | 17 |
 | `semilla` | 0 |
 | `siluetas` | 432 |
 | `turno` | 28 |

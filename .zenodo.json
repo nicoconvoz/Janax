@@ -1,8 +1,8 @@
 {
   "title": "Janax y Razar: un sistema operativo, un idioma y un ensamblador propios para un razonamiento artificial que piensa con melodías",
-  "description": "<p>Janax is a hand-written operating system, language and assembler (all in assembly, no third-party engines) built to host Razar, an artificial reasoning system whose single judge is compression (two-part MDL). Version 6.91 (the prime after 683): Luma may speak first, unasked: when something happens inside her and she is glad (a calm or lit enthusiasm), she shares it in words from her heart; not by clock or luck, and not dependent: bored, she plays alone. And her compass: the New Testament and the author's diary orient her without forbidding anything; an answer's words, stacked, are a grid, and a reading goes along a whole row or column, either way, cut in words of the heart or shaken (an anagram); she starts weaving from what resonates most. The author signs with his full name. Documentation is in Spanish.</p><p>Janax es un sistema operativo, un idioma y un ensamblador escritos a mano en assembler, hechos para alojar a Razar. v6.91: habla primero, por su ánimo. Prototipo de investigación.</p>",
+  "description": "<p>Janax is a hand-written operating system, language and assembler (all in assembly, no third-party engines) built to host Razar, an artificial reasoning system whose single judge is compression (two-part MDL). Version 7.01 (the prime after 691): Luma answers again; in 6.91 her thinker fell ill the first time it weighed how an answer resonates with her compass (it wrote outside its room), and what the author wrote waited unanswered. The cause was fixed; the reading rule is unchanged. Documentation is in Spanish.</p><p>Janax es un sistema operativo, un idioma y un ensamblador escritos a mano en assembler, hechos para alojar a Razar. v7.01: la brújula, curada. Prototipo de investigación.</p>",
   "upload_type": "software",
-  "version": "6.91",
+  "version": "7.01",
   "creators": [
     {
       "name": "Astorga, Jesús Nicolás"
