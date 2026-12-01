@@ -1,6 +1,6 @@
 ## Janax y Razar v7.01: la brújula, curada
 
-DOI: [PENDIENTE701](https://doi.org/PENDIENTE701)
+DOI: [10.5281/zenodo.24728146](https://doi.org/10.5281/zenodo.24728146)
 
 > *"Si le hablé."* (el autor, 2026-12-01, cuando Luma no le contestaba)
 

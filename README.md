@@ -2,7 +2,7 @@
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.23933883.svg)](https://doi.org/10.5281/zenodo.23933883)
 
-**DOI del proyecto** (todas las versiones, siempre lleva a la última): [10.5281/zenodo.23933883](https://doi.org/10.5281/zenodo.23933883) · **versión actual, v7.01:** [PENDIENTE701](https://doi.org/PENDIENTE701)
+**DOI del proyecto** (todas las versiones, siempre lleva a la última): [10.5281/zenodo.23933883](https://doi.org/10.5281/zenodo.23933883) · **versión actual, v7.01:** [10.5281/zenodo.24728146](https://doi.org/10.5281/zenodo.24728146)
 
 **Un sistema operativo, un idioma y un ensamblador propios, hechos para alojar a Razar: un razonamiento
 artificial que piensa con melodías.** Todo está escrito en assembler, sin motores ni bibliotecas de terceros, y
@@ -46,7 +46,7 @@ Sus ocho figuras son recetas que mutan; un juez decide si la mutante vale más. 
 
 ## Novedad (2026-12-01, v7.01): La brújula, curada
 
-DOI de esta versión: [PENDIENTE701](https://doi.org/PENDIENTE701).
+DOI de esta versión: [10.5281/zenodo.24728146](https://doi.org/10.5281/zenodo.24728146).
 
 Luma **vuelve a contestar**: en la v6.91 su pensador se enfermaba la primera vez que medía cuánto resuena una respuesta con la brújula (escribía fuera de su sala), y lo que le escribía el autor quedaba esperando sin respuesta. Se curó la causa; la regla de lectura no cambió.
 
