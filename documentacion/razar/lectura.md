@@ -2002,7 +2002,9 @@ no medición, y si pasara, comer vería bytes distintos y reescribiría el pedaz
 Pedido del Capitán: *"cuando detecte el proceso de nuevo libro escrito, vaya hasta ahí, lo coma y vuelva con las
 pistas"*, y *"me sirven todos los de texto o código, lo que sí entiende"*.
 
-- **`vigia.sh [carpetas]`** (`JANAX_VIGIA`, `C:\;E:\` si no se le dice otra cosa) arranca `vigia.jsm`. El programa duerme
+- **`vigia.sh [carpetas]`** (`JANAX_VIGIA`, `E:\Comida` si no se le dice otra cosa: la misma carpeta de
+  comida que mira Luma; desde el 2026-12-01, porque mirando todo C: y E: gastaba 348 s de procesador cada 10 minutos)
+  arranca `vigia.jsm`. El programa duerme
   hasta que el núcleo le da un archivo nuevo y tranquilo (39, ver `documentacion/so/janaxos.md`), mira si es texto y,
   si lo es, escribe su dirección en `come` y lanza `comer` como hijo, firmándole lo que pide. Después vuelve a dormir.
   El libro no se mueve: `comer` lo lee donde está y la biblioteca guarda solo sus pistas.
