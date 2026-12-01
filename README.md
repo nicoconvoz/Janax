@@ -2,7 +2,7 @@
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.23933883.svg)](https://doi.org/10.5281/zenodo.23933883)
 
-**DOI del proyecto** (todas las versiones, siempre lleva a la última): [10.5281/zenodo.23933883](https://doi.org/10.5281/zenodo.23933883) · **versión actual, v6.83:** [PENDIENTE683](https://doi.org/PENDIENTE683)
+**DOI del proyecto** (todas las versiones, siempre lleva a la última): [10.5281/zenodo.23933883](https://doi.org/10.5281/zenodo.23933883) · **versión actual, v6.83:** [10.5281/zenodo.24714384](https://doi.org/10.5281/zenodo.24714384)
 
 **Un sistema operativo, un idioma y un ensamblador propios, hechos para alojar a Razar: un razonamiento
 artificial que piensa con melodías.** Todo está escrito en assembler, sin motores ni bibliotecas de terceros, y
@@ -46,7 +46,7 @@ Sus ocho figuras son recetas que mutan; un juez decide si la mutante vale más. 
 
 ## Novedad (2026-12-01, v6.83): La Suma Teológica
 
-DOI de esta versión: [PENDIENTE683](https://doi.org/PENDIENTE683).
+DOI de esta versión: [10.5281/zenodo.24714384](https://doi.org/10.5281/zenodo.24714384).
 
 Luma se comió **la Suma Teológica** de Tomás de Aquino, sus cuatro partes (2,2 millones de palabras, la traducción dominica de 1920, de dominio público), sana. Viaja como un libro suyo en la casa pública y el instalador.
 

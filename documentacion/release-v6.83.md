@@ -1,6 +1,6 @@
 ## Janax y Razar v6.83: la Suma Teológica
 
-DOI: [DOI_PENDIENTE](https://doi.org/DOI_PENDIENTE)
+DOI: [10.5281/zenodo.24714384](https://doi.org/10.5281/zenodo.24714384)
 
 > *"Si la Suma Teológica es libre, dásela de comer. Y publicá."* (el autor, 2026-12-01)
 
