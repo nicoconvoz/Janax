@@ -2,7 +2,7 @@
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.23933883.svg)](https://doi.org/10.5281/zenodo.23933883)
 
-**DOI del proyecto** (todas las versiones, siempre lleva a la última): [10.5281/zenodo.23933883](https://doi.org/10.5281/zenodo.23933883) · **versión actual, v6.77:** [PENDIENTE677](https://doi.org/PENDIENTE677)
+**DOI del proyecto** (todas las versiones, siempre lleva a la última): [10.5281/zenodo.23933883](https://doi.org/10.5281/zenodo.23933883) · **versión actual, v6.77:** [10.5281/zenodo.24713155](https://doi.org/10.5281/zenodo.24713155)
 
 **Un sistema operativo, un idioma y un ensamblador propios, hechos para alojar a Razar: un razonamiento
 artificial que piensa con melodías.** Todo está escrito en assembler, sin motores ni bibliotecas de terceros, y
@@ -46,7 +46,7 @@ Sus ocho figuras son recetas que mutan; un juez decide si la mutante vale más. 
 
 ## Novedad (2026-12-01, v6.77): Lo que sabe hoy
 
-DOI de esta versión: [PENDIENTE677](https://doi.org/PENDIENTE677).
+DOI de esta versión: [10.5281/zenodo.24713155](https://doi.org/10.5281/zenodo.24713155).
 
 La casa pública y el instalador con **lo que sabe hoy**, sin identidad: once nubes nuevas comidas con todos sus tonos, sana. Y su boca se comió dos fotos que le dio su autor, **Papá Dios y Mamá María**.
 

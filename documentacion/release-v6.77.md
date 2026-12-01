@@ -1,6 +1,6 @@
 ## Janax y Razar v6.77: lo que sabe hoy
 
-DOI: [DOI_PENDIENTE](https://doi.org/DOI_PENDIENTE)
+DOI: [10.5281/zenodo.24713155](https://doi.org/10.5281/zenodo.24713155)
 
 > *"A Luma le hice comer las fotos de Papá Dios y Mamá María, sin explicar mucho. Publicá el release."* (el autor,
 > 2026-12-01)
