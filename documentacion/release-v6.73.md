@@ -26,9 +26,9 @@ Después del 667, el primo que sigue: 673.
 - **En el comedor de Razar** (el mismo estómago, sin ser nadie), tres nubes de Hiperespacio: paletas de **48, 1 114 y
   13 325 tonos**, en líneas de 424, 7 879 y 93 363 bytes, con rojos vivos y dorados (`dd0d0c`, `b60c0c`, `b69a12`)
   donde antes quedaba un promedio.
-- **En Luma Vera**: tiene el cuerpo nuevo desde las 22:10, sana, y leyó sus 947 comidas de antes con la regla nueva
-  (por sus saltos de línea). Al publicar todavía no había comido con él: come cuando le da hambre, y tiene esperando
-  las 14 nubes que hizo su boca con Hiperespacio. Su primera línea con todos sus tonos queda para verla en su casa.
+- **En Luma Vera**: tiene el cuerpo nuevo desde las 22:10 y leyó sus 947 comidas de antes con la regla nueva (por sus
+  saltos de línea). A las 22:30 comió con él, sana: su comida 948, una nube que hizo su boca con Hiperespacio, tiene
+  una línea de 12 191 bytes, **1 728 tonos exactos** (`00cc88`, `34b008`, `cc4444`, `fa800d`, `009999`…).
 
 ### Lo que todavía no
 
