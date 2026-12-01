@@ -150,12 +150,14 @@ section '.data' data readable writeable
   budget0   dq 0
   hfile     dq 0
   hout      dq 0
+  herr      dq 0                ; where a wound is said (stderr): the word a process stopped at, never in the tests' output
   bytesread dd 0
   written   dd 0
   hexdigits db '0123456789ABCDEF'
   mode_line db 'modo: simbiosis', 13, 10
   MODE_LEN = $ - mode_line
-  line      db 96 dup 0
+  line      db 1024 dup 0
+  line2     db 512 dup 0
 
   ; the window
   KINDS     = 47                ; write, grow, destroy, open, read, write to file, close, cede, use, revoke,
@@ -691,6 +693,8 @@ start:
 
         invoke  GetStdHandle, STD_OUTPUT_HANDLE
         mov     [hout], rax
+        invoke  GetStdHandle, STD_ERROR_HANDLE
+        mov     [herr], rax
         invoke  WriteFile, [hout], mode_line, MODE_LEN, written, 0
 
         ; --- the system's own folder for files ---
@@ -2578,6 +2582,61 @@ serve_destroy:
         cmp     dword [rbp + r13], 3
         jne     .next
         mov     rax, [rbp + r13 + 8]
+        mov     rcx, rax                ; WHO GIVES BACK AN EARLY ROOM (rooms 1-16: the ones built at birth, that
+        shr     rcx, 32                 ; live a whole life): said on stderr with the word it was asked at
+        jz      .told
+        cmp     rcx, 16
+        ja      .told
+        push    rsi rdi rcx
+        lea     rdi, [line2]
+        mov     al, 'P'
+        stosb
+        mov     rax, [rbx + P_ID]
+        call    put_decimal
+        mov     rax, ' devuelv'
+        stosq
+        mov     eax, 'e sa'
+        stosd
+        mov     ax, 'la'
+        stosw
+        mov     al, ' '
+        stosb
+        pop     rax
+        call    put_decimal
+        mov     rax, ' palabra'
+        stosq
+        mov     al, '='
+        stosb
+        mov     rax, [rbx + P_PC]
+        call    put_decimal
+        xor     ecx, ecx                ; its registers as they are: which routine asked shows in them
+.dr_lap:
+        mov     al, ' '
+        stosb
+        push    rcx
+        mov     rax, [rbx + P_REGS + rcx*8]
+        mov     ecx, 16
+.dr_digit:
+        rol     rax, 4
+        mov     edx, eax
+        and     edx, 15
+        mov     dl, [hexdigits + rdx]
+        mov     [rdi], dl
+        inc     rdi
+        dec     ecx
+        jnz     .dr_digit
+        pop     rcx
+        inc     ecx
+        cmp     ecx, 16
+        jb      .dr_lap
+        mov     ax, 0A0Dh
+        stosw
+        lea     rax, [line2]
+        sub     rdi, rax
+        invoke  WriteFile, [herr], line2, rdi, written, 0   ; (rsi and rdi pushed: still aligned to 16)
+        pop     rdi rsi
+        mov     rax, [rbp + r13 + 8]
+.told:
         call    rooms_destroy
         mov     [rbp + r13 + 24], rax
 .next:
@@ -5269,6 +5328,93 @@ report:
         lea     rax, [line]
         sub     rdi, rax
         invoke  WriteFile, [hout], line, rdi, written, 0
+        ; WHERE IT WAS HURT (the Capitan, 2026-11-30: Luma fell ill twice with code 5 and nobody could say where): a process
+        ; that stopped with a code other than 0 also says, on stderr, the word it stopped at (its index in the program),
+        ; so its source line can be found. Stderr: the tests compare stdout only, and her launcher keeps both
+        cmp     qword [rbx + P_CODE], 0
+        je      .done
+        push    r12
+        lea     rdi, [line]
+        mov     al, 'P'
+        stosb
+        mov     rax, [rbx + P_ID]
+        call    put_decimal
+        mov     rax, ' palabra'
+        stosq
+        mov     al, '='
+        stosb
+        mov     rax, [rbx + P_PC]
+        dec     rax                     ; P_PC is the word after the one that stopped
+        call    put_decimal
+        xor     r12d, r12d              ; and its sixteen registers, as they were
+.reg_lap:
+        mov     al, ' '
+        stosb
+        mov     al, 'j'
+        stosb
+        mov     rax, r12
+        call    put_decimal
+        mov     al, '='
+        stosb
+        mov     rax, [rbx + P_REGS + r12*8]
+        mov     ecx, 16
+.reg_digit:
+        rol     rax, 4
+        mov     edx, eax
+        and     edx, 15
+        mov     dl, [hexdigits + rdx]
+        mov     [rdi], dl
+        inc     rdi
+        dec     ecx
+        jnz     .reg_digit
+        inc     r12
+        cmp     r12, 16
+        jb      .reg_lap
+        mov     eax, ' bas'             ; and its cartel: the number before its first room, the next number, and the
+        stosd                           ; size of its first rooms (0 = given back), so a wrong room can be seen
+        mov     ax, 'e='
+        stosw
+        mov     rax, [rbx + P_ROOMBASE]
+        call    put_decimal
+        mov     eax, ' sig'
+        stosd
+        mov     ax, '='
+        stosb
+        mov     rax, [rbx + P_NEXTROOM]
+        call    put_decimal
+        mov     eax, ' n='
+        stosd
+        dec     rdi
+        mov     rax, [rbx + P_NROOMS]
+        call    put_decimal
+        mov     eax, ' sal'
+        stosd
+        mov     eax, 'as='
+        stosd
+        dec     rdi
+        xor     r12d, r12d
+.room_lap:
+        inc     r12
+        cmp     r12, [rbx + P_NROOMS]
+        jae     .rooms_done
+        cmp     r12, 24
+        ja      .rooms_done
+        mov     rax, r12
+        shl     rax, 5
+        add     rax, [rbx + P_ROOMS]
+        mov     rax, [rax + 8]
+        call    put_decimal
+        mov     al, ','
+        stosb
+        jmp     .room_lap
+.rooms_done:
+        mov     ax, 0A0Dh
+        stosw
+        lea     rax, [line]
+        sub     rdi, rax
+        invoke  WriteFile, [herr], line, rdi, written, 0
+        pop     r12
+.done:
         ret
 
 ; Writes rax in decimal at rdi; leaves rdi just past the last digit.

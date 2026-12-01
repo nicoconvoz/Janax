@@ -317,11 +317,11 @@ arma con `jldi r, 7269h` / `jshi r, 6269h` / `jshi r, 7263h` / `jshi r, 7365h`
 
 `jsys rd, ra` (16h) es la ventanilla del sistema Janax OS: `ra` contiene la dirección de una [cola de pedidos](04-nucleo-abi-de-pedidos.md#4-formato-de-la-cola-de-pedidos)
 (un contador de 8 bytes seguido de entradas de 32 bytes `{tipo, a, b, resultado}`) y `rd` recibe la cantidad
-de pedidos atendidos (`escalon0/janax.inc:97-99`, `so/janaxos.asm:2195-2208`). Si el proceso todavía no tiene
+de pedidos atendidos (`escalon0/janax.inc:97-99`, `so/janaxos.asm:2199-2212`). Si el proceso todavía no tiene
 [ambiente 0](04-nucleo-abi-de-pedidos.md#32-primera-orden-construcción-de-la-sala-0), el primer `jsys` lo construye con el tamaño contenido en `R[ra]` (redondeado hacia arriba a
 múltiplo de 8), copia al principio el archivo [`.datos`](#92-datos-datos-iniciales) del programa si existe, deja `j15` en el tamaño y
 responde 0 en `rd`; un tamaño inválido o unos datos que no entran terminan con código 5
-(`so/janaxos.asm:2248-2253`, `so/ambientes.inc:710-762`, `so/janaxos.asm:2218-2220`). Los tipos de pedido se
+(`so/janaxos.asm:2252-2257`, `so/ambientes.inc:710-762`, `so/janaxos.asm:2222-2224`). Los tipos de pedido se
 especifican en [el capítulo 04](04-nucleo-abi-de-pedidos.md#9-especificación-de-cada-pedido). En el escalón 0, 16h es inválido (código 1).
 
 ---
@@ -1026,17 +1026,17 @@ Un único segmento cargable de lectura, escritura y ejecución en `BASE` = 40000
 ## 13. Otros ejecutores: Janax OS
 
 Janax OS ejecuta el mismo idioma con [tres motores](03-nucleo-arranque-memoria-procesos.md#53-motores-de-ejecución) seleccionables por la variable [`JANAX_MOTOR`](03-nucleo-arranque-memoria-procesos.md#34-variables-de-entorno): `interprete`,
-`rutinas` y `traductor` (por omisión) (`so/janaxos.asm:755`, `so/rutinas.inc:1-12`, `so/nativo.inc:1-5`). Su
+`rutinas` y `traductor` (por omisión) (`so/janaxos.asm:759`, `so/rutinas.inc:1-12`, `so/nativo.inc:1-5`). Su
 intérprete aplica la misma semántica aritmética, de saltos y de llamadas que el escalón 0
-(`so/janaxos.asm:1929-2183`), con estas diferencias, que especifica [el capítulo 03](03-nucleo-arranque-memoria-procesos.md#03-núcleo-janaxos-arranque-memoria-procesos-firmas-y-planificación):
+(`so/janaxos.asm:1933-2187`), con estas diferencias, que especifica [el capítulo 03](03-nucleo-arranque-memoria-procesos.md#03-núcleo-janaxos-arranque-memoria-procesos-firmas-y-planificación):
 
 - La memoria de datos son [ambientes](03-nucleo-arranque-memoria-procesos.md#6-modelo-de-memoria-de-un-proceso); el ambiente 0 no existe hasta el primer `jsys` ([5.8](#58-jsys-janax-os)) y los límites de
-  acceso son los del proceso (`so/janaxos.asm:2041-2072`).
-- [La pila de retorno](03-nucleo-arranque-memoria-procesos.md#67-pila-de-retorno) crece a pedido; el código 7 aparece cuando no puede crecer (`so/janaxos.asm:2121-2138`).
+  acceso son los del proceso (`so/janaxos.asm:2045-2076`).
+- [La pila de retorno](03-nucleo-arranque-memoria-procesos.md#67-pila-de-retorno) crece a pedido; el código 7 aparece cuando no puede crecer (`so/janaxos.asm:2125-2142`).
 - `jsys` está definido; `jhost` ofrece un catálogo vacío ([7.6](#76-catálogo-por-puerto)).
 - La ejecución se reparte en [turnos](03-nucleo-arranque-memoria-procesos.md#123-turno-por-prioridad-cuanto).
 
-Valores iniciales de los registros de un proceso antes de su primer `jsys`: todos en 0 (el bloque del proceso se reserva con `VirtualAlloc`, que lo entrega en cero, `so/janaxos.asm:1297`; al rehacerse se vuelven a poner en cero, `so/janaxos.asm:4878-4880`).
+Valores iniciales de los registros de un proceso antes de su primer `jsys`: todos en 0 (el bloque del proceso se reserva con `VirtualAlloc`, que lo entrega en cero, `so/janaxos.asm:1301`; al rehacerse se vuelven a poner en cero, `so/janaxos.asm:4937-4939`).
 
 ---
 
@@ -1104,7 +1104,7 @@ Marcados como "(no verificado)" en este capítulo:
    ([8.10](#810-notación-fasm-escalon0janaxinc)).
 2. El efecto de pasar al intérprete una ruta entre comillas ([10.1](#101-invocación)): del código sólo se deduce que las
    comillas no se quitan.
-3. Los valores iniciales de los registros de un proceso de Janax OS antes de su primer `jsys` ([13](#13-otros-ejecutores-janax-os)): verificado, todos en 0 (`so/janaxos.asm:1297`).
+3. Los valores iniciales de los registros de un proceso de Janax OS antes de su primer `jsys` ([13](#13-otros-ejecutores-janax-os)): verificado, todos en 0 (`so/janaxos.asm:1301`).
 4. El comportamiento de las macros FASM ante `jwend` o `jwcheck` sin while abierto (8.10).
 
 Comportamientos que el código deja sin definir o sin diagnosticar (derivados del código, sin prueba que los

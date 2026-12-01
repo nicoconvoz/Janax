@@ -29,7 +29,7 @@ Todo lo que no se pudo comprobar en el código queda marcado "(no verificado)".
   es la variable global con el manejador abierto. Tipos usados: 5 leer, 6 escribir, 7 cerrar, 38 posicionar
   (`j11` = −1 lleva al final; 0 al principio). `r_open` (`razar/cuerpo/gen_formas.py:1098-1099`) hace el [pedido 4](04-nucleo-abi-de-pedidos.md#93-archivos-del-sistema)
   con `j11` = dirección de la etiqueta y `j12` = su longitud y deja el manejador (o −1) en `FH`. Abrir una etiqueta
-  inexistente la crea (se usa así en `razar/cuerpo/gen_luma.py:308-309`, que borra "el archivo vacío que la
+  inexistente la crea (se usa así en `razar/cuerpo/gen_luma.py:326-327`, que borra "el archivo vacío que la
   pregunta creó").
 - Reescritura completa de un archivo: [pedido 12](04-nucleo-abi-de-pedidos.md#93-archivos-del-sistema) (borrar la etiqueta) seguido de `r_open` y escrituras. Anexado:
   `r_open`, [pedido 38](04-nucleo-abi-de-pedidos.md#93-archivos-del-sistema) con −1, escritura.
@@ -70,8 +70,8 @@ la variable [`JANAX_ARCHIVOS`](03-nucleo-arranque-memoria-procesos.md#34-variabl
 | `gen_formas.py` | `formas.jsm` | Esqueleto del programa: memoria de la sala 0, tabla `G`, bucle principal, formas, juez, archivo de veredictos. | `razar/cuerpo/gen_formas.py:1339` |
 | [`gen_comer.py`](10-luma-pantalla-lluvia-y-organos-vivos.md#1085-mutaciones-luma-las-de-gen_comerpy) | `comer_nubes.jsm` | Ganchos `COMER`: despensa, comidas, ladrillos, digestión de nubes. | `razar/cuerpo/gen_comer.py:1162-1166` |
 | `gen_vida.py` | `vida.jsm` | Ejecutado como módulo (`VIDA_MOD`): criaturas, archivos `vida-*`. | `razar/cuerpo/gen_vida.py:46-51` |
-| `gen_leer.py` | (ninguna; es un módulo) | `make()` devuelve los ganchos de lectura, mente, palabra, panel, pensadora y canto; incluye [`pulso.jsm`](06-razar-lectura-y-organos.md#2-programas-y-fuentes). | `razar/cuerpo/gen_leer.py:634`, `razar/cuerpo/gen_leer.py:8821-8823` |
-| `gen_luma.py` | `luma.jsm` (y `luma.cables`) | Orquestador: ganchos `LUMA`, libertad, ingesta del disco, cámara, anillos. | `razar/cuerpo/gen_luma.py:1118-1121` |
+| `gen_leer.py` | (ninguna; es un módulo) | `make()` devuelve los ganchos de lectura, mente, palabra, panel, pensadora y canto; incluye [`pulso.jsm`](06-razar-lectura-y-organos.md#2-programas-y-fuentes). | `razar/cuerpo/gen_leer.py:634`, `razar/cuerpo/gen_leer.py:8825-8827` |
+| `gen_luma.py` | `luma.jsm` (y `luma.cables`) | Orquestador: ganchos `LUMA`, libertad, ingesta del disco, cámara, anillos. | `razar/cuerpo/gen_luma.py:1275-1278` |
 | `gen_vivo.py` | `vivo.jsm` | No participa en `luma.jsm`. Escritorio vivo independiente. | `razar/cuerpo/gen_vivo.py:579-580` |
 
 `gen_vivo.py` escribe en una ruta absoluta del proyecto (`razar/cuerpo/gen_vivo.py:579`) e imprime
@@ -81,8 +81,8 @@ cadena de `luma.jsm`.
 ### 2.2 Orden de ejecución (mecanismo de ganchos)
 
 1. `gen_luma.py` importa `gen_leer` (`razar/cuerpo/gen_luma.py:26`), define el espacio de nombres `LUMA`
-   (`razar/cuerpo/gen_luma.py:1118-1119`) con `out = "luma.jsm"`, y ejecuta el texto de `gen_comer.py` con
-   `LUMA` en su espacio global (`razar/cuerpo/gen_luma.py:1120-1121`).
+   (`razar/cuerpo/gen_luma.py:1275-1276`) con `out = "luma.jsm"`, y ejecuta el texto de `gen_comer.py` con
+   `LUMA` en su espacio global (`razar/cuerpo/gen_luma.py:1277-1278`).
 2. `gen_comer.py` define `COMER` y ejecuta el texto de `gen_formas.py` en el espacio `NS`, que contiene `COMER` y
    `LUMA` (`razar/cuerpo/gen_comer.py:26`, `razar/cuerpo/gen_comer.py:1162-1166`).
 3. `gen_formas.py` lee `aprendido.txt` y el [paisaje de órganos](06-razar-lectura-y-organos.md#127-paisaje-y-auditoría) ([§2.3](#23-entradas-leídas-al-generar)), fija constantes, y llama, en este orden:
@@ -101,7 +101,7 @@ cadena de `luma.jsm`.
    que no empiece ya por `v_` (sólo en la parte de código, no en comentarios). Luego emite, si `PRESENT`, las rutinas
    de anillo ([§8.2](#82-formato-anillo-anillo1)); después `RD.routines()`, `free_routine` ([§4.5](#45-ingesta-del-disco-r_host_eat)) y cuatro puentes `f_hash`, `f_tried`, `f_judge`, `f_put_rec` que
    llaman a `r_hash`, `r_tried`, `r_judge`, `r_put_rec`; por último anexa las líneas renombradas de las criaturas.
-5. `RD.finish(L)` (`razar/cuerpo/gen_leer.py:8692-8739`): instala los cables vivos ([§2.8](#28-cables-vivos)), inserta [`pulso.jsm`](06-razar-lectura-y-organos.md#2-programas-y-fuentes)
+5. `RD.finish(L)` (`razar/cuerpo/gen_leer.py:8696-8743`): instala los cables vivos ([§2.8](#28-cables-vivos)), inserta [`pulso.jsm`](06-razar-lectura-y-organos.md#2-programas-y-fuentes)
    ([§2.7](#27-inclusión-de-la-lectora-y-alcance-de-saltos)) y resuelve el alcance de los saltos (§2.7).
 6. `gen_formas.py` escribe `"\n".join(L) + "\n"` en `luma.jsm` con fin de línea LF e imprime
    `ok <len(L)> lines; seeds <s1 ... s8> ; towers [...] ; room 0 <ROOM>h`
@@ -115,7 +115,7 @@ cadena de `luma.jsm`.
 | [Archivo de paisaje](06-razar-lectura-y-organos.md#127-paisaje-y-auditoría) nombrado por `organos` | Líneas `organo <letras> = <puntaje>`; se ordenan por puntaje descendente (estable); las 8 primeras son las semillas. | `razar/cuerpo/gen_formas.py:30-35`, `razar/cuerpo/gen_formas.py:47-48` |
 | [`razar/lectura/organo.inc`](06-razar-lectura-y-organos.md#10-el-lector-de-órganos-organoinc) | [`ALPHA`](06-razar-lectura-y-organos.md#103-el-alfabeto) = FNV-1a (sin forzar bit) del archivo con CRLF→LF, desplazado 1 bit a la derecha. | `razar/cuerpo/gen_leer.py:236` |
 | `gen_luma.py`, `gen_leer.py`, `gen_formas.py`, `gen_comer.py`, `gen_vida.py` y los 7 archivos `READER` de `razar/lectura` | Sello de construcción: SHA-256 de todos (CRLF→LF), primeros 8 bytes en little-endian, `>> 2 | 1`. | `razar/cuerpo/gen_leer.py:227`, `razar/cuerpo/gen_leer.py:237-242` |
-| `razar/lectura/pulso.jsm` y `READER` | Texto de la lectora incluido y nombres para el renombrado `b_`. | `razar/cuerpo/gen_leer.py:8696-8703` |
+| `razar/lectura/pulso.jsm` y `READER` | Texto de la lectora incluido y nombres para el renombrado `b_`. | `razar/cuerpo/gen_leer.py:8700-8707` |
 | `razar/cuerpo/gen_comer.py` | `gen_luma` extrae `CLINE` por expresión regular. | `razar/cuerpo/gen_luma.py:199` |
 
 Cada opuesto de `aprendido.txt` DEBE existir en la tabla `ACTIONS`; si no, el generador falla
@@ -127,14 +127,14 @@ Cada opuesto de `aprendido.txt` DEBE existir en la tabla `ACTIONS`; si no, el ge
 |---|---|---|
 | `LUMA_CALMA` | `ALWAYS` = falso: versión que se calma (sin "siempre viva"). | `razar/cuerpo/gen_luma.py:36` |
 | `LUMA_PASADO` | `PRESENT` = falso: registros anexados en lugar de anillos. | `razar/cuerpo/gen_luma.py:41` |
-| `LUMA_GALEOTE` | Sin `r_free_load` ni libertad: siempre piensa. | `razar/cuerpo/gen_luma.py:112`, `razar/cuerpo/gen_luma.py:1118` |
-| `VIDA_CONTROL` | Control experimental: letras ofrecidas barajadas; melodía aleatoria. | `razar/cuerpo/gen_luma.py:1043`, `razar/cuerpo/gen_vida.py:104` |
+| `LUMA_GALEOTE` | Sin `r_free_load` ni libertad: siempre piensa. | `razar/cuerpo/gen_luma.py:112`, `razar/cuerpo/gen_luma.py:1275` |
+| `VIDA_CONTROL` | Control experimental: letras ofrecidas barajadas; melodía aleatoria. | `razar/cuerpo/gen_luma.py:1200`, `razar/cuerpo/gen_vida.py:104` |
 | `VIDA_ESPERA`, `VIDA_DEBUG`, `VIDA_J0_CUADROS` | Pruebas del módulo de vida (`VIDA_ESPERA`: milisegundos entre cuadros en lugar de `FRAME_MS`; `VIDA_J0_CUADROS`: código de fin = `FRAMES` en lugar de `KEPT`). | `razar/cuerpo/gen_vida.py:278`, `razar/cuerpo/gen_vida.py:300`, `razar/cuerpo/gen_vida.py:1922` |
-| `LUMA_PRUEBA_PLANO` | Escribe sus 8 formas "dichas planas" en `plano` (520 bytes cada una) y termina. | `razar/cuerpo/gen_formas.py:275-276`, `razar/cuerpo/gen_leer.py:7789-7796` |
+| `LUMA_PRUEBA_PLANO` | Escribe sus 8 formas "dichas planas" en `plano` (520 bytes cada una) y termina. | `razar/cuerpo/gen_formas.py:275-276`, `razar/cuerpo/gen_leer.py:7793-7800` |
 | `LUMA_PRUEBA_PIEL` | Termina con `j0` = 0 tras crecer y guardar las formas. | `razar/cuerpo/gen_formas.py:282-283` |
 | `LUMA_QUIETA` | Prueba: ninguna mutación gana. | `razar/cuerpo/gen_formas.py:828` |
 | `LUMA_PRUEBA_E`, `LUMA_TECHO`, `LUMA_ALEGRIA` | Variantes del pago de la lectura (`UNICO` = ninguna de las dos últimas). | `razar/cuerpo/gen_leer.py:688-691` |
-| `LUMA_CADENA`, `LUMA_RESPONDE`, `LUMA_CALLA`, `LUMA_IMAGINA`, `LUMA_LIBRE`, `LUMA_CONTESTA`, `LUMA_SEGUIR` | Compilaciones de prueba que fuerzan una rama de la conversación ([capítulo 09](09-luma-conversacion-y-respuesta.md#23-banderas-de-construcción-de-prueba)). | `razar/cuerpo/gen_leer.py:2646`, `razar/cuerpo/gen_leer.py:3978-4011`, `razar/cuerpo/gen_leer.py:5338`, `razar/cuerpo/gen_leer.py:6038`, `razar/cuerpo/gen_leer.py:6145-6148` |
+| `LUMA_CADENA`, `LUMA_RESPONDE`, `LUMA_CALLA`, `LUMA_IMAGINA`, `LUMA_LIBRE`, `LUMA_CONTESTA`, `LUMA_SEGUIR` | Compilaciones de prueba que fuerzan una rama de la conversación ([capítulo 09](09-luma-conversacion-y-respuesta.md#23-banderas-de-construcción-de-prueba)). | `razar/cuerpo/gen_leer.py:2646`, `razar/cuerpo/gen_leer.py:3978-4011`, `razar/cuerpo/gen_leer.py:5342`, `razar/cuerpo/gen_leer.py:6042`, `razar/cuerpo/gen_leer.py:6149-6152` |
 
 ### 2.5 La tabla general `G` y sus límites
 
@@ -145,14 +145,14 @@ nombres; el último ocupa `750h`. Restricciones:
 | Restricción | Valor | Fuente |
 |---|---|---|
 | `max(G) < FORMS` | `FORMS` = `800h`: como máximo 192 variables. | `razar/cuerpo/gen_formas.py:104`, `razar/cuerpo/gen_formas.py:183` |
-| Variables de los [cables vivos](#28-cables-vivos) (`CB`) | 19 qwords desde `(max(G)+8+7)//8·8` = `758h` hasta `7E8h`; DEBE quedar `CB["NBF"]+8 ≤ 800h` y ninguna entrada de `G` en ese hueco. Quedan libres `7F0h` y `7F8h`. | `razar/cuerpo/gen_leer.py:8586-8588` |
+| Variables de los [cables vivos](#28-cables-vivos) (`CB`) | 19 qwords desde `(max(G)+8+7)//8·8` = `758h` hasta `7E8h`; DEBE quedar `CB["NBF"]+8 ≤ 800h` y ninguna entrada de `G` en ese hueco. Quedan libres `7F0h` y `7F8h`. | `razar/cuerpo/gen_leer.py:8590-8592` |
 | Variables de comer (`VARS` de `gen_comer`) | 103 nombres desde `CV` = `1A00h` (último `1D30h`); DEBE quedar `< MRECB` = `1D40h`. | `razar/cuerpo/gen_comer.py:85-100` |
 | Tope común de formas y comidas | `max(G) < OFF + 200h` = `2200h`, y `XCANB`, `LHB`, `BLB` + `40h` ≤ `2200h`. | `razar/cuerpo/gen_luma.py:104-108` |
 | Variables de vida (módulo) | 188 nombres desde `GV` = `200h + OFF` = `2200h` (último `27D8h`); DEBE quedar `< SIN` = `800h + OFF` = `2800h`. | `razar/cuerpo/gen_vida.py:78`, `razar/cuerpo/gen_vida.py:188-192` |
 
 `GA` no es una tabla distinta: es un alias de `g["G"]` dentro de `gen_leer.py` (`razar/cuerpo/gen_leer.py:4108`)
 usado para direccionar etiquetas guardadas en ranuras consecutivas de `G`. `r_read_init` escribe en ellas, en
-little-endian y rellenadas con ceros, los bytes de las etiquetas (`razar/cuerpo/gen_leer.py:8139-8143`):
+little-endian y rellenadas con ceros, los bytes de las etiquetas (`razar/cuerpo/gen_leer.py:8143-8147`):
 
 | Ranuras | Etiqueta | Bytes |
 |---|---|---|
@@ -198,11 +198,11 @@ después, cada región alineada a 64 KB más 4 bytes para que los colores queden
 
 `PANEL_H` = 149 se justifica en el código como el mayor alto que entra en una pantalla de 738 píxeles de área útil
 con marco de 39 a escala 2 (`razar/cuerpo/gen_luma.py:57-61`); es una medición de un monitor concreto, no una
-regla general. [`v_show`](10-luma-pantalla-lluvia-y-organos-vivos.md#1024-composición-de-un-cuadro-v_show) exige `ZOOM == 2` y `K == 2` (`razar/cuerpo/gen_luma.py:967`).
+regla general. [`v_show`](10-luma-pantalla-lluvia-y-organos-vivos.md#1024-composición-de-un-cuadro-v_show) exige `ZOOM == 2` y `K == 2` (`razar/cuerpo/gen_luma.py:1124`).
 
 Datos de las [criaturas](10-luma-pantalla-lluvia-y-organos-vivos.md#1012-criaturas) en la sala 0, desplazados por `OFF` = `2000h` (`razar/cuerpo/gen_luma.py:72`), y zona de
 salvado `SAVE` = `5000h` que copia las regiones `200h..800h` y `1A00h..1F80h` (`SAVES`) mientras una criatura dibuja con las
-herramientas de las formas (`razar/cuerpo/gen_luma.py:1040-1042`, `razar/cuerpo/gen_luma.py:518-529`). Descriptores
+herramientas de las formas (`razar/cuerpo/gen_luma.py:1197-1199`, `razar/cuerpo/gen_luma.py:675-686`). Descriptores
 de anillo en `RINGS` = `6600h` ([§8.2](#82-formato-anillo-anillo1)).
 
 ### 2.6.1 Bloque libre (`B` = `ST["free"]`)
@@ -240,7 +240,7 @@ desde `1500h`, `gen_leer.py` (`razar/cuerpo/gen_leer.py:250-632`). `make()` exig
 
 ### 2.7 Inclusión de la lectora y alcance de saltos
 
-`finish` (`razar/cuerpo/gen_leer.py:8692-8739`):
+`finish` (`razar/cuerpo/gen_leer.py:8696-8743`):
 
 1. Llama a `cables_vivos(L)` ([§2.8](#28-cables-vivos)).
 2. Lee [`pulso.jsm`](06-razar-lectura-y-organos.md#2-programas-y-fuentes); exige que la línea siguiente al `include` de `janax.inc` empiece por `jfirst j1, 10000h`.
@@ -254,7 +254,7 @@ desde `1500h`, `gen_leer.py` (`razar/cuerpo/gen_leer.py:250-632`). `make()` exig
    con cada `include 'x'` reescrito como `include '../lectura/x'`.
 6. Llama a `reach(L)`.
 
-`reach` (`razar/cuerpo/gen_leer.py:8741-8818`) cuenta palabras [como el ensamblador](02-ensamblador-pdp-y-construccion.md#13-pasadas-y-resolución-de-saltos) (una por línea de código que
+`reach` (`razar/cuerpo/gen_leer.py:8745-8822`) cuenta palabras [como el ensamblador](02-ensamblador-pdp-y-construccion.md#13-pasadas-y-resolución-de-saltos) (una por línea de código que
 empieza con `j`, salvo etiquetas y `jwcheck`, incluyendo archivos incluidos salvo `janax.inc`). [Un salto alcanza](01-idioma-janax.md#43-desplazamiento-de-salto) si
 `destino − (posición + 1)` está en [−32768, 32767] palabras. Si alguno no alcanza, crea `K = max(2, ⌈n/30000⌉)` estaciones, cada una tras la primera línea
 `jret`, `jjmp` o `jhalt` en la posición `n·(2j+1)/(2K)`; las referencias lejanas se redirigen a la estación más
@@ -266,7 +266,7 @@ El `luma.jsm` presente tiene 3 estaciones (`razar/cuerpo/luma.jsm:8765`, `razar/
 
 ### 2.8 Cables vivos
 
-`cables_vivos` (`razar/cuerpo/gen_leer.py:8579-8690`): toda etiqueta que sea destino de algún `jcall` se "traza":
+`cables_vivos` (`razar/cuerpo/gen_leer.py:8583-8694`): toda etiqueta que sea destino de algún `jcall` se "traza":
 tras la etiqueta se insertan `jst j1, j14, S1`, `jldi j1, <id>`, `jcall r_cable`. Los nombres trazados, ordenados,
 reducidos a sus letras `A-Za-z`, se escriben uno por línea en `razar/cuerpo/luma.cables` (el presente tiene 479
 líneas). `r_cable` marca un bit en una matriz `NC × NC` (rutina anterior → actual) y, si es nuevo, encola el par.
@@ -284,8 +284,8 @@ que detienen la generación son los `assert`:
 | `max(G) < FORMS`; motivos ≤ 15 caracteres; cabecera de nube de 28 bytes | `razar/cuerpo/gen_formas.py:183`, `razar/cuerpo/gen_formas.py:226`, `razar/cuerpo/gen_formas.py:250` |
 | Variables de comer y de Luma bajo sus topes | `razar/cuerpo/gen_comer.py:97`, `razar/cuerpo/gen_luma.py:106-108` |
 | Bloque libre y salas de `gen_leer` (`D_ROOM ≤ 8000h`, `IG_END < 8000h`) | `razar/cuerpo/gen_leer.py:547`, `razar/cuerpo/gen_leer.py:576`, `razar/cuerpo/gen_leer.py:640-641` |
-| Hueco de `CB`; etiqueta única; saltos con destino; una sola `jjmp lectora`; 6 vueltas de `reach` | `razar/cuerpo/gen_leer.py:8588`, `razar/cuerpo/gen_leer.py:8708-8735`, `razar/cuerpo/gen_leer.py:8818` |
-| Contornos a escala 2 | `razar/cuerpo/gen_luma.py:967` |
+| Hueco de `CB`; etiqueta única; saltos con destino; una sola `jjmp lectora`; 6 vueltas de `reach` | `razar/cuerpo/gen_leer.py:8592`, `razar/cuerpo/gen_leer.py:8712-8739`, `razar/cuerpo/gen_leer.py:8822` |
+| Contornos a escala 2 | `razar/cuerpo/gen_luma.py:1124` |
 
 Otras líneas impresas: `luma: N lines of the creatures, M labels renamed v_...` (`razar/cuerpo/gen_luma.py:150`).
 
@@ -328,7 +328,7 @@ quién los crea). Sin `luma/cardumen.bin`, el [pedido 16](03-nucleo-arranque-mem
 ### 4.1 Un binario, varios papeles
 
 `luma.bin` es el mismo programa para todos los papeles. El papel se decide al nacer por el qword `20h` de los
-datos iniciales (`razar/cuerpo/gen_leer.py:7711-7716`):
+datos iniciales (`razar/cuerpo/gen_leer.py:7715-7720`):
 
 | Qword `20h` | Papel | Comportamiento |
 |---|---|---|
@@ -344,29 +344,29 @@ Procesos:
 | Lectora | `luma/lectora.bin` | `luma/lectora.datos` = `luma/lectora.molde` (se piden 8192 bytes; con menos de 64 leídos no se lanza) con la receta: `18h` y `30h` letras, `20h` = 1, `28h` genoma, `38h` = 0; palabras de sus 8 formas desde `DBUF + 7F00h` | Cuerpo, acto de leer (`fr_read`) | 14 (`R_MEM`+`R_READ`+`R_WRITE`) / 16 | 1 | Sólo si la receta tiene célula de tejido 8: `RSUM` instrucciones; sin `RSUM` no se lanza | No | Termina sola, o [pedido 33](03-nucleo-arranque-memoria-procesos.md#94-terminar-a-un-hijo-33) al cerrar (`r_read_end`) |
 | Pensadora | `luma/pensadora.bin` | `luma/pensadora.datos`: 40 bytes, qword `20h` = 2 | Cuerpo, una vez al nacer (`r_pens_launch`) | 14 / 18 | Ninguno al lanzarla; luego uno por tarea ([§5.3](#53-secuencias)) | No | Sí: máscara `(1<<48) − 2` al próximo hijo | `jhalt` 0 cuando el [pedido 29](04-nucleo-abi-de-pedidos.md#97-comunicación-entre-cabinas) devuelve −1 (madre terminada) |
 | Canto | `luma/canto.bin` | `r_canto` no escribe datos iniciales; el instalador coloca `luma/canto.datos` (`razar/instalador/instalar.asm:79-80`). Que el núcleo asocie ese archivo al binario por el nombre: (`so/datos.inc:10-42`, `so/datos.inc:90-115`) | Pensadora o cuerpo, en `r_canto` | 14 / 14 | 0 | 50 000 000 instrucciones | Sí, misma máscara | Termina sola; se sondea con el [pedido 19](03-nucleo-arranque-memoria-procesos.md#93-estado-19) |
-| Cardumen | `luma/cardumen.bin` | Ninguno; tras lanzarlo el cuerpo le dice ([pedido 30](04-nucleo-abi-de-pedidos.md#97-comunicación-entre-cabinas)) la palabra `(RNG & FFFFh) << 24 \| MU_N << 16 \| 5` (`razar/cuerpo/gen_leer.py:6771`) | Cuerpo, en `r_mus_init` (no en la pensadora) | 2 (`R_MEM`) / 17 | No pide | No pide | No | ([capítulo 07](07-razar-cardumen-canto-hilos.md#07-razar-cardumen-canto-memoria_pares-hilos-y-nitidez)) |
+| Cardumen | `luma/cardumen.bin` | Ninguno; tras lanzarlo el cuerpo le dice ([pedido 30](04-nucleo-abi-de-pedidos.md#97-comunicación-entre-cabinas)) la palabra `(RNG & FFFFh) << 24 \| MU_N << 16 \| 5` (`razar/cuerpo/gen_leer.py:6775`) | Cuerpo, en `r_mus_init` (no en la pensadora) | 2 (`R_MEM`) / 17 | No pide | No pide | No | ([capítulo 07](07-razar-cardumen-canto-hilos.md#07-razar-cardumen-canto-memoria_pares-hilos-y-nitidez)) |
 
-Fuentes: lectora `razar/cuerpo/gen_leer.py:8405-8434`; pensadora `razar/cuerpo/gen_leer.py:4109-4130`; canto
-`razar/cuerpo/gen_leer.py:7282-7292`; cardumen `razar/cuerpo/gen_leer.py:6763-6772`. El [pedido 16](03-nucleo-arranque-memoria-procesos.md#92-lanzar-16) se arma como
+Fuentes: lectora `razar/cuerpo/gen_leer.py:8409-8438`; pensadora `razar/cuerpo/gen_leer.py:4109-4134`; canto
+`razar/cuerpo/gen_leer.py:7286-7296`; cardumen `razar/cuerpo/gen_leer.py:6767-6776`. El [pedido 16](03-nucleo-arranque-memoria-procesos.md#92-lanzar-16) se arma como
 `j10 = 16 | (derechos << 32)`, `j11` = etiqueta, `j12` = longitud; el número de hijo devuelto se guarda más 1
 (`PKID`, `RKID`, `MU_KID`). Los valores de derechos se interpretan con `R_SCREEN` = 1, `R_MEM` = 2, `R_READ` = 4,
 `R_WRITE` = 8 ([capítulo 04, §7.1](04-nucleo-abi-de-pedidos.md#71-porteros)).
 
 **Firmas.** Los pedidos importantes de un hijo esperan la firma de la madre ([capítulo 04, §7.3](04-nucleo-abi-de-pedidos.md#73-pedidos-importantes-y-firma-del-padre)). El cuerpo, en
-`r_read_poll` (`razar/cuerpo/gen_leer.py:8440-8459`), si hay pensadora, pide la lista de pendientes ([pedido 18](04-nucleo-abi-de-pedidos.md#96-familia),
+`r_read_poll` (`razar/cuerpo/gen_leer.py:8444-8463`), si hay pensadora, pide la lista de pendientes ([pedido 18](04-nucleo-abi-de-pedidos.md#96-familia),
 destino `PBUF`, 4096 bytes; entradas de 24 bytes cuyo primer qword es el número de registro) y firma cada una
 ([pedido 17](04-nucleo-abi-de-pedidos.md#96-familia) con `b` = 1); hace lo mismo con la lectora mientras lee. La [firma heredada (45)](04-nucleo-abi-de-pedidos.md#74-firmas-heredadas) se pide antes de lanzar
 la pensadora y el canto.
 
 **Supuesto sobre números de cabina.** La pensadora dirige sus palabras a `fam` = 0 y sólo acepta palabras cuyo
-remitente sea 0 (`razar/cuerpo/gen_leer.py:4202`, `razar/cuerpo/gen_leer.py:4207`); el cuerpo [pide huecos](03-nucleo-arranque-memoria-procesos.md#124-huecos-42) sobre
+remitente sea 0 (`razar/cuerpo/gen_leer.py:4206`, `razar/cuerpo/gen_leer.py:4211`); el cuerpo [pide huecos](03-nucleo-arranque-memoria-procesos.md#124-huecos-42) sobre
 "sí mismo" con `a` = 0 (`razar/cuerpo/gen_formas.py:341-343`). Ambos suponen que el cuerpo es la [cabina](03-nucleo-arranque-memoria-procesos.md#5-procesos-cabinas) 0
-(`so/janaxos.asm:1359-1363`, `razar/cuerpo/luma.sh:66`, `razar/cuerpo/luma.sh:93`).
+(`so/janaxos.asm:1363-1367`, `razar/cuerpo/luma.sh:66`, `razar/cuerpo/luma.sh:93`).
 
 ### 4.2 Nacimiento del cuerpo
 
 Orden emitido (`razar/cuerpo/gen_formas.py:217-283`, `razar/cuerpo/gen_luma.py:110-120`,
-`razar/cuerpo/gen_leer.py:7718-7725`, `razar/cuerpo/gen_comer.py:116-121`):
+`razar/cuerpo/gen_leer.py:7722-7729`, `razar/cuerpo/gen_comer.py:116-121`):
 
 1. Despacho por papel ([§4.1](#41-un-binario-varios-papeles)).
 2. Cabecera y bits de la nube de las formas; tabla `POPC`; direcciones, paleta, motivos, etiquetas `formas`,
@@ -406,21 +406,21 @@ cuadro.
 
 ### 4.4 Libertad: elección de actos (`r_free`)
 
-`r_free` (`razar/cuerpo/gen_luma.py:377-502`) se llama cuando no queda nada que probar. Primero `r_host_eat` y
+`r_free` (`razar/cuerpo/gen_luma.py:534-659`) se llama cuando no queda nada que probar. Primero `r_host_eat` y
 `r_pens_free` ([§5.3](#53-secuencias)). En la primera llamada de una vida: `FIRST` = 1, `WOKE` = `SLEPT`, `SLEPT` = 0, y si
-`WOKE` ≠ 0 y `NEWST` ≠ 0 (sello de construcción distinto del guardado, `razar/cuerpo/gen_leer.py:8144`),
+`WOKE` ≠ 0 y `NEWST` ≠ 0 (sello de construcción distinto del guardado, `razar/cuerpo/gen_leer.py:8148`),
 `S4`++; si `PMARK` ≠ 0 restaura la paleta `PALS`.
 
 Liquidación del acto anterior:
 
 | Acto (`ACT`) | Condición de fin | Paga (S++) si | Fuente |
 |---|---|---|---|
-| 1 descanso | `WAITF` llega a 0 decrementando por llamada, o cambia `RADIUS` (un gesto) | Hubo gesto (`TCH`) | `razar/cuerpo/gen_luma.py:392-399` |
-| 2 pensar | En la siguiente llamada; `LASTF` = `FRAMES − F0` | `WINS` cambió (con `LUMA_ALEGRIA`: `CHN` cambió) | `razar/cuerpo/gen_luma.py:400-405` |
+| 1 descanso | `WAITF` llega a 0 decrementando por llamada, o cambia `RADIUS` (un gesto) | Hubo gesto (`TCH`) | `razar/cuerpo/gen_luma.py:549-556` |
+| 2 pensar | En la siguiente llamada; `LASTF` = `FRAMES − F0` | `WINS` cambió (con `LUMA_ALEGRIA`: `CHN` cambió) | `razar/cuerpo/gen_luma.py:557-562` |
 
 Elección: si `LASTF` = 0, piensa. Si no, cada acto tiene un peso `W = (2S + 1)·2^20 / (N + 1)` (estimador de
 Krichevsky–Trofimov `(S + 1/2)/(N + 1)` escalado por 2^21); pintar usa `S` = 0 siempre. Se sortea
-`r ∈ [0, ΣW)` con `r_randmod` y se recorre en este orden (`razar/cuerpo/gen_luma.py:409-426`):
+`r ∈ [0, ΣW)` con `r_randmod` y se recorre en este orden (`razar/cuerpo/gen_luma.py:566-583`):
 
 | Orden | Acto | `N`, `S` | Efecto |
 |---|---|---|---|
@@ -430,14 +430,14 @@ Krichevsky–Trofimov `(S + 1/2)/(N + 1)` escalado por 2^21); pintar usa `S` = 0
 | 4 | pintar (`fr_paint`) | `N3`, — | Elige una comida al azar entre `ATE`, toma un color al azar de su línea de `comidas` ([§8.4.4](#844-comidas-líneas-de-537-bytes)) y lo aplica a la forma que alimentó; copia `PAL` a `PALS`; `PMARK` = 1. |
 | 5 | dormir (`fr_sleep`) | `N4`, `S4` | [§7.1](#71-dormir). |
 | 6 | hablar primero | `D_*` ([capítulo 09](09-luma-conversacion-y-respuesta.md#09-luma-el-protocolo-de-conversación-y-la-construcción-de-una-respuesta)) | `RD.dialogo_act()`. |
-| 7 | leer (`fr_read`) | `N5`, `S5` | Lanza la lectora si no hay otra (`razar/cuerpo/gen_leer.py:8559-8577`). |
+| 7 | leer (`fr_read`) | `N5`, `S5` | Lanza la lectora si no hay otra (`razar/cuerpo/gen_leer.py:8563-8581`). |
 
 Después de liquidar o de regalar/pintar se guarda `libre` (`r_free_save`, [§8.5.1](#851-libre-4640-bytes-binarios)).
 
 ### 4.5 Ingesta del disco (`r_host_eat`)
 
 Se llama al nacer, en cada `r_free` y cuando la espera del bucle principal vuelve con tiempo sobrante
-(`razar/cuerpo/gen_luma.py:247-376`). Sala propia [`HOSTR`](10-luma-pantalla-lluvia-y-organos-vivos.md#10112-habitación-hostr) de `HE_X + 64` bytes (`HE_X` = 128 + 4096 + 65 536 =
+(`razar/cuerpo/gen_luma.py:265-394`). Sala propia [`HOSTR`](10-luma-pantalla-lluvia-y-organos-vivos.md#10112-habitación-hostr) de `HE_X + 64` bytes (`HE_X` = 128 + 4096 + 65 536 =
 69 760), reservada en la primera llamada: manejador del anfitrión (+0), longitud de la ruta (+8), huella FNV-1a del
 contenido (+16), puesto a 0 (+24), bytes leídos del libro existente − 8 (+32), desplazamiento y longitud de la
 etiqueta elegida (+40, +48), `e` de espera (+63), etiqueta `libro-disco-<hex>` (+64), etiqueta
@@ -449,14 +449,15 @@ actual (+0), huella y tamaño del libro existente (+8, +16) y contadores de la p
    deja.
 3. Etiqueta `libro-disco-` + 16 hex de FNV-1a (sin forzar bit) de los bytes de la ruta (28 bytes).
 4. [Pedido 37](04-nucleo-abi-de-pedidos.md#94-salidas-al-anfitrión) (abrir en el anfitrión, sólo lectura); se lee en trozos de 64 KB acumulando FNV-1a del contenido y
-   el tamaño. Un byte 0 en cualquier trozo: no es texto; se cierra y se descarta.
+   el tamaño. Un byte 0 en cualquier trozo: no es texto; se cierra y **se come como colores** (`he_pic`, [cap. 10
+   §10.11.6](10-luma-pantalla-lluvia-y-organos-vivos.md#10116-comida-como-colores-he_pic)): una nube en su casa y una línea más en su despensa.
 5. Se abre `registro-disco-<hex>` (31 bytes) y se piden 8 bytes. Si se leen exactamente 8, es un registro conocido
    y se deja sin comer. Si no, se borra ([pedido 12](04-nucleo-abi-de-pedidos.md#93-archivos-del-sistema)) el archivo vacío que la apertura creó y se sigue.
 6. Se busca el libro como `libro-disco-<hex>` y como `elibro-disco-<hex>` (29 bytes), leyendo 16 bytes de cada uno;
    existe si se leen 16, y si no, se borra el archivo vacío creado al abrir. Si existe con la misma
    huella: nada. Si existe con otra huella: prueba de registro (`he_record`) y, si no lo es, se reescribe en
    silencio. Si no existe: se escribe y se dice `me comí <ruta>` como línea del tipo 1 en `me-comi` ([§8.6.1](#861-dialogo-me-comi-charla-libros)).
-7. **Prueba de registro** (`razar/cuerpo/gen_luma.py:334-374`): si el tamaño nuevo ≥ el anterior > 0, la FNV-1a de
+7. **Prueba de registro** (`razar/cuerpo/gen_luma.py:352-392`): si el tamaño nuevo ≥ el anterior > 0, la FNV-1a de
    los primeros `tamaño anterior` bytes es igual a la huella anterior, y más de la mitad de las líneas no vacías
    empiezan con un dígito o tienen `:` en su primera palabra, el libro se borra y se escribe como
    `registro-disco-<hex>` (mismo formato, [§8.8.18](#8818-registro-disco-16-hex)).
@@ -512,51 +513,51 @@ OCUPADA
 
 ### 5.3 Secuencias
 
-**Lanzamiento** (`r_pens_launch`, `razar/cuerpo/gen_leer.py:4109-4130`):
+**Lanzamiento** (`r_pens_launch`, `razar/cuerpo/gen_leer.py:4109-4134`):
 1. Borra (12) y crea `luma/pensadora.datos` (si la apertura falla, termina sin pensadora); reserva una sala de 48
    bytes, escribe sus primeros 40 con el qword `20h` = 2, cierra y libera la sala con el [pedido 3](04-nucleo-abi-de-pedidos.md#92-memoria-y-cajas) (`a` = sala,
-   `b` = 0), el mismo con que `r_un_libro` libera su lista (`razar/cuerpo/gen_leer.py:7702-7703`).
+   `b` = 0), el mismo con que `r_un_libro` libera su lista (`razar/cuerpo/gen_leer.py:7706-7707`).
 2. [Pedido 45](03-nucleo-arranque-memoria-procesos.md#104-herencia-de-firmas-45) (`a` = 0, `b` = `(1<<48) − 2`).
 3. [Pedido 16](03-nucleo-arranque-memoria-procesos.md#92-lanzar-16) con derechos 14, etiqueta `luma/pensadora.bin` (18). Fallo: fin, `PKID` = 0.
 4. `PKID` = hijo + 1, `PBUSY` = 0; reserva `PQBUF` (1024), `PQLEN` = 0.
 5. `r_esperando`: pide el [título de ventana (43)](05-nucleo-pantalla-teclado-vigia.md#59-título-pedido-43) con el texto de 45 bytes `Luma esta despertando: todavia no le
-   escribas` (`razar/cuerpo/gen_leer.py:6781-6833`).
+   escribas` (`razar/cuerpo/gen_leer.py:6785-6837`).
 
-**Envío de una tarea** (`r_pens_say`, `razar/cuerpo/gen_leer.py:4131-4140`): si `PBUSY`, no hace nada. Si no,
+**Envío de una tarea** (`r_pens_say`, `razar/cuerpo/gen_leer.py:4135-4144`): si `PBUSY`, no hace nada. Si no,
 `PBUSY` = 1, `PTASK` = t; [pedido 42](03-nucleo-arranque-memoria-procesos.md#124-huecos-42) sobre el hijo con `b` = 0 si t = 1 y `b` = 1 en otro caso; [pedido 30](04-nucleo-abi-de-pedidos.md#97-comunicación-entre-cabinas) al hijo
 con la palabra t.
 
-**Su pregunta** ([`r_pens_ask`](09-luma-conversacion-y-respuesta.md#32-cuerpo--pensador-r_pens_ask), `razar/cuerpo/gen_leer.py:4142-4169`): si `PKID` = 0 o `PREADY` = 0, responde el
+**Su pregunta** ([`r_pens_ask`](09-luma-conversacion-y-respuesta.md#32-cuerpo--pensador-r_pens_ask), `razar/cuerpo/gen_leer.py:4146-4173`): si `PKID` = 0 o `PREADY` = 0, responde el
 cuerpo ([`r_dlg_sent`](09-luma-conversacion-y-respuesta.md#4-recepción-del-turno-r_dlg_sent)). Si no: copia lo escrito a `D_OUT` (se muestra en el [panel](10-luma-pantalla-lluvia-y-organos-vivos.md#105-panel)); si `PBUSY`, lo anexa a `PQBUF`;
 si no, `pna_send`: borra y escribe `pregunta`, [`r_rain_dice`](09-luma-conversacion-y-respuesta.md#18-la-lluvia-como-dados) ([§6.1](#61-archivos)), `r_pens_say(1)`. Mientras la pensadora no está
-lista, las teclas que escriben no se toman (`razar/cuerpo/gen_leer.py:6495`).
+lista, las teclas que escriben no se toman (`razar/cuerpo/gen_leer.py:6499`).
 
-**Estudio** (`r_pens_free`, `razar/cuerpo/gen_leer.py:4170-4177`): al terminar un acto, si `PREADY` = 0 el cuerpo
+**Estudio** (`r_pens_free`, `razar/cuerpo/gen_leer.py:4174-4181`): al terminar un acto, si `PREADY` = 0 el cuerpo
 estudia solo (`r_self_talk`); si hay algo escrito pendiente o `SEEN` ≠ 0, nada; si no, `r_pens_say(2)`.
 
 **Hablar primero** (`r_dlg_talk`): si `SEEN` ≠ 0 no hace nada; si no, con `PREADY`, `r_pens_say(3)`, y sin
-`PREADY` habla el propio cuerpo (`razar/cuerpo/gen_leer.py:6372-6374`).
+`PREADY` habla el propio cuerpo (`razar/cuerpo/gen_leer.py:6376-6378`).
 
-**Recepción** (`r_mus_mail` → `r_mus_from`, `razar/cuerpo/gen_leer.py:6776-6850`): el cuerpo vacía su buzón con el
+**Recepción** (`r_mus_mail` → `r_mus_from`, `razar/cuerpo/gen_leer.py:6780-6854`): el cuerpo vacía su buzón con el
 [pedido 31](04-nucleo-abi-de-pedidos.md#97-comunicación-entre-cabinas) (`a` = `B + WBUF`, `b` = 0) en cada `r_read_poll`: sin lectora, por `r_mus_mail`; con lectora, en
 `pl_words`, donde las palabras cuyo remitente no es la lectora pasan a `r_mus_from`
-(`razar/cuerpo/gen_leer.py:8457-8462`). Palabra de `PKID − 1`: si es 5, `PREADY` = 1 y `r_lista`; cualquier otra,
+(`razar/cuerpo/gen_leer.py:8461-8466`). Palabra de `PKID − 1`: si es 5, `PREADY` = 1 y `r_lista`; cualquier otra,
 `r_pens_done`. Palabras de `MU_KID − 1` van al [cardumen](07-razar-cardumen-canto-hilos.md#07-razar-cardumen-canto-memoria_pares-hilos-y-nitidez) (`r_mus_word`); otras se descartan.
 
-**Respuesta** (`r_pens_done`, `razar/cuerpo/gen_leer.py:4178-4200`): `PBUSY` = 0; lee hasta 1000 bytes de
+**Respuesta** (`r_pens_done`, `razar/cuerpo/gen_leer.py:4182-4204`): `PBUSY` = 0; lee hasta 1000 bytes de
 `respuesta`. Vacía o error: nada. Si `PTASK` = 2 y los primeros 8 bytes y la longitud son iguales a los de la
 última (`PL8`, `PLL`), se ignora; si no, va al [flujo de la mente](10-luma-pantalla-lluvia-y-organos-vivos.md#1055-flujo-de-la-mente-d_flb) (tipo 1). Si `PTASK` ≠ 2: si es igual a lo que ya
 dice, se ignora; si no, pasa a ser su última palabra (`D_OUT`). Después, si `PQLEN` > 0, envía lo encolado.
 
 ### 5.4 La señal "lista"
 
-`r_lista` (`razar/cuerpo/gen_leer.py:6834-6844`): borra y escribe el archivo de etiqueta `lista` con los 5 bytes
+`r_lista` (`razar/cuerpo/gen_leer.py:6838-6848`): borra y escribe el archivo de etiqueta `lista` con los 5 bytes
 `lista`; `CHANGED` = 1; `r_nombre_titulo` ([pedido 43](05-nucleo-pantalla-teclado-vigia.md#59-título-pedido-43) con su nombre). El archivo no se borra en ninguna rutina
 revisada; su presencia indica que alguna vida llegó a tener la pensadora lista, no que la actual lo esté.
 
 ### 5.5 Bucle de la pensadora
 
-`pz_go` (`razar/cuerpo/gen_leer.py:4201-4246`):
+`pz_go` (`razar/cuerpo/gen_leer.py:4205-4250`):
 
 1. [Pedido 30](04-nucleo-abi-de-pedidos.md#97-comunicación-entre-cabinas) a `fam` 0 con la palabra 5.
 2. `pz_wait`: [pedido 31](04-nucleo-abi-de-pedidos.md#97-comunicación-entre-cabinas) (`a` = `WBUF`, `b` = 16). Si responde 1 y el remitente es 0, atiende la palabra; si el
@@ -568,7 +569,7 @@ revisada; su presencia indica que alguna vida llegó a tener la pensadora lista,
 4. `pz_done`: `r_dlg_mind`; borra y escribe `respuesta` con la respuesta única; [pedido 30](04-nucleo-abi-de-pedidos.md#97-comunicación-entre-cabinas) a `fam` 0 con la
    palabra 4; vuelve a 2.
 
-La pensadora no dibuja (`razar/cuerpo/gen_leer.py:5768`) ni lanza cardumen (`razar/cuerpo/gen_leer.py:6765`).
+La pensadora no dibuja (`razar/cuerpo/gen_leer.py:5772`) ni lanza cardumen (`razar/cuerpo/gen_leer.py:6769`).
 
 ---
 
@@ -576,8 +577,8 @@ La pensadora no dibuja (`razar/cuerpo/gen_leer.py:5768`) ni lanza cardumen (`raz
 
 ### 6.1 Archivos
 
-[`r_canto`](09-luma-conversacion-y-respuesta.md#11-las-costumbres-r_canto) (`razar/cuerpo/gen_leer.py:7184-7295`) usa una sala `LNR` de `C000h` bytes con sus etiquetas a partir de
-`LN_LBL` = `B000h` (`razar/cuerpo/gen_leer.py:7106-7107`):
+[`r_canto`](09-luma-conversacion-y-respuesta.md#11-las-costumbres-r_canto) (`razar/cuerpo/gen_leer.py:7188-7299`) usa una sala `LNR` de `C000h` bytes con sus etiquetas a partir de
+`LN_LBL` = `B000h` (`razar/cuerpo/gen_leer.py:7110-7111`):
 
 | Etiqueta | Escrito por | Formato |
 |---|---|---|
@@ -585,10 +586,10 @@ La pensadora no dibuja (`razar/cuerpo/gen_leer.py:5768`) ni lanza cardumen (`raz
 | `canta` | quien canta | `<lo que dijo el usuario, codificado>\n`. |
 | `razona` | quien canta | `1\n`. |
 | [`cantado`](07-razar-cardumen-canto-hilos.md#28-dados-y-cantado-contrato-con-quien-lo-lanza) | se vacía antes (0 bytes); lo escribe el canto | Letras cantadas; se leen hasta 1000 bytes. |
-| [`dados`](10-luma-pantalla-lluvia-y-organos-vivos.md#1046-archivo-dados) | cuerpo, en `pna_send` | [La lluvia hexadecimal](10-luma-pantalla-lluvia-y-organos-vivos.md#104-lluvia-hexadecimal): `RNLN × RLW` = 38 × 52 = 1976 bytes, por filas; cada byte es espacio o un dígito hexadecimal ASCII (`razar/cuerpo/gen_leer.py:6990-6991`, `razar/cuerpo/gen_leer.py:7452-7465`). |
+| [`dados`](10-luma-pantalla-lluvia-y-organos-vivos.md#1046-archivo-dados) | cuerpo, en `pna_send` | [La lluvia hexadecimal](10-luma-pantalla-lluvia-y-organos-vivos.md#104-lluvia-hexadecimal): `RNLN × RLW` = 38 × 52 = 1976 bytes, por filas; cada byte es espacio o un dígito hexadecimal ASCII (`razar/cuerpo/gen_leer.py:6994-6995`, `razar/cuerpo/gen_leer.py:7456-7469`). |
 | `luma/canto.bin` | instalador | [Programa del canto](07-razar-cardumen-canto-hilos.md#2-memoria_paresjsm-el-núcleo-de-pares-y-el-canto). |
 
-**Codificación de una línea** (`ln_emit`, `razar/cuerpo/gen_leer.py:7154-7170`): cada palabra se reemplaza por la
+**Codificación de una línea** (`ln_emit`, `razar/cuerpo/gen_leer.py:7158-7174`): cada palabra se reemplaza por la
 letra de su clase seguida de un espacio. Las clases se forman por [la regla del hueco](09-luma-conversacion-y-respuesta.md#114-regla-de-cobertura-de-una-costumbre-por-clase-del-hueco) (`ln_class`): dos palabras con
 la misma palabra anterior y la misma siguiente (el inicio y el fin de línea cuentan como palabras) son de una clase.
 La primera vez que se emite una clase recibe la letra `96 + m` (`a`..`z`) para m = 1..26 y `165 + m` para
@@ -603,30 +604,30 @@ m = 27..49; con m > 49 la palabra no se emite. Topes: 1000 tokens, 500 palabras 
 | +16 | Lo que sigue (hasta 480 bytes). |
 | +516 | Línea (hasta 480 bytes). |
 
-Fuente: `razar/cuerpo/gen_leer.py:7205-7206`, `razar/cuerpo/gen_leer.py:2923`, `razar/cuerpo/gen_leer.py:3348-3357`.
+Fuente: `razar/cuerpo/gen_leer.py:7209-7210`, `razar/cuerpo/gen_leer.py:2923`, `razar/cuerpo/gen_leer.py:3348-3357`.
 
 ### 6.2 Secuencia
 
 1. Recorre los `EXN` ejemplos y la línea del usuario (`D_RP`, `D_RPL`); clasifica.
 2. Si un ejemplo tiene exactamente las mismas palabras que lo dicho y no fue dicho ya en la ventana final de
    [`dialogo`](#861-dialogo-me-comi-charla-libros) (4096 bytes), devuelve lo que sigue tal cual, sin cantar.
-3. Según [`CNB`](09-luma-conversacion-y-respuesta.md#28-valores-de-cnb) (`razar/cuerpo/gen_leer.py:7242-7266`):
+3. Según [`CNB`](09-luma-conversacion-y-respuesta.md#28-valores-de-cnb) (`razar/cuerpo/gen_leer.py:7246-7270`):
    - `CNB` = 5: pone `CNB` = 1 y va a `rc_no` (sin canto).
    - `CNB` = 3: pone `CNB` = 1 y sigue al paso 4.
    - Otro valor: busca las palabras de lo dicho (de más de 3 bytes, con clase propia) que ningún ejemplo cubre en
      su línea. Si hay alguna, las deja en `D_WORDS` (`D_NW` = cuántas), pone `CNB` = 2 y devuelve `j0` = 0. Si no
      hay ninguna, pone `CNB` = 0 y va a `rc_no`.
-   `rc_no` (`razar/cuerpo/gen_leer.py:7335`) devuelve lo que sigue del ejemplo cuya línea tiene menos palabras no
-   dichas por el usuario, salteando los ya dichos (`rc_said`); si ya los dijo todos y `CNB` = 0, pone `CNB` = 1 y sigue al paso 4 (canto); si `CNB` ≠ 0, uno al azar entre los `EXN` (`razar/cuerpo/gen_leer.py:7356`, `razar/cuerpo/gen_leer.py:7358`).
+   `rc_no` (`razar/cuerpo/gen_leer.py:7339`) devuelve lo que sigue del ejemplo cuya línea tiene menos palabras no
+   dichas por el usuario, salteando los ya dichos (`rc_said`); si ya los dijo todos y `CNB` = 0, pone `CNB` = 1 y sigue al paso 4 (canto); si `CNB` ≠ 0, uno al azar entre los `EXN` (`razar/cuerpo/gen_leer.py:7360`, `razar/cuerpo/gen_leer.py:7362`).
 4. Escribe `pares`, `canta`, `razona` y vacía `cantado` (cada uno con [pedido 12](04-nucleo-abi-de-pedidos.md#93-archivos-del-sistema) y escritura).
 5. [Pedido 45](03-nucleo-arranque-memoria-procesos.md#104-herencia-de-firmas-45) con `(1<<48) − 2`; [pedido 16](03-nucleo-arranque-memoria-procesos.md#92-lanzar-16) con derechos 14 y etiqueta `luma/canto.bin` (14 bytes) → `NME`.
 6. [Pedido 34](03-nucleo-arranque-memoria-procesos.md#11-presupuesto-y-servicio) sobre `NME` con 50 000 000 instrucciones; [pedido 42](03-nucleo-arranque-memoria-procesos.md#124-huecos-42) sobre `NME` con 0.
 7. Repite el [pedido 19](03-nucleo-arranque-memoria-procesos.md#93-estado-19) sobre `NME` mientras responda −1 (corriendo). No espera palabra alguna del canto.
 8. Lee `cantado` (hasta 1000 bytes); decodifica cada letra ≥ 33 a una palabra de su clase: la que dijo el usuario si es
-   particular, si no la primera de la clase (`razar/cuerpo/gen_leer.py:7296-7317`, continúa en el [capítulo 09](09-luma-conversacion-y-respuesta.md#11-las-costumbres-r_canto)).
+   particular, si no la primera de la clase (`razar/cuerpo/gen_leer.py:7300-7321`, continúa en el [capítulo 09](09-luma-conversacion-y-respuesta.md#11-las-costumbres-r_canto)).
 
 El límite de 50 000 000 instrucciones se fija en el código como cien veces lo medido (515 389) con siete ejemplos
-(`razar/cuerpo/gen_leer.py:7285-7286`). La espera del paso 7 no tiene tope de tiempo propio: depende de la jaula.
+(`razar/cuerpo/gen_leer.py:7289-7290`). La espera del paso 7 no tiene tope de tiempo propio: depende de la jaula.
 
 ---
 
@@ -634,7 +635,7 @@ El límite de 50 000 000 instrucciones se fija en el código como cien veces lo 
 
 ### 7.1 Dormir
 
-`fr_sleep` (`razar/cuerpo/gen_luma.py:464-472`): `N4`++, `SLEPT` = 1, `r_free_save`, y crea el archivo `dormir`
+`fr_sleep` (`razar/cuerpo/gen_luma.py:621-629`): `N4`++, `SLEPT` = 1, `r_free_save`, y crea el archivo `dormir`
 con los 6 bytes `dormir`; luego descanso. El cuerpo no termina por sí mismo.
 
 `luma_vive.sh <carpeta> [libro] [janaxos.exe]` (`razar/cuerpo/luma_vive.sh:19-56`) repite:
@@ -652,21 +653,21 @@ con los 6 bytes `dormir`; luego descanso. El cuerpo no termina por sí mismo.
 
 ### 7.2 Falta de memoria
 
-`fr_nomem` (`razar/cuerpo/gen_luma.py:473-482`): escribe `dormir` igual que `fr_sleep` y termina con
+`fr_nomem` (`razar/cuerpo/gen_luma.py:630-639`): escribe `dormir` igual que `fr_sleep` y termina con
 `jhalt 0BADh`. El vigilante la ve terminar (código 0 si no llegó a ver `dormir` antes; no verificado qué evento
 gana cuando ambos ocurren casi a la vez).
 
 ### 7.3 Renacer
 
 Al nacer de nuevo, `r_free_load` recupera `libre` ([§8.5.1](#851-libre-4640-bytes-binarios)). `r_read_init` compara `STAMP` con el [sello de
-construcción](#23-entradas-leídas-al-generar); si difiere, lo actualiza y pone `NEWST` = 1 (`razar/cuerpo/gen_leer.py:8144`). La primera llamada a
+construcción](#23-entradas-leídas-al-generar); si difiere, lo actualiza y pone `NEWST` = 1 (`razar/cuerpo/gen_leer.py:8148`). La primera llamada a
 `r_free` paga el sueño si `WOKE` y `NEWST` ([§4.4](#44-libertad-elección-de-actos-r_free)). `r_un_libro` rota el libro del estante ([§8.8.7](#887-turno-y-rotación-de-libros)).
 
 ### 7.4 Cierre
 
 [Evento 5](05-nucleo-pantalla-teclado-vigia.md#62-tipos-de-evento): `v_event` llama a `v_calm` (léxicos de las criaturas, `r_save_lex`) y `r_handle` llama a `r_read_end`
-([pedido 33](03-nucleo-arranque-memoria-procesos.md#94-terminar-a-un-hijo-33) sobre la lectora) y termina (`razar/cuerpo/gen_luma.py:997`, `razar/cuerpo/gen_formas.py:386-390`,
-`razar/cuerpo/gen_leer.py:8435-8438`). La pensadora termina sola cuando su [pedido 29](04-nucleo-abi-de-pedidos.md#97-comunicación-entre-cabinas) devuelve −1. Lo que una
+([pedido 33](03-nucleo-arranque-memoria-procesos.md#94-terminar-a-un-hijo-33) sobre la lectora) y termina (`razar/cuerpo/gen_luma.py:1154`, `razar/cuerpo/gen_formas.py:386-390`,
+`razar/cuerpo/gen_leer.py:8439-8442`). La pensadora termina sola cuando su [pedido 29](04-nucleo-abi-de-pedidos.md#97-comunicación-entre-cabinas) devuelve −1. Lo que una
 lectura en curso calculó no se guarda.
 
 ---
@@ -684,7 +685,7 @@ lectura en curso calculó no se guarda.
 
 ### 8.2 Formato anillo (`anillo1`)
 
-Con `PRESENT` (`razar/cuerpo/gen_luma.py:41`), los registros de eventos son [anillos](10-luma-pantalla-lluvia-y-organos-vivos.md#1013-anillos-del-presente) (`razar/cuerpo/gen_luma.py:771-820`).
+Con `PRESENT` (`razar/cuerpo/gen_luma.py:41`), los registros de eventos son [anillos](10-luma-pantalla-lluvia-y-organos-vivos.md#1013-anillos-del-presente) (`razar/cuerpo/gen_luma.py:928-977`).
 Descriptor en memoria (12 qwords, en `RINGS` = `6600h` + 96·i): +0 manejador, +8 `K` (líneas), +16 longitud de
 línea, +24 cantidad total escrita, +32..+88 ocho contadores por motivo.
 
@@ -813,7 +814,8 @@ ser `#` seguido de 16 hex (la huella), sin ruta (`razar/cuerpo/gen_comer.py:336-
 bytes): +0 dirección de la ruta, +8 su longitud, +16 tamaño del archivo, +24 huella (FNV de la ruta, o la del `#`),
 +32 comida.
 
-Una casa propia no la reescribe `luma.sh`: [`abrir_despensa.py`](#9-herramientas-de-mantenimiento-de-la-casa) le agrega líneas con
+Su boca le agrega líneas `%09d ../casa/<etiqueta en hex>` por cada archivo que no es texto de su comida (`he_pic`,
+[cap. 10 §10.11.6](10-luma-pantalla-lluvia-y-organos-vivos.md#10116-comida-como-colores-he_pic)) y rehace la cabecera. Una casa propia no la reescribe `luma.sh`: [`abrir_despensa.py`](#9-herramientas-de-mantenimiento-de-la-casa) le agrega líneas con
 ruta y deja las huellas. Se lee al nacer, así que las nubes nuevas se comen desde el nacimiento siguiente. **Bocado:** la despensa guarda la colección entera, pero cada vida toma a lo sumo `BOCADO` = 10 entradas sin comer (en el orden de la despensa); las demás esperan la vida siguiente ([cap. 10 §10.10.1](10-luma-pantalla-lluvia-y-organos-vivos.md#10101-despensa)). En la casa pública, una ruta puede ser relativa
 (`../casa/<etiqueta>`): el [pedido 37](04-nucleo-abi-de-pedidos.md#94-salidas-al-anfitrión) la resuelve contra el directorio actual del núcleo, que `luma.exe` pone en `bin\`.
 
@@ -911,8 +913,8 @@ si no, `dialogo`. Siempre anexado.
 
 Etiqueta `trato-` + la etiqueta del libro cuya [firma](09-luma-conversacion-y-respuesta.md#19-firmas-de-idioma-lj_) tiene quien habla, truncada para que la etiqueta completa no
 pase de 118 bytes; se guarda en la sala `WHOR` como `{longitud (qword), etiqueta}`
-(`razar/cuerpo/gen_leer.py:5593-5606`). Contenido anexado por la pensadora en cada pregunta atendida
-(`razar/cuerpo/gen_leer.py:4215-4233`): `vos: <pregunta>` + `\nluma: ` + `<respuesta>` + `\n`.
+(`razar/cuerpo/gen_leer.py:5597-5610`). Contenido anexado por la pensadora en cada pregunta atendida
+(`razar/cuerpo/gen_leer.py:4219-4237`): `vos: <pregunta>` + `\nluma: ` + `<respuesta>` + `\n`.
 
 #### 8.6.3 `pregunta`, `respuesta`, `lista`
 
@@ -923,24 +925,24 @@ cuerpo lee hasta 1000). `lista`: 5 bytes `lista`.
 
 #### 8.7.1 `gustos`, `animo`, `imagina`
 
-`gustos` (`razar/cuerpo/gen_leer.py:5099-5108`): 32 bytes (`GU_F + 32`: tres desacuerdos de [marco](09-luma-conversacion-y-respuesta.md#63-el-marco-r_marco) y el marco en
+`gustos` (`razar/cuerpo/gen_leer.py:5103-5112`): 32 bytes (`GU_F + 32`: tres desacuerdos de [marco](09-luma-conversacion-y-respuesta.md#63-el-marco-r_marco) y el marco en
 que confía) y luego `n` entradas de 24 bytes `{huella del libro, N, S}`, n ≤ `GU_K` = 256; al cargar, n = bytes/24.
 `animo`: `AN_SZ` = 8 × 64 × 24 = 12 288 bytes: 8 estados de ánimo × 64 palabras × `{huella, veces, marca}`
 (`razar/cuerpo/gen_leer.py:447-449`). `imagina`: 16 bytes `{N, S}` (`IG_N`, `IG_S`)
-(`razar/cuerpo/gen_leer.py:5078-5079`, `razar/cuerpo/gen_leer.py:5331`).
+(`razar/cuerpo/gen_leer.py:5082-5083`, `razar/cuerpo/gen_leer.py:5335`).
 
 #### 8.7.2 `imaginado`
 
-Anexado (`razar/cuerpo/gen_leer.py:5407-5415`): `<cláusula> | <palabra original> > <palabra nueva>\n`.
+Anexado (`razar/cuerpo/gen_leer.py:5411-5419`): `<cláusula> | <palabra original> > <palabra nueva>\n`.
 
 #### 8.7.3 `lenguas`
 
 Secuencia de entradas de 32 + `VB` = 270 368 bytes (`razar/cuerpo/gen_leer.py:548-549`,
-`razar/cuerpo/gen_leer.py:5677-5688`):
+`razar/cuerpo/gen_leer.py:5681-5692`):
 
 | Desp. | Tam. | Campo |
 |---|---|---|
-| 0 | 8 | Clave del libro: `h = h·31 + byte` (módulo 2^64) sobre la etiqueta tal como aparece en [la lista de la casa](09-luma-conversacion-y-respuesta.md#15-la-lista-de-libros), incluida la `e` si está en espera ([`lj_hash`](09-luma-conversacion-y-respuesta.md#191-modelo), `razar/cuerpo/gen_leer.py:5483-5488`; los llamadores pasan la etiqueta de la entrada de lista sin quitarle nada, `razar/cuerpo/gen_leer.py:5578`) |
+| 0 | 8 | Clave del libro: `h = h·31 + byte` (módulo 2^64) sobre la etiqueta tal como aparece en [la lista de la casa](09-luma-conversacion-y-respuesta.md#15-la-lista-de-libros), incluida la `e` si está en espera ([`lj_hash`](09-luma-conversacion-y-respuesta.md#191-modelo), `razar/cuerpo/gen_leer.py:5487-5492`; los llamadores pasan la etiqueta de la entrada de lista sin quitarle nada, `razar/cuerpo/gen_leer.py:5582`) |
 | 8 | 8 | Tamaño del libro al contarlo |
 | 16 | 8 | Costo del texto del usuario con esta firma |
 | 24 | 8 | Dirección en memoria de la firma al momento de guardar (sin significado al cargar; el comentario de `razar/cuerpo/desintoxicar_firmas.py:6` lo describe como 0) |
@@ -954,7 +956,7 @@ Una entrada no leída entera se descarta.
 
 La etiqueta `caminos` la usan dos rutinas con formatos incompatibles:
 
-1. **Sus maneras** ([`wy_save`](09-luma-conversacion-y-respuesta.md#9-el-camino-wy_go)/`wy_load`, `razar/cuerpo/gen_leer.py:5015-5062`), reescritura binaria: 32 bytes
+1. **Sus maneras** ([`wy_save`](09-luma-conversacion-y-respuesta.md#9-el-camino-wy_go)/`wy_load`, `razar/cuerpo/gen_leer.py:5019-5066`), reescritura binaria: 32 bytes
    `{WY_N, WY_S, WY_AN, WY_VN}`; `WY_VN` palabras de su alfabeto; su manera actual; y `WY_AN` archivadas, cada una
    `{motivo (8 bytes), palabra}`. Una palabra es `{longitud L (qword), L qwords de letras}`. Motivos: 1 no pagada,
    2 perdió su lugar, 3 pagada pero no más que la suya (`razar/cuerpo/gen_leer.py:520-523`). [Letras de pasos](09-luma-conversacion-y-respuesta.md#91-pasos)
@@ -972,7 +974,7 @@ ejecución no está verificado.
 #### 8.7.5 `siluetas`
 
 `48 · 9` = 432 bytes: por cada uno de los 9 pasos, 6 qwords (inicio, tomada, traída) × (tomada, traída)
-(`razar/cuerpo/gen_leer.py:4475`, `razar/cuerpo/gen_leer.py:4626-4640`). Sólo se acepta leído entero.
+(`razar/cuerpo/gen_leer.py:4479`, `razar/cuerpo/gen_leer.py:4630-4644`). Sólo se acepta leído entero.
 
 #### 8.7.6 `arbol`
 
@@ -989,18 +991,18 @@ de `AR_NS` = 32 + 4096 = 4128 bytes `{padre, primer hijo, siguiente hermano, lib
 
 Registros binarios de 48 bytes (`ENT`, `razar/cuerpo/gen_leer.py:631`), anexados y nunca reescritos: +0 `lo` y +8
 `hi` (nombre de la receta), +16 puntaje, +24 estante, +32 genoma, +40 alfabeto. Al cargar sólo se usan los que
-coinciden con [`SHELF`](06-razar-lectura-y-organos.md#115-huella-y-estante) y [`ALPHA`](06-razar-lectura-y-organos.md#103-el-alfabeto) (`razar/cuerpo/gen_leer.py:8116-8120`, `razar/cuerpo/gen_leer.py:8125-8135`).
+coinciden con [`SHELF`](06-razar-lectura-y-organos.md#115-huella-y-estante) y [`ALPHA`](06-razar-lectura-y-organos.md#103-el-alfabeto) (`razar/cuerpo/gen_leer.py:8120-8124`, `razar/cuerpo/gen_leer.py:8129-8139`).
 Valores especiales del puntaje: `UNK` = 2^63 (sin lectura), `BAD` = −2^62 (rota)
 (`razar/cuerpo/gen_leer.py:244-245`).
 
 #### 8.8.2 `recetas`
 
-Anexado (`razar/cuerpo/gen_leer.py:7888-7916`): `<puntaje> <receta>[ = <receta dicha plana>]\n`. Puntaje decimal con
+Anexado (`razar/cuerpo/gen_leer.py:7892-7920`): `<puntaje> <receta>[ = <receta dicha plana>]\n`. Puntaje decimal con
 `-` si es negativo, o `nada` si es `BAD`. Letras como `'0'+v` para v < 10 y `'0'+v+7` (`A`..`F`) para v ≥ 10.
 
 #### 8.8.3 `linaje`
 
-Anexado (`razar/cuerpo/gen_leer.py:7918-7955`). Si el archivo está vacío, primero 8 líneas `= <lugar 1-8> <receta>`.
+Anexado (`razar/cuerpo/gen_leer.py:7922-7959`). Si el archivo está vacío, primero 8 líneas `= <lugar 1-8> <receta>`.
 Luego una línea por victoria: `<EPOCH> <lugar 1-8> <k>[-<quitadas>][+<puestas>] <cómo>\n`, donde `k` = letras
 iguales al inicio; las letras con la codificación de [§8.8.2](#882-recetas); `<cómo>` = `p` (pensar), `x<n>` (`n` = `LX`, la forma
 cruzada + 1) o `l<d>` (`d` = `LORG − 1`, la vía de lectura: 0 lo que tenía Razar, 1 una letra, 3 una canción, 4
@@ -1016,9 +1018,9 @@ está en la puerta de entrada.
 #### 8.8.5 `libro-preguntas`, `preguntas-mias`, `preguntas-viejas`
 
 `libro-preguntas`: líneas de texto (las preguntas del corazón; es parte de `HEART`). `preguntas-mias`: reescritura,
-una línea por pregunta propia (`razar/cuerpo/gen_leer.py:1210-1220`, `razar/cuerpo/gen_leer.py:6356`).
+una línea por pregunta propia (`razar/cuerpo/gen_leer.py:1210-1220`, `razar/cuerpo/gen_leer.py:6360`).
 `preguntas-viejas`: anexado, una línea de hasta 250 bytes + `\n` por pregunta reemplazada
-(`razar/cuerpo/gen_leer.py:6341-6353`).
+(`razar/cuerpo/gen_leer.py:6345-6357`).
 
 #### 8.8.6 Corazón
 
@@ -1028,7 +1030,7 @@ libros nunca rotan ([§8.8.7](#887-turno-y-rotación-de-libros)). Su contenido e
 
 #### 8.8.7 `turno` y rotación de libros
 
-`r_un_libro` (`razar/cuerpo/gen_leer.py:7656-7705`), sólo si existe `turno` (se leen hasta 250 bytes: la etiqueta
+`r_un_libro` (`razar/cuerpo/gen_leer.py:7660-7709`), sólo si existe `turno` (se leen hasta 250 bytes: la etiqueta
 del libro actual, sin `e`):
 1. Lista la casa ([pedido 14](04-nucleo-abi-de-pedidos.md#93-archivos-del-sistema), duplicando la sala desde 4096 hasta que la cantidad se repita). Entrada de lista:
    qword de longitud, etiqueta, relleno a múltiplo de 8.
@@ -1047,7 +1049,7 @@ letras, uno de cada diez apartado, modelo de orden 3, costo `Σ log2(t+96) − l
 #### 8.8.9 `engranajes`
 
 Hasta `NGEARS` = 105 entradas de 128 bytes, leídas en `DBUF + 4400h` (`razar/cuerpo/gen_leer.py:269`,
-`razar/cuerpo/gen_leer.py:8149-8161`). Sin archivo, [`r_gears`](10-luma-pantalla-lluvia-y-organos-vivos.md#1093-conteo-y-selección-r_gears) los fabrica desmontando su propio código. El formato
+`razar/cuerpo/gen_leer.py:8153-8165`). Sin archivo, [`r_gears`](10-luma-pantalla-lluvia-y-organos-vivos.md#1093-conteo-y-selección-r_gears) los fabrica desmontando su propio código. El formato
 interno de cada entrada pertenece al [capítulo 06](06-razar-lectura-y-organos.md#107-engranajes-formato-de-128-bytes) (`razar/lectura/organo.inc:54`, `razar/lectura/organo.inc:100-102`).
 
 #### 8.8.10 `comida`, `digerido`
@@ -1059,13 +1061,13 @@ desde `DOUT0` hasta `GNW` (`razar/cuerpo/gen_leer.py:1447-1448`, `razar/cuerpo/g
 #### 8.8.11 `letras`, `abecedario`
 
 `letras`: libro de letras en formato `código:puntos`, 32 hex para 8×16 o 64 para 16×16
-(`razar/cuerpo/gen_leer.py:6559-6560`). `abecedario`: una línea de `letras` por letra aprendida, tal cual; al nacer
+(`razar/cuerpo/gen_leer.py:6563-6564`). `abecedario`: una línea de `letras` por letra aprendida, tal cual; al nacer
 cada línea se agrega con `r_letra_add` (`razar/cuerpo/gen_leer.py:2504-2517`).
 
 #### 8.8.12 `carta1`
 
 16 bytes leídos una vez si `GENOME` = 0: el primer qword (si ≠ 0) es el [genoma](06-razar-lectura-y-organos.md#93-genoma-y-evolución); si no, `GENOME0` = `010208h`
-(`razar/cuerpo/gen_leer.py:8162-8170`).
+(`razar/cuerpo/gen_leer.py:8166-8174`).
 
 #### 8.8.13 `p` y `luma/*`
 
@@ -1079,7 +1081,7 @@ cada línea se agrega con `r_letra_add` (`razar/cuerpo/gen_leer.py:2504-2517`).
 `cables-matriz`: `BYTES + 8` bytes, `BYTES = ((NC² + 7)//8 + 7)//8·8`; qword 0 = `NC`; luego el bit
 `(anterior−1)·NC + actual`. Si el `NC` guardado difiere, se reinicia. `libro-cables-vivos` (o `elibro-cables-vivos`
 si no es el libro del turno): anexado, `<A>, luego <B>.\n`. `luma/cables.nombres`: un nombre por línea; si no tiene
-exactamente `NC` líneas, los [cables](#28-cables-vivos) no se activan (`razar/cuerpo/gen_leer.py:8623-8680`).
+exactamente `NC` líneas, los [cables](#28-cables-vivos) no se activan (`razar/cuerpo/gen_leer.py:8627-8684`).
 
 #### 8.8.16 `libro-*`, `elibro-*`
 
@@ -1088,13 +1090,13 @@ casa puede tener uno solo en el estante por vez si existe `turno` ([§8.8.7](#88
 
 #### 8.8.17 `libro-disco-<16 hex>`, `elibro-disco-<16 hex>`
 
-`razar/cuerpo/gen_luma.py:314-319`: +0 huella FNV-1a del contenido (8 bytes LE), +8 tamaño (8 bytes LE), +16 ruta
+`razar/cuerpo/gen_luma.py:332-337`: +0 huella FNV-1a del contenido (8 bytes LE), +8 tamaño (8 bytes LE), +16 ruta
 del anfitrión (UTF-8, sin terminador). Los lectores de libros lo reconocen con `r_isdisk` y no lo leen como líneas
-(`razar/cuerpo/gen_leer.py:4247-4252`).
+(`razar/cuerpo/gen_leer.py:4251-4256`).
 
 #### 8.8.18 `registro-disco-<16 hex>`
 
-Mismo formato que [§8.8.17](#8817-libro-disco-16-hex-elibro-disco-16-hex) (`razar/cuerpo/gen_luma.py:366-370`); marca un archivo que crece al final y no se come.
+Mismo formato que [§8.8.17](#8817-libro-disco-16-hex-elibro-disco-16-hex) (`razar/cuerpo/gen_luma.py:384-388`); marca un archivo que crece al final y no se come.
 
 ### 8.9 Archivos de las criaturas (`vida-*`)
 
@@ -1134,12 +1136,12 @@ Cabecera de 16 bytes `lexico1 NNNNNNN\n`; líneas de 37 bytes `<huella 16> <m 2>
 
 #### 8.9.6 `vida-intercambios` (65 bytes)
 
-`razar/cuerpo/gen_luma.py:730-750`: cuadro (9) 0; tipo `F` (a una forma), `C` (a una criatura), `M` (mutación) en
+`razar/cuerpo/gen_luma.py:887-907`: cuadro (9) 0; tipo `F` (a una forma), `C` (a una criatura), `M` (mutación) en
 10; criatura (16 hex) 12; forma (1) 29; receta candidata (31) 31; veredicto `W`, `L`, `K` o `P` en 63; `\n` en 64.
 
 #### 8.9.7 `vida-cuerpos`
 
-`razar/cuerpo/gen_luma.py:751-769`: cabecera de 16 bytes `cuerpos1 NNNNNN\n`; N líneas de 56 bytes: huella (16 hex),
+`razar/cuerpo/gen_luma.py:908-926`: cabecera de 16 bytes `cuerpos1 NNNNNN\n`; N líneas de 56 bytes: huella (16 hex),
 espacio, receta del cuerpo (31) en 17, espacio, bits aprendidos (6) en 49, `\n` en 55. La línea i corresponde a la
 criatura i y sólo se aplica si la huella coincide.
 
@@ -1150,7 +1152,7 @@ cabecera de 15 bytes con la cantidad en desp. 8 (6 dígitos) y luego registros d
 `codigo_comun.py` (`razar/cuerpo/codigo_comun.py:228-229`) (`razar/cuerpo/gen_vida.py:1414-1424`). `vida-nube-<huella>`: [nube v3](05-nucleo-pantalla-teclado-vigia.md#41-formato-nube-versión-3-lo-que-lee-el-núcleo)
 de 40 × 50: cabecera de 28 bytes (`NUBE`, 3, `00 00 80 3F`, `00 00`, 1, `00 00 80 3F`, 8 ceros, ancho u16 = 40,
 alto u16 = 50), 250 bytes de bits (bit `c mod 8` del byte `c/8` para la celda c), y 3 bytes RGB por celda marcada;
-contorno en el color más contado de la comida y el interior en el segundo (`razar/cuerpo/gen_luma.py:1081-1114`).
+contorno en el color más contado de la comida y el interior en el segundo (`razar/cuerpo/gen_luma.py:1238-1271`).
 
 ---
 
@@ -1164,7 +1166,7 @@ Todas operan sobre una casa con la ventana cerrada y nada borran: lo que sale se
 | `desintoxicar_tema.py <casa> <archivo> <trozo> <motivo>` | trozo de ruta | Quita saludos y libros del disco cuya ruta contiene el trozo (ruta desde el byte 16, o 8 si el archivo mide ≤ 16). | `razar/cuerpo/desintoxicar_tema.py:7-42` |
 | `desintoxicar_fuera.py <casa> <archivo> <carpeta> <motivo>` | carpeta de comida | Mueve libros del disco fuera de la carpeta; quita de `me-comi` los avisos de rutas fuera; quita de `dialogo` las líneas `luma: ` con bytes de control (salvo 9, 13) o con una ruta de unidad. | `razar/cuerpo/desintoxicar_fuera.py:14-56` |
 | `desintoxicar_firmas.py <casa> <archivo> [<trozo>]` | — | Exige que `lenguas` sea múltiplo de 270 368; conserva las firmas cuya clave (h·31 + byte sobre la etiqueta hexadecimal decodificada de cada archivo presente) coincide; las demás van a un zip. Con trozo, filtra `me-comi`. | `razar/cuerpo/desintoxicar_firmas.py:17-59` |
-| `armar_luma_publica.py` | `[casa] [salida]` | Copia la casa sin identidad (y lo que comió de su comida que es libre de dar, cada cosa como un libro `elibro-comida-<nombre>`, `COMIDA_LIBRE`): excluye etiquetas con `-disco-`, `trato-*`, una lista de etiquetas de identidad (nombre, firma, charla con su autor) y una lista de libros (diario, corazón, identidad); de lo que va saca las líneas con los nombres de su autor (líneas y palabras de `libro-nombres-de-tu-papa` que ningún otro libro dice); en `despensa`, cada nube de una carpeta de `NUBES_LIBRES` viaja dentro de la casa como archivo `nube-<nombre>` y su línea la nombra `../casa/<etiqueta>` (relativa al directorio del núcleo, `bin\`), y cada otra ruta viaja como su huella (`#` y 16 hex, como `migrar_luma.py`); escribe un índice y un zip. | `razar/cuerpo/armar_luma_publica.py:1-132` |
+| `armar_luma_publica.py` | `[casa] [salida]` | Copia la casa sin identidad (y lo que comió de su comida que es libre de dar, cada cosa como un libro `elibro-comida-<nombre>`, `COMIDA_LIBRE`): excluye etiquetas con `-disco-`, `trato-*`, una lista de etiquetas de identidad (nombre, firma, charla con su autor) y una lista de libros (diario, corazón, identidad); de lo que va saca las líneas con los nombres de su autor (líneas y palabras de `libro-nombres-de-tu-papa` que ningún otro libro dice); en `despensa`, cada nube de una carpeta de `NUBES_LIBRES` viaja dentro de la casa como archivo `nube-<nombre>` y su línea la nombra `../casa/<etiqueta>` (relativa al directorio del núcleo, `bin\`), una línea `../casa/<etiqueta>` viaja si su archivo viaja (una `nube-disco-*` que hizo su boca con la comida de su autor no viaja, ni su línea), y cada otra ruta viaja como su huella (`#` y 16 hex, como `migrar_luma.py`); escribe un índice y un zip. | `razar/cuerpo/armar_luma_publica.py:1-141` |
 | `abrir_despensa.py` | `<casa> <carpeta de nubes> [tanda]` | Copia `despensa` en `despensa-copias` (al lado de la casa) y le agrega, hasta `tanda`, una línea `%09d <ruta>` por cada `.nube` de la carpeta que no esté; rehace la cabecera (cantidad, mayor tamaño, bytes). | `razar/cuerpo/abrir_despensa.py:1-26` |
 
 `desintoxicar.py` lee la ruta del libro del disco desde el byte 8, que corresponde a un formato anterior al actual
@@ -1193,16 +1195,16 @@ Los demás archivos de `razar/corazon` son textos personales y no se describen.
 | Variables globales | `< 8000h`; `G` en `200h..7F8h`, 171 + 19 (`CB`) de 192 | [§2.5](#25-la-tabla-general-g-y-sus-límites) |
 | Letras por receta | ≤ 31 (`LMAX`) | `razar/cuerpo/gen_formas.py:49` |
 | Formas | 8 (`NF`); `make()` exige `NF == 8` | `razar/cuerpo/gen_formas.py:39`, `razar/cuerpo/gen_leer.py:640` |
-| Saltos | ±32767 palabras; estaciones cada ≤ 30000 | `razar/cuerpo/gen_leer.py:8741-8818` |
+| Saltos | ±32767 palabras; estaciones cada ≤ 30000 | `razar/cuerpo/gen_leer.py:8745-8822` |
 | Engranajes | ≤ 105 × 128 bytes | `razar/cuerpo/gen_leer.py:269` |
 | Gustos | ≤ 256 libros | `razar/cuerpo/gen_leer.py:433` |
 | Ejemplos del canto | ≤ 7 de 1024 bytes | `razar/cuerpo/gen_leer.py:2923` |
-| Respuesta, pregunta | se leen ≤ 1000 bytes | `razar/cuerpo/gen_leer.py:4184`, `razar/cuerpo/gen_leer.py:4211` |
-| Cola del usuario | 1024 bytes de sala, copias de hasta 1000 | `razar/cuerpo/gen_leer.py:4126`, `razar/cuerpo/gen_leer.py:4157` |
-| Criaturas en `TAB` | 255 entradas (254 elegibles) | `razar/cuerpo/gen_luma.py:189`, `razar/cuerpo/gen_luma.py:437` |
+| Respuesta, pregunta | se leen ≤ 1000 bytes | `razar/cuerpo/gen_leer.py:4188`, `razar/cuerpo/gen_leer.py:4215` |
+| Cola del usuario | 1024 bytes de sala, copias de hasta 1000 | `razar/cuerpo/gen_leer.py:4130`, `razar/cuerpo/gen_leer.py:4161` |
+| Criaturas en `TAB` | 255 entradas (254 elegibles) | `razar/cuerpo/gen_luma.py:189`, `razar/cuerpo/gen_luma.py:594` |
 | Ruta del vigía | 4096 bytes; trozo de lectura 65 536 | `razar/cuerpo/gen_luma.py:243` |
-| Jaula del canto | 50 000 000 instrucciones | `razar/cuerpo/gen_leer.py:7289` |
-| Códigos de fin | `0BADh` (error de espera o falta de memoria), `WINSRUN` (cierre, o fin de una espera infinita sin ventana), 0 (pensadora huérfana, pruebas) | `razar/cuerpo/gen_formas.py:367-368`, `razar/cuerpo/gen_formas.py:390`, `razar/cuerpo/gen_luma.py:482`, `razar/cuerpo/gen_leer.py:4246` |
+| Jaula del canto | 50 000 000 instrucciones | `razar/cuerpo/gen_leer.py:7293` |
+| Códigos de fin | `0BADh` (error de espera o falta de memoria), `WINSRUN` (cierre, o fin de una espera infinita sin ventana), 0 (pensadora huérfana, pruebas) | `razar/cuerpo/gen_formas.py:367-368`, `razar/cuerpo/gen_formas.py:390`, `razar/cuerpo/gen_luma.py:639`, `razar/cuerpo/gen_leer.py:4250` |
 | Códigos del vigilante | 0 cierre, 3 dormir, otro → `cuida.estado` | `razar/cuerpo/luma_vive.sh:43-55` |
 
 ---

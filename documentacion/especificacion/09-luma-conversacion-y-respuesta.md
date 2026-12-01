@@ -37,7 +37,7 @@ su número, su semántica es la del [capítulo 04](04-nucleo-abi-de-pedidos.md#8
 | `ld(r, "NOMBRE")` / `st(r, "NOMBRE")` | Lectura/escritura de una variable global con nombre (por ejemplo `EXR`, `CNB`). Su dirección la asigna el generador (`razar/cuerpo/gen_formas.py:188-189`). | `gen_leer.py:636` |
 | `gl(r, OFF)` / `gs(r, OFF)` | Lectura/escritura del qword en `B + OFF`, donde `B = ST["free"]` es el [bloque propio](08-luma-cuerpo-procesos-y-casa.md#261-bloque-libre-b--stfree) (64 KB según el comentario de `gen_leer.py:250`; `razar/cuerpo/gen_luma.py:95-96`). | `gen_leer.py:637`, `gen_leer.py:642-643` |
 | `dl(r, OFF)` / `ds(r, OFF)` / `da(r, OFF)` | Lectura, escritura y dirección de `DLR + OFF` (la sala de la palabra, [§2.1](#21-la-sala-de-la-palabra-dlr-32768-bytes)). | `gen_leer.py:2491-2557` (uso) |
-| `gb(r, OFF)` / `gbs(r, OFF)` | Lectura/escritura de `[D_GBLK] + OFF` (la sala de gustos, [§2.2](#22-la-sala-de-gustos-d_gblk)). | `gen_leer.py:4471-4472` |
+| `gb(r, OFF)` / `gbs(r, OFF)` | Lectura/escritura de `[D_GBLK] + OFF` (la sala de gustos, [§2.2](#22-la-sala-de-gustos-d_gblk)). | `gen_leer.py:4475-4476` |
 | `r_tocar(j10=pedido, j11=a, j12=b)` | [Un pedido al núcleo](04-nucleo-abi-de-pedidos.md#8-tabla-resumen-de-pedidos); respuesta en `j13`, `b` devuelto en `j12`. | `razar/cuerpo/gen_formas.py:1329-1331` |
 | `r_file(j10)` | 5 leer, 6 escribir, 7 cerrar, 38 posicionar, sobre el manejador `FH`. `38` con `j11 = -1` deja en `j13` el tamaño del archivo (posición final). | `razar/cuerpo/gen_vida.py:1898`, [capítulo 04](04-nucleo-abi-de-pedidos.md#93-archivos-del-sistema) |
 | `r_open(j11=etiqueta, j12=bytes)` | Abre por etiqueta ([pedido 4](04-nucleo-abi-de-pedidos.md#93-archivos-del-sistema)); el manejador queda en `FH`, negativo si falla. | `razar/cuerpo/gen_formas.py:1098-1099` |
@@ -69,7 +69,7 @@ salta lo que no es letra hasta una letra o hasta un byte 10 (fin de línea). Dev
 (`gen_leer.py:703`, `gen_leer.py:769-774`). Mayúsculas y minúsculas ASCII dan la misma huella.
 
 **Palabra que cuenta**: en casi todo el capítulo sólo cuentan las palabras de 4 letras o más (`j0 ≥ 4`), por ejemplo
-`gen_leer.py:2561`, `gen_leer.py:3154`, `gen_leer.py:5193`.
+`gen_leer.py:2561`, `gen_leer.py:3154`, `gen_leer.py:5197`.
 
 ### 1.4 Deseo y azar
 
@@ -80,26 +80,26 @@ salta lo que no es letra hasta una letra o hasta un byte 10 (fin de línea). Dev
 - Una decisión "por deseo contra el azar" toma la rama cuando `r_randmod(2^20) < deseo`
   (por ejemplo `gen_leer.py:3981`).
 - **Reservorio**: varias rutinas eligen entre candidatos con pesos `w_i` así: acumulan `W += w_i` y se quedan con el
-  candidato `i` si `r_randmod(W) < w_i` (por ejemplo `gen_leer.py:4345-4346`, `gen_leer.py:5277`).
+  candidato `i` si `r_randmod(W) < w_i` (por ejemplo `gen_leer.py:4349-4350`, `gen_leer.py:5281`).
 
 ### 1.5 La lista de libros
 
-`ul_list` (`gen_leer.py:7640-7650`) pide [la lista de la casa](04-nucleo-abi-de-pedidos.md#103-del-nombre-de-archivo-a-la-etiqueta-listado) ([pedido 14](04-nucleo-abi-de-pedidos.md#93-archivos-del-sistema)) en una sala que se duplica hasta que la
+`ul_list` (`gen_leer.py:7644-7654`) pide [la lista de la casa](04-nucleo-abi-de-pedidos.md#103-del-nombre-de-archivo-a-la-etiqueta-listado) ([pedido 14](04-nucleo-abi-de-pedidos.md#93-archivos-del-sistema)) en una sala que se duplica hasta que la
 cuenta se repite. Deja en `ULB` la sala y en `ULN` la cantidad. Cada entrada es: un qword con la longitud `n` de la
 etiqueta, la etiqueta, y relleno hasta múltiplo de 8; la siguiente entrada está en `+8 + ((n + 7) & ~7)`
 (`gen_leer.py:3413`).
 
 | Clase de etiqueta | Regla | Fuente |
 |---|---|---|
-| Libro | Empieza por `libro`, o por `elibro` ([libro en espera de turno](08-luma-cuerpo-procesos-y-casa.md#887-turno-y-rotación-de-libros)). | `gen_leer.py:3076-3087`, `gen_leer.py:5876-5890` |
-| Charla | Exactamente [`dialogo`](08-luma-cuerpo-procesos-y-casa.md#861-dialogo-me-comi-charla-libros) (7 bytes). Cuando se lee, `D_LIVE = 1`. | `gen_leer.py:3079-3082`, `gen_leer.py:5689-5695` |
+| Libro | Empieza por `libro`, o por `elibro` ([libro en espera de turno](08-luma-cuerpo-procesos-y-casa.md#887-turno-y-rotación-de-libros)). | `gen_leer.py:3076-3087`, `gen_leer.py:5880-5894` |
+| Charla | Exactamente [`dialogo`](08-luma-cuerpo-procesos-y-casa.md#861-dialogo-me-comi-charla-libros) (7 bytes). Cuando se lee, `D_LIVE = 1`. | `gen_leer.py:3079-3082`, `gen_leer.py:5693-5699` |
 | El Libro | Exactamente `libro` (5 bytes) o `elibro` (6 bytes). | `gen_leer.py:3118-3124` |
-| [Libro de disco](08-luma-cuerpo-procesos-y-casa.md#8817-libro-disco-16-hex-elibro-disco-16-hex) | Contiene `-disco` en algún punto de la etiqueta: se descarta siempre. | `gen_leer.py:4247-4262` |
+| [Libro de disco](08-luma-cuerpo-procesos-y-casa.md#8817-libro-disco-16-hex-elibro-disco-16-hex) | Contiene `-disco` en algún punto de la etiqueta: se descarta siempre. | `gen_leer.py:4251-4266` |
 | [Libros del corazón](08-luma-cuerpo-procesos-y-casa.md#886-corazón) (`HEART`) | Tupla fija de cuatro etiquetas, comparadas byte a byte y en ese orden: [`libro-firma`](08-luma-cuerpo-procesos-y-casa.md#888-firma), [`libro-preguntas`](08-luma-cuerpo-procesos-y-casa.md#885-libro-preguntas-preguntas-mias-preguntas-viejas) y dos etiquetas más de libros del autor (literales en la fuente; su contenido no se especifica). | `gen_leer.py:604` |
 
 La huella de una etiqueta de libro es `h = 0; h = 31h + byte`: para gustos, sobre la etiqueta sin la `e`
-inicial de espera (`gen_leer.py:5118-5128`); para firmas (`lj_hash`, `gen_leer.py:5483-5488`), sobre la etiqueta tal
-como está en la lista, con la `e` si la tiene (`gen_leer.py:5578`, `gen_leer.py:5616`).
+inicial de espera (`gen_leer.py:5122-5132`); para firmas (`lj_hash`, `gen_leer.py:5487-5492`), sobre la etiqueta tal
+como está en la lista, con la `e` si la tiene (`gen_leer.py:5582`, `gen_leer.py:5620`).
 
 ---
 
@@ -190,7 +190,7 @@ Desplazamientos dentro de la sala apuntada por `D_GBLK` (accedida con `gb`/`gbs`
 | +6352 (`IG`) | `IG_W`, `IG_N`, `IG_S`, ..., `IG_L` | Imaginación ([§15](#15-síntesis-final-e-imaginación)). `IG_LBL` (+6552): [`imaginado`](08-luma-cuerpo-procesos-y-casa.md#872-imaginado) (+0), `imagina` (+16), ` \| ` (+24), ` > ` (+28), salto de línea (+32). |
 | +6592 / +6600 | `HF_T` / `HF_N` | [La mitad](#201-dh_wl-y-dh_half): umbral y líneas contadas al hallarlo (+1). |
 | +6608 (`LG`) | `LG_TB` .. `LG_LL` | Firmas ([§19](#19-firmas-de-idioma-lj_)). |
-| +6856 | `LG_TKB` | Puntero a la línea del flujo de pensamiento en curso (sala de 1008 bytes creada en `lj_load`, `gen_leer.py:5666`; 0 si no existe). |
+| +6856 | `LG_TKB` | Puntero a la línea del flujo de pensamiento en curso (sala de 1008 bytes creada en `lj_load`, `gen_leer.py:5670`; 0 si no existe). |
 | +6888..+6912 | `LG_RB`, `LG_RN`, `LG_RC`, `LG_RW` | Su respuesta única: sala, bytes, capacidad, "él habló desde entonces". |
 | +6920 | `LG_RPS` | Sala y bytes donde se guardan las palabras de él mientras el hilo ocupa su lugar. |
 | +6936 (`LG_FL`) | | Libro de la línea con que responde: bytes de la etiqueta (+0), etiqueta (+8, hasta 64), fin de la línea en el archivo (+72). |
@@ -264,7 +264,7 @@ trozo de lectura del Libro: se ejecuta antes de que el turno llene ranuras.
 | `PL_TWC` | 210976 | 256 × 8 | Por libro: palabras suyas contadas. |
 | (fin) | 213024 | | `PL_SIZE`. |
 
-Campos de `PL_TMP` (`gen_leer.py:3113`, `gen_leer.py:3297`, `gen_leer.py:3313-3326`, `gen_leer.py:4740`):
+Campos de `PL_TMP` (`gen_leer.py:3113`, `gen_leer.py:3297`, `gen_leer.py:3313-3326`, `gen_leer.py:4744`):
 +0 `BP` guardado, +8 `BE`, +16 `BWS`, +24 inicio de oración, +32 fin de oración, +40 pistas, +48 "este libro es del
 corazón", +56 peor/mejor ranura, +64 índice de recorrido, +72 libro (`D_LC & 255`), +80 "sólo el Libro".
 
@@ -280,7 +280,7 @@ indicador "probado" en `+16k + 16` (`gen_leer.py:3733-3762`).
 
 ### 2.4 La sala del canto (`LNR`, 0xC000 bytes)
 
-Creada en `r_canto` y no devuelta (`gen_leer.py:7185`). Desplazamientos (`gen_leer.py:7106-7116`):
+Creada en `r_canto` y no devuelta (`gen_leer.py:7189`). Desplazamientos (`gen_leer.py:7110-7120`):
 
 | Desp. | Nombre | Contenido |
 |---|---|---|
@@ -294,9 +294,9 @@ Creada en `r_canto` y no devuelta (`gen_leer.py:7185`). Desplazamientos (`gen_le
 
 ### 2.5 La sala de candidatos (`CNR`, 13 × 1024 bytes)
 
-Creada en `wy_go` (`gen_leer.py:4644`). La ranura 0 guarda lo que había en `D_OUT` al entrar (bytes en +0, texto en
+Creada en `wy_go` (`gen_leer.py:4648`). La ranura 0 guarda lo que había en `D_OUT` al entrar (bytes en +0, texto en
 +24). Las ranuras 1..12, en `CNR + 1024·i`, guardan cada respuesta de un paso: bytes (+0), paso `WY_ST` (+8),
-cantidad de palabras (+16, la llena `wy_choose`), texto (+24, hasta 1000) (`gen_leer.py:4889-4894`). `CNN` es la
+cantidad de palabras (+16, la llena `wy_choose`), texto (+24, hasta 1000) (`gen_leer.py:4893-4898`). `CNN` es la
 cantidad de candidatos.
 
 ### 2.6 Tabla de palabras contadas (`WFT`)
@@ -304,7 +304,7 @@ cantidad de candidatos.
 En el bloque propio: `WFT` (`B+0x1EF8`) apunta a la tabla, `WFM` (`B+0x1FE8`) es su cantidad de ranuras menos 1,
 `WFN` (`B+0x1FF8`) el total de líneas contadas. Cada ranura ocupa 64 bytes: huella (+0), líneas que la tienen `L`
 (+8), líneas cuya línea siguiente la conservó `S` (+16). Índice `(h >> 17) XOR h` y prueba lineal
-(`gen_leer.py:4423-4431`, `gen_leer.py:1016-1021`). La construcción de la tabla (`bu_wcount`) no se especifica aquí
+(`gen_leer.py:4427-4435`, `gen_leer.py:1016-1021`). La construcción de la tabla (`bu_wcount`) no se especifica aquí
 (`gen_leer.py:956-1003`).
 
 ### 2.7 Variables globales del turno
@@ -313,14 +313,14 @@ En el bloque propio: `WFT` (`B+0x1EF8`) apunta a la tabla, `WFM` (`B+0x1FE8`) es
 |---|---|
 | `EXR`, `EXN` | Sala de ejemplos y cantidad de ranuras ocupadas. |
 | `CNB` | Modo de búsqueda ([§2.8](#28-valores-de-cnb)); dentro de `wy_choose`, índice del candidato elegido. |
-| `LNR`, `CNR`, `WVW` | Salas del canto, de candidatos y de la ventana de imaginación (`13·1024 + TM_W + 64` bytes, `gen_leer.py:4974`). |
+| `LNR`, `CNR`, `WVW` | Salas del canto, de candidatos y de la ventana de imaginación (`13·1024 + TM_W + 64` bytes, `gen_leer.py:4978`). |
 | `CNN`, `CNI`, `CNJ`, `CNT`, `CNX`, `CNS` | Contadores e índices de recorrido (compartidos por varias rutinas). |
 | `WVS` | Máscara de pasos del camino que ya hablaron (bit `k` para el paso `k`). |
 | `WVJ`, `WVM`, `WVP`, `WVL` | Índices, máscaras, huellas y longitudes de recorrido. |
 | `RD1`, `RD2`, `RDC` | Índices; `RD2 = 0x7711` marca "no imaginar sobre esta respuesta". |
 | `NMP`, `NMO`, `NMS`, `NME` | Fichas, palabras y líneas del canto; también estado de `r_names_out`. |
-| `ANSW` | 1 mientras el pensador responde una pregunta de él (`gen_leer.py:4214`). |
-| `PENS` | 1 en el proceso pensador (dato inicial `20h = 2`, `gen_leer.py:7712-7715`). |
+| `ANSW` | 1 mientras el pensador responde una pregunta de él (`gen_leer.py:4218`). |
+| `PENS` | 1 en el proceso pensador (dato inicial `20h = 2`, `gen_leer.py:7716-7719`). |
 | `CONV` | 1 si el turno es una conversación (alguien le habla, `ANSW = 1`). |
 | `ASKD` | 1 si en el turno anterior devolvió la pregunta; 2 si eso fue en el turno previo al actual. |
 | `SPAS` | Pasada del paso `sigue`: 1 sólo la charla, 2 todos los libros. |
@@ -337,20 +337,20 @@ En el bloque propio: `WFT` (`B+0x1EF8`) apunta a la tabla, `WFM` (`B+0x1FE8`) es
 
 | Valor | Significado | Dónde se fija | Efecto en `r_dlg_answer` |
 |---|---|---|---|
-| 0 | Búsqueda normal. | `gen_leer.py:4742`, `gen_leer.py:4750`, `gen_leer.py:4786`, `gen_leer.py:4791`, `gen_leer.py:7266` | Libros bajo la rama actual del [árbol](08-luma-cuerpo-procesos-y-casa.md#876-arbol) (`ar_in`); la charla incluida. |
-| 1 | En `wy_choose`: número del candidato elegido. En `r_canto`: "ya cantó o no canta más". | `gen_leer.py:4902`, `gen_leer.py:4920`, `gen_leer.py:7242-7244`, `gen_leer.py:7356` | — |
-| 2 | Lo que las costumbres no cubren: primera lectura (lugares de la palabra, centro del corazón, oraciones sobre ella, `PL_BK`). El corazón sólo con lo que él dice ahora. | `gen_leer.py:4715`, `gen_leer.py:4745`, `gen_leer.py:7264` | Todos los libros (sin árbol), sin la charla. |
-| 3 | `r_canto` sobre las oraciones halladas por las pistas: primero el canto. | `gen_leer.py:4786` | No llama a `r_dlg_answer`. |
-| 5 | `r_canto` sobre las oraciones del Libro: nunca canto; memoria cercana, luego azar. | `gen_leer.py:4742` | No llama a `r_dlg_answer`. |
-| 6 | Segunda lectura en los libros que hablan de la palabra (`PL_BK = 1`). | `gen_leer.py:4759` | Sólo libros con `PL_BK = 1`. |
-| 14 | Segunda lectura en los demás libros (`PL_BK = 0`). | `gen_leer.py:4760` | Sólo libros con `PL_BK = 0`. |
-| 30 | Tercera lectura: oraciones sobre la palabra contando pistas; se guardan las seis mejores. | `gen_leer.py:4764` | Sólo libros con `PL_BK = 1`; sin lugares. |
+| 0 | Búsqueda normal. | `gen_leer.py:4746`, `gen_leer.py:4754`, `gen_leer.py:4790`, `gen_leer.py:4795`, `gen_leer.py:7270` | Libros bajo la rama actual del [árbol](08-luma-cuerpo-procesos-y-casa.md#876-arbol) (`ar_in`); la charla incluida. |
+| 1 | En `wy_choose`: número del candidato elegido. En `r_canto`: "ya cantó o no canta más". | `gen_leer.py:4906`, `gen_leer.py:4924`, `gen_leer.py:7246-7248`, `gen_leer.py:7360` | — |
+| 2 | Lo que las costumbres no cubren: primera lectura (lugares de la palabra, centro del corazón, oraciones sobre ella, `PL_BK`). El corazón sólo con lo que él dice ahora. | `gen_leer.py:4719`, `gen_leer.py:4749`, `gen_leer.py:7268` | Todos los libros (sin árbol), sin la charla. |
+| 3 | `r_canto` sobre las oraciones halladas por las pistas: primero el canto. | `gen_leer.py:4790` | No llama a `r_dlg_answer`. |
+| 5 | `r_canto` sobre las oraciones del Libro: nunca canto; memoria cercana, luego azar. | `gen_leer.py:4746` | No llama a `r_dlg_answer`. |
+| 6 | Segunda lectura en los libros que hablan de la palabra (`PL_BK = 1`). | `gen_leer.py:4763` | Sólo libros con `PL_BK = 1`. |
+| 14 | Segunda lectura en los demás libros (`PL_BK = 0`). | `gen_leer.py:4764` | Sólo libros con `PL_BK = 0`. |
+| 30 | Tercera lectura: oraciones sobre la palabra contando pistas; se guardan las seis mejores. | `gen_leer.py:4768` | Sólo libros con `PL_BK = 1`; sin lugares. |
 
 Las pruebas `CNB & 2` (verdaderas para 2, 3, 6, 14 y 30) habilitan el área `PL_*`, saltan la charla y anulan la
 restricción del árbol (`gen_leer.py:3094`, `gen_leer.py:3100`, `gen_leer.py:3149`, `gen_leer.py:3163`).
 
-`CNB` no se reinicia al empezar un turno. Las únicas escrituras son las de la tabla (`gen_leer.py:4715-4791`,
-`gen_leer.py:4902`, `gen_leer.py:4920`, `gen_leer.py:7242-7266`, `gen_leer.py:7356`); tras `wy_choose` queda con el
+`CNB` no se reinicia al empezar un turno. Las únicas escrituras son las de la tabla (`gen_leer.py:4719-4795`,
+`gen_leer.py:4906`, `gen_leer.py:4924`, `gen_leer.py:7246-7270`, `gen_leer.py:7360`); tras `wy_choose` queda con el
 índice del candidato elegido (1..12). Ese valor residual es el que ven, en el turno siguiente, la primera búsqueda
 `dsy_look` ([§4](#4-recepción-del-turno-r_dlg_sent) paso 14), la pasada 1 del paso `sigue` y la llamada a `r_canto` de [§10.1](#101-algoritmo) (ver [§24](#24-observaciones-de-verificación)).
 
@@ -360,7 +360,7 @@ restricción del árbol (`gen_leer.py:3094`, `gen_leer.py:3100`, `gen_leer.py:31
 
 ### 3.1 Teclado (`r_dlg_key`, `r_char`)
 
-`r_dlg_key` (`gen_leer.py:6451-6482`) recibe la tecla en `j3` cuando no se está pidiendo el nombre:
+`r_dlg_key` (`gen_leer.py:6455-6486`) recibe la tecla en `j3` cuando no se está pidiendo el nombre:
 
 | Tecla | Acción |
 |---|---|
@@ -370,37 +370,37 @@ restricción del árbol (`gen_leer.py:3094`, `gen_leer.py:3100`, `gen_leer.py:31
 | 33 / 34 | Retrocede / avanza 4 líneas `D_SCR0` en el panel. |
 | 32, 48..57, 65..90, 96..111, 186..226 | Teclas de escritura: su carácter llega por `r_char`. |
 
-`r_char` (`gen_leer.py:6483-6514`): el carácter 3 copia su respuesta única al portapapeles ([pedido 47](05-nucleo-pantalla-teclado-vigia.md#74-copiar-pedido-47) con
+`r_char` (`gen_leer.py:6487-6518`): el carácter 3 copia su respuesta única al portapapeles ([pedido 47](05-nucleo-pantalla-teclado-vigia.md#74-copiar-pedido-47) con
 `j11 = lj_rptr`, `j12 = lj_rlen`; nada si la longitud es 0). Si existe pensador (`PKID ≠ 0`) y aún no está listo
 (`PREADY = 0`), el carácter se descarta. Caracteres menores que 32 y el 127 se descartan. Si se está pidiendo el
 nombre (`NMROOM ≠ 0` y `NMASK ≠ 0`), el carácter va a `NMROOM + 64` con límite 3000 bytes. En otro caso se añade en
-UTF-8 a `D_IN` mediante `ch_put`, que sólo escribe si `D_INL + 4 < 1000` (`gen_leer.py:6515-6530`). Tras escribir:
+UTF-8 a `D_IN` mediante `ch_put`, que sólo escribe si `D_INL + 4 < 1000` (`gen_leer.py:6519-6534`). Tras escribir:
 `r_letra_learn` y `CHANGED ← 1`.
 
 ### 3.2 Cuerpo → pensador (`r_pens_ask`)
 
-`gen_leer.py:4142-4169`:
+`gen_leer.py:4146-4173`:
 
 1. Si `PKID = 0` o `PREADY = 0`: el cuerpo procesa el turno él mismo (`r_dlg_sent`, [§4](#4-recepción-del-turno-r_dlg_sent), con `ANSW = 0`).
 2. En otro caso, `D_OUT ← D_IN` (hasta 1000 bytes; lo tipeado se muestra como última palabra) y `LG_RB ← 0`.
 3. Si `PBUSY ≠ 0` (el pensador piensa): se añade `D_IN` a la cola `PQBUF` (sala de 1024 bytes creada en
-   `gen_leer.py:4126`), con un espacio de separación si ya había algo, hasta que el total llega a 1000 bytes; `PQLEN`
+   `gen_leer.py:4130`), con un espacio de separación si ya había algo, hasta que el total llega a 1000 bytes; `PQLEN`
    se actualiza. Si `PQBUF = 0`, lo tipeado se descarta sin encolar.
 4. Si no: `pna_send(D_IN, D_INL)`:
-   1. [pedido 12](04-nucleo-abi-de-pedidos.md#93-archivos-del-sistema) sobre la etiqueta `GA["PQ"]` (8 bytes: [`pregunta`](08-luma-cuerpo-procesos-y-casa.md#863-pregunta-respuesta-lista), `gen_leer.py:8139`), `r_open`, escribir (`r_file` 6),
+   1. [pedido 12](04-nucleo-abi-de-pedidos.md#93-archivos-del-sistema) sobre la etiqueta `GA["PQ"]` (8 bytes: [`pregunta`](08-luma-cuerpo-procesos-y-casa.md#863-pregunta-respuesta-lista), `gen_leer.py:8143`), `r_open`, escribir (`r_file` 6),
       cerrar (`r_file` 7); si el archivo no abre, `pna_send` termina sin los dos pasos siguientes;
    2. `r_rain_dice` ([§18](#18-la-lluvia-como-dados));
    3. `r_pens_say(1)`.
 5. `D_INL ← 0`; `CHANGED ← 1`.
 
-`r_pens_say(t)` (`gen_leer.py:4131-4141`): si `PBUSY ≠ 0` no hace nada. Si no, `PBUSY ← 1`, `PTASK ← t`; [pedido 42](04-nucleo-abi-de-pedidos.md#96-familia)
+`r_pens_say(t)` (`gen_leer.py:4135-4145`): si `PBUSY ≠ 0` no hace nada. Si no, `PBUSY ← 1`, `PTASK ← t`; [pedido 42](04-nucleo-abi-de-pedidos.md#96-familia)
 al hijo `PKID − 1` con `b = 0` si `t = 1` y `b = 1` en otro caso (semántica de `b` en el [capítulo 04](04-nucleo-abi-de-pedidos.md#96-familia)); [pedido 30](04-nucleo-abi-de-pedidos.md#97-comunicación-entre-cabinas) al
 hijo `PKID − 1` con la palabra `t`. Tareas: 1 pregunta de él, 2 estudio propio, 3 hablar primero.
 
 ### 3.3 Pensador
 
-Al nacer (`pz_go`, `gen_leer.py:4201-4202`) el pensador envía a su madre ([pedido 30](04-nucleo-abi-de-pedidos.md#97-comunicación-entre-cabinas), `j11 = 0`) la palabra 5.
-Luego, bucle `pz_wait` (`gen_leer.py:4203-4246`):
+Al nacer (`pz_go`, `gen_leer.py:4205-4206`) el pensador envía a su madre ([pedido 30](04-nucleo-abi-de-pedidos.md#97-comunicación-entre-cabinas), `j11 = 0`) la palabra 5.
+Luego, bucle `pz_wait` (`gen_leer.py:4207-4250`):
 
 1. [Pedido 31](04-nucleo-abi-de-pedidos.md#97-comunicación-entre-cabinas) sobre `B + WBUF` (16 bytes). Si devuelve 1 y `WBUF[0] = 0` (palabra de su madre), según `WBUF[8]`:
    1 → `pz_q`; 2 → `r_self_talk`; 3 → `r_dlg_talk`; otro → `pz_done`. Una palabra de otro emisor se ignora.
@@ -408,17 +408,17 @@ Luego, bucle `pz_wait` (`gen_leer.py:4203-4246`):
 
 `pz_q`: abre `pregunta`, lee hasta 1000 bytes en `D_IN`, `D_INL ←` bytes leídos (si ≤ 0, `pz_done`); `ANSW ← 1`;
 `r_dlg_sent`; `ANSW ← 0`. Si `WHOR ≠ 0`, `D_RPL > 0` y la respuesta única no está vacía, añade al final del archivo
-`WHOR` el registro: `vos: ` + `D_RP` + `\n` + `luma: ` + respuesta + `\n` (`gen_leer.py:4216-4233`).
+`WHOR` el registro: `vos: ` + `D_RP` + `\n` + `luma: ` + respuesta + `\n` (`gen_leer.py:4220-4237`).
 
-`pz_done`: `r_dlg_mind`; [pedido 12](04-nucleo-abi-de-pedidos.md#93-archivos-del-sistema) sobre `GA["PR1"]`..`GA["PR2"]` (9 bytes: [`respuesta`](08-luma-cuerpo-procesos-y-casa.md#863-pregunta-respuesta-lista), `gen_leer.py:8139`), lo abre y escribe la
+`pz_done`: `r_dlg_mind`; [pedido 12](04-nucleo-abi-de-pedidos.md#93-archivos-del-sistema) sobre `GA["PR1"]`..`GA["PR2"]` (9 bytes: [`respuesta`](08-luma-cuerpo-procesos-y-casa.md#863-pregunta-respuesta-lista), `gen_leer.py:8143`), lo abre y escribe la
 respuesta única (`lj_rptr`, `lj_rlen`); pedido 30 a la madre (`j11 = 0`) con la palabra 4.
 
 ### 3.4 Pensador → cuerpo
 
-`r_mus_from` (`gen_leer.py:6845-6846`): una palabra del hijo `PKID − 1` con valor 5 pone `PREADY ← 1`; cualquier
+`r_mus_from` (`gen_leer.py:6849-6850`): una palabra del hijo `PKID − 1` con valor 5 pone `PREADY ← 1`; cualquier
 otro valor invoca `r_pens_done`.
 
-`r_pens_done` (`gen_leer.py:4178-4200`): `PBUSY ← 0`; lee hasta 1000 bytes de `respuesta` en `D_C`. Si la tarea era
+`r_pens_done` (`gen_leer.py:4182-4204`): `PBUSY ← 0`; lee hasta 1000 bytes de `respuesta` en `D_C`. Si la tarea era
 2 (estudio), el texto va sólo al flujo de pensamientos, salvo que sea igual al anterior (primer qword `PL8` y
 longitud `PLL`). Si no, y si difiere de `D_OUT`, `D_OUT ← D_C`, `LG_RB ← 0`, `CHANGED ← 1`. Por último, si
 `PQLEN > 0`, `PQLEN ← 0` y `pna_send(PQBUF)`.
@@ -518,11 +518,11 @@ La salida (`EXR + 0`, a lo sumo 990 bytes) reemplaza a `D_IN` y a `D_RP`; `D_INL
 `gen_leer.py:2558-2569`. Sobre un texto, llena `D_WORDS` con las huellas distintas de sus palabras de 4 letras o más,
 en orden de aparición, hasta 120; `D_NW` = cantidad. Como `bw_word` se detiene en un byte 10, sólo se lee hasta el
 primer fin de línea del texto. Se vuelve a llamar sobre `D_RP` cada vez que otra rutina usó
-`D_WORDS` para otro texto (por ejemplo `gen_leer.py:4792`, `gen_leer.py:4884`, `gen_leer.py:4924`).
+`D_WORDS` para otro texto (por ejemplo `gen_leer.py:4796`, `gen_leer.py:4888`, `gen_leer.py:4928`).
 
 ### 6.2 El hilo de profundidad uno (`th_*`)
 
-`th_turn` (`gen_leer.py:4457-4470`), al empezar cada turno:
+`th_turn` (`gen_leer.py:4461-4474`), al empezar cada turno:
 
 1. `GU_F+0 ← th_follows` y `GU_F+8 ← th_new`; `GU_F+16 ← TH_L`; `GU_F+24 ← IM_L`; `TH_L ← 0`; `IM_L ← 0`.
 2. `IG_W ← IG_L`; `IG_L ← 0`.
@@ -532,16 +532,16 @@ primer fin de línea del texto. Se vuelve a llamar sobre `D_RP` cada vez que otr
 
 | Rutina | Entrada | Salida |
 |---|---|---|
-| `th_follows` (`gen_leer.py:5200-5209`) | `D_IN` | 1 si una palabra suya de 4+ letras está en `TH_N`, no es de su nombre y `dh_wt > 0`. |
-| `th_new` (`gen_leer.py:5189-5199`) | `D_IN` | 1 si una palabra suya de 4+ letras, que no es de su nombre, no está en `TH_N`. |
-| `th_add` (`gen_leer.py:5210-5219`) | texto | Añade sus huellas de 4+ letras a `TH_N`, una vez cada una, hasta `TH_K = 24`. |
+| `th_follows` (`gen_leer.py:5204-5213`) | `D_IN` | 1 si una palabra suya de 4+ letras está en `TH_N`, no es de su nombre y `dh_wt > 0`. |
+| `th_new` (`gen_leer.py:5193-5203`) | `D_IN` | 1 si una palabra suya de 4+ letras, que no es de su nombre, no está en `TH_N`. |
+| `th_add` (`gen_leer.py:5214-5223`) | texto | Añade sus huellas de 4+ letras a `TH_N`, una vez cada una, hasta `TH_K = 24`. |
 
 `th_follows` y `th_new` se evalúan antes de copiar `TH_N` a `TH_P`: comparan lo que él dice con el intercambio que
 termina (su línea anterior y lo que ella contestó, añadido en [§16](#16-salida-dse_has) paso 5).
 
 ### 6.3 El marco (`r_marco`)
 
-`gen_leer.py:5161-5188`. Si nada esperaba (`GU_F+16`, `GU_F+24`, `+32`, `IG_W` y `WY_L` en 0), termina. Si no:
+`gen_leer.py:5165-5192`. Si nada esperaba (`GU_F+16`, `GU_F+24`, `+32`, `IG_W` y `WY_L` en 0), termina. Si no:
 
 1. Señales: `s0 = GU_F+0`, `s1 = GU_F+8`, `s2 = D_KACT`. Mayoría `m = 1` si `s0 + s1 + s2 ≥ 2`.
 2. Para cada `k` con `s_k ≠ m`: `GU_F + 32 + 8k += 1` (desacuerdo).
@@ -605,7 +605,7 @@ Para cada entrada de la lista (`gen_leer.py:3074-3147`), en este orden:
 9. `gu_book`: `[D_GBLK]+16 ←` huella, `[D_GBLK]+0 ← dse_wish(S, N)` de su entrada de gustos (0, 0 si no la tiene).
 10. `lj_wbook`: `[D_GBLK]+0 ← lj_weight(libro, [D_GBLK]+0)` ([§19.4](#194-uso-de-la-firma)).
 11. Lee el archivo entero en la sala única de lectura (`r_bookroom`, reutilizada; se reemplaza sólo si hace falta más;
-    sus últimos 64 bytes en cero, `gen_leer.py:4263-4276`). `BP`, `BE` lo delimitan. `ar_begin`.
+    sus últimos 64 bytes en cero, `gen_leer.py:4267-4280`). `BP`, `BE` lo delimitan. `ar_begin`.
 
 ### 8.3 Peso del libro
 
@@ -668,9 +668,9 @@ no, en la ranura `EXN`: respuesta en +0/+16, línea (desde `D_LS`, máximo 480) 
 
 ### 9.1 Pasos
 
-`WY_STEPS` (`gen_leer.py:529`), `P = len(WY_STEPS) = 9` (`gen_leer.py:4475`): una letra `k ≤ 9` es un paso; una
-letra `k > 9` es el camino ganado número `k − 10` de `WY_VB` (`gen_leer.py:4671`). Un camino es una sala con su
-largo `L` en +0 y `L` letras de un qword cada una a partir de +8 (`wy_new`, `gen_leer.py:4485-4486`).
+`WY_STEPS` (`gen_leer.py:529`), `P = len(WY_STEPS) = 9` (`gen_leer.py:4479`): una letra `k ≤ 9` es un paso; una
+letra `k > 9` es el camino ganado número `k − 10` de `WY_VB` (`gen_leer.py:4675`). Un camino es una sala con su
+largo `L` en +0 y `L` letras de un qword cada una a partir de +8 (`wy_new`, `gen_leer.py:4489-4490`).
 
 | k | Paso | Rutina | Produce candidato |
 |---|---|---|---|
@@ -685,11 +685,11 @@ largo `L` en +0 y `L` letras de un qword cada una a partir de +8 (`wy_new`, `gen
 | 9 | `sigue` | [§10](#10-el-paso-sigue-y-el-orden-de-fuentes) | sí |
 
 Los pasos 6..8 no añaden candidato: mueven `AR_CUR` y dejan su línea en `D_OUT`, lo que influye en los pasos
-siguientes que miran `D_OUT` (`gen_leer.py:4695-4698`).
+siguientes que miran `D_OUT` (`gen_leer.py:4699-4702`).
 
 ### 9.2 Entrada
 
-`gen_leer.py:4641-4664`:
+`gen_leer.py:4645-4668`:
 
 1. `WY_SN ← 0`, `WY_XC ← 0`. Crea `CNR` si no existe. `WVS ← 0`, `CNN ← 0`. Ranura 0 de `CNR ← D_OUT`.
 2. **Conversación.** `CONV ← 0`. Si `ANSW = 1`: `CONV ← 1`; `ASKD ← 2` si valía 1, si no `ASKD ← 0`; salta
@@ -701,7 +701,7 @@ siguientes que miran `D_OUT` (`gen_leer.py:4695-4698`).
 
 ### 9.3 Recorrido
 
-`wyg_l` (`gen_leer.py:4665-4678`), repetido:
+`wyg_l` (`gen_leer.py:4669-4682`), repetido:
 
 1. Si `WVS = 1022` (bits 1..9) o la pila `WY_SB` está vacía: `wy_choose` ([§14](#14-armonía-entre-candidatos-wy_choose)).
 2. Toma el marco superior (palabra, posición). Si la posición llegó al largo, lo desapila.
@@ -709,11 +709,11 @@ siguientes que miran `D_OUT` (`gen_leer.py:4695-4698`).
 4. Si `k ≤ 9`: si el bit `k` de `WVS` ya está, sigue (cada paso habla una sola vez por respuesta); si no, lo pone
    y ejecuta el paso. Un paso que devuelve 0 vuelve a `wyg_l`; uno que devuelve 1 va a `wyg_ok`.
 
-Las pilas, el alfabeto y los caminos archivados crecen al doble cuando se llenan (`wy_room`, `gen_leer.py:4476-4484`).
+Las pilas, el alfabeto y los caminos archivados crecen al doble cuando se llenan (`wy_room`, `gen_leer.py:4480-4488`).
 
 ### 9.4 Escucha encadenada (`wyg_ok`)
 
-`gen_leer.py:4868-4888`:
+`gen_leer.py:4872-4892`:
 
 1. `wy_cand`: si `CNN < 12`, `CNN += 1` y guarda `D_OUT` y `WY_ST` en la ranura `CNN`. Restaura `D_OUT` desde la
    ranura 0.
@@ -726,9 +726,9 @@ Las pilas, el alfabeto y los caminos archivados crecen al doble cuando se llenan
 
 ### 9.5 Balbuceo y juicio de caminos
 
-`wy_babble` (`gen_leer.py:4510-4542`):
+`wy_babble` (`gen_leer.py:4514-4546`):
 
-1. Intenta primero `wy_seed` (`gen_leer.py:4577-4625`): dos líneas consecutivas de un libro elegido al azar, la
+1. Intenta primero `wy_seed` (`gen_leer.py:4581-4629`): dos líneas consecutivas de un libro elegido al azar, la
    silueta de la segunda contra la primera (cada palabra tomada o traída, `wy_sil`), contada en los pasos por
    costo; los 9 pasos ordenados de menor a mayor costo forman la semilla. Se descarta si ya es conocida
    (`wy_known`).
@@ -736,7 +736,7 @@ Las pilas, el alfabeto y los caminos archivados crecen al doble cuando se llenan
    elige al azar la operación (poner, cambiar, quitar; con `L = 0` sólo poner), la posición y la letra
    (1..A); el resultado se acepta si no es su camino ni uno archivado.
 
-`wy_pay(j0)` (`gen_leer.py:5004-5014`), llamada desde `r_marco`:
+`wy_pay(j0)` (`gen_leer.py:5008-5018`), llamada desde `r_marco`:
 
 - `WY_L = 1` (caminó su camino): `WY_N += 1`; si `j0`, `WY_S += 1`.
 - `WY_L = 2` y `j0 = 0`: `WY_C` se archiva con motivo 1 (no pagado).
@@ -745,7 +745,7 @@ Las pilas, el alfabeto y los caminos archivados crecen al doble cuando se llenan
   archiva con motivo 3.
 - `WY_L ← 0`.
 
-`wy_learn` (`gen_leer.py:4567-4571`): si `WY_ST ≠ 0`, el paso `WY_ST` aprende la silueta de `D_OUT` contra `D_RP`.
+`wy_learn` (`gen_leer.py:4571-4575`): si `WY_ST ≠ 0`, el paso `WY_ST` aprende la silueta de `D_OUT` contra `D_RP`.
 
 ### 9.6 Paso `quien`
 
@@ -759,7 +759,7 @@ opcionalmente encadenado (`dq_chain`, por deseo). El detalle de `dq_scan` y `dq_
 
 ## 10. El paso `sigue` y el orden de fuentes
 
-`gen_leer.py:4699-4867`. Es el único paso que se ejecuta en una conversación (`CONV = 1`). Marca `WY_ST ← 9`,
+`gen_leer.py:4703-4871`. Es el único paso que se ejecuta en una conversación (`CONV = 1`). Marca `WY_ST ← 9`,
 `SPAS ← 1`.
 
 ### 10.1 Algoritmo
@@ -807,7 +807,7 @@ libros, y después la pregunta.
 
 ### 10.2 Lo que sigue (`wysg_one`)
 
-`gen_leer.py:4793-4854`. Requiere `D_OUTL ≠ 0` y `LG_FL ≠ 0`; la etiqueta no puede contener `-disco`. Abre el libro
+`gen_leer.py:4797-4858`. Requiere `D_OUTL ≠ 0` y `LG_FL ≠ 0`; la etiqueta no puede contener `-disco`. Abre el libro
 `LG_FL`, se posiciona en el fin de la línea elegida (`LG_FL + 72`) y lee hasta 1000 bytes en `D_C`.
 
 - **Charla** (`WVP ← 1`): línea por línea:
@@ -823,7 +823,7 @@ libros, y después la pregunta.
 
 ### 10.3 Devolver la pregunta (`wysg_ask`)
 
-`gen_leer.py:4855-4867`:
+`gen_leer.py:4859-4871`:
 
 - Si `CONV = 1` y `ASKD = 2`: `ASKD ← 0`, `CONV ← 0`, `WVS ← 1 << 9` (el paso `sigue` ya habló) y se camina el camino
   normal ([§9.2](#92-entrada) paso 3).
@@ -835,7 +835,7 @@ libros, y después la pregunta.
 
 ## 11. Las costumbres (`r_canto`)
 
-`gen_leer.py:7184-7362`. Entrada: `EXN` ejemplos en `EXR`, `D_RP`, `CNB`. Salida: `j0 = 1` con la respuesta en
+`gen_leer.py:7188-7366`. Entrada: `EXN` ejemplos en `EXR`, `D_RP`, `CNB`. Salida: `j0 = 1` con la respuesta en
 `D_OUT`, o 0.
 
 ### 11.1 Preparación
@@ -846,14 +846,14 @@ libros, y después la pregunta.
    `ln_line(D_RP)` (línea `2·EXN`); `LN_LIN[NMS] ← NMP` (centinela).
    - `ln_line` emite una ficha de borde (huella 0, palabra −1), una ficha por palabra (cualquier largo) y otra de
      borde. Una palabra nueva recibe como clase su propio número. Máximos: 1000 fichas, 500 palabras.
-4. **Regla del hueco** (`ln_class`, `gen_leer.py:7135-7153`): para cada par de fichas de palabra `i < j` (sin
+4. **Regla del hueco** (`ln_class`, `gen_leer.py:7139-7157`): para cada par de fichas de palabra `i < j` (sin
    incluir la primera ni la última ficha global) con la misma huella anterior y la misma huella siguiente (los bordes
    valen 0, de modo que el inicio y el fin de línea también son vecinos), si sus clases difieren, toda palabra de la
    clase de `j` pasa a la clase de `i`. Es una sola pasada en orden.
 
 ### 11.2 Memoria exacta
 
-`gen_leer.py:7214-7225`: si la secuencia de huellas de la línea de algún ejemplo es idéntica a la de `D_RP` (mismo
+`gen_leer.py:7218-7229`: si la secuencia de huellas de la línea de algún ejemplo es idéntica a la de `D_RP` (mismo
 largo, mismas huellas, bordes incluidos), y su respuesta no fue dicha (`rc_said = 0`), esa respuesta, tal cual, es el
 resultado (`j0 = 1`). Con varias respuestas para la misma línea, elige la primera que no dijo: así rota.
 
@@ -872,7 +872,7 @@ resultado (`j0 = 1`). Con varias respuestas para la misma línea, elige la prime
 
 ### 11.4 Regla de cobertura de una costumbre por clase del hueco
 
-`gen_leer.py:7246-7266`. Para cada ficha de `D_RP` cuya palabra tenga 4 bytes de texto o más (`LN_WRD+24 ≥ 4`), con
+`gen_leer.py:7250-7270`. Para cada ficha de `D_RP` cuya palabra tenga 4 bytes de texto o más (`LN_WRD+24 ≥ 4`), con
 clase `κ`: está **cubierta** si en la **línea** (no en la respuesta) de algún ejemplo hay una ficha de clase `κ`.
 Las no cubiertas se juntan en `D_WORDS` (en orden, con repetición posible).
 
@@ -882,7 +882,7 @@ Las no cubiertas se juntan en `D_WORDS` (en orden, con repetición posible).
 
 ### 11.5 Memoria cercana
 
-`gen_leer.py:7335-7362`. Entre los ejemplos cuya respuesta no fue dicha (`rc_said = 0`), elige el de menor cantidad
+`gen_leer.py:7339-7366`. Entre los ejemplos cuya respuesta no fue dicha (`rc_said = 0`), elige el de menor cantidad
 de fichas de palabra de su línea que no aparecen (por huella) en `D_RP`; en empate, el primero. Su respuesta, tal
 cual, es el resultado.
 
@@ -891,7 +891,7 @@ Si todas fueron dichas: si `CNB = 0`, `CNB ← 1` y canto ([§11.6](#116-canto-y
 
 ### 11.6 Canto y regla de dos
 
-`gen_leer.py:7267-7334`:
+`gen_leer.py:7271-7338`:
 
 1. **Letras** (`ln_emit`): cada clase recibe una letra la primera vez que aparece, `WVM` = 1..26 → `a`..`z`;
    27..49 → bytes 192..214; desde la 50ª, la palabra no se emite. Cada letra va seguida de un espacio.
@@ -926,7 +926,7 @@ Se entra con `CNB = 2` y `D_WORDS` = las palabras que él pregunta (todas, o las
 
 ### 12.1 El Libro (`wysg_pa`)
 
-`gen_leer.py:4726-4743`:
+`gen_leer.py:4730-4747`:
 
 1. Crea `EXR` si hace falta; limpia el área `PL_*` (`PL_SIZE` bytes); `PL_TMP+80 ← 1`.
 2. `EXN ← 0`; `r_dlg_answer` con `CNB = 2`, que sólo lee el Libro y recoge sus oraciones sobre la palabra ([§12.3](#123-oración-sobre-la-palabra)).
@@ -937,7 +937,7 @@ Se entra con `CNB = 2` y `D_WORDS` = las palabras que él pregunta (todas, o las
 ### 12.2 Primera lectura: lugares y centro del corazón (`CNB = 2`)
 
 Tras limpiar de nuevo el área `PL_*`, `EXN ← 0`, `r_dlg_answer` sobre todos los libros salvo la charla
-(`gen_leer.py:4753-4757`). En cada palabra que cuenta (`dd_go`, `gen_leer.py:3161-3220`):
+(`gen_leer.py:4757-4761`). En cada palabra que cuenta (`dd_go`, `gen_leer.py:3161-3220`):
 
 1. **Nitidez**: si `dh_wl(h) ≥ HF_T` (la palabra es de la mitad, [§20.1](#201-dh_wl-y-dh_half)) y no está en `D_WORDS`, no participa en
    lugares ni en el centro y es transparente: no pasa a ser la "palabra anterior". Como las palabras de menos de 4
@@ -973,7 +973,7 @@ Con `CNB = 2` se guarda en la ranura `EXN` (bytes en +0, línea en +8 = 0, texto
 
 ### 12.4 La regla de los lugares (`r_describe`)
 
-Si `PL_NT = 0` se salta a [§12.6](#126-respuesta-desde-las-oraciones-wysg_pd). Si no (`gen_leer.py:4758-4760`):
+Si `PL_NT = 0` se salta a [§12.6](#126-respuesta-desde-las-oraciones-wysg_pd). Si no (`gen_leer.py:4762-4764`):
 
 1. `CNB ← 6`; `r_dlg_answer` sobre los libros que hablan de la palabra. Segunda lectura (`dd_B`,
    `gen_leer.py:3208-3217`): para cada palabra actual `c` con palabra previa `p` dentro de la oración:
@@ -997,7 +997,7 @@ Si `PL_NT = 0` se salta a [§12.6](#126-respuesta-desde-las-oraciones-wysg_pd). 
 
 ### 12.5 Pistas y selección de oraciones (`CNB = 30`)
 
-Si hubo regla (`gen_leer.py:4761-4784`):
+Si hubo regla (`gen_leer.py:4765-4788`):
 
 1. `EXN ← 1` (la ranura 0 conserva la regla); `CNB ← 30`; `r_dlg_answer` sobre los libros que hablan de la palabra.
 2. Para cada oración sobre la palabra ([§12.3](#123-oración-sobre-la-palabra)), **pistas** = cantidad de palabras de 4+ letras de la oración cuya
@@ -1013,7 +1013,7 @@ Si hubo regla (`gen_leer.py:4761-4784`):
 
 ### 12.6 Respuesta desde las oraciones (`wysg_pd`)
 
-`gen_leer.py:4785-4789`: si `EXN > 0`, `CNB ← 3` y `r_canto` ([§11.3](#113-bifurcación-por-cnb): canto primero; si no hay regla de dos,
+`gen_leer.py:4789-4793`: si `EXN > 0`, `CNB ← 3` y `r_canto` ([§11.3](#113-bifurcación-por-cnb): canto primero; si no hay regla de dos,
 memoria cercana, que con líneas vacías elige la primera no dicha, es decir la ranura 0; luego azar). Si responde:
 `CNB ← 0`, `RD2 ← 0x7711`, `WY_ST ← 9`, `LG_FL ← 0`, `wyg_ok`. Si no, [§10](#10-el-paso-sigue-y-el-orden-de-fuentes) `REPONER`.
 
@@ -1021,7 +1021,7 @@ memoria cercana, que con líneas vacías elige la primera no dicha, es decir la 
 
 ## 13. El corazón responde (`r_dlg_heart`)
 
-`gen_leer.py:4284-4373`. Salida: `j0 = 1` con la respuesta en `D_OUT`.
+`gen_leer.py:4288-4377`. Salida: `j0 = 1` con la respuesta en `D_OUT`.
 
 ### 13.1 Preparación
 
@@ -1040,7 +1040,7 @@ Para cada libro de `HEART` que abre y no está vacío:
 2. Si `lj_letter` (todas las palabras del título son de su nombre): es una carta a ella; se salta (y su huella queda en
    `LG_LT`).
 3. Párrafo = líneas hasta una línea vacía. Por párrafo: `H_CNT = TH_C = H_PNW = 0`, `D_ID += 1`. Por línea,
-   `dh_count` (`gen_leer.py:4391-4422`):
+   `dh_count` (`gen_leer.py:4395-4426`):
    - Una línea cuyo último carácter no espacio es `?` no cuenta.
    - Por cada palabra (cualquier largo) que no es de su nombre:
      - si está en `D_WORDS`: la línea "nombra" (`H_FL ← 1`); una vez por párrafo, `H_CNT += dh_wt`;
@@ -1050,13 +1050,13 @@ Para cada libro de `HEART` que abre y no está vacío:
        de la entrada del ánimo); con cuenta 0, nada;
      - si no, y es nítida (`dh_wl < HF_T`): `H_NW += 1` (palabra nueva).
    - Si la línea nombra: `H_PNW += H_NW`.
-4. Al cerrar el párrafo (`gen_leer.py:4339-4346`) se descarta si `H_PNW = 0` (eco), si `H_CNT = 0`, o si `H_TOT ≠ 0`
+4. Al cerrar el párrafo (`gen_leer.py:4343-4350`) se descarta si `H_PNW = 0` (eco), si `H_CNT = 0`, o si `H_TOT ≠ 0`
    y `H_CNT = TH_C` (todo el peso viene del hilo o del ánimo). Si `2·H_CNT ≥ H_TOT`, entra al reservorio con peso
    `H_CNT`; si gana, `H_BEST ← H_CNT`, `TH_B ← TH_C`, se guarda libro y posición y se compone (`dh_say`).
 
 ### 13.3 Composición (`dh_say`)
 
-`gen_leer.py:5899-5939`: en `D_C`, el título con `tu`/`tus`/`Tu`/`Tus` (como palabra entera) cambiados por
+`gen_leer.py:5903-5943`: en `D_C`, el título con `tu`/`tus`/`Tu`/`Tus` (como palabra entera) cambiados por
 `mi`/`mis`/`Mi`/`Mis` (`dh_mine`), luego `: ` (o un espacio si el título ya termina en `:`), luego las líneas del
 párrafo que nombran, unidas por `, ` (cada una pasada por `dh_mine`), mientras el largo sea menor que 900, y `.`.
 
@@ -1074,12 +1074,12 @@ párrafo que nombran, unidas por `, ` (cada una pasada por `dh_mine`), mientras 
 
 ## 14. Armonía entre candidatos (`wy_choose`)
 
-`gen_leer.py:4895-4961`.
+`gen_leer.py:4899-4965`.
 
 1. Si `CNN = 0`: ramas libres (`dsy_br2`, `gen_leer.py:4014-4020`): `dch_choose` elige una rama `b` (1..4) entre
    las habilitadas en `D_AV` (bit `b − 1`) por ruleta: pesos `w_b = dse_wish(D_CX[ctx·64 + 16(b−1) + 8],
    D_CX[ctx·64 + 16(b−1)])`, `r = r_randmod(Σ w_b)`, y gana la primera rama cuya suma acumulada supera `r`; con
-   `Σ w_b = 0` devuelve 0 (`gen_leer.py:6137-6157`); 0 → `dse_none`; 1..3 →
+   `Σ w_b = 0` devuelve 0 (`gen_leer.py:6141-6161`); 0 → `dse_none`; 1..3 →
    `r_dlg_talk`; 4 → `r_dlg_quien` y, si éste no produce nada, el cruce o la cita sobre `D_OUT` (`dsy_cx`) cuando
    `D_OUTL ≠ 0`, o `dse_none` si no.
 2. `CNB ← 1`. Si `CNN = 1`: se toma ese candidato entero (`wych_take`).
@@ -1087,7 +1087,7 @@ párrafo que nombran, unidas por `, ` (cada una pasada por `dh_mine`), mientras 
 4. Consenso: `A_i = Σ_{j≠i} ⌊1024·s_ij / (n_i + n_j − s_ij)⌋`, con `s_ij` = palabras de `i` que `j` dice
    (`r_dlg_cover`), omitiendo los términos con denominador ≤ 0. `CNB ←` el de mayor `A_i`; en empate, el de menor
    índice.
-5. **Tejido** (`gen_leer.py:4930-4959`): se parte del candidato `CNB`, posición 0; `CNX` = bytes de salida en
+5. **Tejido** (`gen_leer.py:4934-4963`): se parte del candidato `CNB`, posición 0; `CNX` = bytes de salida en
    `D_OUT`; `WVM` = candidatos usados; `WVJ` = saltos. Mientras `CNX < 1000`:
    - lee la palabra siguiente del candidato actual; si no hay, copia el resto y termina;
    - si entre la posición actual y la palabra hay `.`, `?` o `!` y `CNX > 0`, copia hasta el signo incluido y termina;
@@ -1102,7 +1102,7 @@ párrafo que nombran, unidas por `, ` (cada una pasada por `dh_mine`), mientras 
 
 ### 15.1 `wych_fin`
 
-`gen_leer.py:4962-5003`:
+`gen_leer.py:4966-5007`:
 
 1. Si `RD2 = 0x7711`: `RD2 ← 0` y no se imagina (respuesta de lo que sus libros dicen de lo preguntado: el Libro, el
    corazón con `CNB = 2` o las oraciones por pistas).
@@ -1119,7 +1119,7 @@ párrafo que nombran, unidas por `, ` (cada una pasada por `dh_mine`), mientras 
 
 ### 15.2 `im_imagine`
 
-`gen_leer.py:5337-5432`. Entrada: `D_OUT` y la ventana `H_BUF`/`H_SZ`.
+`gen_leer.py:5341-5436`. Entrada: `D_OUT` y la ventana `H_BUF`/`H_SZ`.
 
 1. **Deseo**: `d = dse_wish(IG_S, IG_N)`; si `r_randmod(2^20) ≥ d`, termina (salvo con la bandera de prueba
    `LUMA_IMAGINA`).
@@ -1144,23 +1144,23 @@ párrafo que nombran, unidas por `, ` (cada una pasada por `dh_mine`), mientras 
 
 | Condición | Fuente |
 |---|---|
-| `RD2 = 0x7711` (respuesta desde el Libro, el corazón con `CNB = 2` o las oraciones). | `gen_leer.py:4972` |
-| `CNN = 0`. | `gen_leer.py:4974` |
-| Azar mayor o igual que el deseo `(IG_S + 1/2)/(IG_N + 1)`. | `gen_leer.py:5340` |
-| Ningún rol compartido en la ventana. | `gen_leer.py:5382` |
-| Texto resultante de 1000 bytes o más. | `gen_leer.py:5385` |
-| La cláusula ya está escrita (ventana; y, sin `IGF`, libros y charla). | `gen_leer.py:5404-5406` |
+| `RD2 = 0x7711` (respuesta desde el Libro, el corazón con `CNB = 2` o las oraciones). | `gen_leer.py:4976` |
+| `CNN = 0`. | `gen_leer.py:4978` |
+| Azar mayor o igual que el deseo `(IG_S + 1/2)/(IG_N + 1)`. | `gen_leer.py:5344` |
+| Ningún rol compartido en la ventana. | `gen_leer.py:5386` |
+| Texto resultante de 1000 bytes o más. | `gen_leer.py:5389` |
+| La cláusula ya está escrita (ventana; y, sin `IGF`, libros y charla). | `gen_leer.py:5408-5410` |
 
 La imaginación se paga en `r_marco` ([§6.3](#63-el-marco-r_marco), `IG_S += 1`) si el marco de confianza da 1 en el turno siguiente.
 
 ### 15.4 Tema e improvisación (pasos 2 y 3)
 
-- `r_dlg_impro` (`gen_leer.py:5289-5330`): si `IM_ON = 0`, `j0 = 0`. Si no son a la vez `D_KACT = D_KCLA = 1`, decide
+- `r_dlg_impro` (`gen_leer.py:5293-5334`): si `IM_ON = 0`, `j0 = 0`. Si no son a la vez `D_KACT = D_KCLA = 1`, decide
   por `dse_wish(D_CM+88, D_CM+80)`. `lj_stay` ([§19.5](#195-tema-y-firma)). Abre el tema (`TM_L`), lee hasta 4096 bytes desde `IM_P` y, si
   cayó a mitad de línea, empieza en la siguiente; salta líneas vacías; junta las líneas del párrafo siguiente con
   `, ` (con `dh_mine`) hasta 800 bytes, y `.`. `D_OUT ←` eso; `IM_P` avanza; `IM_L ← 1`; `D_CM+80 += 1`;
   `im_imagine` (con `IGF = 0`). Al fin del libro, `IM_ON ← 0`.
-- `r_dlg_heart_own` (`gen_leer.py:5229-5248`): hasta 2 intentos (`H_CW ← 2`): si hay tema y `LG_NEW = 1`,
+- `r_dlg_heart_own` (`gen_leer.py:5233-5252`): hasta 2 intentos (`H_CW ← 2`): si hay tema y `LG_NEW = 1`,
   `LG_NEW ← 0`, `lj_pass`, y el tema se cierra si `lj_keep = 0`; si no hay tema, `tm_pick` elige, entre las entradas
   de la lista que son `libro…`, `elibro…` o `dialogo` (no de disco), una por reservorio con peso
   `lj_weight(libro, dse_wish(S, N))` (etiqueta de menos de 48 bytes) y una posición al azar en `[0, tamaño)`
@@ -1186,7 +1186,7 @@ La imaginación se paga en `r_marco` ([§6.3](#63-el-marco-r_marco), `IG_S += 1`
 `gen_leer.py:2521-2557`. Prefijos: 0 `vos: `, 1 `luma: `, 2 `luma: (eligio no contestar)`,
 3 `luma: (no encontro con que contestar)`, 4 `luma (une): `, 5 `luma (cita): `, 6 `libro: `. Con 2 y 3 no se escribe
 texto. Orden: `D_SCR0 ← 0`, `r_letra_text`, `lj_flowback`, `lj_answer` ([§19.7](#197-respuesta-única-y-flujo)), `lj_note`. Destino: `dialogo`; si
-`GREET`, la etiqueta `GA["MCL"]` (7 bytes: [`me-comi`](08-luma-cuerpo-procesos-y-casa.md#861-dialogo-me-comi-charla-libros), `gen_leer.py:8143`); si `SF_ON`, [`charla-libros`](08-luma-cuerpo-procesos-y-casa.md#861-dialogo-me-comi-charla-libros). Se posiciona
+`GREET`, la etiqueta `GA["MCL"]` (7 bytes: [`me-comi`](08-luma-cuerpo-procesos-y-casa.md#861-dialogo-me-comi-charla-libros), `gen_leer.py:8147`); si `SF_ON`, [`charla-libros`](08-luma-cuerpo-procesos-y-casa.md#861-dialogo-me-comi-charla-libros). Se posiciona
 al final (`r_file` 38 con `j11 = −1`) y escribe: prefijo, texto y `\n`. `r_dlg_write` no consulta el valor que
 devuelve `lj_note`.
 
@@ -1206,7 +1206,7 @@ menos probable que en un libro promedio) y no habla un libro (`SF_ON = 0`):
 
 ### 16.3 Nombres prestados (`r_names_out`)
 
-`gen_leer.py:7363-7401`. Se aplica a lo que sigue a una línea ([§10.2](#102-lo-que-sigue-wysg_one)) y a la respuesta de una costumbre ([§10.1](#101-algoritmo)). En
+`gen_leer.py:7367-7405`. Se aplica a lo que sigue a una línea ([§10.2](#102-lo-que-sigue-wysg_one)) y a la respuesta de una costumbre ([§10.1](#101-algoritmo)). En
 `D_OUT` se quita:
 
 - toda palabra de su nombre (`dh_isname`, con las huellas de `H_NP` de la última llamada a `r_dlg_heart`);
@@ -1222,24 +1222,24 @@ siguientes. Si no queda nada, `D_OUT` se deja como estaba.
 
 | Mecanismo | Qué compara | Efecto | Fuente |
 |---|---|---|---|
-| `lj_said` | La línea en lectura contiene `LG_LA` (lo último que dijo). | Esa línea no puede ser la mejor. | `gen_leer.py:5704-5707`, `gen_leer.py:3363` |
-| `rc_said` | Una respuesta de ejemplo está dentro de los últimos 4096 bytes de `dialogo` (`CNS > 0`). | Memoria exacta y memoria cercana la saltan; el azar final no la mira. | `gen_leer.py:7177-7183`, `gen_leer.py:7222`, `gen_leer.py:7340` |
-| `r_dlg_vary` | `D_OUT` aparece literal en todo `dialogo`. | Se cruza con otra línea (`r_dlg_cross`); si hay cruce, se dice el cruce. | `gen_leer.py:5985-6006` |
-| Eco en el corazón | Párrafo sin palabras nítidas nuevas en sus líneas que nombran. | El párrafo no responde. | `gen_leer.py:4342` |
-| Escucha encadenada | Un candidato cuyas palabras ya dice otro. | Se descarta y se corta el camino. | `gen_leer.py:4885-4888` |
-| `wy_known` | Un camino balbuceado igual a su camino o a uno archivado. | No se vuelve a probar. | `gen_leer.py:4495-4500` |
+| `lj_said` | La línea en lectura contiene `LG_LA` (lo último que dijo). | Esa línea no puede ser la mejor. | `gen_leer.py:5708-5711`, `gen_leer.py:3363` |
+| `rc_said` | Una respuesta de ejemplo está dentro de los últimos 4096 bytes de `dialogo` (`CNS > 0`). | Memoria exacta y memoria cercana la saltan; el azar final no la mira. | `gen_leer.py:7181-7187`, `gen_leer.py:7226`, `gen_leer.py:7344` |
+| `r_dlg_vary` | `D_OUT` aparece literal en todo `dialogo`. | Se cruza con otra línea (`r_dlg_cross`); si hay cruce, se dice el cruce. | `gen_leer.py:5989-6010` |
+| Eco en el corazón | Párrafo sin palabras nítidas nuevas en sus líneas que nombran. | El párrafo no responde. | `gen_leer.py:4346` |
+| Escucha encadenada | Un candidato cuyas palabras ya dice otro. | Se descarta y se corta el camino. | `gen_leer.py:4889-4892` |
+| `wy_known` | Un camino balbuceado igual a su camino o a uno archivado. | No se vuelve a probar. | `gen_leer.py:4499-4504` |
 
-`din_in` (`gen_leer.py:6013-6024`) es la búsqueda literal por bytes usada por todas ellas.
+`din_in` (`gen_leer.py:6017-6028`) es la búsqueda literal por bytes usada por todas ellas.
 
 ---
 
 ## 18. La lluvia como dados
 
-`r_rain_dice` (`gen_leer.py:7452-7465`) se llama sólo en `pna_send` ([§3.2](#32-cuerpo--pensador-r_pens_ask)), es decir cuando la pregunta va al
+`r_rain_dice` (`gen_leer.py:7456-7469`) se llama sólo en `pna_send` ([§3.2](#32-cuerpo--pensador-r_pens_ask)), es decir cuando la pregunta va al
 pensador. Si `RAINR ≠ 0`: borra ([pedido 12](04-nucleo-abi-de-pedidos.md#93-archivos-del-sistema)) y crea [`dados`](10-luma-pantalla-lluvia-y-organos-vivos.md#1046-archivo-dados) y escribe en él `RNLN × RLW` bytes de `RAINR`, la grilla de
 dígitos hexadecimales de la [lluvia](10-luma-pantalla-lluvia-y-organos-vivos.md#104-lluvia-hexadecimal) tal como está (espacio donde no cayó nada).
 
-Estructura de `RAINR` (`gen_leer.py:7402-7407`, `gen_leer.py:7472-7499`): `RNLN × RLW` bytes de dígitos (fila por
+Estructura de `RAINR` (`gen_leer.py:7406-7411`, `gen_leer.py:7476-7503`): `RNLN × RLW` bytes de dígitos (fila por
 fila, iniciados en 32), luego `RLW` bytes con la fila de la gota de cada columna (255: sin gota). `RLW = 52`;
 `RNLN = PY // 9 + PNR`, con `PY` y `PNR` del panel ([capítulo 10](10-luma-pantalla-lluvia-y-organos-vivos.md#1041-constantes-y-geometría); `PY = 200`, `PNR = 16`: `razar/cuerpo/gen_luma.py:61`, `razar/cuerpo/gen_luma.py:85`, `gen_leer.py:2478`);
 `RQ = RNLN // 4`.
@@ -1263,34 +1263,34 @@ el momento de la pregunta.
 
 ### 19.1 Modelo
 
-- Símbolo (`lj_sym`, `gen_leer.py:5471-5482`): 0..25 letra `a`..`z` (cualquier caja), 26 espacio o tabulador, 27 byte
+- Símbolo (`lj_sym`, `gen_leer.py:5475-5486`): 0..25 letra `a`..`z` (cualquier caja), 26 espacio o tabulador, 27 byte
   ≥ 128, 28 dígito, 29 byte 10 o 13, 30 cualquier otro.
 - Contexto: los dos símbolos anteriores, `w = ((w << 5) | s) & 1023`; inicial 957 (`29·32 + 29`, dos fines de línea).
 - Firma de un libro: `C[w][s]` (32·32·32 qwords, `VC = 262144` bytes) y `T[w]` (32·32 qwords, desde `VC`; total
-  `VB = 270336` bytes), contados sobre todo el libro leído en trozos de 65536 bytes (`lj_voice`, `gen_leer.py:5526-5553`).
-- Costo de un símbolo en 1/64 de bit (`lj_cost`, `gen_leer.py:5554-5565`):
+  `VB = 270336` bytes), contados sobre todo el libro leído en trozos de 65536 bytes (`lj_voice`, `gen_leer.py:5530-5557`).
+- Costo de un símbolo en 1/64 de bit (`lj_cost`, `gen_leer.py:5558-5569`):
   `log2(2·T[w] + 32) − log2(2·C[w][s] + 1)`, es decir `−log2((C + 1/2)/(T + 16))` (Krichevsky-Trofimov sobre 32
   símbolos). `rwi_log` da `log2` en 1/64 de bit: `(bits − 1)·64` + los 6 bits siguientes al más alto
   (`gen_leer.py:1028-1040`).
 - Tabla de libros `LG_TB`: entradas de 64 bytes: huella (+0), tamaño (+8), costo acumulado del texto de él (+16,
   inicial `2^50`), puntero a la firma (+24). Persiste en [`lenguas`](08-luma-cuerpo-procesos-y-casa.md#873-lenguas): por libro 32 bytes de cabecera y `VB` bytes
-  (`gen_leer.py:5663-5688`).
+  (`gen_leer.py:5667-5692`).
 
 ### 19.2 Texto de él (`lj_hist`)
 
-`gen_leer.py:5508-5525`: cada turno añade `D_IN` y `\n` a `LG_TX` (sala que crece al doble más 256), `LG_TXN` bytes;
+`gen_leer.py:5512-5529`: cada turno añade `D_IN` y `\n` a `LG_TX` (sala que crece al doble más 256), `LG_TXN` bytes;
 `LG_NEW ← 1`.
 
 ### 19.3 Pasada (`lj_pass`)
 
-`gen_leer.py:5566-5624`:
+`gen_leer.py:5570-5628`:
 
 1. `LG_ON ← 0` si `LG_TXN = 0` (no escribió nada todavía); si no, 1.
 2. Costo de un cambio de hablante `W = log2(LG_T + 1) + log2(max(LG_N, 1))` (1/64 de bit); `LG_AM ←` el mínimo
    anterior.
 3. Para cada libro de la lista (libro o charla según `ig_isbook`, bajo la rama actual, que no sea la charla): obtiene
    su firma. Llama a `lj_voice` si el libro no tiene entrada o firma, o si su índice en la lista es `LG_VR`;
-   `lj_voice` la cuenta de nuevo sólo si no tenía firma o si el tamaño del archivo cambió (`gen_leer.py:5531`). Si hay texto nuevo desde
+   `lj_voice` la cuenta de nuevo sólo si no tenía firma o si el tamaño del archivo cambió (`gen_leer.py:5535`). Si hay texto nuevo desde
    `LG_DN`: `total ← min(total, LG_AM + W) + costo(texto nuevo)` (reparto fijo de Herbster y Warmuth). Lleva el mínimo
    `LG_MIN` y el libro `LG_BI`.
 4. `WHOR ←` `trato-` + etiqueta de `LG_BI` (hasta 118 bytes).
@@ -1302,30 +1302,30 @@ el momento de la pregunta.
 
 | Rutina | Resultado | Fuente |
 |---|---|---|
-| `lj_weight(libro, p)` | Carta a ella: 0. `LG_ON = 0`: `p`. Charla o libro sin firma: `p · LG_S / (LG_NB · 2^20)`. Si no: `p >> d` (0 si `d ≥ 40`). | `gen_leer.py:5628-5641` |
-| `lj_his(libro)` | 1 si es carta, sin firma, `LG_ON = 0`, `total < LG_MIN`, o `2^(20−d) · LG_NB ≥ LG_S`; si no 0. | `gen_leer.py:5653-5662` |
-| `lj_keep` | Lo mismo para el tema; una carta nunca es tema (0). | `gen_leer.py:5642-5652` |
+| `lj_weight(libro, p)` | Carta a ella: 0. `LG_ON = 0`: `p`. Charla o libro sin firma: `p · LG_S / (LG_NB · 2^20)`. Si no: `p >> d` (0 si `d ≥ 40`). | `gen_leer.py:5632-5645` |
+| `lj_his(libro)` | 1 si es carta, sin firma, `LG_ON = 0`, `total < LG_MIN`, o `2^(20−d) · LG_NB ≥ LG_S`; si no 0. | `gen_leer.py:5657-5666` |
+| `lj_keep` | Lo mismo para el tema; una carta nunca es tema (0). | `gen_leer.py:5646-5656` |
 
 ### 19.5 Tema y firma
 
-`lj_stay` (`gen_leer.py:5749-5753`): si `LG_NEW = 1`, lo pone a 0, ejecuta `lj_pass` y, si `lj_keep = 0`, cierra el
+`lj_stay` (`gen_leer.py:5753-5757`): si `LG_NEW = 1`, lo pone a 0, ejecuta `lj_pass` y, si `lj_keep = 0`, cierra el
 tema (`IM_ON ← 0`).
 
 ### 19.6 Hilo abierto
 
 | Rutina | Regla | Fuente |
 |---|---|---|
-| `lj_pull` | 1 si no hay respuesta única, o si `D_RP` tiene una palabra que no está en su nombre, es nítida (`dh_wl < HF_T`) y no está en su respuesta única. | `gen_leer.py:5826-5842` |
-| `lj_asks` | 1 si el último carácter no espacio de `D_RP` es `?`. | `gen_leer.py:5843-5852` |
-| `lj_about` | Pone su respuesta única (hasta 1000) en lugar de `D_RP`, ejecuta `r_dlg_quien` y restituye `D_RP`. | `gen_leer.py:5853-5875` |
-| `lj_follow` | El tema pasa a ser el libro de `LG_FL`, desde el fin de esa línea. | `gen_leer.py:5818-5825` |
+| `lj_pull` | 1 si no hay respuesta única, o si `D_RP` tiene una palabra que no está en su nombre, es nítida (`dh_wl < HF_T`) y no está en su respuesta única. | `gen_leer.py:5830-5846` |
+| `lj_asks` | 1 si el último carácter no espacio de `D_RP` es `?`. | `gen_leer.py:5847-5856` |
+| `lj_about` | Pone su respuesta única (hasta 1000) en lugar de `D_RP`, ejecuta `r_dlg_quien` y restituye `D_RP`. | `gen_leer.py:5857-5879` |
+| `lj_follow` | El tema pasa a ser el libro de `LG_FL`, desde el fin de esa línea. | `gen_leer.py:5822-5829` |
 
 ### 19.7 Respuesta única y flujo
 
-`lj_answer` (`gen_leer.py:5788-5809`): cada línea con `quien = 1` se añade, separada por un espacio, a la respuesta
+`lj_answer` (`gen_leer.py:5792-5813`): cada línea con `quien = 1` se añade, separada por un espacio, a la respuesta
 única `LG_RB`/`LG_RN`; si `LG_RW = 1` (él habló), primero se vacía. Es lo que `lj_rlen`/`lj_rptr` entregan a
 `respuesta`. `lj_think` escribe un paso en el flujo de pensamiento guardando antes el flujo; `lj_flowback` lo
-restituye al hablar ella (`gen_leer.py:5754-5779`).
+restituye al hablar ella (`gen_leer.py:5758-5783`).
 
 ---
 
@@ -1333,8 +1333,8 @@ restituye al hablar ella (`gen_leer.py:5754-5779`).
 
 ### 20.1 `dh_wl` y `dh_half`
 
-- `dh_wl(h)` (`gen_leer.py:4423-4431`): líneas de sus libros que tienen la palabra (`L` de `WFT`), 0 si nunca se vio.
-- `dh_half` (`gen_leer.py:4432-4454`): sólo si `WFN + 1 ≠ HF_N`. `HF_T ← 2^62` (ninguna es de la mitad) y, si hay
+- `dh_wl(h)` (`gen_leer.py:4427-4435`): líneas de sus libros que tienen la palabra (`L` de `WFT`), 0 si nunca se vio.
+- `dh_half` (`gen_leer.py:4436-4458`): sólo si `WFN + 1 ≠ HF_N`. `HF_T ← 2^62` (ninguna es de la mitad) y, si hay
   tabla, `HF_T` = el mayor `c` tal que `2 · masa(c) ≥ masa(1)`, donde `masa(c) = Σ L` de las palabras con `L ≥ c`;
   búsqueda binaria en `[1, WFN + 1]`. Una palabra es **de la mitad** si `dh_wl ≥ HF_T`; **nítida** si no.
 
@@ -1342,7 +1342,7 @@ restituye al hablar ella (`gen_leer.py:5754-5779`).
 
 - `r_winfo(h)` (`gen_leer.py:1011-1027`): `(2S + 1)·(WFN + 1)·1000 / ((L + 1)·(2L + 1))`, al menos 1; 1000 si `L = 0`;
   sin tabla, devuelve las letras.
-- `dh_wt` (`gen_leer.py:5220-5224`): `max(r_winfo − 1000, 0)`.
+- `dh_wt` (`gen_leer.py:5224-5228`): `max(r_winfo − 1000, 0)`.
 
 ---
 
@@ -1357,11 +1357,11 @@ restituye al hablar ella (`gen_leer.py:5754-5779`).
 | [`trato-<libro>`](08-luma-cuerpo-procesos-y-casa.md#862-trato-libro) | Añadir; ventana de imaginación. | `vos: …\nluma: …\n` por turno. |
 | [`charla`](08-luma-cuerpo-procesos-y-casa.md#853-charla-2304-bytes-binarios) | Reescribir. | Cuentas ([§16.1](#161-r_dlg_write)). |
 | [`imaginado`](08-luma-cuerpo-procesos-y-casa.md#872-imaginado) | Añadir. | `cláusula \| vieja > nueva\n`. |
-| [`imagina`](08-luma-cuerpo-procesos-y-casa.md#871-gustos-animo-imagina) | Reescribir. | `IG_N`, `IG_S` (16 bytes) (`gen_leer.py:5331-5336`). |
+| [`imagina`](08-luma-cuerpo-procesos-y-casa.md#871-gustos-animo-imagina) | Reescribir. | `IG_N`, `IG_S` (16 bytes) (`gen_leer.py:5335-5340`). |
 | [`pares`, `canta`, `razona`, `cantado`](07-razar-cardumen-canto-hilos.md#22-archivos-de-la-casa) | Reescribir / leer. | [§11.6](#116-canto-y-regla-de-dos). |
 | [`dados`](10-luma-pantalla-lluvia-y-organos-vivos.md#1046-archivo-dados) | Reescribir. | Grilla de la lluvia ([§18](#18-la-lluvia-como-dados)). |
 | [`lenguas`](08-luma-cuerpo-procesos-y-casa.md#873-lenguas) | Leer / reescribir si cambió. | [§19.1](#191-modelo). |
-| [`caminos`](08-luma-cuerpo-procesos-y-casa.md#874-caminos-dos-escritores), [`siluetas`](08-luma-cuerpo-procesos-y-casa.md#875-siluetas) | Leer / reescribir. | Caminos y siluetas (`gen_leer.py:5017-5061`, `gen_leer.py:4626-4640`). |
+| [`caminos`](08-luma-cuerpo-procesos-y-casa.md#874-caminos-dos-escritores), [`siluetas`](08-luma-cuerpo-procesos-y-casa.md#875-siluetas) | Leer / reescribir. | Caminos y siluetas (`gen_leer.py:5021-5065`, `gen_leer.py:4630-4644`). |
 | [`libro`, `elibro`, `libro…`, `elibro…`](08-luma-cuerpo-procesos-y-casa.md#8816-libro--elibro-) | Leer. | Texto en líneas. |
 
 ---
@@ -1370,7 +1370,7 @@ restituye al hablar ella (`gen_leer.py:5754-5779`).
 
 | Constante | Valor | Dónde | Observación |
 |---|---|---|---|
-| Entrada tipeada | 1000 bytes (escribe si `largo + 4 < 1000`) | `gen_leer.py:6510`, `gen_leer.py:6516` | Sin derivación en el código. |
+| Entrada tipeada | 1000 bytes (escribe si `largo + 4 < 1000`) | `gen_leer.py:6514`, `gen_leer.py:6520` | Sin derivación en el código. |
 | Palabras dichas `D_WORDS` | 120 | `gen_leer.py:2562` | Idem. |
 | Palabra que cuenta | ≥ 4 letras | `gen_leer.py:2561` | Idem. |
 | Ortografía: largo de palabra | 4..32 letras | `gen_leer.py:3792` | Idem. |
@@ -1387,21 +1387,21 @@ restituye al hablar ella (`gen_leer.py:5754-5779`).
 | Centro del corazón | 1024 ranuras, 8 pruebas | `gen_leer.py:2929`, `gen_leer.py:3179` | Idem. |
 | Libros indexados por `PL_BK`, `PL_HWC`, `PL_TWC` | 256 (`D_LC & 255`) | `gen_leer.py:3126`, `gen_leer.py:3187` | Libros con índice ≥ 256 comparten entrada. |
 | Palabras / lugares de la regla | 4 / 4 | `gen_leer.py:3003`, `gen_leer.py:3039` | Sin derivación. |
-| Fichas / palabras del canto | 1000 / 500 | `gen_leer.py:7116`, `gen_leer.py:7129` | Idem. |
-| Clases con letra | 49 | `gen_leer.py:7160` | 26 ASCII + 23 bytes 192..214. |
-| Regla de dos | 2 respuestas | `gen_leer.py:7329` | |
-| Límite del canto | 50.000.000 instrucciones | `gen_leer.py:7289` | |
-| Candidatos | 12 | `gen_leer.py:4891` | Sin derivación. |
-| Salida | 1000 bytes (tejido, copias) | `gen_leer.py:4932` | Idem. |
+| Fichas / palabras del canto | 1000 / 500 | `gen_leer.py:7120`, `gen_leer.py:7133` | Idem. |
+| Clases con letra | 49 | `gen_leer.py:7164` | 26 ASCII + 23 bytes 192..214. |
+| Regla de dos | 2 respuestas | `gen_leer.py:7333` | |
+| Límite del canto | 50.000.000 instrucciones | `gen_leer.py:7293` | |
+| Candidatos | 12 | `gen_leer.py:4895` | Sin derivación. |
+| Salida | 1000 bytes (tejido, copias) | `gen_leer.py:4936` | Idem. |
 | Hilo | `TH_K = 24` huellas | `gen_leer.py:410` | Idem. |
 | Ánimo | 64 palabras × 24 bytes por ánimo, 8 ánimos | `gen_leer.py:447-449` | Idem. |
 | Ventana de tema / charla | `TM_W = 4096` bytes | `gen_leer.py:466` | Idem. |
 | Trozo de búsqueda en libros | `IG_CH = 65536` bytes | `gen_leer.py:550` | Memoria, no medición. |
-| Composición del corazón | < 900 bytes | `gen_leer.py:5913` | Sin derivación. |
-| Improvisación | 800 bytes | `gen_leer.py:5314` | Idem. |
+| Composición del corazón | < 900 bytes | `gen_leer.py:5917` | Sin derivación. |
+| Improvisación | 800 bytes | `gen_leer.py:5318` | Idem. |
 | Gustos | 256 libros | `gen_leer.py:433` | Idem. |
 | Escala del deseo | 2^20 | `gen_leer.py:4048` | |
-| Lluvia | `RLW = 52`, `RSTART = 8` | `gen_leer.py:6990`, `gen_leer.py:7087` | `RSTART` es criterio. |
+| Lluvia | `RLW = 52`, `RSTART = 8` | `gen_leer.py:6994`, `gen_leer.py:7091` | `RSTART` es criterio. |
 
 ---
 
@@ -1411,11 +1411,11 @@ restituye al hablar ella (`gen_leer.py:5754-5779`).
 |---|---|---|
 | `LUMA_RESPONDE` | Responde siempre. | `gen_leer.py:3978` |
 | `LUMA_CALLA` | No decide por azar; siempre calla. | `gen_leer.py:3980` |
-| `LUMA_IMAGINA` | Toca el tema enseguida; imagina sin consultar el deseo. | `gen_leer.py:4011`, `gen_leer.py:5338` |
-| `LUMA_CONTESTA` | La rama "responder" siempre que esté disponible. | `gen_leer.py:6145` |
-| `LUMA_SEGUIR` | La rama "seguir" siempre que esté disponible. | `gen_leer.py:6148` |
+| `LUMA_IMAGINA` | Toca el tema enseguida; imagina sin consultar el deseo. | `gen_leer.py:4011`, `gen_leer.py:5342` |
+| `LUMA_CONTESTA` | La rama "responder" siempre que esté disponible. | `gen_leer.py:6149` |
+| `LUMA_SEGUIR` | La rama "seguir" siempre que esté disponible. | `gen_leer.py:6152` |
 | `LUMA_CADENA` | Encadena siempre en `r_dlg_quien` (`D_CMODE ← 1`). | `gen_leer.py:2646` |
-| `LUMA_LIBRE` | El cruce toma siempre el modo libre (`D_XMODE ← 1`). | `gen_leer.py:6038` |
+| `LUMA_LIBRE` | El cruce toma siempre el modo libre (`D_XMODE ← 1`). | `gen_leer.py:6042` |
 
 ---
 
@@ -1424,11 +1424,11 @@ restituye al hablar ella (`gen_leer.py:5754-5779`).
 Hechos del código que un mantenedor debe conocer:
 
 1. **`D_CM` reasignado.** `D_CM` vale 0x2800 en `gen_leer.py:322` y 0x6830 en `gen_leer.py:367`; rige el segundo.
-   `r_dlg_seam` llama a `r_dlg_cover` con `j9 = D_CM` como sala de marcas (`gen_leer.py:5971`), lo que escribe
+   `r_dlg_seam` llama a `r_dlg_cover` con `j9 = D_CM` como sala de marcas (`gen_leer.py:5975`), lo que escribe
    `D_NW` qwords (hasta 120) a partir de `D_CM`, encima de las cuentas de encadenar, cruzar, hilo e improvisar
    (`D_CM+0..+95`) y de lo que sigue (`D_BASN`, `D_REFS`, ...).
 2. **Espera activa del canto.** El bucle `rc_w` repite el [pedido 19](04-nucleo-abi-de-pedidos.md#96-familia) sin pausa mientras el hijo corre
-   (`gen_leer.py:7291-7292`).
+   (`gen_leer.py:7295-7296`).
 3. **`lj_note` sin efecto en `r_dlg_write`.** Su resultado `j0` no se consulta (`gen_leer.py:2526-2528`).
 4. **Nombres en `r_names_out`.** Usa `H_NP`/`H_NN` de la última ejecución de `r_dlg_heart`; en una conversación que
    no pasó por el corazón usa los de un turno anterior, o ninguno si nunca se ejecutó desde la carga.
@@ -1442,12 +1442,12 @@ Hechos del código que un mantenedor debe conocer:
    el candidato 2, 3, 6, 7, 10 u 11, `CNB & 2` es verdadero en la siguiente `dsy_look` y en la pasada 1 de `sigue`:
    `r_dlg_answer` salta la charla y el árbol y, si existe `EXR`, escribe en el área `PL_*`; con `SOLO = 1` (pasada 1)
    no queda ningún libro que leer. En [§10.1](#101-algoritmo), un residuo de 3 o de 5 desvía `r_canto` al canto o a la memoria cercana
-   en lugar de la regla de cobertura (`gen_leer.py:7242-7244`). En una conversación de un solo candidato `CNB = 1`
+   en lugar de la regla de cobertura (`gen_leer.py:7246-7248`). En una conversación de un solo candidato `CNB = 1`
    y no hay efecto.
-9. **Copias sin límite en `dh_mine`.** `dh_mine` (`gen_leer.py:5920-5939`) no acota lo que escribe. El título de
+9. **Copias sin límite en `dh_mine`.** `dh_mine` (`gen_leer.py:5924-5943`) no acota lo que escribe. El título de
    [§13.3](#133-composición-dh_say) se copia entero a `D_C`, y en [§15.4](#154-tema-e-improvisación-pasos-2-y-3) la condición de 800 bytes se mira antes de añadir cada línea, que luego
    se copia entera (hasta `TM_W` bytes). Una línea que no cabe en los 1000 bytes de `D_C` (0x2C00) escribe sobre
-   `D_BEST` (0x3000) y lo que sigue; las copias finales a `D_OUT` (`gen_leer.py:4356-4358`, `gen_leer.py:5318-5320`)
+   `D_BEST` (0x3000) y lo que sigue; las copias finales a `D_OUT` (`gen_leer.py:4360-4362`, `gen_leer.py:5322-5324`)
    tampoco se acotan a 1000.
 10. **`or_pairs` con la etiqueta `libro`.** Si abre `libro`, el código salta directamente a la lectura
     (`gen_leer.py:3740`, `jjnn j9, opb_rd`) sin medir el Libro ni poner `OS_BC`/`OS_BL`: los trozos se piden con los
@@ -1455,7 +1455,7 @@ Hechos del código que un mantenedor debe conocer:
     tamaño (`gen_leer.py:3743`). Como el indicador de "ya leída" queda en 1, la tabla no se vuelve a construir
     (efecto concreto según el contenido previo de esa zona: no verificado).
 11. **Palabras no cubiertas sin tope.** [§11.4](#114-regla-de-cobertura-de-una-costumbre-por-clase-del-hueco) escribe en `D_WORDS` una entrada por cada ficha no cubierta de `D_RP`
-    sin comparar con 120 (`gen_leer.py:7261-7264`); más de 128 entradas alcanzarían las marcas de `D_WORDS + 1024`.
+    sin comparar con 120 (`gen_leer.py:7265-7268`); más de 128 entradas alcanzarían las marcas de `D_WORDS + 1024`.
 
 ---
 

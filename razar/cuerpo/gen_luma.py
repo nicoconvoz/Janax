@@ -243,9 +243,27 @@ def free_routine(g):
     HE_PATH, HE_BUF, HE_PN = 128, 128 + 4096, 65536
     HE_X = HE_BUF + HE_PN    # its size as read now, the print and size its book had, lines, labelled lines, where a line is
     HE_RG = 96               # the label of a record: "registro-disco-" and the print of its path (31 bytes)
+    # WHAT IS NOT TEXT IS FOOD TOO (the Capitan, 2026-11-30: "la despensa ya tiene lo suyo: esto entra como comida, aunque
+    # lo pueda usar de imagen si quiere"; "no quiero un parche para cada tipo de archivo"). ONE RULE, any file: its bytes are
+    # colours, three a particle, in their order. The cloud is as big as her own plate (PW_ x PH_ of gen_comer.py, the
+    # cells a meal falls into): a smaller file is all of it, a bigger one is looked at evenly, a triple every n/P. The
+    # figure is split from its ground by Otsu on the luminance, the file's own two populations of light (imagen_a_nube.py,
+    # the same rule). The cloud goes into her house ("nube-disco-" and the print of its path) and its line into her
+    # pantry, named "../casa/<label>" (the kernel runs in bin\, beside casa\): it is eaten from her next birth on, a
+    # bite at a time (BOCADO). No format is read: a picture, a song or a program are the same, colours.
+    _pw, _ph = (int(x) for x in re.search(r"^PW_, PH_ = (\d+), (\d+)", open(COMER_SRC, encoding="utf-8").read(), re.M).groups())
+    HP_P = _pw * _ph                     # the cells of her plate
+    HP0 = HE_X + 64                      # vars: +0 n, +8 P, +16 W, +24 H, +32 i, +40 cloud bytes, +56 particles, +64 cut,
+    HP_LAB = 72                          # +72 the label (27), +104 the pantry's line (73), +200 its header (37)
+    HP_LINE, HP_HDR = 104, 200
+    HP_HIST = HP0 + 256                  # 256 counts
+    HP_LUM = HP_HIST + 2048              # a luminance per cell
+    HP_RGB = HP_LUM + HP_P               # three bytes per cell, as read
+    HP_NUB = HP_RGB + 3 * HP_P           # the cloud: 28 + its bits + its colours
+    HP_SZ = 256 + 2048 + HP_P + 3 * HP_P + 28 + (HP_P + 7) // 8 + 3 * HP_P + 8
     def he_room(r): ld(r, "HOSTR")
     o("r_host_eat:")
-    he_room("j1"); J("jjnz j1, he_go"); li("j1", HE_X + 64); J("jcall r_alloc"); st("j0", "HOSTR")
+    he_room("j1"); J("jjnz j1, he_go"); li("j1", HE_X + 64 + HP_SZ); J("jcall r_alloc"); st("j0", "HOSTR")
     o("he_go:")
     he_room("j9"); J("jldi j10, 39", "jldi j11, %d" % HE_PATH, "jadd j11, j9, j11"); li("j12", 4096); J("jcall r_tocar")
     J("jjn j13, he_r", "jjz j13, he_r"); he_room("j9"); J("jst j13, j9, 8")
@@ -286,8 +304,8 @@ def free_routine(g):
     J("jsub j10, j3, j13", "jjnn j10, he_w", "jadd j10, j4, j3", "jldb j5, j10, 0", "jjz j5, he_bin", "jxor j1, j1, j5", "jmul j1, j1, j2", "jldi j10, 1", "jadd j3, j3, j10", "jjmp he_z")
     o("he_w:")
     J("jst j1, j9, 16"); li("j10", HE_X); J("jadd j10, j9, j10", "jld j11, j10, 0", "jadd j11, j11, j13", "jst j11, j10, 0", "jjmp he_piece")
-    o("he_bin:                         ; (a zero byte: not text, not a book)")
-    J("jcall he_shut", "jret")
+    o("he_bin:                         ; (a zero byte: not text, not a book: food as colours)")
+    J("jcall he_shut", "jcall he_pic", "jret")
     o("he_done:                        ; (text, all of it: does she have its book? on her shelf, or waiting its turn)")
     o("  ; (ONE BOOK AT A TIME: when she is born every book waits its turn, its label with an \"e\" before it, gen_leer.py")
     o("  ;  r_un_libro. A book of the disk is the same book waiting: she looks for it by both names)")
@@ -374,6 +392,145 @@ def free_routine(g):
     J("jldi j0, 0", "jret")
     o("he_shut:                        ; (the file of the host closed)")
     he_room("j9"); J("jld j1, j9, 0"); st("j1", "FH"); J("jldi j10, 7", "jcall r_file", "jret")
+    o("he_pic:                         ; FOOD AS COLOURS (see HP_ above): the host file in HE_PATH, as a cloud in her house")
+    def pv(r):                           # r = her mouth's room + HP0 (the picture's vars)
+        he_room(r); li("j10", HP0); J("jadd %s, %s, j10" % (r, r))
+    def at(r, off):                      # r = her mouth's room + off
+        he_room(r); li("j10", off); J("jadd %s, %s, j10" % (r, r))
+    he_room("j9"); J("jldi j10, 37", "jldi j11, %d" % HE_PATH, "jadd j11, j9, j11", "jld j12, j9, 8", "jcall r_tocar", "jjn j13, hp_r")
+    pv("j7"); J("jst j13, j7, 48"); st("j13", "FH")
+    J("jldi j10, 38", "jldi j11, -1", "jldi j12, 0", "jcall r_file"); pv("j7"); J("jst j13, j7, 0")
+    o("  ; (P: every triple, or her plate's cells if there are more)")
+    J("jldi j10, 3", "jdiv j1, j13, j10", "jjz j1, hp_close"); li("j10", HP_P); J("jsub j2, j1, j10", "jjn j2, hp_p"); li("j1", HP_P)
+    o("hp_p:")
+    J("jst j1, j7, 8", "jldi j2, 1")
+    o("hp_w:                           ; (W: the least side whose square holds them; H: the rows they need)")
+    J("jmul j3, j2, j2", "jsub j3, j3, j1", "jjnn j3, hp_wd", "jldi j10, 1", "jadd j2, j2, j10", "jjmp hp_w")
+    o("hp_wd:")
+    J("jst j2, j7, 16", "jadd j3, j1, j2", "jldi j10, 1", "jsub j3, j3, j10", "jdiv j3, j3, j2", "jst j3, j7, 24", "jst j14, j7, 32")
+    o("hp_rd:                          ; (triple i: at 3 x (i x (n / 3) / P), three bytes)")
+    pv("j7"); J("jld j1, j7, 32", "jld j2, j7, 8", "jsub j10, j1, j2", "jjnn j10, hp_read")
+    J("jld j3, j7, 0", "jldi j10, 3", "jdiv j3, j3, j10", "jmul j3, j3, j1", "jdiv j3, j3, j2", "jldi j10, 3", "jmul j11, j3, j10")
+    J("jld j1, j7, 48"); st("j1", "FH"); J("jldi j10, 38", "jldi j12, 0", "jcall r_file")
+    pv("j7"); J("jld j1, j7, 32", "jldi j10, 3", "jmul j1, j1, j10"); at("j11", HP_RGB); J("jadd j11, j11, j1")
+    J("jldi j10, 5", "jldi j12, 3", "jcall r_file", "jldi j10, 3", "jsub j10, j13, j10", "jjnz j10, hp_read")
+    pv("j7"); J("jld j1, j7, 32", "jldi j10, 1", "jadd j1, j1, j10", "jst j1, j7, 32", "jjmp hp_rd")
+    o("hp_read:                        ; (what was read is what it is: P is the triples that came)")
+    pv("j7"); J("jld j1, j7, 32", "jst j1, j7, 8", "jld j1, j7, 48"); st("j1", "FH"); J("jldi j10, 7", "jcall r_file")
+    pv("j7"); J("jld j1, j7, 8", "jjz j1, hp_r")
+    o("  ; (the light of each one, and how many of each light)")
+    at("j1", HP_HIST); J("jldi j2, 256")
+    o("hp_h0:")
+    J("jst j14, j1, 0", "jldi j10, 8", "jadd j1, j1, j10", "jldi j10, 1", "jsub j2, j2, j10", "jjnz j2, hp_h0")
+    at("j3", HP_RGB); at("j4", HP_LUM); at("j5", HP_HIST); pv("j7"); J("jld j6, j7, 8", "jldi j1, 0")
+    o("hp_l:")
+    J("jsub j10, j1, j6", "jjnn j10, hp_ld", "jldb j2, j3, 0", "jldi j10, 299", "jmul j2, j2, j10", "jldb j8, j3, 1", "jldi j10, 587",
+      "jmul j8, j8, j10", "jadd j2, j2, j8", "jldb j8, j3, 2", "jldi j10, 114", "jmul j8, j8, j10", "jadd j2, j2, j8", "jldi j10, 1000",
+      "jdiv j2, j2, j10", "jadd j10, j4, j1", "jstb j2, j10, 0", "jldi j10, 3", "jshl j2, j2, j10", "jadd j2, j2, j5", "jld j10, j2, 0",
+      "jldi j8, 1", "jadd j10, j10, j8", "jst j10, j2, 0", "jldi j10, 3", "jadd j3, j3, j10", "jldi j10, 1", "jadd j1, j1, j10", "jjmp hp_l")
+    o("hp_ld:")
+    o("  ; (OTSU: the cut whose two sides are most apart, wb x wf x (mean below - mean above)^2, the means x 256; the")
+    o("  ;  first of the largest, as imagen_a_nube.py)")
+    at("j5", HP_HIST); pv("j7"); J("jld j6, j7, 8", "jldi j1, 0", "jldi j2, 0")
+    o("hp_s:")
+    J("jldi j10, 3", "jshl j3, j1, j10", "jadd j3, j3, j5", "jld j3, j3, 0", "jmul j3, j3, j1", "jadd j2, j2, j3", "jldi j10, 1",
+      "jadd j1, j1, j10", "jldi j10, 256", "jsub j10, j1, j10", "jjnz j10, hp_s")
+    J("jldi j1, 0", "jldi j3, 0", "jldi j4, 0", "jldi j8, -1", "jst j14, j7, 64")
+    o("hp_t:                           ; (j1 t, j2 the whole sum, j3 wb, j4 sb, j8 the best)")
+    J("jldi j10, 3", "jshl j11, j1, j10", "jadd j11, j11, j5", "jld j11, j11, 0", "jadd j3, j3, j11", "jjz j3, hp_tn",
+      "jsub j12, j6, j3", "jjz j12, hp_td", "jmul j11, j11, j1", "jadd j4, j4, j11")
+    J("jldi j10, 8", "jshl j11, j4, j10", "jdiv j11, j11, j3", "jsub j13, j2, j4", "jshl j13, j13, j10", "jdiv j13, j13, j12",
+      "jsub j11, j11, j13", "jmul j11, j11, j11", "jmul j12, j12, j3", "jmul j11, j11, j12", "jsub j10, j11, j8", "jjn j10, hp_tn", "jjz j10, hp_tn",
+      "jadd j8, j11, j14", "jst j1, j7, 64")
+    o("hp_tn:")
+    J("jldi j10, 1", "jadd j1, j1, j10", "jldi j10, 256", "jsub j10, j1, j10", "jjnz j10, hp_t")
+    o("hp_td:")
+    o("  ; (the cloud: .nube 3, one level, W x H cells; a cell is a particle when it is lighter than the cut)")
+    at("j1", HP_NUB)
+    cab = b"NUBE" + bytes([3, 0, 0, 0x80, 0x3F, 0, 0, 1, 0, 0, 0x80, 0x3F]) + bytes(8)
+    for i, b_ in enumerate(cab):
+        J("jldi j2, %d" % b_, "jstb j2, j1, %d" % i)
+    pv("j7"); J("jld j2, j7, 16", "jstb j2, j1, 24", "jldi j10, 8", "jshr j2, j2, j10", "jstb j2, j1, 25",
+                "jld j2, j7, 24", "jstb j2, j1, 26", "jshr j2, j2, j10", "jstb j2, j1, 27")
+    J("jld j2, j7, 16", "jld j3, j7, 24", "jmul j2, j2, j3", "jldi j10, 7", "jadd j2, j2, j10", "jldi j10, 3", "jshr j2, j2, j10", "jst j2, j7, 40")
+    J("jldi j10, 28", "jadd j3, j1, j10", "jadd j4, j2, j14")
+    o("hp_b0:")
+    J("jjz j4, hp_b0d", "jstb j14, j3, 0", "jldi j10, 1", "jadd j3, j3, j10", "jsub j4, j4, j10", "jjmp hp_b0")
+    o("hp_b0d:                         ; (j3: where the colours go)")
+    at("j4", HP_LUM); at("j5", HP_RGB); pv("j7"); J("jld j6, j7, 8", "jld j8, j7, 64", "jldi j2, 0", "jst j14, j7, 56")
+    at("j1", HP_NUB)
+    o("hp_c:")
+    J("jsub j10, j2, j6", "jjnn j10, hp_cd", "jadd j10, j4, j2", "jldb j10, j10, 0", "jsub j10, j8, j10", "jjnn j10, hp_cn")
+    J("jldi j10, 3", "jshr j11, j2, j10", "jadd j11, j11, j1", "jldb j12, j11, 28", "jldi j10, 7", "jand j10, j2, j10", "jldi j13, 1",
+      "jshl j13, j13, j10", "jor j12, j12, j13", "jstb j12, j11, 28")
+    J("jldi j10, 3", "jmul j11, j2, j10", "jadd j11, j11, j5", "jldb j12, j11, 0", "jstb j12, j3, 0", "jldb j12, j11, 1", "jstb j12, j3, 1",
+      "jldb j12, j11, 2", "jstb j12, j3, 2", "jldi j10, 3", "jadd j3, j3, j10", "jld j10, j7, 56", "jldi j12, 1", "jadd j10, j10, j12", "jst j10, j7, 56")
+    o("hp_cn:")
+    J("jldi j10, 1", "jadd j2, j2, j10", "jjmp hp_c")
+    o("hp_cd:                          ; (no particle at all, nothing to eat: a black file)")
+    J("jld j10, j7, 56", "jjz j10, hp_r", "jsub j3, j3, j1", "jst j3, j7, 40")
+    o("  ; (her label for it: \"nube-disco-\" and the print of its path, the one her mouth made at 76)")
+    pv("j7"); he_room("j9")
+    for k, ch in enumerate(b"nube-disco-"):
+        J("jldi j10, %d" % ch, "jstb j10, j7, %d" % (HP_LAB + k))
+    J("jldi j3, 0")
+    o("hp_lb:")
+    J("jadd j10, j9, j3", "jldb j11, j10, 76", "jadd j10, j7, j3", "jstb j11, j10, %d" % (HP_LAB + 11), "jldi j10, 1", "jadd j3, j3, j10",
+      "jldi j10, 16", "jsub j10, j3, j10", "jjnz j10, hp_lb")
+    o("  ; (she has it already, the same bytes: nothing new)")
+    pv("j11"); J("jldi j10, %d" % HP_LAB, "jadd j11, j11, j10", "jldi j12, 27", "jcall r_open"); ld("j1", "FH"); J("jjn j1, hp_r")
+    J("jldi j10, 38", "jldi j11, -1", "jldi j12, 0", "jcall r_file", "jadd j5, j13, j14", "jldi j10, 7", "jcall r_file")
+    pv("j7"); J("jld j1, j7, 40", "jsub j1, j1, j5", "jjz j1, hp_r")
+    J("jldi j10, 12", "jldi j11, %d" % HP_LAB, "jadd j11, j7, j11", "jldi j12, 27", "jcall r_tocar")
+    pv("j11"); J("jldi j10, %d" % HP_LAB, "jadd j11, j11, j10", "jldi j12, 27", "jcall r_open"); ld("j1", "FH"); J("jjn j1, hp_r")
+    at("j11", HP_NUB); pv("j7"); J("jld j12, j7, 40", "jldi j10, 6", "jcall r_file", "jldi j10, 7", "jcall r_file")
+    o("  ; (her pantry: one line more, \"<bytes> ../casa/<label in hex>\", and its head counted again)")
+    pv("j7"); J("jld j1, j7, 40", "jldi j2, 9", "jldi j10, %d" % HP_LINE, "jadd j3, j7, j10", "jcall r_put_num")
+    pv("j7")
+    for k, ch in enumerate(b" ../casa/"):
+        J("jldi j10, %d" % ch, "jstb j10, j7, %d" % (HP_LINE + 9 + k))
+    J("jldi j3, 0")
+    o("hp_lh:")
+    J("jadd j10, j7, j3", "jldb j11, j10, %d" % HP_LAB, "jldi j10, 4", "jshr j12, j11, j10", "jldi j10, 15", "jand j11, j11, j10")
+    for r_ in ("j12", "j11"):
+        J("jldi j10, 10", "jsub j10, %s, j10" % r_, "jjn j10, hp_d%s" % r_, "jldi j10, 39", "jadd %s, %s, j10" % (r_, r_))
+        o("hp_d%s:" % r_)
+        J("jldi j10, 48", "jadd %s, %s, j10" % (r_, r_))
+    J("jadd j10, j3, j3", "jadd j10, j10, j7", "jstb j12, j10, %d" % (HP_LINE + 18), "jstb j11, j10, %d" % (HP_LINE + 19),
+      "jldi j10, 1", "jadd j3, j3, j10", "jldi j10, 27", "jsub j10, j3, j10", "jjnz j10, hp_lh")
+    J("jldi j10, 10", "jstb j10, j7, %d" % (HP_LINE + 72))
+    for i, ch in enumerate(b"despensa"):
+        J("jldi j10, %d" % ch, "jstb j10, j7, %d" % (HP_HDR + 40 + i))
+    J("jldi j11, %d" % (HP_HDR + 40), "jadd j11, j7, j11", "jldi j12, 8", "jcall r_open"); ld("j1", "FH"); J("jjn j1, hp_r")
+    pv("j11"); J("jldi j10, %d" % HP_HDR, "jadd j11, j11, j10", "jldi j12, 37", "jldi j10, 5", "jcall r_file", "jldi j10, 37", "jsub j10, j13, j10", "jjnz j10, hp_pclose")
+    J("jldi j10, 38", "jldi j11, -1", "jldi j12, 0", "jcall r_file")
+    pv("j11"); J("jldi j10, %d" % HP_LINE, "jadd j11, j11, j10", "jldi j12, 73", "jldi j10, 6", "jcall r_file")
+    pv("j7"); J("jldi j10, %d" % (HP_HDR + 10), "jadd j1, j7, j10", "jldi j2, 6", "jcall r_get_num", "jldi j10, 1", "jadd j1, j0, j10")
+    pv("j7"); J("jldi j2, 6", "jldi j10, %d" % (HP_HDR + 10), "jadd j3, j7, j10", "jcall r_put_num")
+    pv("j7"); J("jldi j10, %d" % (HP_HDR + 17), "jadd j1, j7, j10", "jldi j2, 9", "jcall r_get_num"); pv("j7"); J("jld j1, j7, 40", "jsub j10, j0, j1", "jjn j10, hp_mx", "jadd j1, j0, j14")
+    o("hp_mx:")
+    pv("j7"); J("jldi j2, 9", "jldi j10, %d" % (HP_HDR + 17), "jadd j3, j7, j10", "jcall r_put_num")
+    pv("j7"); J("jldi j10, %d" % (HP_HDR + 27), "jadd j1, j7, j10", "jldi j2, 9", "jcall r_get_num", "jldi j10, 73", "jadd j1, j0, j10")
+    pv("j7"); J("jldi j2, 9", "jldi j10, %d" % (HP_HDR + 27), "jadd j3, j7, j10", "jcall r_put_num")
+    J("jldi j10, 38", "jldi j11, 0", "jldi j12, 0", "jcall r_file")
+    pv("j11"); J("jldi j10, %d" % HP_HDR, "jadd j11, j11, j10", "jldi j12, 37", "jldi j10, 6", "jcall r_file")
+    o("hp_pclose:")
+    J("jldi j10, 7", "jcall r_file")
+    o("  ; (and she says so: \"me comí \" and where, as her mouth does for a book)")
+    he_room("j9"); J("jldi j7, %d" % HE_BUF, "jadd j7, j9, j7")
+    for k, ch in enumerate("me comí ".encode()):
+        J("jldi j10, %d" % ch, "jstb j10, j7, %d" % k)
+    J("jldi j3, 0", "jld j4, j9, 8")
+    o("hp_say:")
+    J("jsub j10, j3, j4", "jjnn j10, hp_said", "jldi j10, %d" % HE_PATH, "jadd j10, j9, j10", "jadd j10, j10, j3", "jldb j5, j10, 0",
+      "jadd j10, j7, j3", "jstb j5, j10, %d" % len("me comí ".encode()), "jldi j10, 1", "jadd j3, j3, j10", "jjmp hp_say")
+    o("hp_said:")
+    J("jldi j10, %d" % len("me comí ".encode()), "jadd j3, j4, j10", "jadd j2, j7, j14", "jldi j1, 1"); setg("GREET", 1); J("jcall r_dlg_write"); setg("GREET", 0); setg("CHANGED", 1)
+    J("jret")
+    o("hp_close:")
+    pv("j7"); J("jld j1, j7, 48"); st("j1", "FH"); J("jldi j10, 7", "jcall r_file")
+    o("hp_r:")
+    J("jret")
     o("r_free:")
     J("jcall r_host_eat", "jcall r_pens_free          ; (an act of hers ended: a line of a book of hers, said to her, gen_leer.py)")
     gl("j1", FIRST); J("jjnz j1, fr_go", "jldi j1, 1"); gs("j1", FIRST)

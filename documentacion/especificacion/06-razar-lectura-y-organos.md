@@ -114,7 +114,7 @@ Pedidos que usa este código (descripción según su uso aquí):
 | [14](04-nucleo-abi-de-pedidos.md#93-archivos-del-sistema) | Listar etiquetas: `{largo qword, bytes rellenados a 8}` por etiqueta → cantidad que entró (`razar/lectura/lectura.inc:382-403`). |
 | [16](04-nucleo-abi-de-pedidos.md#96-familia) | Lanzar un hijo; en `og_trial` `j10` = `(14 << 32) | 16` (`razar/lectura/pulso.jsm:4855-4860`). |
 | [17](04-nucleo-abi-de-pedidos.md#96-familia), [18](04-nucleo-abi-de-pedidos.md#96-familia), [19](04-nucleo-abi-de-pedidos.md#96-familia) | Firmar un pedido pendiente; listar pendientes `{número, hijo, tipo}` de 24 bytes; estado de una cabina (`razar/lectura/pulso.jsm:4877-4965`). |
-| [20](03-nucleo-arranque-memoria-procesos.md#121-bolita-20) | Bolita (fracción de turno) de la cabina; `j11` = −1 consulta/restituye (`razar/lectura/organo.inc:453-505,603-616`) (semántica exacta de −1: `so/janaxos.asm:5217-5226`). |
+| [20](03-nucleo-arranque-memoria-procesos.md#121-bolita-20) | Bolita (fracción de turno) de la cabina; `j11` = −1 consulta/restituye (`razar/lectura/organo.inc:453-505,603-616`) (semántica exacta de −1: `so/janaxos.asm:5276-5285`). |
 | [29](04-nucleo-abi-de-pedidos.md#97-comunicación-entre-cabinas) | Timbre: dormir hasta un evento → quién tocó, −1 = nadie queda (`razar/lectura/pulso.jsm:4880-4884`). |
 | [30](04-nucleo-abi-de-pedidos.md#97-comunicación-entre-cabinas) | Decir una palabra a otra cabina; −1 = el padre (`razar/lectura/pulso.jsm:5085-5096`). |
 | [31](04-nucleo-abi-de-pedidos.md#97-comunicación-entre-cabinas) | Leer una palabra oída a `{de, palabra}` (16 bytes); respuesta 1 = se leyó una (`razar/lectura/pulso.jsm:4930-4955`). |
@@ -123,7 +123,7 @@ Pedidos que usa este código (descripción según su uso aquí):
 | [35](04-nucleo-abi-de-pedidos.md#96-familia) | Costo gastado hasta ahora (con −1) (`razar/lectura/pulso.jsm:2468-2472`). |
 | [36](03-nucleo-arranque-memoria-procesos.md#98-rehacerse-36) | Rehacerse: la misma cabina con un programa nuevo (`razar/lectura/pulso.jsm:2596-2600`). |
 | [37](04-nucleo-abi-de-pedidos.md#94-salidas-al-anfitrión) | Abrir un archivo del anfitrión, sólo lectura (`razar/lectura/lectura.inc:761,771`). |
-| [38](04-nucleo-abi-de-pedidos.md#93-archivos-del-sistema) | Posicionar en un manejador (−1: al final, devuelve el tamaño) (`razar/lectura/lectura.inc:797-816`) (semántica de la respuesta: `so/janaxos.asm:2675-2692`). |
+| [38](04-nucleo-abi-de-pedidos.md#93-archivos-del-sistema) | Posicionar en un manejador (−1: al final, devuelve el tamaño) (`razar/lectura/lectura.inc:797-816`) (semántica de la respuesta: `so/janaxos.asm:2734-2751`). |
 | [39](05-nucleo-pantalla-teclado-vigia.md#108-entrega-pedido-39) | Vigía del anfitrión: esperar archivo nuevo (`razar/lectura/vigia.jsm:69`). |
 
 ### 3.2 Salas y tablas que crecen

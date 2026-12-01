@@ -144,19 +144,19 @@ Se fijan con `SetEnvironmentVariableW` en el bloque de entorno del propio lanzad
 
 | Variable | Valor | Momento | Efecto en el núcleo | Fuente |
 |---|---|---|---|---|
-| `JANAX_ARCHIVOS` | `<dir>casa` con `/` | Antes del primer nacimiento | [Carpeta del sistema](04-nucleo-abi-de-pedidos.md#101-carpetas). El núcleo la lee con `GetEnvironmentVariableA` en un búfer de `HOST_PATH - 1` = 259 bytes (terminador incluido: el valor cabe entero si mide 258 bytes o menos); si falta, usa `janax_archivos` (relativa a la carpeta de trabajo); la crea con `CreateDirectoryA` si no existe. | `razar/instalador/luma.asm:138`; `so/janaxos.asm:283-285, 697-708, 716` |
-| `JANAX_VIGIA` | `<padre>Comida` | Antes del primer nacimiento | Carpetas del anfitrión vigiladas, separadas por `;`, leídas con `GetEnvironmentVariableW` en un búfer de `HW_RAW - 1` = 32767 unidades UTF-16; si el valor mide 32767 unidades o más, no se vigila ninguna carpeta ([cap. 05](05-nucleo-pantalla-teclado-vigia.md#102-configuración)). | `razar/instalador/luma.asm:141`; `so/janaxos.asm:307-310`; `so/vigia.inc:18-20` |
+| `JANAX_ARCHIVOS` | `<dir>casa` con `/` | Antes del primer nacimiento | [Carpeta del sistema](04-nucleo-abi-de-pedidos.md#101-carpetas). El núcleo la lee con `GetEnvironmentVariableA` en un búfer de `HOST_PATH - 1` = 259 bytes (terminador incluido: el valor cabe entero si mide 258 bytes o menos); si falta, usa `janax_archivos` (relativa a la carpeta de trabajo); la crea con `CreateDirectoryA` si no existe. | `razar/instalador/luma.asm:138`; `so/janaxos.asm:285-287, 701-712, 720` |
+| `JANAX_VIGIA` | `<padre>Comida` | Antes del primer nacimiento | Carpetas del anfitrión vigiladas, separadas por `;`, leídas con `GetEnvironmentVariableW` en un búfer de `HW_RAW - 1` = 32767 unidades UTF-16; si el valor mide 32767 unidades o más, no se vigila ninguna carpeta ([cap. 05](05-nucleo-pantalla-teclado-vigia.md#102-configuración)). | `razar/instalador/luma.asm:141`; `so/janaxos.asm:309-312`; `so/vigia.inc:18-20` |
 | `JANAX_VENTANA_FONDO` | `1` | Después del primer nacimiento ([§11.3.3](#1133-primer-nacimiento-espera-de-la-ventana-y-paso-al-frente)) | Cualquier valor no vacío: la ventana nace con `SetWindowPos(h, 1 /* HWND_BOTTOM */, 0, 0, 0, 0, 53h)` (`53h` = `SWP_NOSIZE` 1 + `SWP_NOMOVE` 2 + `SWP_NOACTIVATE` 10h + `SWP_SHOWWINDOW` 40h) en lugar de `ShowWindow(h, SW_SHOW)`. | `razar/instalador/luma.asm:208`; `so/pantalla.inc:18, 212-215, 374-379` |
 
 El lanzador no fija ni borra ninguna otra variable: las demás que lee el núcleo (`JANAX_TABLERO`, `JANAX_CAMBIO`,
-`JANAX_MOTOR`, `JANAX_REMOS`, `JANAX_SALAS`, `JANAX_SIN_VENTANA`; `so/janaxos.asm:290, 425-426, 469, 567`;
+`JANAX_MOTOR`, `JANAX_REMOS`, `JANAX_SALAS`, `JANAX_SIN_VENTANA`; `so/janaxos.asm:292, 427-428, 471, 569`;
 `so/pantalla.inc:17`) llegan al núcleo con el valor que tengan en el entorno del proceso que inició `luma.exe`, porque
 el bloque de entorno se hereda completo (inferido de `lpEnvironment = NULL`; no verificado en ejecución).
 
 Consecuencias del código del núcleo sobre estas rutas:
 
 - `JANAX_ARCHIVOS` se lee en la página de códigos ANSI del anfitrión y está limitada a 258 bytes más el terminador
-  (`so/janaxos.asm:285, 697`). Una carpeta de instalación con caracteres no representables en esa página de códigos,
+  (`so/janaxos.asm:287, 701`). Una carpeta de instalación con caracteres no representables en esa página de códigos,
   o más larga, no produce una carpeta del sistema correcta (inferido; no verificado en ejecución).
 - `JANAX_VIGIA` se lee en UTF-16 y no tiene esa limitación de página de códigos; su límite es de 32766 unidades
   (`so/vigia.inc:18-20`).
@@ -165,7 +165,7 @@ Consecuencias del código del núcleo sobre estas rutas:
 
 El núcleo toma su [línea de comando](03-nucleo-arranque-memoria-procesos.md#35-línea-de-comandos) con `GetCommandLineA`, salta el nombre del programa (entre comillas si empieza con
 `"`) y parte el resto en cada espacio; un fragmento que empieza con `"` llega hasta la `"` siguiente, con sus espacios,
-y las comillas se cortan (desde la v6.31): cada fragmento no vacío es la ruta de un programa (`so/janaxos.asm:858-952`).
+y las comillas se cortan (desde la v6.31): cada fragmento no vacío es la ruta de un programa (`so/janaxos.asm:862-956`).
 El lanzador, escrito antes de eso:
 
 - pone entre comillas sólo la ruta del ejecutable del núcleo, que puede contener espacios;
@@ -256,7 +256,7 @@ Caso de fallo no tratado: si `FindFirstChangeNotificationW` devuelve `INVALID_HA
 `<dir>casa` no existe), `WaitForMultipleObjects` devuelve `WAIT_FAILED` (`0FFFFFFFFh`), que no es 0, y el bucle
 repite `FindNextChangeNotification` y la espera sin bloquearse: espera activa hasta que aparezca la señal o termine el
 núcleo (inferido del código y del contrato del anfitrión; no verificado en ejecución). En la instalación normal la
-carpeta existe, porque la crea el instalador ([§11.5.5](#1155-carpetas)) y el núcleo (`so/janaxos.asm:716`).
+carpeta existe, porque la crea el instalador ([§11.5.5](#1155-carpetas)) y el núcleo (`so/janaxos.asm:720`).
 
 Quién crea la señal: el programa [`luma.jsm`](08-luma-cuerpo-procesos-y-casa.md#2-generación-de-lumajsm) escribe el archivo de nombre lógico [`dormir`](08-luma-cuerpo-procesos-y-casa.md#71-dormir) (6 bytes, armado en un
 registro como `72696D726F64h`) en su carpeta del sistema en dos rutinas:
@@ -538,7 +538,7 @@ El instalador no detiene una Luma en ejecución. `CopyFileW` sobre un ejecutable
 `ensamblador.datos` queda junto a `ensamblador.bin` porque el núcleo carga como [datos iniciales](04-nucleo-abi-de-pedidos.md#104-datos-iniciales-datos) el archivo hermano de
 extensión `.datos` (`so/datos.inc:10-42`). El núcleo no lee `pdp\planificador.bin` por esa ruta: usa el planificador
 de etiqueta `PDP/so/nucleo/planificador.bin` de la carpeta del sistema o, si falta, el de fábrica incrustado en el
-propio núcleo (`so/ayudantes.inc:5-8`; `so/janaxos.asm:444-446`). El consumidor de `<pdpd>planificador.bin` no se
+propio núcleo (`so/ayudantes.inc:5-8`; `so/janaxos.asm:446-448`). El consumidor de `<pdpd>planificador.bin` no se
 identificó en el código (sólo lo copian `razar/instalador/instalar.asm:303-305` y `razar/instalador/armar_instalador.py:29`).
 
 ### 11.5.7 Ensamblado de Luma en la máquina destino
@@ -548,7 +548,7 @@ Protocolo (`razar/instalador/instalar.asm:307-358`):
 1. `CreateDecompressor(2, NULL, &hdec)`: `COMPRESS_ALGORITHM_MSZIP`. El resultado no se comprueba.
 2. `desempaca(<datos>fuentes.paquete, fuend)` ([§11.6.3](#1163-descompresión-desempaca)).
 3. `JANAX_ARCHIVOS` = `fuend` con `/` y sin la barra final (`:312-317`); `JANAX_CAMBIO` = `0` (`:318`).
-   `JANAX_CAMBIO` fija el costo de cambio de contexto en lugar de medirlo al arrancar (`so/janaxos.asm:796-812`;
+   `JANAX_CAMBIO` fija el costo de cambio de contexto en lugar de medirlo al arrancar (`so/janaxos.asm:800-816`;
    [cap. 03](03-nucleo-arranque-memoria-procesos.md#41-origen-de-c)). El límite de 258 bytes ANSI de [§11.2.4](#1124-variables-de-entorno-que-fija) se aplica aquí a `<base>Luma/bin/pdp/fuentes`, que es la ruta más
    larga que recibe el núcleo: con `<base>` de `B` bytes, mide `B + 20` (`razar/instalador/instalar.asm:256-261, 312-317`).
 4. `cmd = "<bind>janaxos.exe" ensamblador.bin` (`:319-322`): mismo motivo que en [§11.2.5](#1125-línea-de-comando-del-núcleo-y-carpeta-de-trabajo).
@@ -996,8 +996,8 @@ omisión del núcleo, [§11.2.4](#1124-variables-de-entorno-que-fija)) y `razar/
 | Ruta propia del lanzador | ≤ 659 unidades UTF-16 | `razar/instalador/luma.asm:116` |
 | Ruta propia del instalador | ≤ 639 unidades UTF-16 | `razar/instalador/instalar.asm:222` |
 | Carpeta de destino por argumento | sin comprobación; búfer de 700 unidades | `razar/instalador/instalar.asm:243` |
-| `JANAX_ARCHIVOS` en el núcleo | ≤ 258 bytes ANSI (búfer de 259 con terminador) | `so/janaxos.asm:285, 697` |
-| `JANAX_VIGIA` en el núcleo | ≤ 32 766 unidades UTF-16 (búfer de 32 767 con terminador); si no cabe, no se vigila nada | `so/janaxos.asm:310`; `so/vigia.inc:18-20` |
+| `JANAX_ARCHIVOS` en el núcleo | ≤ 258 bytes ANSI (búfer de 259 con terminador) | `so/janaxos.asm:287, 701` |
+| `JANAX_VIGIA` en el núcleo | ≤ 32 766 unidades UTF-16 (búfer de 32 767 con terminador); si no cabe, no se vigila nada | `so/janaxos.asm:312`; `so/vigia.inc:18-20` |
 | Espera de la ventana en el primer nacimiento | 240 × 250 ms | `razar/instalador/luma.asm:181-191` |
 | Permanencia mínima del logotipo | 2000 ms (criterio) | `razar/instalador/luma.asm:25` |
 | Espera tras `WM_CLOSE` | 40 000 ms; luego `TerminateProcess` y 5000 ms | `razar/instalador/luma.asm:231-235` |

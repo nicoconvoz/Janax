@@ -73,6 +73,13 @@ def despensa_publica(b):
     out, mx, viajan = [], 8, 0
     for l in (l for l in b[37:].split(b"\n") if l.strip()):
         ruta = l[10:].decode("utf-8", "replace").replace("\\", "/")
+        if ruta.startswith("../casa/"):
+            # (a cloud of her own house: it travels only if its file does; one her mouth made from the author's food
+            #  ("nube-disco-...", gen_luma.py he_pic) stays, as every "-disco-" thing does)
+            try: lab = bytes.fromhex(ruta[8:]).decode("utf-8")
+            except (ValueError, UnicodeDecodeError): lab = "-disco-"
+            if "-disco-" in lab: continue
+            out.append(l + b"\n"); mx = max(mx, int(l[:9] or b"8")); continue
         libre = next((c for c in NUBES_LIBRES if ruta.lower().startswith(c.lower() + "/")), None)
         if libre and os.path.isfile(ruta):
             e = ("nube-" + os.path.basename(ruta)).encode().hex()
