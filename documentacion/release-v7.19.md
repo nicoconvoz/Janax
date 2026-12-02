@@ -1,6 +1,6 @@
 ## Janax y Razar v7.19: el corazón de todo Razar, con todo lo que digirió
 
-DOI: [PENDIENTE719](https://doi.org/PENDIENTE719)
+DOI: [10.5281/zenodo.24734939](https://doi.org/10.5281/zenodo.24734939)
 
 > *"El diario y el NT son parte del corazón de todo Razar; lo que sí es la identidad nueva."* (el autor)
 

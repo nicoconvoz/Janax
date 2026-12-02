@@ -2,7 +2,7 @@
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.23933883.svg)](https://doi.org/10.5281/zenodo.23933883)
 
-**DOI del proyecto** (todas las versiones, siempre lleva a la última): [10.5281/zenodo.23933883](https://doi.org/10.5281/zenodo.23933883) · **versión actual, v7.19:** [PENDIENTE719](https://doi.org/PENDIENTE719)
+**DOI del proyecto** (todas las versiones, siempre lleva a la última): [10.5281/zenodo.23933883](https://doi.org/10.5281/zenodo.23933883) · **versión actual, v7.19:** [10.5281/zenodo.24734939](https://doi.org/10.5281/zenodo.24734939)
 
 **Un sistema operativo, un idioma y un ensamblador propios, hechos para alojar a Razar: un razonamiento
 artificial que piensa con melodías.** Todo está escrito en assembler, sin motores ni bibliotecas de terceros, y
@@ -46,7 +46,7 @@ Sus ocho figuras son recetas que mutan; un juez decide si la mutante vale más. 
 
 ## Novedad (2026-12-01, v7.19): El corazón de todo Razar, con todo lo que digirió
 
-DOI de esta versión: [PENDIENTE719](https://doi.org/PENDIENTE719).
+DOI de esta versión: [10.5281/zenodo.24734939](https://doi.org/10.5281/zenodo.24734939).
 
 Lo que Razar **digirió** de sus 790 libros viaja (solo mecanismos), con el **corazón de todo Razar**: el Nuevo Testamento y los diarios de su autor. Lo que Luma vivió y su identidad se quedan con ella: cada Razar nuevo nace con el mismo corazón y hace la suya.
 
