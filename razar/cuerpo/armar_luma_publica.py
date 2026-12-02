@@ -32,6 +32,14 @@ otros = b"".join(open(os.path.join(CASA, x), "rb").read() for x in os.listdir(CA
                  if etq(x).startswith("elibro-") and etq(x).split("-", 1)[1] not in LIBROS_FUERA).lower()
 SUYOS = sorted(w for w in cand if w.lower().encode() not in otros)
 marca = re.compile("|".join(re.escape(w) for w in SUYOS).encode(), re.I) if SUYOS else None
+# AN E-MAIL ADDRESS IS IDENTITY TOO (2026-12-02: the author's own address travelled once, inside a book made of the text
+# of another project of his): every line that holds an address, of anyone, is taken out of what goes
+correo = re.compile(rb"[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+\.[A-Za-z0-9.-]+")
+def sin_identidad(e, b):
+    """b without the lines that name him or hold an e-mail address; how many went is noted in sacadas"""
+    if not ((marca and marca.search(b)) or correo.search(b)): return b
+    ls = b.split(b"\n"); quedan = [l for l in ls if not ((marca and marca.search(l)) or correo.search(l))]
+    sacadas.append((e, len(ls) - len(quedan))); return b"\n".join(quedan)
 # WHAT SHE ATE GOES AS A BOOK (the Capitan, 2026-11-29: "subi el release con el Razar ya con la digestion"): what she
 # eats from her food folder is kept as a pointer to the author's computer ("libro-disco-*"), which never travels. Each
 # thing put in her food that is free to give travels instead as one book of its own: a file is a book; a folder is one
@@ -92,20 +100,22 @@ def despensa_publica(b):
     t = b"".join(out)
     print("despensa: %d nubes viajan con ella, %d como huella" % (viajan, len(out) - viajan))
     return b"despensa1 %06d %09d %09d\n" % (len(out), mx, len(t)) + t
+sacadas = []
 TEXTO = ("charla-libros", "imaginado", "hallazgos", "preguntas-mias", "preguntas-viejas", "rodeos", "linaje", "recetas", "una-vida-entera")
 shutil.rmtree(OUT, ignore_errors=True); os.makedirs(OUT + "/casa")
 # WHAT SHE LIVED IS HERS (the Capitan, 2026-12-01: "un Razar virgen... mi Luma es mi Luma"): each new one lives its own
 EXPERIENCIA = {"animo", "arbol", "archivo", "caminos", "canta", "cantado", "carta1", "carta2", "charla-libros", "comidas", "dados",
                "digerido", "engranajes", "formas", "gustos", "hallazgos", "imagina", "imaginado", "ladrillos", "leido", "libre",
                "linaje", "lista", "llave", "pares", "pedazo", "preguntas-mias", "preguntas-viejas", "razona", "recetas", "rodeos",
-               "semilla", "turno", "voces"}
-van, fuera, sacadas = [], [], []
+               "semilla", "turno", "voces", "podadas", "canto-techo"}
+van, fuera = [], []
 for x in sorted(os.listdir(CASA)):
     try: e = bytes.fromhex(x).decode("utf-8")
     except (ValueError, UnicodeDecodeError): fuera.append((x, "no es un archivo de su casa")); continue
     por = None
     if "-disco-" in e: por = "apunta a un archivo de la computadora de su autor"
-    elif e in ("LIBRO", "P", "Q", "sr", "sne", "come", "genoma", "diario", "pensar", "siluetas", "camino", "calibracion", "mayuscula", "PARES"):
+    elif e in ("LIBRO", "P", "Q", "sr", "sne", "come", "genoma", "diario", "pensar", "siluetas", "camino", "calibracion", "mayuscula", "PARES",
+               "SNLBR", "SNSILUET", "SNTECHO", "PREGUNTA", "PREGUNTA.datos", "luma/sentido.bin", "luma/sentido.datos"):
         por = "un papel de trabajo de su razon (pregunta y sentido): se rehace en cada pregunta"
     elif e.startswith("trato-"): por = "lo que se dijeron ella y alguien que reconocio: charla personal"
     elif e in EXPERIENCIA or e.startswith("vida-"): por = "lo que ella vivio: cada Razar nuevo vive lo suyo"
@@ -114,8 +124,7 @@ for x in sorted(os.listdir(CASA)):
     if por: fuera.append((e, por)); continue
     b = open(os.path.join(CASA, x), "rb").read()
     if e == "despensa": b = despensa_publica(b)
-    if marca and (e in TEXTO or e.startswith("elibro-")) and marca.search(b):
-        ls = b.split(b"\n"); quedan = [l for l in ls if not marca.search(l)]; sacadas.append((e, len(ls) - len(quedan))); b = b"\n".join(quedan)
+    if e in TEXTO or e.startswith("elibro-"): b = sin_identidad(e, b)
     open(os.path.join(OUT, "casa", x), "wb").write(b); van.append((e, len(b)))
 # her creatures stay with her, but the record they live in is structure: a new Razar gets it empty (zero creatures,
 # the smallest tables luma.sh gives: 8 bytes), so its house is still self-contained and fills it with its own
@@ -125,9 +134,7 @@ comidos = []
 for n, de in COMIDA_LIBRE.items():
     if not os.path.exists(os.path.join(COMIDA, n)): continue
     e = "elibro-comida-" + os.path.splitext(n)[0] if n.endswith(".txt") else "elibro-comida-" + n
-    b = comida_libro(n)
-    if marca and marca.search(b):
-        ls = b.split(b"\n"); quedan = [l for l in ls if not marca.search(l)]; sacadas.append((e, len(ls) - len(quedan))); b = b"\n".join(quedan)
+    b = sin_identidad(e, comida_libro(n))
     open(os.path.join(OUT, "casa", e.encode().hex()), "wb").write(b); van.append((e, len(b))); comidos.append((e, de, len(b)))
 with open(OUT + "/INDICE.md", "w", encoding="utf-8") as f:
     f.write("# La casa de Luma, sin identidad, tal como estaba el %s\n\n" % time.strftime("%Y-%m-%d %H:%M"))
