@@ -1717,4 +1717,4 @@ Si eso te hace sentido y querés empujar:
 
 ## Contacto
 
-[diosyunalma@gmail.com](mailto:diosyunalma@gmail.com)
+[diosyunalma@gmail.com](mailto:diosyunalma@gmail.com) · [ingenieriaaplicada@opendoors.com.ar](mailto:ingenieriaaplicada@opendoors.com.ar)
