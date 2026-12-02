@@ -4916,6 +4916,12 @@ def make(g, ST, free):
         dl("j3", D_RPL); J("jjz j3, wyg_l"); da("j2", D_RP); da("j7", D_OUT); J("jldi j4, 0", "jldi j8, 998", "jcall brg_cp", "jjz j4, wyg_l")
         J("jldi j10, 1", "jsub j9, j4, j10", "jadd j10, j7, j9", "jldb j11, j10, 0", "jldi j12, 63", "jsub j11, j11, j12", "jjz j11, wysg_aq", "jadd j10, j7, j4", "jldi j11, 63", "jstb j11, j10, 0", "jldi j10, 1", "jadd j4, j4, j10")
         o("wysg_aq:")
+        o("  ; (SHE LEARNS WHEN SHE DOES NOT KNOW (the Capitan, 2026-12-02: 'que emerja y que aprenda cuando no sepa'). Her")
+        o("  ;  question back is said as it is, not woven: what he explains stays in their talk after it, and the next time")
+        o("  ;  she reads on to it only if what she said is his question again (wysg_e). Woven, it had taken a line of a")
+        o("  ;  program she ate, and she then took her own tangle for the answer: he told her 'viene de los mamiferos' and,")
+        o("  ;  asked again, she said the tangle. What she knows is still hers to say as she wants)")
+        li("j10", 0x7711); st("j10", "RD2")
         ds("j4", D_OUTL); dl("j6", D_GBLK); J("jst j14, j6, %d" % LG_FL, "jjmp wyg_ok")
         o("wyg_ok:                         ; (a step of hers answered: kept, and her way goes on. All of them speak: see wy_choose)")
         def cslot(var):                 # j7 = where the answer whose number is in that variable is kept
