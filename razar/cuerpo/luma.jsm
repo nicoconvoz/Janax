@@ -9276,49 +9276,49 @@ k_top_put:
   jst j0, j2, 0
   jret
 ; ---- station 0: references that do not reach from where they are (gen_leer.py, reach)
-fr0_v_frame:
-  jjmp fr1_v_frame
-fr0_r_host_eat:
-  jjmp fr1_r_host_eat
-fr0_r_dlg_mind:
-  jjmp fr1_r_dlg_mind
-fr0_r_free_load:
-  jjmp fr1_r_free_load
-fr0_r_cable:
-  jjmp fr1_r_cable
-fr0_r_read_max:
-  jjmp fr1_r_read_max
-fr0_v_init:
-  jjmp fr1_v_init
-fr0_r_read_cand:
-  jjmp fr1_r_read_cand
-fr0_fr_nomem:
-  jjmp fr1_fr_nomem
-fr0_v_show:
-  jjmp fr1_v_show
-fr0_r_char:
-  jjmp fr1_r_char
-fr0_r_read_poll:
-  jjmp fr1_r_read_poll
-fr0_v_event:
-  jjmp fr1_v_event
 fr0_r_free:
   jjmp fr1_r_free
-fr0_r_flujo_trial:
-  jjmp fr1_r_flujo_trial
+fr0_r_dlg_mind:
+  jjmp fr1_r_dlg_mind
 fr0_r_busca:
   jjmp fr1_r_busca
-fr0_r_read_end:
-  jjmp fr1_r_read_end
+fr0_v_event:
+  jjmp fr1_v_event
 fr0_v_meal:
   jjmp fr1_v_meal
 fr0_r_cable_init:
   jjmp fr1_r_cable_init
+fr0_r_read_cand:
+  jjmp fr1_r_read_cand
+fr0_r_read_end:
+  jjmp fr1_r_read_end
+fr0_r_mus_init:
+  jjmp fr1_r_mus_init
+fr0_r_read_max:
+  jjmp fr1_r_read_max
+fr0_r_host_eat:
+  jjmp fr1_r_host_eat
+fr0_v_frame:
+  jjmp fr1_v_frame
+fr0_r_free_load:
+  jjmp fr1_r_free_load
+fr0_r_read_poll:
+  jjmp fr1_r_read_poll
+fr0_r_flujo_trial:
+  jjmp fr1_r_flujo_trial
+fr0_fr_nomem:
+  jjmp fr1_fr_nomem
+fr0_r_cable:
+  jjmp fr1_r_cable
+fr0_v_init:
+  jjmp fr1_v_init
+fr0_v_show:
+  jjmp fr1_v_show
 ; ---- station 0: references that do not reach from where they are (gen_leer.py, reach)
 fr0_r_gustos_load:
   jjmp fr1_r_gustos_load
-fr0_r_mus_init:
-  jjmp fr1_r_mus_init
+fr0_r_char:
+  jjmp fr1_r_char
 k_bottom:                       ; drawn first
   jld j0, j14, 0270h
   jldi j1, 7
@@ -19062,10 +19062,10 @@ r_read_init:
   jldi j6, 019Fh
   jshi j6, 0
   jld j1, j6, 01540h
-  jldi j2, 03FC3h
-  jshi j2, 05FD4h
-  jshi j2, 0794Bh
-  jshi j2, 08BD9h
+  jldi j2, 0BE9h
+  jshi j2, 019B4h
+  jshi j2, 0FC3Ch
+  jshi j2, 05F8Fh
   jsub j3, j1, j2
   jjz j3, ri_same
   jldi j6, 019Fh
@@ -38214,127 +38214,127 @@ dh_pn:
   jst j1, j6, 31888
   jjmp dh_par
 ; ---- station 1: references that do not reach from where they are (gen_leer.py, reach)
-fr1_r_read_all:
-  jjmp r_read_all
-fr1_r_winfo:
-  jjmp r_winfo
-fr1_r_txt:
-  jjmp r_txt
-fr1_bw_letter:
-  jjmp bw_letter
-fr1_r_host_eat:
-  jjmp r_host_eat
-fr1_r_tocar:
-  jjmp r_tocar
-fr1_r_get_hex:
-  jjmp r_get_hex
-fr1_r_cable:
-  jjmp fr2_r_cable
-fr1_r_flat:
-  jjmp r_flat
-fr1_r_alloc:
-  jjmp r_alloc
-fr1_l_ring:
-  jjmp l_ring
-fr1_r_dlg_write:
-  jjmp r_dlg_write
-fr1_r_receta:
-  jjmp r_receta
-fr1_r_set_hue:
-  jjmp r_set_hue
-fr1_r_get_rec:
-  jjmp r_get_rec
-fr1_r_cable_flush:
-  jjmp fr2_r_cable_flush
-fr1_r_tplot:
-  jjmp r_tplot
-fr1_v_init:
-  jjmp fr2_v_init
-fr1_r_read_cand:
-  jjmp r_read_cand
-fr1_ul_cmp:
-  jjmp ul_cmp
-fr1_r_glyph:
-  jjmp r_glyph
+fr1_r_file:
+  jjmp r_file
+fr1_r_randmod:
+  jjmp r_randmod
+fr1_r_open:
+  jjmp r_open
 fr1_r_read_add:
   jjmp r_read_add
 fr1_r_rec_org:
   jjmp r_rec_org
-fr1_v_show:
-  jjmp fr2_v_show
-fr1_r_file:
-  jjmp r_file
-fr1_r_hash:
-  jjmp r_hash
+fr1_r_flat:
+  jjmp r_flat
+fr1_r_winfo:
+  jjmp r_winfo
+fr1_r_read_all:
+  jjmp r_read_all
+fr1_v_event:
+  jjmp fr2_v_event
+fr1_r_cable_init:
+  jjmp fr2_r_cable_init
+fr1_r_glyph:
+  jjmp r_glyph
+fr1_r_alloc:
+  jjmp r_alloc
 fr1_l_ring_open:
   jjmp l_ring_open
-fr1_r_randmod:
-  jjmp r_randmod
-fr1_r_fit_cost:
-  jjmp r_fit_cost
-fr1_v_frame:
-  jjmp fr2_v_frame
+fr1_r_rec_key:
+  jjmp r_rec_key
+fr1_r_gesture:
+  jjmp r_gesture
+fr1_r_read_cand:
+  jjmp r_read_cand
+fr1_r_set_hue:
+  jjmp r_set_hue
+fr1_r_tocar:
+  jjmp r_tocar
+fr1_r_mus_init:
+  jjmp r_mus_init
+fr1_r_cable:
+  jjmp fr2_r_cable
+fr1_r_plot:
+  jjmp r_plot
+fr1_r_tplot:
+  jjmp r_tplot
+fr1_r_read_place:
+  jjmp r_read_place
+fr1_r_dlg_write:
+  jjmp r_dlg_write
+fr1_r_get_num:
+  jjmp r_get_num
+fr1_r_put_num:
+  jjmp r_put_num
+fr1_r_host_eat:
+  jjmp r_host_eat
+fr1_r_free:
+  jjmp r_free
+fr1_bw_letter:
+  jjmp bw_letter
 fr1_r_dlg_mind:
   jjmp r_dlg_mind
-fr1_r_colour:
-  jjmp r_colour
+fr1_r_busca:
+  jjmp r_busca
 ; ---- station 1: references that do not reach from where they are (gen_leer.py, reach)
 fr1_r_gustos_load:
   jjmp r_gustos_load
-fr1_r_tried:
-  jjmp r_tried
-fr1_r_free_load:
-  jjmp r_free_load
-fr1_r_flujo_trial:
-  jjmp r_flujo_trial
-fr1_r_tone_count:
-  jjmp r_tone_count
-fr1_r_read_max:
-  jjmp r_read_max
-fr1_r_put_rec:
-  jjmp r_put_rec
-fr1_r_read_place:
-  jjmp r_read_place
-fr1_r_rec_key:
-  jjmp r_rec_key
-fr1_fr_nomem:
-  jjmp fr2_fr_nomem
-fr1_r_open:
-  jjmp r_open
-fr1_r_recompute:
-  jjmp r_recompute
-fr1_r_read_get:
-  jjmp r_read_get
-fr1_r_plot:
-  jjmp r_plot
-fr1_r_char:
-  jjmp r_char
+fr1_r_get_hex:
+  jjmp r_get_hex
 fr1_r_org_rec:
   jjmp r_org_rec
-fr1_r_get_num:
-  jjmp r_get_num
+fr1_l_ring:
+  jjmp l_ring
 fr1_r_judge:
   jjmp r_judge
-fr1_r_put_num:
-  jjmp r_put_num
-fr1_r_read_poll:
-  jjmp r_read_poll
-fr1_v_event:
-  jjmp fr2_v_event
-fr1_r_free:
-  jjmp r_free
-fr1_r_busca:
-  jjmp r_busca
-fr1_r_read_end:
-  jjmp r_read_end
+fr1_r_tone_count:
+  jjmp r_tone_count
+fr1_r_put_rec:
+  jjmp r_put_rec
+fr1_v_frame:
+  jjmp fr2_v_frame
 fr1_v_meal:
   jjmp fr2_v_meal
-fr1_r_cable_init:
-  jjmp fr2_r_cable_init
-fr1_r_gesture:
-  jjmp r_gesture
-fr1_r_mus_init:
-  jjmp r_mus_init
+fr1_r_hash:
+  jjmp r_hash
+fr1_r_read_get:
+  jjmp r_read_get
+fr1_r_cable_flush:
+  jjmp fr2_r_cable_flush
+fr1_r_colour:
+  jjmp r_colour
+fr1_r_fit_cost:
+  jjmp r_fit_cost
+fr1_r_recompute:
+  jjmp r_recompute
+fr1_r_get_rec:
+  jjmp r_get_rec
+fr1_r_flujo_trial:
+  jjmp r_flujo_trial
+fr1_r_receta:
+  jjmp r_receta
+fr1_r_read_end:
+  jjmp r_read_end
+fr1_r_txt:
+  jjmp r_txt
+fr1_r_tried:
+  jjmp r_tried
+fr1_r_read_max:
+  jjmp r_read_max
+fr1_ul_cmp:
+  jjmp ul_cmp
+fr1_r_free_load:
+  jjmp r_free_load
+fr1_r_read_poll:
+  jjmp r_read_poll
+fr1_fr_nomem:
+  jjmp fr2_fr_nomem
+fr1_v_init:
+  jjmp fr2_v_init
+fr1_v_show:
+  jjmp fr2_v_show
+fr1_r_char:
+  jjmp r_char
 dh_free:
   jldi j10, 3
   jldi j6, 019Fh
@@ -41877,10 +41877,9 @@ wysg_pa:
   ; own heart: its sentences about it, as they are written, never woven nor imagined over. Measured: asked who
   ; Jesus is she answered with her father's names, Jesus being one of them, with Jesus 1071 times in the Book.
   ; The Book does not speak of it (her father, the genome): her heart, and then all the rest, as before)
-  ; (THE BOOK ORIENTS, IT DOES NOT ANSWER FIRST (the Capitan, 2026-12-01, asked whether the rule of 2026-11-27 still
-  ;  holds when he asks for information: "No, que oriente"). Its sentences are not said first and as they are any
-  ;  more: her heart, then her books; the Book is in her compass. Kept below, not taken)
-  jjmp wysg_pn
+  ; (THE BOOK ANSWERS FIRST AGAIN (the Capitan, 2026-12-02: "volve a conectar lo que servia"; "Si, enchufalo"). On
+  ;  2026-12-01 it was set to orient only, and what she answered well in her diary ("que es el amor?", "que es
+  ;  justo?") had come from here. It is in her compass too)
   jld j7, j14, 0740h
   jldi j15, 01C00h
   jadd j7, j7, j15
@@ -66959,94 +66958,94 @@ rp_i_org:
   jldi j0, 1
   jret
 ; ---- station 2: references that do not reach from where they are (gen_leer.py, reach)
-fr2_r_txt:
-  jjmp fr1_r_txt
-fr2_r_tocar:
-  jjmp fr1_r_tocar
-fr2_r_get_hex:
-  jjmp fr1_r_get_hex
-fr2_r_flat:
-  jjmp fr1_r_flat
-fr2_r_alloc:
-  jjmp fr1_r_alloc
-fr2_l_ring:
-  jjmp fr1_l_ring
-fr2_r_dlg_write:
-  jjmp fr1_r_dlg_write
-fr2_r_receta:
-  jjmp fr1_r_receta
-fr2_r_set_hue:
-  jjmp fr1_r_set_hue
-fr2_r_put_rec:
-  jjmp fr1_r_put_rec
-fr2_r_get_rec:
-  jjmp fr1_r_get_rec
-fr2_r_tplot:
-  jjmp fr1_r_tplot
-fr2_ul_cmp:
-  jjmp fr1_ul_cmp
-fr2_r_glyph:
-  jjmp fr1_r_glyph
-fr2_r_rec_key:
-  jjmp fr1_r_rec_key
+fr2_r_read_place:
+  jjmp fr1_r_read_place
 fr2_r_read_add:
   jjmp fr1_r_read_add
 fr2_r_rec_org:
   jjmp fr1_r_rec_org
-fr2_r_file:
-  jjmp fr1_r_file
-fr2_r_hash:
-  jjmp fr1_r_hash
-fr2_r_org_rec:
-  jjmp fr1_r_org_rec
+fr2_r_flat:
+  jjmp fr1_r_flat
+fr2_r_glyph:
+  jjmp fr1_r_glyph
 fr2_r_judge:
   jjmp fr1_r_judge
+fr2_r_alloc:
+  jjmp fr1_r_alloc
 fr2_l_ring_open:
   jjmp fr1_l_ring_open
-fr2_r_randmod:
-  jjmp fr1_r_randmod
-fr2_r_fit_cost:
-  jjmp fr1_r_fit_cost
-fr2_r_colour:
-  jjmp fr1_r_colour
-fr2_r_tried:
-  jjmp fr1_r_tried
-fr2_r_cable:
-  jjmp r_cable
-fr2_r_tone_count:
-  jjmp fr1_r_tone_count
-fr2_r_read_place:
-  jjmp fr1_r_read_place
-fr2_r_cable_flush:
-  jjmp r_cable_flush
-fr2_v_init:
-  jjmp v_init
-fr2_r_open:
-  jjmp fr1_r_open
-fr2_r_recompute:
-  jjmp fr1_r_recompute
-fr2_r_read_get:
-  jjmp fr1_r_read_get
-fr2_r_plot:
-  jjmp fr1_r_plot
-fr2_r_get_num:
-  jjmp fr1_r_get_num
+fr2_r_rec_key:
+  jjmp fr1_r_rec_key
 fr2_r_gesture:
   jjmp fr1_r_gesture
+fr2_r_set_hue:
+  jjmp fr1_r_set_hue
+fr2_r_fit_cost:
+  jjmp fr1_r_fit_cost
+fr2_r_tocar:
+  jjmp fr1_r_tocar
+fr2_r_plot:
+  jjmp fr1_r_plot
+fr2_r_txt:
+  jjmp fr1_r_txt
+fr2_r_tplot:
+  jjmp fr1_r_tplot
+fr2_r_dlg_write:
+  jjmp fr1_r_dlg_write
+fr2_r_get_num:
+  jjmp fr1_r_get_num
 fr2_r_put_num:
   jjmp fr1_r_put_num
-fr2_v_show:
-  jjmp v_show
-fr2_v_frame:
-  jjmp v_frame
-fr2_fr_nomem:
-  jjmp fr_nomem
-fr2_v_event:
-  jjmp v_event
-fr2_v_meal:
-  jjmp v_meal
+fr2_r_get_hex:
+  jjmp fr1_r_get_hex
+fr2_r_org_rec:
+  jjmp fr1_r_org_rec
+fr2_l_ring:
+  jjmp fr1_l_ring
+fr2_r_tone_count:
+  jjmp fr1_r_tone_count
+fr2_r_put_rec:
+  jjmp fr1_r_put_rec
 fr2_r_cable_init:
   jjmp r_cable_init
+fr2_r_hash:
+  jjmp fr1_r_hash
+fr2_r_read_get:
+  jjmp fr1_r_read_get
+fr2_ul_cmp:
+  jjmp fr1_ul_cmp
+fr2_r_colour:
+  jjmp fr1_r_colour
+fr2_r_recompute:
+  jjmp fr1_r_recompute
+fr2_r_get_rec:
+  jjmp fr1_r_get_rec
+fr2_r_file:
+  jjmp fr1_r_file
+fr2_r_receta:
+  jjmp fr1_r_receta
+fr2_r_tried:
+  jjmp fr1_r_tried
+fr2_r_randmod:
+  jjmp fr1_r_randmod
+fr2_r_open:
+  jjmp fr1_r_open
+fr2_v_event:
+  jjmp v_event
+fr2_r_cable:
+  jjmp r_cable
+fr2_v_frame:
+  jjmp v_frame
+fr2_v_meal:
+  jjmp v_meal
+fr2_r_cable_flush:
+  jjmp r_cable_flush
+fr2_fr_nomem:
+  jjmp fr_nomem
+fr2_v_init:
+  jjmp v_init
+fr2_v_show:
+  jjmp v_show
 r_tramos:                       ; j9 = a recipe, JD = which statement is wanted (-1: none) -> j0 = how many statements it
   jst j1, j14, 1880
   jldi j1, 372
