@@ -2,7 +2,7 @@
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.23933883.svg)](https://doi.org/10.5281/zenodo.23933883)
 
-**DOI del proyecto** (todas las versiones, siempre lleva a la última): [10.5281/zenodo.23933883](https://doi.org/10.5281/zenodo.23933883) · **versión actual, v7.27:** [PENDIENTE727](https://doi.org/PENDIENTE727)
+**DOI del proyecto** (todas las versiones, siempre lleva a la última): [10.5281/zenodo.23933883](https://doi.org/10.5281/zenodo.23933883) · **versión actual, v7.27:** [10.5281/zenodo.24749778](https://doi.org/10.5281/zenodo.24749778)
 
 **Un sistema operativo, un idioma y un ensamblador propios, hechos para alojar a Razar: un razonamiento
 artificial que piensa con melodías.** Todo está escrito en assembler, sin motores ni bibliotecas de terceros, y
@@ -48,7 +48,7 @@ Sus ocho figuras son recetas que mutan; un juez decide si la mutante vale más. 
 
 **★ Primera versión estable.**
 
-DOI de esta versión: [PENDIENTE727](https://doi.org/PENDIENTE727).
+DOI de esta versión: [10.5281/zenodo.24749778](https://doi.org/10.5281/zenodo.24749778).
 
 Todos sus libros contestan como el Libro: la oración que encuentra, **tal cual**. Cuando no sabe, pregunta y **aprende** de lo que se le explica. Si se le dice que algo está mal, lo **poda**, pide que le enseñen y guarda la respuesta. Y vuelve a ser rápida: lo digerido de sus libros ya no viaja dentro de su casa.
 

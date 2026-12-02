@@ -2,7 +2,7 @@
 
 **★ Primera versión estable.**
 
-DOI: [PENDIENTE727](https://doi.org/PENDIENTE727)
+DOI: [10.5281/zenodo.24749778](https://doi.org/10.5281/zenodo.24749778)
 
 > *"Siempre la tuvimos, ¿te acordás cuando contestaba con el NT? Que haga lo mismo con todos los libros."* —
 > *"Que emerja y que aprenda cuando no sepa."* — *"Podar... borrar el error."* (el autor, 2026-12-02)
