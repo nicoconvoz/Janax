@@ -577,7 +577,8 @@ BK_E, BK_N, BKR = VZ_I + 8, VZ_I + 16, VZ_I + 24
 # HER REASON (r_sentido): its room (labels and what it read), the book, the book's handle, bytes written, the pass, a line,
 # its words of his, the child
 (SN_R, SN_K, SN_BI, SN_FB, SN_FS, SN_H, SN_N, SN_PASS, SN_LS, SN_LE, SN_C, SN_ID, SN_P, SN_E) = (VZ_I + 32 + 8 * i for i in range(14))
-IG_END = VZ_I + 32 + 8 * 14
+SN_BUD = VZ_I + 32 + 8 * 14      # the share of each word of his
+IG_END = VZ_I + 32 + 8 * 15
 assert IG_END < 0x8000, "her tastes' room is reached with offsets under 32768"
 VC = 32 * 32 * 32 * 8             # a signature: how often each sign follows each two (qwords), then how often each two
 VB = VC + 32 * 32 * 8             # came before anything
@@ -4940,9 +4941,6 @@ def make(g, ST, free):
         o("wysg_fail:                      ; (not in their talk: her books; not there either: she asks)")
         ld("j10", "SPAS"); J("jldi j11, 1", "jsub j11, j10, j11", "jjnz j11, wysg_ask")
         o("  ; (HER REASON, before her books' lines: what sentido proves of his question, said as it is)")
-        o("  ; (UNPLUGGED 2026-12-01: her lines were copied into a book of 300 KB and sentido ran out; the Capitan: \"no hagas")
-        o("  ;  que almacene, hace que lea; solo almacena mecanismos\". It waits until sentido reads her books where they are)")
-        J("jjmp wysg_sn0")
         J("jcall r_sentido", "jjz j0, wysg_sn0"); li("j10", 0x7711); st("j10", "RD2"); J("jldi j10, 9"); gbs("j10", WY_ST); dl("j6", D_GBLK); J("jldi j10, 6", "jst j10, j6, %d" % VZ); dl("j6", D_GBLK); J("jst j14, j6, %d" % LG_FL, "jjmp wyg_ok")
         o("wysg_sn0:")
         J("jldi j10, 2"); st("j10", "SPAS"); J("jjmp wysg_p")
@@ -5616,7 +5614,7 @@ def make(g, ST, free):
         J("jldi j10, 38", "jldi j11, -1", "jldi j12, 0", "jcall r_file", "jldi j10, 6"); da("j11", D_SCR); dl("j12", D_X + 16); J("jcall r_file", "jldi j10, 7", "jcall r_file")
         o("vzl_r:")
         J("jret")
-        SN_CAP = 300_000                # her reason's book: up to this many bytes of her lines (criterion: 115 KB took under a second)
+        SN_CAP = 120_000                # what she reads to it: about this many bytes (measured: 115 KB, under a second; 293 KB ran out)
         SN_OUT = 256                    # where what it said is read, in her room for it
         o("r_sentido:                      ; HER REASON (the Capitan, 2026-12-01: \"no quiero estadistica, quiero razonamiento\";")
         o("                                ; \"usa el mismo mecanismo que se dio cuenta que habia un error en la genealogia\"). Razar's")
@@ -5633,7 +5631,12 @@ def make(g, ST, free):
         da("j1", D_RP); dl("j2", D_RPL); J("jcall r_dlg_words"); dl("j1", D_NW); J("jjz j1, sn_no")
         o("  ; (its book, new: the lines with two words of his or more, then those with one)")
         J("jldi j10, 12"); qgb("j11", SN_R); J("jldi j12, 5", "jcall r_tocar"); qgb("j11", SN_R); J("jldi j12, 5", "jcall r_open"); ld("j9", "FH"); J("jjn j9, sn_no"); qgbs("j9", SN_H); qgbs("j14", SN_N)
-        J("jldi j1, 2"); qgbs("j1", SN_PASS); J("jcall sn_books", "jldi j1, 1"); qgbs("j1", SN_PASS); J("jcall sn_books")
+        o("  ; (EACH PIECE OF HIS FURNITURE BRINGS THE FACTS IT IS IN (lectura.md): each word of his, the same share of lines;")
+        o("  ;  his most said words took all the room and \"miel\" had none)")
+        dl("j1", D_NW); li("j2", SN_CAP); J("jdiv j2, j2, j1"); qgbs("j2", SN_BUD); qgbs("j14", SN_PASS)
+        o("sn_pw:")
+        qgb("j1", SN_PASS); dl("j2", D_NW); J("jsub j10, j1, j2", "jjnn j10, sn_pd"); qgbs("j14", SN_N); J("jcall sn_books"); qgb("j1", SN_PASS); J("jldi j10, 1", "jadd j1, j1, j10"); qgbs("j1", SN_PASS); J("jjmp sn_pw")
+        o("sn_pd:")
         qgb("j1", SN_H); st("j1", "FH"); J("jldi j10, 7", "jcall r_file")
         o("  ; (its question: his words as he said them)")
         J("jldi j10, 12"); qgb("j11", SN_R); J("jldi j10, 16", "jadd j11, j11, j10", "jldi j12, 1", "jldi j10, 12", "jcall r_tocar"); qgb("j11", SN_R); J("jldi j10, 16", "jadd j11, j11, j10", "jldi j12, 1", "jcall r_open"); ld("j9", "FH"); J("jjn j9, sn_no")
@@ -5665,14 +5668,22 @@ def make(g, ST, free):
         J("jsub j10, j1, j5", "jjnn j10, sn_cd", "jadd j10, j7, j1", "jldb j10, j10, 0", "jldi j11, 10", "jsub j11, j10, j11", "jjz j11, sn_cd", "jldi j11, 13", "jsub j11, j10, j11", "jjz j11, sn_cd",
           "jadd j11, j8, j4", "jstb j10, j11, 0", "jldi j10, 1", "jadd j1, j1, j10", "jadd j4, j4, j10", "jldi j10, 990", "jsub j10, j4, j10", "jjn j10, sn_c")
         o("sn_cd:")
-        J("jjz j4, sn_no"); ds("j4", D_OUTL); qgb("j1", SN_P); gs("j1", BP); qgb("j1", SN_E); gs("j1", BE); J("jldi j0, 1", "jret")
+        J("jjz j4, sn_no"); ds("j4", D_OUTL); J("jcall sn_clean"); qgb("j1", SN_P); gs("j1", BP); qgb("j1", SN_E); gs("j1", BE); J("jldi j0, 1", "jret")
         o("sn_no:")
-        qgb("j1", SN_P); gs("j1", BP); qgb("j1", SN_E); gs("j1", BE); J("jldi j0, 0", "jret")
+        J("jcall sn_clean"); qgb("j1", SN_P); gs("j1", BP); qgb("j1", SN_E); gs("j1", BE); J("jldi j0, 0", "jret")
+        o("sn_clean:                       ; NOTHING IS KEPT (the Capitan, 2026-12-01: \"no hagas que almacene, hace que lea; solo")
+        o("                                ; almacena mecanismos\"): what she read to it, the question and what it said go away; only")
+        o("                                ; the skeletons sentido proved stay, in its board")
+        qgb("j1", SN_R); J("jjz j1, snc_r")
+        for off, n in ((0, 5), (16, 1), (32, 2)):
+            J("jldi j10, 12"); qgb("j11", SN_R); J("jldi j12, %d" % off, "jadd j11, j11, j12", "jldi j12, %d" % n, "jcall r_tocar")
+        o("snc_r:")
+        J("jret")
         o("sn_books:                       ; every book of hers (\"libro...\", of her house or of the disk): its lines with SN_PASS")
         o("                                ; words of his (2: two or more; 1: one), into its book while it has room")
         gs("j14", ULB); J("jcall ul_list"); gl("j1", ULB); qgbs("j1", SN_BI); qgbs("j14", SN_K)
         o("snb_f:")
-        qgb("j1", SN_K); gl("j2", ULN); J("jsub j10, j1, j2", "jjnn j10, snb_end"); qgb("j9", SN_BI); J("jcall sn_lbl", "jjz j0, snb_n"); qgb("j9", SN_BI); J("jcall r_bkopen", "jjz j0, snb_n"); qgbs("j13", SN_FS)
+        qgb("j1", SN_K); gl("j2", ULN); J("jsub j10, j1, j2", "jjnn j10, snb_end"); qgb("j1", SN_N); J("jldi j10, 500", "jadd j1, j1, j10"); qgb("j2", SN_BUD); J("jsub j10, j1, j2", "jjnn j10, snb_end                ; (its share is full: no more books for it)"); qgb("j9", SN_BI); J("jcall sn_lbl", "jjz j0, snb_n"); qgb("j9", SN_BI); J("jcall r_bkopen", "jjz j0, snb_n"); qgbs("j13", SN_FS)
         qgb("j1", SN_FS); J("jldi j10, 64", "jadd j1, j1, j10", "jcall r_alloc"); qgbs("j0", SN_FB)
         J("jldi j10, 5"); qgb("j11", SN_FB); qgb("j12", SN_FS); J("jcall r_file", "jldi j10, 7", "jcall r_file")
         qgb("j1", SN_FB); qgbs("j1", SN_LS)
@@ -5683,15 +5694,12 @@ def make(g, ST, free):
         o("snb_ed:")
         qgbs("j3", SN_LE); gs("j1", BP); gs("j3", BE); qgbs("j14", SN_C)
         o("snb_w:")
-        J("jcall bw_word", "jjz j0, snb_wd"); dl("j3", D_NW); da("j5", D_WORDS)
-        o("snb_q:")
-        J("jjz j3, snb_w", "jld j10, j5, 0", "jsub j10, j10, j4", "jjz j10, snb_h", "jldi j10, 8", "jadd j5, j5, j10", "jldi j10, 1", "jsub j3, j3, j10", "jjmp snb_q")
-        o("snb_h:")
-        qgb("j1", SN_C); J("jldi j10, 1", "jadd j1, j1, j10"); qgbs("j1", SN_C); J("jjmp snb_w")
+        J("jcall bw_word", "jjz j0, snb_wd"); qgb("j1", SN_PASS); J("jldi j10, 3", "jshl j1, j1, j10"); da("j5", D_WORDS); J("jadd j5, j5, j1", "jld j10, j5, 0", "jsub j10, j10, j4", "jjnz j10, snb_w")
+        qgb("j1", SN_C); J("jldi j10, 1", "jadd j1, j1, j10"); qgbs("j1", SN_C)
         o("snb_wd:")
-        qgb("j1", SN_C); qgb("j2", SN_PASS); J("jsub j10, j1, j2", "jjn j10, snb_nx"); J("jldi j10, 1", "jsub j10, j2, j10", "jjnz j10, snb_put", "jldi j10, 1", "jsub j10, j1, j10", "jjnz j10, snb_nx")
+        qgb("j1", SN_C); J("jjz j1, snb_nx")
         o("snb_put:                        ; (into its book, with its end of line, while there is room)")
-        qgb("j1", SN_LS); qgb("j2", SN_LE); J("jsub j12, j2, j1"); qgb("j3", SN_N); J("jadd j3, j3, j12", "jldi j10, 1", "jadd j3, j3, j10"); li("j10", SN_CAP); J("jsub j10, j3, j10", "jjnn j10, snb_nx"); qgbs("j3", SN_N)
+        qgb("j1", SN_LS); qgb("j2", SN_LE); J("jsub j12, j2, j1"); qgb("j3", SN_N); J("jadd j3, j3, j12", "jldi j10, 1", "jadd j3, j3, j10"); qgb("j10", SN_BUD); J("jsub j10, j3, j10", "jjnn j10, snb_nx"); qgbs("j3", SN_N)
         qgb("j1", SN_H); st("j1", "FH"); J("jldi j10, 6"); qgb("j11", SN_LS); J("jcall r_file"); qgb("j11", SN_R); J("jldi j10, %d" % SN_OUT, "jadd j11, j11, j10", "jldi j10, 10", "jstb j10, j11, 0", "jldi j12, 1", "jldi j10, 6", "jcall r_file")
         o("snb_nx:")
         qgb("j1", SN_LE); J("jldi j10, 1", "jadd j1, j1, j10"); qgbs("j1", SN_LS); J("jjmp snb_l")
