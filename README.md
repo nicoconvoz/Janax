@@ -46,6 +46,8 @@ Sus ocho figuras son recetas que mutan; un juez decide si la mutante vale más. 
 
 ## Novedad (2026-12-02, v7.27): Aprende cuando no sabe, y poda lo que dijo mal
 
+**★ Primera versión estable.**
+
 DOI de esta versión: [PENDIENTE727](https://doi.org/PENDIENTE727).
 
 Todos sus libros contestan como el Libro: la oración que encuentra, **tal cual**. Cuando no sabe, pregunta y **aprende** de lo que se le explica. Si se le dice que algo está mal, lo **poda**, pide que le enseñen y guarda la respuesta. Y vuelve a ser rápida: lo digerido de sus libros ya no viaja dentro de su casa.

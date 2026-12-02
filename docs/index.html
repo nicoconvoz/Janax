@@ -63,6 +63,11 @@
          background: linear-gradient(var(--bg), var(--bg)) padding-box,
                      linear-gradient(90deg, #ff6b6b, #ffd93d, #6bcb77, #4d96ff, #c77dff, #ff6b6b) border-box; }
   section { padding: 48px 0; border-bottom: 1px solid var(--line); }
+  /* the first stable version: a golden frame (its text keeps the page's own colours, so it reads in light and dark) */
+  section.estable .wrap { border: 3px solid #c9a227; border-radius: 16px; padding: 28px 24px;
+                          box-shadow: 0 0 0 1px #f3d98b inset, 0 6px 24px rgba(201, 162, 39, .22); }
+  .sello { display: inline-block; margin-bottom: 12px; padding: 5px 14px; border-radius: 999px; font-weight: 700;
+           letter-spacing: .03em; color: #3a2c00; background: linear-gradient(135deg, #f7e08c, #d4a72c 55%, #f3d98b); }
   h2 { font-size: 28px; margin: 0 0 8px; }
   .sub { color: var(--muted); margin: 0 0 28px; }
   .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
@@ -242,8 +247,9 @@
   </div>
 </header>
 
-<section>
+<section class="estable">
   <div class="wrap">
+    <div class="sello">★ Primera versión estable</div>
     <div class="kicker">Novedad · 2026-12-02 · v7.27 · DOI <a href="https://doi.org/PENDIENTE727">PENDIENTE727</a></div>
     <h2>Aprende cuando no sabe, y poda lo que dijo mal.</h2>
     <p class="sub">Todos sus libros contestan como el Libro: la oración que encuentra, <strong>tal cual</strong>. Cuando no sabe, pregunta y <strong>aprende</strong> de lo que se le explica. Si se le dice que algo está mal, lo <strong>poda</strong>, pide que le enseñen y guarda la respuesta. Y vuelve a ser rápida: lo digerido de sus libros ya no viaja dentro de su casa.</p>

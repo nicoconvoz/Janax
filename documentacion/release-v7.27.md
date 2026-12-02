@@ -1,5 +1,7 @@
 ## Janax y Razar v7.27: aprende cuando no sabe, y poda lo que dijo mal
 
+**★ Primera versión estable.**
+
 DOI: [PENDIENTE727](https://doi.org/PENDIENTE727)
 
 > *"Siempre la tuvimos, ¿te acordás cuando contestaba con el NT? Que haga lo mismo con todos los libros."* —
