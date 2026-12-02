@@ -294,7 +294,7 @@ pz_load:
   jst j1, j1, PZ_N
   jld j2, j1, SHN
   jjz j2, pzl_r
-  jcall pz_label
+  jcall lc_pzlab
   jldi j10, 4
   jldi j11, 0
   jshi j11, BUF
@@ -328,13 +328,13 @@ pz_save:
   jjnz j2, pzs_r
   jld j2, j1, SHN
   jjz j2, pzs_r
-  jcall pz_label
+  jcall lc_pzlab
   jldi j10, 12
   jldi j11, 0
   jshi j11, BUF
   jldi j12, 6
   jcall0 j1, ask
-  jcall pz_label
+  jcall lc_pzlab
   jldi j10, 4
   jldi j11, 0
   jshi j11, BUF
@@ -361,8 +361,8 @@ pzs_r:
   jldi j1, 0
   jret
 
-; "pedazo" written at BUF (a place free while no book is read). Uses j2, j3.
-pz_label:
+; "pedazo" written at BUF (lc_: pistas.inc has its own pz_label and pz_out, and pregunta includes both) (a place free while no book is read). Uses j2, j3.
+lc_pzlab:
   jldi j3, 0
   jshi j3, BUF
   jldi j2, 112
@@ -793,7 +793,7 @@ sc_open:
   jld j2, j1, SHN
   jjz j2, pz_in
   jld j2, j1, PZ_N
-  jjnz j2, pz_out
+  jjnz j2, lc_pzout
   jld j10, j1, HAND
   jldi j3, 32
   jshl j10, j10, j3
@@ -817,7 +817,7 @@ sc_open:
   jjmp pz_in
 pz_past:
   jst j2, j1, NBYTES
-pz_out:
+lc_pzout:
   jld j2, j1, HAND
   jldi j3, 32
   jshl j10, j2, j3
