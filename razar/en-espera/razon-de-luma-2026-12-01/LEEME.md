@@ -160,6 +160,6 @@ Pasos medidos antes de llegar acá, que no deben volver:
 Lo que falta para ponérsela a Luma sin que pierda velocidad:
 
 1. `pregunta` tarda de 18 a 47 s: cada vuelta nace de nuevo y hace las tres pasadas por los 788 nidos.
-2. Sus hijos tienen que leer el tablero mudado (`E:\Luma	ablero`). Con `JANAX_TABLERO` el núcleo lo suma a cada
+2. Sus hijos tienen que leer el tablero mudado (`E:\Luma\tablero`). Con `JANAX_TABLERO` el núcleo lo suma a cada
    listado de su casa, que es lo que la tenía lenta.
 3. El nombre `siluetas` compartido (ver arriba).
