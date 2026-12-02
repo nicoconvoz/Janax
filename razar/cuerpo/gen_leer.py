@@ -4943,6 +4943,10 @@ def make(g, ST, free):
         o("  ; (HER REASON, before her books' lines: what sentido proves of his question, said as it is)")
         J("jcall r_sentido", "jjz j0, wysg_sn0"); li("j10", 0x7711); st("j10", "RD2"); J("jldi j10, 9"); gbs("j10", WY_ST); dl("j6", D_GBLK); J("jldi j10, 6", "jst j10, j6, %d" % VZ); dl("j6", D_GBLK); J("jst j14, j6, %d" % LG_FL, "jjmp wyg_ok")
         o("wysg_sn0:")
+        o("  ; (THE OLD VOICE UNPLUGGED (the Capitan, 2026-12-01: \"conecta el pensamiento a la voz nueva, desenchufa de una vez")
+        o("  ;  la voz vieja\"): when her reason finds nothing, she does not go on to loose sentences of her books; she asks him,")
+        o("  ;  and what he answers is her next reason. Kept below, not taken)")
+        J("jjmp wysg_ak")
         J("jldi j10, 2"); st("j10", "SPAS"); J("jjmp wysg_p")
         o("wysg_ask:                       ; (nobody said it: his words, back to him as a question)")
         ld("j1", "CONV"); J("jjz j1, wysg_ak"); ld("j1", "ASKD"); J("jldi j10, 2", "jsub j10, j1, j10", "jjnz j10, wysg_a1")
@@ -5675,7 +5679,8 @@ def make(g, ST, free):
         o("                                ; almacena mecanismos\"): what she read to it, the question and what it said go away; only")
         o("                                ; the skeletons sentido proved stay, in its board")
         qgb("j1", SN_R); J("jjz j1, snc_r")
-        for off, n in ((0, 5), (16, 1), (32, 2)):
+        o("  ; (what it said, \"sr\", stays until the next question: the instrument of her reason)")
+        for off, n in ((0, 5), (16, 1)):
             J("jldi j10, 12"); qgb("j11", SN_R); J("jldi j12, %d" % off, "jadd j11, j11, j12", "jldi j12, %d" % n, "jcall r_tocar")
         o("snc_r:")
         J("jret")
