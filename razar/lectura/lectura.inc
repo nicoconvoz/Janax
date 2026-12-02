@@ -379,7 +379,7 @@ lc_pzlab:
   jstb j2, j3, 5
   jret
 
-; The shelf (Capitan: "let it eat the new book"): every file whose label starts "libro", listed by the system
+; The shelf (Capitan: "let it eat the new book"): every file whose label starts as its book's (S_LIBRO: "libro"), listed by the system
 ; (request 14: {its length, its bytes padded to 8}, as many as fit) and kept in order at SHELF, SHN of them. The book
 ; is all of them, one after the other. THE LIST GROWS TO THE HOUSE (Capitan: "que sea autoajustable"): it is asked
 ; into a room, and while what is left of the room could not have held one more label (8 + 512 bytes: more than the
@@ -450,10 +450,11 @@ sb_list:
     jldi j5, 24
     jshl j4, j4, j5
     jshr j4, j4, j5
-    jldi j5, 0
-    jshi j5, 006Fh
-    jshi j5, 7262h
-    jshi j5, 696Ch
+    jldi j5, 0                  ; (its first five bytes, its book's: S_LIBRO, "libro" for Razar; a reader with a book of
+    jld j5, j5, S_LIBRO         ;  its own name reads only that, and not the "libro..." of the house it is in)
+    jldi j6, 24
+    jshl j5, j5, j6
+    jshr j5, j5, j6
     jsub j4, j4, j5
     jjnz j4, sb_next
     jldi j5, 0                  ; kept: copied down to its place in the shelf

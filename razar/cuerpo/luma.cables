@@ -166,6 +166,7 @@ rapply
 rapplyk
 rarchive
 rbases
+rbkopen
 rbodyhomes
 rbookroom
 rbranch
@@ -354,6 +355,7 @@ rsaid
 rsavebricks
 rsaveforms
 rselftalk
+rsentido
 rsethue
 rsettransform
 rsetk
@@ -378,6 +380,9 @@ rworth
 rwritemeal
 rcsaid
 rwilog
+snclean
+snlbl
+snnote
 thadd
 thfollows
 thnew
@@ -484,6 +489,7 @@ vshuffle
 vsize
 vvegesture
 vxlog
+vzline
 wyarch
 wybabble
 wycand

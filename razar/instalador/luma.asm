@@ -39,6 +39,8 @@ section '.data' data readable writeable
   s_e_arch  du 'JANAX_ARCHIVOS', 0
   s_e_vig   du 'JANAX_VIGIA', 0
   s_e_fondo du 'JANAX_VENTANA_FONDO', 0
+  s_e_tab   du 'JANAX_TABLERO', 0
+  s_tablero du 'tablero', 0
   s_uno     du '1', 0
   s_q       du '"', 0
   s_tit     du 'Luma', 0
@@ -139,6 +141,16 @@ start:
         invoke  lstrcpyW, ruta, padre
         invoke  lstrcatW, ruta, s_comida
         invoke  SetEnvironmentVariableW, s_e_vig, ruta
+        ; HER BOARD BESIDE HER HOUSE (the Capitan, 2026-12-02: "que sean libros a los que pueda acceder pero no esten
+        ; en su gestor"): what Razar digested of her books, when it lives in the folder "tablero" beside her house
+        ; and not inside it. Only if that folder is there: a house that carries its board inside stays as it is
+        invoke  lstrcpyW, ruta, dir
+        invoke  lstrcatW, ruta, s_tablero
+        invoke  GetFileAttributesW, ruta
+        cmp     eax, -1
+        je      .sin_tablero
+        invoke  SetEnvironmentVariableW, s_e_tab, ruta
+.sin_tablero:
         invoke  lstrcpyW, senal, dir
         invoke  lstrcatW, senal, s_senal
         invoke  lstrcpyW, logp, dir
