@@ -163,3 +163,18 @@ Lo que falta para ponérsela a Luma sin que pierda velocidad:
 2. Sus hijos tienen que leer el tablero mudado (`E:\Luma\tablero`). Con `JANAX_TABLERO` el núcleo lo suma a cada
    listado de su casa, que es lo que la tenía lenta.
 3. El nombre `siluetas` compartido (ver arriba).
+
+## Cómo quedó Luma Vera al final del 2 de diciembre
+
+Su cuerpo es el de la v7.01 curada, con tres cosas, las tres del Capitán:
+
+1. **Todos sus libros contestan como el Libro**: sus oraciones se dicen tal cual (modo 5 de su canto), no tejidas.
+2. **Busca en todos sus libros como busca en el Libro**: una sola búsqueda de las oraciones que hablan de lo que se
+   le pregunta. Las tres lecturas de más (lugares, descripción, pistas sueltas) quedan en el código, sin conectar.
+3. **El techo de su canto se ajusta solo** (`canto-techo` en su casa): se duplica cuando el núcleo lo corta.
+
+El punto 2 entró en el commit `0f37091` junto con el techo, aunque su mensaje solo nombra el techo.
+
+No corre en ella, y queda acá y en la historia de git: su razón con sus hijos, la elección por MDL
+(`composicion.diff` y los commits `dca2906` a `1c7d498`), la espera de la última vuelta de `pregunta` y el tablero
+nombrado desde el lanzador. Su tablero sigue en la carpeta de al lado de su casa.
