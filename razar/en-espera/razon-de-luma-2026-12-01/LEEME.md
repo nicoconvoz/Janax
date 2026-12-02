@@ -68,3 +68,21 @@ palabras.
   todavía no se emparienta con "de dónde viene" ni con "producida por".
 - **Por qué, en qué marco:** de esos 54 MB, el 62 % es código (479 archivos .go y 142 .c). Las parejas del castellano
   tienen poco texto en común donde encontrarse. No es la regla lo que falla: le falta texto en castellano.
+
+## El tablero, fuera de su casa (2026-12-02, idea del Capitán)
+
+*"Lo que está mal es la ingesta de las siluetas: que sean libros a los que pueda acceder pero no estén en su gestor."*
+
+- Lo que `comer` y `sentido` digirieron de sus 790 libros la noche del 1/12 (v7.19) eran 27.283 archivos `tablero/…`
+  (46 MB) dentro de su casa, que pasó de unos 1.200 archivos a 28.478.
+- Se mudaron enteros a `E:\Luma\tablero`, al lado de su casa. No se borró nada. Su casa quedó en 1.195 archivos.
+- Medido: su ventana apareció a los 57 s. Con el tablero adentro había tardado 60, 90, 96 y 96 s (cuatro arranques del
+  mismo día). Es una sola medida después de la mudanza: falta repetirla.
+- Para que su razón vuelva a usar el tablero, sus hijos tienen que leerlo desde esa carpeta, no desde su casa.
+
+## Un choque de nombres: `siluetas`
+
+La cadena de su razón (`r_sentido`) usa la etiqueta `siluetas` para lo que `pregunta` le deja a `sentido`, y la borra
+antes de cada pregunta. Luma ya tenía un archivo `siluetas` propio: las siluetas de sus nueve pasos (`wy_msave`,
+`wy_mload`). Cada pregunta con la razón enchufada se lo dejó vacío (0 bytes el 2/12 a las 06:53). Antes de volver a
+enchufar su razón, la cadena necesita un nombre propio para ese archivo.
