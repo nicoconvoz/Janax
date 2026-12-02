@@ -4958,6 +4958,8 @@ def make(g, ST, free):
         dl("j3", D_RPL); J("jjz j3, wyg_l"); da("j2", D_RP); da("j7", D_OUT); J("jldi j4, 0", "jldi j8, 998", "jcall brg_cp", "jjz j4, wyg_l")
         J("jldi j10, 1", "jsub j9, j4, j10", "jadd j10, j7, j9", "jldb j11, j10, 0", "jldi j12, 63", "jsub j11, j11, j12", "jjz j11, wysg_aq", "jadd j10, j7, j4", "jldi j11, 63", "jstb j11, j10, 0", "jldi j10, 1", "jadd j4, j4, j10")
         o("wysg_aq:")
+        o("  ; (her question back is asked as it is: woven, it took a line of a program she ate)")
+        li("j10", 0x7711); st("j10", "RD2")
         ds("j4", D_OUTL); dl("j6", D_GBLK); J("jldi j10, 7", "jst j10, j6, %d" % VZ); dl("j6", D_GBLK); J("jst j14, j6, %d" % LG_FL, "jjmp wyg_ok")
         o("wyg_ok:                         ; (a step of hers answered: kept, and her way goes on. All of them speak: see wy_choose)")
         def cslot(var):                 # j7 = where the answer whose number is in that variable is kept
@@ -5619,14 +5621,15 @@ def make(g, ST, free):
         o("vzl_r:")
         J("jret")
         SN_CAP = 120_000                # what she reads to it: about this many bytes (measured: 115 KB, under a second; 293 KB ran out)
-        SN_OUT = 256                    # where what it said is read, in her room for it
+        SN_OUT = 256                    # where what it said is read, in her room for it (all of it: its question and answer come last)
+        SN_OUTN = 1 << 20
         o("r_sentido:                      ; HER REASON (the Capitan, 2026-12-01: \"no quiero estadistica, quiero razonamiento\";")
         o("                                ; \"usa el mismo mecanismo que se dio cuenta que habia un error en la genealogia\"). Razar's")
         o("                                ; sentido (lectura/sentido.jsm), her child: the lines of her books that hold his words are")
         o("                                ; its book (\"LIBRO\", most of his words first), his words its question (\"Q\"); it finds")
         o("                                ; the skeletons and what they prove, fits the question's furniture and says the other core,")
         o("                                ; into \"sr\" -> j0 = 1 with the first thing it answered in D_OUT, or 0")
-        qgb("j1", SN_R); J("jjnz j1, sn_h"); li("j1", SN_OUT + 4200); J("jcall r_alloc"); qgbs("j0", SN_R)
+        qgb("j1", SN_R); J("jjnz j1, sn_h"); li("j1", SN_OUT + SN_OUTN + 64); J("jcall r_alloc"); qgbs("j0", SN_R)
         for off, t in ((0, b"LIBRO"), (16, b"Q"), (32, b"sr"), (48, b"luma/sentido.bin")):
             for i, ch in enumerate(t):
                 J("jldi j10, %d" % ch, "jstb j10, j0, %d" % (off + i))
@@ -5658,7 +5661,7 @@ def make(g, ST, free):
         J("jcall sn_note")
         o("  ; (what it said: after \"pregunta:\", its first answer, a line that begins with two spaces)")
         qgb("j11", SN_R); J("jldi j10, 32", "jadd j11, j11, j10", "jldi j12, 2", "jcall r_open"); ld("j9", "FH"); J("jjn j9, sn_no")
-        J("jldi j10, 5"); qgb("j11", SN_R); J("jldi j12, %d" % SN_OUT, "jadd j11, j11, j12"); li("j12", 4000); J("jcall r_file"); qgbs("j13", SN_N); J("jldi j10, 7", "jcall r_file")
+        J("jldi j10, 5"); qgb("j11", SN_R); J("jldi j12, %d" % SN_OUT, "jadd j11, j11, j12"); li("j12", SN_OUTN); J("jcall r_file"); qgbs("j13", SN_N); J("jldi j10, 7", "jcall r_file")
         qgb("j5", SN_N); J("jjn j5, sn_no", "jjz j5, sn_no"); qgb("j7", SN_R); J("jldi j10, %d" % SN_OUT, "jadd j7, j7, j10", "jldi j1, 0")
         o("sn_f:")
         J("jsub j10, j1, j5", "jjnn j10, sn_no", "jadd j10, j7, j1")
