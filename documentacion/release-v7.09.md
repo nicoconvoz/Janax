@@ -1,6 +1,6 @@
 ## Janax y Razar v7.09: su razón
 
-DOI: [PENDIENTE709](https://doi.org/PENDIENTE709)
+DOI: [10.5281/zenodo.24734688](https://doi.org/10.5281/zenodo.24734688)
 
 > *"No quiero estadística, quiero razonamiento."* (el autor)
 

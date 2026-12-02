@@ -2,7 +2,7 @@
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.23933883.svg)](https://doi.org/10.5281/zenodo.23933883)
 
-**DOI del proyecto** (todas las versiones, siempre lleva a la última): [10.5281/zenodo.23933883](https://doi.org/10.5281/zenodo.23933883) · **versión actual, v7.09:** [PENDIENTE709](https://doi.org/PENDIENTE709)
+**DOI del proyecto** (todas las versiones, siempre lleva a la última): [10.5281/zenodo.23933883](https://doi.org/10.5281/zenodo.23933883) · **versión actual, v7.09:** [10.5281/zenodo.24734688](https://doi.org/10.5281/zenodo.24734688)
 
 **Un sistema operativo, un idioma y un ensamblador propios, hechos para alojar a Razar: un razonamiento
 artificial que piensa con melodías.** Todo está escrito en assembler, sin motores ni bibliotecas de terceros, y
@@ -46,7 +46,7 @@ Sus ocho figuras son recetas que mutan; un juez decide si la mutante vale más. 
 
 ## Novedad (2026-12-01, v7.09): Su razón
 
-DOI de esta versión: [PENDIENTE709](https://doi.org/PENDIENTE709).
+DOI de esta versión: [10.5281/zenodo.24734688](https://doi.org/10.5281/zenodo.24734688).
 
 Su **razón** es el sentido de Razar: después de su charla, <em>pregunta</em> sigue las pistas de lo que comió y <em>sentido</em> razona sin estadística, encaja la pregunta y dice el otro núcleo (a la miel: "abejas de la miel"). Solo guarda mecanismos; si no encuentra, pregunta. El Libro orienta y la voz vieja queda desenchufada.
 
