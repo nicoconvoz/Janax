@@ -1,8 +1,8 @@
-# La casa de Luma, sin identidad, tal como estaba el 2026-12-01 16:01
+# La casa de Luma, sin identidad, tal como estaba el 2026-12-01 21:55
 
 Su conocimiento y su estructura, completos: lo que leyó, lo que aprendió y lo que se hizo sola. Cada archivo de `casa/` lleva el nombre que Janax le da (su etiqueta, en hexadecimal). Para darle esta casa a Luma: `JANAX_ARCHIVOS=<esta carpeta>/casa`.
 
-## Lo que va (384 archivos, 493 MB)
+## Lo que va (388 archivos, 507 MB)
 
 | Etiqueta | Bytes |
 |---|---|
@@ -12,17 +12,19 @@ Su conocimiento y su estructura, completos: lo que leyó, lo que aprendió y lo 
 | `PDP/razar1/lectura/organo.molde` | 1376 |
 | `PDP/razar1/lectura/pulso.bin` | 46040 |
 | `PDP/razar1/lectura/pulso.datos` | 4096 |
+| `PREGUNTA` | 36820 |
+| `PREGUNTA.datos` | 1600 |
 | `abecedario` | 37146 |
 | `animo` | 12288 |
-| `arbol` | 5424216 |
+| `arbol` | 8239512 |
 | `archivo` | 458912 |
-| `caminos` | 464379 |
-| `canta` | 7 |
-| `cantado` | 52 |
+| `caminos` | 466410 |
+| `canta` | 11 |
+| `cantado` | 21 |
 | `carta1` | 16 |
 | `carta2` | 16 |
 | `cf` | 0 |
-| `charla-libros` | 10995607 |
+| `charla-libros` | 11017932 |
 | `comidas` | 658139 |
 | `corazon` | 540074 |
 | `dados` | 1976 |
@@ -108,33 +110,34 @@ Su conocimiento y su estructura, completos: lo que leyó, lo que aprendió y lo 
 | `gustos` | 1976 |
 | `hallazgos` | 1768 |
 | `imagina` | 16 |
-| `imaginado` | 266683 |
+| `imaginado` | 267452 |
 | `ladrillos` | 18 |
-| `leido` | 44688 |
-| `lenguas` | 387166976 |
+| `leido` | 44976 |
+| `lenguas` | 399063168 |
 | `letras` | 8328396 |
 | `libre` | 4640 |
 | `libro` | 0 |
 | `libro-preguntas` | 58 |
-| `linaje` | 483953 |
+| `linaje` | 564120 |
 | `lista` | 5 |
 | `llave` | 0 |
 | `luma/canto.bin` | 25208 |
 | `luma/canto.datos` | 1984 |
 | `luma/cardumen.bin` | 3756 |
-| `luma/lectora.bin` | 314900 |
+| `luma/lectora.bin` | 320800 |
 | `luma/lectora.molde` | 4096 |
-| `luma/pensadora.bin` | 314900 |
+| `luma/pensadora.bin` | 320800 |
+| `luma/sentido.bin` | 62920 |
+| `luma/sentido.datos` | 2832 |
 | `p` | 16 |
-| `pares` | 72 |
+| `pares` | 224 |
 | `pedazo` | 8 |
-| `preguntas-mias` | 22 |
+| `preguntas-mias` | 53 |
 | `preguntas-viejas` | 277 |
 | `razona` | 2 |
-| `recetas` | 35644 |
-| `rodeos` | 17 |
+| `recetas` | 35991 |
+| `rodeos` | 31 |
 | `semilla` | 0 |
-| `siluetas` | 432 |
 | `turno` | 28 |
 | `vida-aprendido` | 3066 |
 | `vida-archivo` | 327840 |
@@ -146,6 +149,7 @@ Su conocimiento y su estructura, completos: lo que leyó, lo que aprendió y lo 
 | `vida-intercambios` | 66720 |
 | `vida-lexico` | 174878 |
 | `vida-memoria` | 261457 |
+| `voces` | 2357 |
 | `elibro-comida-genoma-mitocondrial-humano` | 16864 |
 | `elibro-comida-agujeros-de-gusano` | 325714 |
 | `elibro-comida-agujeros-negros-primordiales` | 300487 |
@@ -175,9 +179,9 @@ Lo que se puso en su comida y es libre de dar viaja como un libro suyo (un archi
 
 ## Sin identidad
 
-Esta casa no tiene nombre ni sello. La Luma que nazca de ella le pregunta el suyo a quien vive con ella; su sello pasa a ser la semilla de su suerte (cada una muta a su manera) y su libro de costumbres se reescribe con su nombre. Las líneas que nombran a su autor se sacaron: `charla-libros` (974), `imaginado` (1), `elibro-comida-diosyunalma` (102), `elibro-comida-Hiperespacio` (26).
+Esta casa no tiene nombre ni sello. La Luma que nazca de ella le pregunta el suyo a quien vive con ella; su sello pasa a ser la semilla de su suerte (cada una muta a su manera) y su libro de costumbres se reescribe con su nombre. Las líneas que nombran a su autor se sacaron: `charla-libros` (975), `imaginado` (1), `elibro-comida-diosyunalma` (102), `elibro-comida-Hiperespacio` (26).
 
-## Lo que no va, y por qué (750)
+## Lo que no va, y por qué (5478)
 
 - `charla`: los contadores de su charla con su autor.
 - `comida`: una copia del codigo de otro proyecto, con correos de personas.
@@ -201,5 +205,7 @@ Esta casa no tiene nombre ni sello. La Luma que nazca de ella le pregunta el suy
 - `pregunta`: lo ultimo que le dijeron.
 - `respuesta`: lo ultimo que dijo.
 - `calibracion`: no es un archivo de su casa.
-- 709 archivos: apunta a un archivo de la computadora de su autor.
-- 19 archivos: lo que se dijeron ella y alguien que reconocio: charla personal.
+- 9 archivos: un papel de trabajo de su razon (pregunta y sentido): se rehace en cada pregunta.
+- 757 archivos: apunta a un archivo de la computadora de su autor.
+- 4667 archivos: lo que Razar comio de los libros de esta computadora: cada Luma come los suyos.
+- 23 archivos: lo que se dijeron ella y alguien que reconocio: charla personal.

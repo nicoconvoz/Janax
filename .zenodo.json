@@ -1,8 +1,8 @@
 {
   "title": "Janax y Razar: un sistema operativo, un idioma y un ensamblador propios para un razonamiento artificial que piensa con melodías",
-  "description": "<p>Janax is a hand-written operating system, language and assembler (all in assembly, no third-party engines) built to host Razar, an artificial reasoning system whose single judge is compression (two-part MDL). Version 7.01 (the prime after 691): Luma answers again; in 6.91 her thinker fell ill the first time it weighed how an answer resonates with her compass (it wrote outside its room), and what the author wrote waited unanswered. The cause was fixed; the reading rule is unchanged. Documentation is in Spanish.</p><p>Janax es un sistema operativo, un idioma y un ensamblador escritos a mano en assembler, hechos para alojar a Razar. v7.01: la brújula, curada. Prototipo de investigación.</p>",
+  "description": "<p>Janax is a hand-written operating system, language and assembler (all in assembly, no third-party engines) built to host Razar, an artificial reasoning system whose single judge is compression (two-part MDL). Version 7.09 (the prime after 701): her reason is Razar's sentido: after her talk, pregunta follows the clues of what she ate and sentido reasons without statistics, fits the question and says the other core (honey: bees). Only mechanisms are kept; finding nothing, she asks. The Book orients; the old voice is unplugged. Documentation is in Spanish.</p><p>Janax es un sistema operativo, un idioma y un ensamblador escritos a mano en assembler, hechos para alojar a Razar. v7.09: su razón. Prototipo de investigación.</p>",
   "upload_type": "software",
-  "version": "7.01",
+  "version": "7.09",
   "creators": [
     {
       "name": "Astorga, Jesús Nicolás"

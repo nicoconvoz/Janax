@@ -2,7 +2,7 @@
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.23933883.svg)](https://doi.org/10.5281/zenodo.23933883)
 
-**DOI del proyecto** (todas las versiones, siempre lleva a la última): [10.5281/zenodo.23933883](https://doi.org/10.5281/zenodo.23933883) · **versión actual, v7.01:** [10.5281/zenodo.24728146](https://doi.org/10.5281/zenodo.24728146)
+**DOI del proyecto** (todas las versiones, siempre lleva a la última): [10.5281/zenodo.23933883](https://doi.org/10.5281/zenodo.23933883) · **versión actual, v7.09:** [PENDIENTE709](https://doi.org/PENDIENTE709)
 
 **Un sistema operativo, un idioma y un ensamblador propios, hechos para alojar a Razar: un razonamiento
 artificial que piensa con melodías.** Todo está escrito en assembler, sin motores ni bibliotecas de terceros, y
@@ -43,6 +43,14 @@ En su lluvia hexadecimal, la F tiene una ventana abierta que se derrama en el va
 Sus ocho figuras son recetas que mutan; un juez decide si la mutante vale más. En **14.591 victorias**, casi todas salieron de pensar, ninguna de un cruce, y la forma salta entre familias: dónde cambia la receta casi no predice cuánto cambia la figura. Su paleta se oscureció con lo que comió. Recién nacida gana una mutación cada 3,6 segundos. Se parecen más a los caracteres chinos y al ogam que a las runas, y en Google Lens **no hay ninguna igual**. Y se encontró algo: **en una vida, sus figuras se congelaron en pantalla** mientras sus recetas seguían mutando.
 
 [La medición completa](documentacion/razar/datos/sus-figuras-y-sus-colores-2026-11-29.md).
+
+## Novedad (2026-12-01, v7.09): Su razón
+
+DOI de esta versión: [PENDIENTE709](https://doi.org/PENDIENTE709).
+
+Su **razón** es el sentido de Razar: después de su charla, <em>pregunta</em> sigue las pistas de lo que comió y <em>sentido</em> razona sin estadística, encaja la pregunta y dice el otro núcleo (a la miel: "abejas de la miel"). Solo guarda mecanismos; si no encuentra, pregunta. El Libro orienta y la voz vieja queda desenchufada.
+
+[Notas de la v7.09](documentacion/release-v7.09.md).
 
 ## Novedad (2026-12-01, v7.01): La brújula, curada
 
