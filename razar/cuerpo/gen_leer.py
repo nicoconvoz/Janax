@@ -4798,6 +4798,11 @@ def make(g, ST, free):
         J("jjz j1, wysg_pzd", "jldi j10, 8", "jsub j1, j1, j10", "jadd j11, j7, j1", "jst j14, j11, 0", "jjmp wysg_pz")
         o("wysg_pzd:")
         st("j14", "EXN"); J("jldi j10, 0"); ds("j10", D_MODE); J("jcall r_dlg_answer"); st("j14", "BFOR")
+        o("  ; (SHE LOOKS IN ALL HER BOOKS AS SHE LOOKS IN THE BOOK (the Capitan, 2026-12-02: 'como busca los pasajes del NT,")
+        o("  ;  que busque igual en todos los libros'). In the Book this one search is all: the sentences about what he asks,")
+        o("  ;  said as they are. In her other books three more readings followed it (its places, what comes out of them,")
+        o("  ;  the loose words as clues) and changed what was found. Now her other books stop here too. Kept below, not taken)")
+        J("jjmp wysg_pd")
         o("  ; (its places are known: her books again, for who else stands in them; and what comes out of it, r_describe)")
         plr("j9"); J("jld j1, j9, %d" % PL_NT, "jjz j1, wysg_pd", "jldi j10, 6"); st("j10", "CNB"); J("jldi j10, 0"); ds("j10", D_MODE); J("jcall r_dlg_answer"); st("j14", "BFOR"); J("jcall r_describe", "jjnz j0, wysg_pc")
         J("jldi j10, 14"); st("j10", "CNB"); J("jldi j10, 0"); ds("j10", D_MODE); J("jcall r_dlg_answer"); st("j14", "BFOR"); J("jcall r_describe", "jjz j0, wysg_pd")
@@ -7423,7 +7428,7 @@ def make(g, ST, free):
         # line starts, what is written, the names of the files. (Its walking variables are others' that rest while it
         # works: NMP NMO NMS, CNI CNJ CNT CNX, WVM WVP WVL WVJ; her table has little room left.)
         LN_WRD, LN_LET, LN_LIN, LN_OUT, LN_LBL = 0x4000, 0x8000, 0x8400, 0x9000, 0xB000
-        LN_F = {"pares": (0, 5), "canta": (16, 5), "razona": (32, 6), "cantado": (48, 7), "luma/canto.bin": (64, 14), "dados": (80, 5)}
+        LN_F = {"pares": (0, 5), "canta": (16, 5), "razona": (32, 6), "cantado": (48, 7), "luma/canto.bin": (64, 14), "dados": (80, 5), "canto-techo": (96, 11)}
         def lna(reg, off):              # reg = her lens's room + off
             ld(reg, "LNR"); li("j15", off); J("jadd %s, %s, j15" % (reg, reg))
         def lnlabel(name):              # j11, j12 = a file's name
@@ -7500,8 +7505,31 @@ def make(g, ST, free):
         ld("j4", "CNS"); J("jldi j0, 0", "jjz j4, rcs_r", "jjn j4, rcs_r"); lna("j3", 40960); J("jjmp din_in")
         o("rcs_r:")
         J("jret")
+        LN_TECHO0 = 50_000_000          # her song's ceiling of instructions, the first time only (2026-11-26: a hundred times
+                                        # what it used on seven examples, 515,389, measured). IT ADJUSTS ITSELF: see rc_crece
+        o("rc_techo:                       ; -> j12 = her song's ceiling of instructions, as it is now: what her house keeps of it")
+        o("                                ; (\"canto-techo\"), or where it starts. Keeps j10, j11 for nobody: it is called first")
+        lna("j7", LN_LBL + 128); J("jld j12, j7, 0", "jjnz j12, tcho_r")
+        lnlabel("canto-techo"); J("jcall r_open"); ld("j9", "FH"); J("jjn j9, tcho_d")
+        J("jldi j10, 5"); lna("j11", LN_LBL + 128); J("jldi j12, 8", "jcall r_file", "jldi j10, 7", "jcall r_file")
+        lna("j7", LN_LBL + 128); J("jld j12, j7, 0", "jjnz j12, tcho_r")
+        o("tcho_d:")
+        li("j12", LN_TECHO0); lna("j7", LN_LBL + 128); J("jst j12, j7, 0")
+        o("tcho_r:")
+        J("jret")
+        o("rc_crece:                       ; THE CEILING ADJUSTS ITSELF (the Capitan, 2026-12-02: \"que sea autoajustable\"; \"lo unico")
+        o("                                ; que voy a querer es el techo que se ajusta solo\"). The kernel stopped her song for")
+        o("                                ; spending it (it ended with 10): twice as much from now on, kept in her house. This")
+        o("                                ; answer goes on with what there is; the next has room. No number of mine stays")
+        lna("j7", LN_LBL + 128); J("jld j1, j7, 0", "jadd j1, j1, j1", "jst j1, j7, 0")
+        J("jldi j10, 12"); lnlabel("canto-techo"); J("jcall r_tocar")
+        lnlabel("canto-techo"); J("jcall r_open"); ld("j9", "FH"); J("jjn j9, tchc_r")
+        J("jldi j10, 6"); lna("j11", LN_LBL + 128); J("jldi j12, 8", "jcall r_file", "jldi j10, 7", "jcall r_file")
+        o("tchc_r:")
+        J("jret")
         o("r_canto:                        ; -> j0 = 1 with what her school's song sang, as her words, in D_OUT; 0: it sang nothing")
         ld("j1", "LNR"); J("jjnz j1, rc_h"); li("j1", 0xC000); J("jcall r_alloc"); st("j0", "LNR")
+        lna("j7", LN_LBL + 128); J("jst j14, j7, 0                 ; (her song's ceiling: not known yet, see rc_techo)")
         o("rc_h:")
         for name, (off, n) in LN_F.items():
             lna("j7", LN_LBL + off)
@@ -7605,10 +7633,11 @@ def make(g, ST, free):
         o("  ; 515,389, measured)")
         li("j12", (1 << 48) - 2); J("jldi j10, 45", "jldi j11, 0", "jcall r_tocar")
         li("j10", 16 | (14 << 32)); lnlabel("luma/canto.bin"); J("jcall r_tocar", "jjn j13, rc_no"); st("j13", "NME")
-        J("jldi j10, 34"); ld("j11", "NME"); li("j12", 50_000_000); J("jcall r_tocar")
+        J("jcall rc_techo", "jldi j10, 34"); ld("j11", "NME"); J("jcall r_tocar")
         J("jldi j10, 42"); ld("j11", "NME"); J("jldi j12, 0", "jcall r_tocar                ; (it rows as everyone, not in the gaps: someone waits for her answer)")
         o("rc_w:")
         J("jldi j10, 19"); ld("j11", "NME"); J("jldi j12, 0", "jcall r_tocar", "jldi j10, 1", "jadd j10, j13, j10", "jjz j10, rc_w")
+        J("jldi j10, 10", "jsub j10, j13, j10", "jjnz j10, rc_got", "jcall rc_crece")
         o("rc_got:")
         lnlabel("cantado"); J("jcall r_open"); ld("j9", "FH"); J("jjn j9, rc_no", "jldi j10, 5"); da("j11", D_C); J("jldi j12, 1000", "jcall r_file"); st("j13", "WVJ"); J("jldi j10, 7", "jcall r_file")
         ld("j1", "WVJ"); J("jjn j1, rc_no", "jjz j1, rc_no"); st("j14", "CNX"); st("j14", "CNI"); st("j14", "WVM")
