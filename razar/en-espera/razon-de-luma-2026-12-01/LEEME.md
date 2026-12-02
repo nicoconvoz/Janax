@@ -92,7 +92,7 @@ enchufar su razón, la cadena necesita un nombre propio para ese archivo.
 **Una medición anterior de esta sección era falsa y se sacó.** Decía que las palabras del vocabulario de base no traían
 renglones. Medía un programa viejo: cada vuelta de `pregunta` se rehace desde la copia que hay en la casa (`PREGUNTA`),
 no desde el programa que se le pasa, y la copia del banco era la de la noche anterior, con los cambios de `cambios.diff`.
-El instrumento `E:	mp\curaanco\p7.sh` refresca esa copia antes de cada prueba.
+El instrumento `E:\tmp\cura\banco\p7.sh` refresca esa copia antes de cada prueba.
 
 Con la copia refrescada, las fuentes del repo y solo el arreglo del estante:
 
