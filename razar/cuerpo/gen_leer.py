@@ -578,7 +578,8 @@ BK_E, BK_N, BKR = VZ_I + 8, VZ_I + 16, VZ_I + 24
 # its words of his, the child
 (SN_R, SN_K, SN_BI, SN_FB, SN_FS, SN_H, SN_N, SN_PASS, SN_LS, SN_LE, SN_C, SN_ID, SN_P, SN_E) = (VZ_I + 32 + 8 * i for i in range(14))
 SN_BUD = VZ_I + 32 + 8 * 14      # the share of each word of his
-IG_END = VZ_I + 32 + 8 * 15
+SN_TCH = VZ_I + 32 + 8 * 15      # her children's ceiling of instructions, as it is now (it adjusts itself: sn_grow)
+IG_END = VZ_I + 32 + 8 * 16
 assert IG_END < 0x8000, "her tastes' room is reached with offsets under 32768"
 VC = 32 * 32 * 32 * 8             # a signature: how often each sign follows each two (qwords), then how often each two
 VB = VC + 32 * 32 * 8             # came before anything
@@ -5617,6 +5618,11 @@ def make(g, ST, free):
         J("jldi j10, 38", "jldi j11, -1", "jldi j12, 0", "jcall r_file", "jldi j10, 6"); da("j11", D_SCR); dl("j12", D_X + 16); J("jcall r_file", "jldi j10, 7", "jcall r_file")
         o("vzl_r:")
         J("jret")
+        SN_TECHO = 20_000_000_000       # her children's ceiling of instructions, the first time only. IT ADJUSTS ITSELF (the Capitan,
+                                        # 2026-12-02: "que sea autoajustable"): when the kernel stops a child of hers for spending it
+                                        # (it ends with 10), her ceiling doubles and is kept in her house ("SNTECHO"), so it grows
+                                        # to what her children need and no number of mine stays. Where it starts was measured that
+                                        # day: with 2e9 the kernel stopped pregunta after 9 s, and on the bench it needed up to 47 s
         SN_CAP = 120_000                # what she reads to it: about this many bytes (measured: 115 KB, under a second; 293 KB ran out)
         SN_OUT = 256                    # where what it said is read, in her room for it (all of it: its question and answer come last)
         SN_OUTN = 1 << 20
@@ -5628,10 +5634,11 @@ def make(g, ST, free):
         o("                                ; the skeletons and what they prove, fits the question's furniture and says the other core,")
         o("                                ; into \"sr\" -> j0 = 1 with the first thing it answered in D_OUT, or 0")
         qgb("j1", SN_R); J("jjnz j1, sn_h"); li("j1", SN_OUT + SN_OUTN + 64); J("jcall r_alloc"); qgbs("j0", SN_R)
-        for off, t in ((0, b"SNLBR"), (16, b"Q"), (32, b"sr"), (48, b"luma/sentido.bin"), (64, b"PREGUNTA"), (80, b"SNSILUET"), (96, b"camino"), (128, b"pedazo")):
+        for off, t in ((0, b"SNLBR"), (16, b"Q"), (32, b"sr"), (48, b"luma/sentido.bin"), (64, b"PREGUNTA"), (80, b"SNSILUET"), (96, b"camino"), (128, b"pedazo"), (144, b"SNTECHO")):
             for i, ch in enumerate(t):
                 J("jldi j10, %d" % ch, "jstb j10, j0, %d" % (off + i))
         o("sn_h:")
+        J("jcall sn_load")
         gl("j1", BP); qgbs("j1", SN_P); gl("j1", BE); qgbs("j1", SN_E)
         qgb("j7", SN_R); J("jldi j10, %d" % SN_PZ, "jadd j7, j7, j10", "jldi j10, 0", "jst j10, j7, 0")
         da("j1", D_RP); dl("j2", D_RPL); J("jcall r_dlg_words"); dl("j1", D_NW); J("jjz j1, sn_no")
@@ -5656,20 +5663,24 @@ def make(g, ST, free):
         o("  ;  ends. First pregunta, then sentido)")
         li("j12", (1 << 48) - 2); J("jldi j10, 45", "jldi j11, 0", "jcall r_tocar")
         li("j10", 16 | (14 << 32)); qgb("j11", SN_R); J("jldi j12, 64", "jadd j11, j11, j12", "jldi j12, 8", "jcall r_tocar", "jjn j13, sn_no"); qgbs("j13", SN_ID)
-        J("jldi j10, 34"); qgb("j11", SN_ID); li("j12", 2_000_000_000); J("jcall r_tocar")
+        J("jldi j10, 34"); qgb("j11", SN_ID); qgb("j12", SN_TCH); J("jcall r_tocar")
         J("jldi j10, 42"); qgb("j11", SN_ID); J("jldi j12, 0", "jcall r_tocar")
         o("sn_wp:")
         J("jldi j10, 19"); qgb("j11", SN_ID); J("jldi j12, 0", "jcall r_tocar", "jldi j10, 1", "jadd j10, j13, j10", "jjz j10, sn_wp")
+        J("jldi j10, 10", "jsub j10, j13, j10", "jjnz j10, sn_wp1", "jcall sn_grow")
+        o("sn_wp1:")
         li("j12", (1 << 48) - 2); J("jldi j10, 45", "jldi j11, 0", "jcall r_tocar")
         o("  ; (its book is new to it: read from its start, not from where pregunta's last round left the place)")
         J("jldi j10, 12"); qgb("j11", SN_R); J("jldi j12, 128", "jadd j11, j11, j12", "jldi j12, 6", "jcall r_tocar")
         o("  ; (its rights, bits 32 and up of request 16: memory, read and write, 14, as her song's; 16 there was no right")
         o("  ;  at all, and it was born unable to touch anything)")
         li("j10", 16 | (14 << 32)); qgb("j11", SN_R); J("jldi j12, 48", "jadd j11, j11, j12", "jldi j12, 16", "jcall r_tocar", "jjn j13, sn_no"); qgbs("j13", SN_ID)
-        J("jldi j10, 34"); qgb("j11", SN_ID); li("j12", 2_000_000_000); J("jcall r_tocar")
+        J("jldi j10, 34"); qgb("j11", SN_ID); qgb("j12", SN_TCH); J("jcall r_tocar")
         J("jldi j10, 42"); qgb("j11", SN_ID); J("jldi j12, 0", "jcall r_tocar")
         o("sn_w:")
         J("jldi j10, 19"); qgb("j11", SN_ID); J("jldi j12, 0", "jcall r_tocar", "jldi j10, 1", "jadd j10, j13, j10", "jjz j10, sn_w")
+        J("jldi j10, 10", "jsub j10, j13, j10", "jjnz j10, sn_w1", "jcall sn_grow")
+        o("sn_w1:")
         J("jcall sn_note")
         o("  ; (what it said: after \"pregunta:\", its first answer, a line that begins with two spaces)")
         qgb("j11", SN_R); J("jldi j10, 32", "jadd j11, j11, j10", "jldi j12, 2", "jcall r_open"); ld("j9", "FH"); J("jjn j9, sn_no")
@@ -5693,6 +5704,23 @@ def make(g, ST, free):
         J("jjz j4, sn_no"); ds("j4", D_OUTL); J("jcall sn_clean"); qgb("j1", SN_P); gs("j1", BP); qgb("j1", SN_E); gs("j1", BE); J("jldi j0, 1", "jret")
         o("sn_no:")
         J("jcall sn_clean"); qgb("j1", SN_P); gs("j1", BP); qgb("j1", SN_E); gs("j1", BE); J("jldi j0, 0", "jret")
+        o("sn_load:                        ; her children's ceiling: what her house keeps of it (\"SNTECHO\"), or where it starts")
+        qgb("j1", SN_TCH); J("jjnz j1, snl_r")
+        qgb("j11", SN_R); J("jldi j12, 144", "jadd j11, j11, j12", "jldi j12, 7", "jcall r_open"); ld("j9", "FH"); J("jjn j9, snl_d")
+        dl("j6", D_GBLK); li("j11", SN_TCH); J("jadd j11, j6, j11", "jldi j10, 5", "jldi j12, 8", "jcall r_file", "jldi j10, 7", "jcall r_file")
+        qgb("j1", SN_TCH); J("jjnz j1, snl_r")
+        o("snl_d:")
+        li("j1", SN_TECHO); qgbs("j1", SN_TCH)
+        o("snl_r:")
+        J("jret")
+        o("sn_grow:                        ; the kernel stopped a child of hers for spending its ceiling: twice as much from now on,")
+        o("                                ; kept in her house. This question goes on with what there is; the next has room")
+        qgb("j1", SN_TCH); J("jadd j1, j1, j1"); qgbs("j1", SN_TCH)
+        J("jldi j10, 12"); qgb("j11", SN_R); J("jldi j12, 144", "jadd j11, j11, j12", "jldi j12, 7", "jcall r_tocar")
+        qgb("j11", SN_R); J("jldi j12, 144", "jadd j11, j11, j12", "jldi j12, 7", "jcall r_open"); ld("j9", "FH"); J("jjn j9, sng_r")
+        dl("j6", D_GBLK); li("j11", SN_TCH); J("jadd j11, j6, j11", "jldi j10, 6", "jldi j12, 8", "jcall r_file", "jldi j10, 7", "jcall r_file")
+        o("sng_r:")
+        J("jret")
         o("sn_note:                        ; (the instrument: \"sne\", what she read to it in bytes, its child, as hex)")
         qgb("j7", SN_R); J("jldi j10, %d" % (SN_OUT + 2000), "jadd j7, j7, j10", "jldi j4, 0")
         for fld in (SN_N, SN_ID):
