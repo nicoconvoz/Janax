@@ -54,3 +54,17 @@ Medido en un banco: una copia de su casa en `E:\tmp\cura\banco`, sin ningún ser
 
 El aviso de que nada encaja (*"ninguna relación de lo que leyó encaja con la pregunta"*) ya no lleva la sangría de una
 respuesta (`sentido.datos.jsm`). Ella no lo dice en voz alta: le pregunta a quien le habla.
+
+## La nitidez de su comida, medida (terminó a las 23:50)
+
+`hilos` con `nitidez` sobre sus 54 MB (sin imágenes): 532 pedazos en 2.720 s, un diario de 31 millones de líneas.
+Sumado con `nitidas_suma.py`: 4.538.898 parejas comparten dos lugares o más, y 132.101 son la mejor de alguna de sus
+palabras.
+
+- **Las que sirven:** *proviene ~ procede* (4), *viene ~ venía* (8), *crean ~ producen* (5), *alimentan ~ producen*
+  (2), *secretar ~ producen* (2).
+- **Las que no alcanzan:** las mejores parejas de "nace" son *puede* (11) y *tiene* (11), y "nace" no queda pareja de
+  "viene", "sale" ni "procede". Las de "leche" son *cuenta*, *raíz* y *solo* (3). Con esta comida, "de dónde nace"
+  todavía no se emparienta con "de dónde viene" ni con "producida por".
+- **Por qué, en qué marco:** de esos 54 MB, el 62 % es código (479 archivos .go y 142 .c). Las parejas del castellano
+  tienen poco texto en común donde encontrarse. No es la regla lo que falla: le falta texto en castellano.
