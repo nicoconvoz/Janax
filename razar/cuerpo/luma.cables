@@ -83,6 +83,7 @@ dqtw
 dsch
 dsput
 dsewish
+exsort
 fhash
 fjudge
 fputrec
@@ -158,6 +159,8 @@ orpairs
 ortry
 orvar
 pnasend
+qwcover
+qwfill
 rabsorb
 ralloc
 ranchor
