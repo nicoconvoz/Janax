@@ -87,29 +87,26 @@ antes de cada pregunta. Luma ya tenía un archivo `siluetas` propio: las silueta
 `wy_mload`). Cada pregunta con la razón enchufada se lo dejó vacío (0 bytes el 2/12 a las 06:53). Antes de volver a
 enchufar su razón, la cadena necesita un nombre propio para ese archivo.
 
-## Por qué `pregunta` no junta oraciones (banco, 2026-12-02)
+## Qué hace `pregunta` de verdad (banco, 2026-12-02, corregido)
 
-Instrumento: `E:\tmp\cura\banco\p4.sh` mira la caminata (`camino`) y el libro de la vuelta mientras `pregunta` corre.
+**Una medición anterior de esta sección era falsa y se sacó.** Decía que las palabras del vocabulario de base no traían
+renglones. Medía un programa viejo: cada vuelta de `pregunta` se rehace desde la copia que hay en la casa (`PREGUNTA`),
+no desde el programa que se le pasa, y la copia del banco era la de la noche anterior, con los cambios de `cambios.diff`.
+El instrumento `E:	mp\curaanco\p7.sh` refresca esa copia antes de cada prueba.
 
-- **La primera vuelta anda.** Lee la pregunta y escribe su caminata: *cual, es, la, velocidad, de, luz, ?*.
-- **La segunda vuelta vuelve vacía según la palabra**, no según la pregunta:
+Con la copia refrescada, las fuentes del repo y solo el arreglo del estante:
 
-| palabra caminada | libros que la tienen en su vocabulario de base | renglones que trae |
-|---|---|---|
-| nace | 0 | 1.232.314 bytes (111.086 hechos) |
-| mamiferos | 0 | sí (57.670 hechos) |
-| glandulas | 0 | sí (42.890 hechos) |
-| donde | 46 | 0 |
-| luz | 32 | 0 |
-| cual | 14 | 0 |
-| leche | 8 | 0 |
-| velocidad | 6 | 0 |
-| la, de, es | 540, 521, 363 | 0 |
+| pregunta | renglones que junta | libros | tiempo |
+|---|---|---|---|
+| luz? | 2.850.196 bytes | 137 de 788 | 24 s |
+| cual es la velocidad de la luz? | 15.548.379 bytes | dos vueltas | 48 s |
 
-- **Regla que sale de la tabla:** una palabra que está en el vocabulario de base de algún libro no trae ningún renglón;
-  una que no está en ninguno trae los suyos. Por eso *"¿de dónde nace la leche?"* lee 1,2 MB (los de "nace") y nunca
-  conoce "leche", y *"¿cuál es la velocidad de la luz?"* no lee nada: todas sus palabras están en algún vocabulario.
-- **Descartado, medido:** los 788 libros de los nidos existen donde los nidos dicen; y sin elegir idioma (`LGQ = -1`
-  forzado) da lo mismo, así que no es el filtro por idioma (`lg_ok`).
-- **Falta encontrar:** en qué punto de `pz_read` (o de lo que `comer` deja en el índice) una palabra del vocabulario de
-  base se queda sin renglones. Ahí está el agujero.
+- **`pregunta` junta, y junta de más.** "la", "de" y "es" traen media biblioteca. El lector después lee los primeros
+  100 KB de esos 15 MB, que son los de los primeros libros de la lista, no los que más tienen de la pregunta.
+- **La mitad de `cambios.diff` (`lg_half`, `prd_half`) está rota.** Con ella, la misma pregunta junta 0 bytes en 8 s. Una
+  palabra queda afuera si está en la mitad de más de la mitad de los libros de *su idioma*, y los idiomas son grupos
+  de uno o dos libros (el elegido fue el 693 de 788): casi cualquier palabra es mayoría en un grupo así. Es lo que
+  mostraba la tabla falsa. Esa mitad no debe volver como está.
+- **Lo que falta, con nombre:** que lo que se junta salga ordenado por cuánto de la pregunta tiene cada renglón (primero
+  los que tienen más palabras de él juntas), sin sacar ninguna palabra. Las dos tandas de `cambios.diff` (`PZTIER`)
+  van en esa dirección, pero ordenan dentro de cada libro, no entre todos.
