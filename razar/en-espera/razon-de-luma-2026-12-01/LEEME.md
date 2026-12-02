@@ -134,3 +134,32 @@ segunda lee de nuevo solo los renglones que llegan a ese máximo. No saca ningun
 
 Lo que falta decidir (no programado): que cada palabra pese por lo rara que es en el libro, y que el parecido se mida
 contra el tamaño del renglón.
+
+## El parecido medido por MDL (banco, 2026-12-02, palabra del Capitán: "MDL")
+
+`composicion.diff` quedó con esta regla (reemplaza a la de contar palabras, que era la de arriba):
+
+- **Lo que una palabra ahorra en un renglón** = los bits de lo rara que es en toda la biblioteca (renglones de la
+  biblioteca por cada renglón suyo), menos los bits que cuesta señalarla dentro de ese renglón (cuántas palabras
+  tiene; criterio, no medida: 8 bytes por palabra). En una oración, "leche" ahorra mucho y "de" nada; en una línea de
+  un mega no ahorra ninguna.
+- **Se traen los renglones que ahorran al menos la mitad de lo que ahorra el mejor** (su propia mitad, la de la charla).
+- Tres pasadas por los nidos: contar cada palabra en toda la biblioteca, buscar el mayor ahorro, y leer.
+
+| pregunta | junta | `pregunta` + `sentido` | lo primero que dice su razón |
+|---|---|---|---|
+| cual es la velocidad de la luz? | 51.957 bytes, 533 renglones | 47 s + 2 s | "velocidad de la luz variable", "velocidad de la luz c es la velocidad de propagación" |
+| de donde nace la leche? | 33.746 bytes, 393 renglones | 18 s + 4 s | "blancos de la leche", "función de la leche", "homogeneización de la leche" |
+
+Pasos medidos antes de llegar acá, que no deben volver:
+
+- Con la rareza medida **dentro de cada libro**, en el libro que habla de la luz "luz" no es rara y no ahorra nada:
+  ganaban títulos y versos sueltos (*"Determinación de Rømer de la velocidad de la luz"*, *"desde donde nace el sol"*).
+- Quedándose **solo con el mejor renglón**, junta 102 bytes: un título, sin el hecho.
+
+Lo que falta para ponérsela a Luma sin que pierda velocidad:
+
+1. `pregunta` tarda de 18 a 47 s: cada vuelta nace de nuevo y hace las tres pasadas por los 788 nidos.
+2. Sus hijos tienen que leer el tablero mudado (`E:\Luma	ablero`). Con `JANAX_TABLERO` el núcleo lo suma a cada
+   listado de su casa, que es lo que la tenía lenta.
+3. El nombre `siluetas` compartido (ver arriba).

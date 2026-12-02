@@ -28,7 +28,7 @@ index b163e28..c217c66 100644
      jjnz j4, sb_next
      jldi j5, 0                  ; kept: copied down to its place in the shelf
 diff --git a/razar/lectura/pistas.inc b/razar/lectura/pistas.inc
-index d475866..187473e 100644
+index d475866..23c5f39 100644
 --- a/razar/lectura/pistas.inc
 +++ b/razar/lectura/pistas.inc
 @@ -23,7 +23,8 @@ PZCAMN = 1910h
@@ -41,16 +41,21 @@ index d475866..187473e 100644
  PZIX  = 1968h                   ; the book's index; its marks; a pointer to each piece in its list; by piece, 1 if needed;
  PZNR  = 1970h                   ; the piece walked, and how many of its words are left
  PZPP  = 1978h
-@@ -84,6 +85,8 @@ LGP   = 3498h
+@@ -84,6 +85,13 @@ LGP   = 3498h
  PZML  = 34A0h                   ; a word's limit voted (its print); the library's ordinary end, and its buildings
  PZMX  = 34A8h
  PZMB  = 34B0h
 +PZPASS = 34B8h                  ; THE COMPOSITION THAT RESEMBLES HIS MOST (see cr_walk): the pass (1: the most words walked
 +PZGMAX = 34C0h                  ; a renglon of the library holds, looked for; 2: written), and that most
++PZLEN = 34C8h                   ; by renglon: the bits it takes to point at one of its words (pz_read); PZW: what a word
++PZW   = 34D0h                   ; walked says in this book, in bits (pz_clues)
++PZGW  = 34D8h                   ; every word walked, in the whole library {its print, its renglones}: a table that grows
++PZWS  = 34F8h                   ; (32 bytes); the place there of the word just read; and all the library's renglones
++PZGN  = 31E0h
  PZRD  = 3400h                   ; the books this round read again (by their bytes' print {key}): their rules read it
  PZWL  = 3120h                   ; the silhouettes summed over the library: by word and limit how many of its buildings
  PZLG  = 3140h                   ; that limit closes {key, count}; by limit {its print, the buildings it closes, -}; all
-@@ -244,6 +247,18 @@ cr_walk:
+@@ -244,6 +252,24 @@ cr_walk:
    jldi j2, PZLG
    jldi j3, 24
    jcall0 j1, pl_new
@@ -60,8 +65,14 @@ index d475866..187473e 100644
 +  ; words) and the reading took the first of it, not the nearest. Now the nests are walked twice: the first time only
 +  ; to know the most words walked that one renglon of the library holds (PZGMAX; no book is opened); the second, only
 +  ; the renglones that hold that many are read again. No word is left out and no number is chosen: his words decide
++  ; (what a word says is how rare it is in ALL she read, not in one book: in the book about light, "luz" is in every
++  ;  renglon. So a pass before those two counts each word walked over the whole library: three passes)
++  jldi j2, PZGW
++  jldi j3, 16
++  jcall pl_new
 +  jldi j1, 0
 +  jst j1, j1, PZGMAX
++  jst j1, j1, PZGN
 +  jldi j2, 1
 +  jst j2, j1, PZPASS
 +cw_again:
@@ -69,34 +80,90 @@ index d475866..187473e 100644
    jst j1, j1, PZNBL
    jldi j1, 0
    jst j1, j1, PZNTOK
-@@ -281,6 +296,14 @@ cr_walk:
+@@ -281,6 +307,15 @@ cr_walk:
      jsub j10, j10, j2
      jst j10, j1, PZLI
    jwend
 +  jldi j1, 0
 +  jld j2, j1, PZPASS
-+  jldi j3, 1
++  jldi j3, 3
 +  jsub j3, j2, j3
-+  jjnz j3, cr_close
-+  jldi j2, 2
++  jjz j3, cr_close
++  jldi j3, 1
++  jadd j2, j2, j3
 +  jst j2, j1, PZPASS
 +  jjmp cw_again
  cr_close:
    jldi j1, 0
    jld j10, j1, PZOUT
-@@ -1040,6 +1063,11 @@ prd_found:
+@@ -1000,6 +1035,54 @@ pz_read:
+   jst j13, j1, PZMC
+   jldi j2, -1
+   jst j2, j1, PZMCP
++  ; BY MDL (the Capitan, 2026-12-02: "MDL"): a word of his found in a renglon saves what the word says in this book
++  ; (PZW, see pz_clues) less what it takes to point at it there: the bits of how many words the renglon has. In a
++  ; sentence a rare word saves much and "de" nothing; in a line of a million bytes no word saves anything.
++  ; (Criterion, not a measure: a word with its space is taken as 8 bytes.)
++  jld j11, j1, PZNR
++  jldi j2, 8
++  jadd j11, j11, j2
++  jcall0 j1, room
++  jst j13, j1, PZLEN
++  jst j1, j1, PZK
++  jldi j2, 0
++  jcall0 j1, zm_mark
++  jldi j1, 0
++  jst j2, j1, PZTN
++pl_len:
++  jldi j1, 0
++  jld j2, j1, PZK
++  jld j3, j1, PZNR
++  jldi j4, 1
++  jsub j3, j3, j4
++  jsub j3, j3, j2
++  jjz j3, pl_lend
++  jadd j2, j2, j4
++  jcall0 j1, zm_mark
++  jldi j1, 0
++  jld j3, j1, PZTN
++  jst j2, j1, PZTN
++  jsub j2, j2, j3
++  jldi j3, 3
++  jshr j2, j2, j3
++  jldi j4, 0
++pl_bl:
++  jjz j2, pl_bd
++  jldi j3, 1
++  jshr j2, j2, j3
++  jadd j4, j4, j3
++  jjmp pl_bl
++pl_bd:
++  jld j2, j1, PZK
++  jld j3, j1, PZLEN
++  jadd j3, j3, j2
++  jstb j4, j3, 0
++  jldi j3, 1
++  jadd j2, j2, j3
++  jst j2, j1, PZK
++  jjmp pl_len
++pl_lend:
++  jldi j1, 0
+   jldi j2, PZHT
+   jldi j3, 8
+   jcall0 j1, pl_new
+@@ -1040,6 +1123,11 @@ prd_found:
    jldi j2, 1                    ; those pieces: the renglones of the words walked
    jst j2, j1, PZMODE
    jcall0 j1, pz_visit           ; the bytes to read again (and a line feed a renglon, at most)
 +  jcall pz_most
 +  jld j3, j1, PZPASS
-+  jldi j4, 1
++  jldi j4, 3
 +  jsub j3, j3, j4
-+  jjz j3, prd_done              ; (the first pass only looks for the most)
++  jjnz j3, prd_done             ; (only the third pass reads the books again)
    jst j1, j1, PZTOT
    jst j1, j1, PZK
  jwhile j3
-@@ -1194,6 +1222,59 @@ prd_done:
+@@ -1194,6 +1282,69 @@ prd_done:
    jldi j1, 0
    jret
  
@@ -110,6 +177,15 @@ index d475866..187473e 100644
 +  jldi j8, 63
 +  jld j3, j1, PZPASS
 +  jldi j4, 1
++  jsub j3, j3, j4
++  jjnz j3, pm_not1
++  jld j3, j1, PZGN              ; (the first pass: all the library's renglones)
++  jadd j3, j3, j6
++  jst j3, j1, PZGN
++  jjmp pm_r
++pm_not1:
++  jld j3, j1, PZPASS
++  jldi j4, 2
 +  jsub j3, j3, j4
 +  jjnz j3, pm_two
 +  jldi j2, 0
@@ -145,6 +221,7 @@ index d475866..187473e 100644
 +  jjz j3, pm_r
 +  jadd j3, j5, j7
 +  jldb j2, j3, 0
++  jadd j2, j2, j2               ; (HER OWN HALF, as in their talk (SIGM): what saves at least half of the most saved)
 +  jsub j2, j2, j4
 +  jsar j2, j2, j8
 +  jldi j10, 1
@@ -156,20 +233,85 @@ index d475866..187473e 100644
  ; After an answer: the words of the question and every word its holes reached, the ones not walked yet, kept to be
  ; walked in the next round. Uses j1-j14.
  clue_gather:
-@@ -2203,9 +2284,11 @@ jwhile j2
+@@ -2038,6 +2189,10 @@ jwhile j2
+   jcall0 j1, pl_find
+   jld j2, j4, 0
+   jjz j2, pzv_walked
++  jldi j2, PZGW                 ; (a word walked: its place among them in the whole library; j5 is still its print)
++  jcall0 j1, pl_take
++  jldi j1, 0
++  jst j4, j1, PZWS
+   jldi j2, 1
+ pzv_walked:
+   jcall pz_clues
+@@ -2186,6 +2341,37 @@ pz_clues:
+   jst j2, j1, PZV
+   jld j2, j1, PZEN
+   jjz j2, pzc_done
++  jld j3, j1, PZV
++  jjz j3, pzc_go                ; (not walked: passed by)
++  jld j4, j1, PZWS
++  jld j3, j1, PZPASS
++  jldi j5, 1
++  jsub j3, j3, j5
++  jjnz j3, pzc_w
++  jld j3, j4, 8                 ; (the first pass: its renglones in this book, added; passed by)
++  jadd j3, j3, j2
++  jst j3, j4, 8
++  jst j1, j1, PZV
++  jjmp pzc_go
++pzc_w:
++  jld j5, j4, 8                 ; (what it says: the bits of how many renglones the library has for each of its own)
++  jjnz j5, pzc_w2
++  jldi j5, 1
++pzc_w2:
++  jld j3, j1, PZGN
++  jdiv j3, j3, j5
++  jldi j4, 0
++pzc_wl:
++  jjz j3, pzc_wd
++  jldi j5, 1
++  jshr j3, j3, j5
++  jadd j4, j4, j5
++  jjmp pzc_wl
++pzc_wd:
++  jst j4, j1, PZW
++pzc_go:
++  jldi j1, 0
++  jld j2, j1, PZEN
+   jldi j3, 4
+   jcall0 j1, zr_get
+   jst j2, j1, PZRK
+@@ -2203,10 +2389,27 @@ jwhile j2
    jst j3, j1, PZX
    jld j2, j1, PZV
    jjz j2, pzc_lap
--  jld j4, j1, PZMAP
-+  jld j4, j1, PZMAP              ; (one more word walked in it: a word lists each renglon of it once)
++  jld j4, j1, PZLEN              ; (what this word saves in this renglon, added to what the others saved: up to 255)
++  jadd j4, j4, j3
++  jldb j2, j4, 0
++  jld j5, j1, PZW
++  jsub j2, j5, j2
++  jldi j5, 63
++  jsar j5, j2, j5
++  jjnz j5, pzc_lap
++  jjz j2, pzc_lap
+   jld j4, j1, PZMAP
    jadd j4, j4, j3
 -  jldi j2, 1
-+  jldb j2, j4, 0
-+  jldi j3, 1
-+  jadd j2, j2, j3
-   jstb j2, j4, 0
+-  jstb j2, j4, 0
++  jldb j5, j4, 0
++  jadd j5, j5, j2
++  jldi j6, 255
++  jsub j7, j6, j5
++  jldi j8, 63
++  jsar j7, j7, j8
++  jjz j7, pzc_st
++  jadd j5, j6, j1
++pzc_st:
++  jstb j5, j4, 0
  jwcheck
  pzc_lap:
+   jldi j1, 0
 diff --git a/razar/lectura/pregunta.datos.jsm b/razar/lectura/pregunta.datos.jsm
 index 9e020a5..f48f3c9 100644
 --- a/razar/lectura/pregunta.datos.jsm
