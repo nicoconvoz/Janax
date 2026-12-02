@@ -110,3 +110,27 @@ Con la copia refrescada, las fuentes del repo y solo el arreglo del estante:
 - **Lo que falta, con nombre:** que lo que se junta salga ordenado por cuánto de la pregunta tiene cada renglón (primero
   los que tienen más palabras de él juntas), sin sacar ninguna palabra. Las dos tandas de `cambios.diff` (`PZTIER`)
   van en esa dirección, pero ordenan dentro de cada libro, no entre todos.
+
+## La composición que más se le parece (banco, 2026-12-02, idea del Capitán)
+
+*"No necesitamos la conexión de todas las palabras sino la composición que más se le parezca, y ahí hay menos
+combinaciones y posibilidades."*
+
+`composicion.diff` (se aplica con `git apply` sobre el repo; trae también el arreglo del estante): los nidos se caminan
+dos veces. La primera solo busca cuántas palabras caminadas llega a tener un mismo renglón de toda la biblioteca; la
+segunda lee de nuevo solo los renglones que llegan a ese máximo. No saca ninguna palabra ni elige un número.
+
+| pregunta | antes (todo renglón de cada palabra) | con la regla |
+|---|---|---|
+| cual es la velocidad de la luz? | 15.548.379 bytes, 48 s | 1.042.857 bytes, 26 s |
+| de donde nace la leche? | (no medido igual) | 1.811 bytes, 15 s |
+
+**Baja lo que junta, pero todavía no junta lo que sirve.** Dos causas, medidas mirando lo que trajo:
+
+1. **Un renglón gigante gana siempre.** Para la luz trajo un solo renglón: una línea de 1 MB de `museo.html`, que
+   tiene todas las palabras porque tiene de todo. Un renglón de un mega no es una oración.
+2. **Todas las palabras pesan igual.** Para la leche el máximo fue de cuatro palabras y lo alcanzan renglones con
+   *de, donde, la* y *?*, sin "leche" ni "nace". Las palabras de relleno arman mayoría solas.
+
+Lo que falta decidir (no programado): que cada palabra pese por lo rara que es en el libro, y que el parecido se mida
+contra el tamaño del renglón.
