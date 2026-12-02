@@ -8599,7 +8599,7 @@ init_popc:
   jcall fr0_r_cable_init             ; her living cables: which routine comes after which (gen_leer.py)
   jcall r_nombre_load            ; her name, or she will ask it (gen_leer.py)
   jcall r_dlg_load               ; her word, in her window (gen_leer.py)
-  jcall r_gustos_load            ; her tastes for her books (gen_leer.py)
+  jcall fr0_r_gustos_load            ; her tastes for her books (gen_leer.py)
   jcall fr0_r_mus_init               ; her school, born to sing what she says (gen_leer.py)
   jcall r_read_init              ; her readings, her instincts, the table of the judge (gen_leer.py)
   jld j1, j14, 0530h
@@ -9272,50 +9272,53 @@ k_top_shift:
   jldi j10, 1
   jadd j1, j1, j10
   jjmp k_top_shift
+k_top_put:
+  jst j0, j2, 0
+  jret
 ; ---- station 0: references that do not reach from where they are (gen_leer.py, reach)
-fr0_v_init:
-  jjmp fr1_v_init
-fr0_fr_nomem:
-  jjmp fr1_fr_nomem
-fr0_r_read_max:
-  jjmp fr1_r_read_max
-fr0_r_free_load:
-  jjmp fr1_r_free_load
-fr0_r_read_poll:
-  jjmp fr1_r_read_poll
-fr0_r_busca:
-  jjmp fr1_r_busca
-fr0_r_cable_init:
-  jjmp fr1_r_cable_init
-fr0_r_mus_init:
-  jjmp fr1_r_mus_init
 fr0_v_frame:
   jjmp fr1_v_frame
 fr0_r_host_eat:
   jjmp fr1_r_host_eat
+fr0_r_dlg_mind:
+  jjmp fr1_r_dlg_mind
+fr0_r_free_load:
+  jjmp fr1_r_free_load
 fr0_r_cable:
   jjmp fr1_r_cable
+fr0_r_read_max:
+  jjmp fr1_r_read_max
+fr0_v_init:
+  jjmp fr1_v_init
 fr0_r_read_cand:
   jjmp fr1_r_read_cand
+fr0_fr_nomem:
+  jjmp fr1_fr_nomem
+fr0_v_show:
+  jjmp fr1_v_show
+fr0_r_char:
+  jjmp fr1_r_char
+fr0_r_read_poll:
+  jjmp fr1_r_read_poll
 fr0_v_event:
   jjmp fr1_v_event
 fr0_r_free:
   jjmp fr1_r_free
-fr0_r_read_end:
-  jjmp fr1_r_read_end
-fr0_r_char:
-  jjmp fr1_r_char
-fr0_v_show:
-  jjmp fr1_v_show
-fr0_r_dlg_mind:
-  jjmp fr1_r_dlg_mind
-fr0_v_meal:
-  jjmp fr1_v_meal
 fr0_r_flujo_trial:
   jjmp fr1_r_flujo_trial
-k_top_put:
-  jst j0, j2, 0
-  jret
+fr0_r_busca:
+  jjmp fr1_r_busca
+fr0_r_read_end:
+  jjmp fr1_r_read_end
+fr0_v_meal:
+  jjmp fr1_v_meal
+fr0_r_cable_init:
+  jjmp fr1_r_cable_init
+; ---- station 0: references that do not reach from where they are (gen_leer.py, reach)
+fr0_r_gustos_load:
+  jjmp fr1_r_gustos_load
+fr0_r_mus_init:
+  jjmp fr1_r_mus_init
 k_bottom:                       ; drawn first
   jld j0, j14, 0270h
   jldi j1, 7
@@ -19059,10 +19062,10 @@ r_read_init:
   jldi j6, 019Fh
   jshi j6, 0
   jld j1, j6, 01540h
-  jldi j2, 03078h
-  jshi j2, 0E910h
-  jshi j2, 0C73Dh
-  jshi j2, 0E057h
+  jldi j2, 03FC3h
+  jshi j2, 05FD4h
+  jshi j2, 0794Bh
+  jshi j2, 08BD9h
   jsub j3, j1, j2
   jjz j3, ri_same
   jldi j6, 019Fh
@@ -38211,124 +38214,127 @@ dh_pn:
   jst j1, j6, 31888
   jjmp dh_par
 ; ---- station 1: references that do not reach from where they are (gen_leer.py, reach)
-fr1_r_cable:
-  jjmp fr2_r_cable
-fr1_r_open:
-  jjmp r_open
-fr1_r_cable_flush:
-  jjmp fr2_r_cable_flush
-fr1_r_get_hex:
-  jjmp r_get_hex
-fr1_r_alloc:
-  jjmp r_alloc
-fr1_r_rec_org:
-  jjmp r_rec_org
-fr1_r_colour:
-  jjmp r_colour
-fr1_l_ring_open:
-  jjmp l_ring_open
-fr1_r_read_poll:
-  jjmp r_read_poll
-fr1_r_busca:
-  jjmp r_busca
-fr1_r_txt:
-  jjmp r_txt
-fr1_r_winfo:
-  jjmp r_winfo
-fr1_r_host_eat:
-  jjmp r_host_eat
-fr1_r_file:
-  jjmp r_file
-fr1_bw_letter:
-  jjmp bw_letter
-fr1_r_read_place:
-  jjmp r_read_place
-fr1_r_fit_cost:
-  jjmp r_fit_cost
-fr1_r_gesture:
-  jjmp r_gesture
 fr1_r_read_all:
   jjmp r_read_all
+fr1_r_winfo:
+  jjmp r_winfo
+fr1_r_txt:
+  jjmp r_txt
+fr1_bw_letter:
+  jjmp bw_letter
+fr1_r_host_eat:
+  jjmp r_host_eat
 fr1_r_tocar:
   jjmp r_tocar
-fr1_r_get_num:
-  jjmp r_get_num
-fr1_r_dlg_write:
-  jjmp r_dlg_write
-fr1_r_hash:
-  jjmp r_hash
-fr1_r_tried:
-  jjmp r_tried
-fr1_v_init:
-  jjmp fr2_v_init
-fr1_fr_nomem:
-  jjmp fr2_fr_nomem
-fr1_r_glyph:
-  jjmp r_glyph
-fr1_r_plot:
-  jjmp r_plot
-fr1_r_read_max:
-  jjmp r_read_max
-fr1_r_free:
-  jjmp r_free
-fr1_r_free_load:
-  jjmp r_free_load
-fr1_r_recompute:
-  jjmp r_recompute
-fr1_ul_cmp:
-  jjmp ul_cmp
-fr1_r_cable_init:
-  jjmp fr2_r_cable_init
-fr1_r_mus_init:
-  jjmp r_mus_init
-fr1_r_receta:
-  jjmp r_receta
-fr1_r_read_end:
-  jjmp r_read_end
-fr1_r_tplot:
-  jjmp r_tplot
-fr1_r_get_rec:
-  jjmp r_get_rec
-fr1_r_org_rec:
-  jjmp r_org_rec
-fr1_v_frame:
-  jjmp fr2_v_frame
-fr1_r_read_get:
-  jjmp r_read_get
-fr1_r_put_num:
-  jjmp r_put_num
-fr1_r_randmod:
-  jjmp r_randmod
-fr1_r_read_add:
-  jjmp r_read_add
-fr1_r_judge:
-  jjmp r_judge
+fr1_r_get_hex:
+  jjmp r_get_hex
+fr1_r_cable:
+  jjmp fr2_r_cable
 fr1_r_flat:
   jjmp r_flat
+fr1_r_alloc:
+  jjmp r_alloc
 fr1_l_ring:
   jjmp l_ring
-fr1_v_meal:
-  jjmp fr2_v_meal
-fr1_r_read_cand:
-  jjmp r_read_cand
-fr1_v_event:
-  jjmp fr2_v_event
-fr1_r_rec_key:
-  jjmp r_rec_key
-fr1_r_tone_count:
-  jjmp r_tone_count
-fr1_r_put_rec:
-  jjmp r_put_rec
-fr1_r_char:
-  jjmp r_char
+fr1_r_dlg_write:
+  jjmp r_dlg_write
+fr1_r_receta:
+  jjmp r_receta
 fr1_r_set_hue:
   jjmp r_set_hue
+fr1_r_get_rec:
+  jjmp r_get_rec
+fr1_r_cable_flush:
+  jjmp fr2_r_cable_flush
+fr1_r_tplot:
+  jjmp r_tplot
+fr1_v_init:
+  jjmp fr2_v_init
+fr1_r_read_cand:
+  jjmp r_read_cand
+fr1_ul_cmp:
+  jjmp ul_cmp
+fr1_r_glyph:
+  jjmp r_glyph
+fr1_r_read_add:
+  jjmp r_read_add
+fr1_r_rec_org:
+  jjmp r_rec_org
 fr1_v_show:
   jjmp fr2_v_show
+fr1_r_file:
+  jjmp r_file
+fr1_r_hash:
+  jjmp r_hash
+fr1_l_ring_open:
+  jjmp l_ring_open
+fr1_r_randmod:
+  jjmp r_randmod
+fr1_r_fit_cost:
+  jjmp r_fit_cost
+fr1_v_frame:
+  jjmp fr2_v_frame
 fr1_r_dlg_mind:
   jjmp r_dlg_mind
+fr1_r_colour:
+  jjmp r_colour
+; ---- station 1: references that do not reach from where they are (gen_leer.py, reach)
+fr1_r_gustos_load:
+  jjmp r_gustos_load
+fr1_r_tried:
+  jjmp r_tried
+fr1_r_free_load:
+  jjmp r_free_load
 fr1_r_flujo_trial:
   jjmp r_flujo_trial
+fr1_r_tone_count:
+  jjmp r_tone_count
+fr1_r_read_max:
+  jjmp r_read_max
+fr1_r_put_rec:
+  jjmp r_put_rec
+fr1_r_read_place:
+  jjmp r_read_place
+fr1_r_rec_key:
+  jjmp r_rec_key
+fr1_fr_nomem:
+  jjmp fr2_fr_nomem
+fr1_r_open:
+  jjmp r_open
+fr1_r_recompute:
+  jjmp r_recompute
+fr1_r_read_get:
+  jjmp r_read_get
+fr1_r_plot:
+  jjmp r_plot
+fr1_r_char:
+  jjmp r_char
+fr1_r_org_rec:
+  jjmp r_org_rec
+fr1_r_get_num:
+  jjmp r_get_num
+fr1_r_judge:
+  jjmp r_judge
+fr1_r_put_num:
+  jjmp r_put_num
+fr1_r_read_poll:
+  jjmp r_read_poll
+fr1_v_event:
+  jjmp fr2_v_event
+fr1_r_free:
+  jjmp r_free
+fr1_r_busca:
+  jjmp r_busca
+fr1_r_read_end:
+  jjmp r_read_end
+fr1_v_meal:
+  jjmp fr2_v_meal
+fr1_r_cable_init:
+  jjmp fr2_r_cable_init
+fr1_r_gesture:
+  jjmp r_gesture
+fr1_r_mus_init:
+  jjmp r_mus_init
 dh_free:
   jldi j10, 3
   jldi j6, 019Fh
@@ -39348,7 +39354,7 @@ wyar_in:
   jret
 wy_vadd:                        ; j1 = a way that won: a letter of her alphabet from now on
   jst j1, j14, 1880
-  jldi j1, 510
+  jldi j1, 511
   jcall fr1_r_cable
   jldi j6, 019Fh
   jshi j6, 0
@@ -39753,7 +39759,7 @@ wyb_no:
   jret
 wy_sil:                         ; THE SILHOUETTE of WY_SX (WY_SXL bytes) against WY_SR (WY_SRL): each word of it taken
   jst j1, j14, 1880
-  jldi j1, 509
+  jldi j1, 510
   jcall fr1_r_cable
                                 ; (in WY_SR) or brought. With WY_SS a step, that step learns it; with 0, WY_CB = what it
                                 ; costs told by each step, in 64ths of a bit
@@ -40588,7 +40594,7 @@ wyeo_r:
   jret
 wy_seed:                        ; -> j0 = 1 with a SEED in WY_C: two lines of a book of hers by her luck, the second's
   jst j1, j14, 1880
-  jldi j1, 508
+  jldi j1, 509
   jcall fr1_r_cable
                                 ; silhouette against the first told in her steps, the shortest first; 0 if none, or
                                 ; if she already tried it
@@ -42602,13 +42608,35 @@ wysg_y:
   jst j14, j6, 6936
   jjmp wyg_ok
 wysg_fail:                      ; (not in their talk: her books; not there either: she asks)
+  ; HER TWO VOICES ARE ONE (the Capitan, 2026-12-02: "podes fusionar la voz vieja y la voz nueva en una"; the day
+  ; before her old voice was unplugged, and while her reason does not yet read its own book she gave every word back
+  ; to him as a question). Not in their talk (SPAS 1): her books' lines, the old voice. When they answer, her reason
+  ; is heard after them as one more of her answers (wyo_rz): her chain keeps it only if it links with what her books
+  ; said, and wy_choose weaves both into one sentence. Her books have nothing (SPAS 2): her reason alone. Neither:
+  ; she asks
   jld j10, j14, 05D8h
   jldi j11, 1
   jsub j11, j10, j11
+  jjnz j11, wysg_f2
+  jldi j10, 2
+  jst j10, j14, 05D8h
+  jjmp wysg_p
+wysg_f2:
+  jldi j11, 2
+  jsub j11, j10, j11
   jjnz j11, wysg_ask
-  ; (HER REASON, before her books' lines: what sentido proves of his question, said as it is)
+  jldi j10, 3
+  jst j10, j14, 05D8h
+  jcall wy_reason
+  jjnz j0, wyg_ok
+  jjmp wysg_ask
+wy_reason:                      ; HER REASON (r_sentido): what it proves of his question, said as it is -> j0 = 1 with it
+  jst j1, j14, 1880
+  jldi j1, 507
+  jcall fr1_r_cable
+                                ; in D_OUT, marked as her reason's, or 0
   jcall r_sentido
-  jjz j0, wysg_sn0
+  jjz j0, wyr_r
   jldi j10, 07711h
   jst j10, j14, 06E8h
   jldi j10, 9
@@ -42628,15 +42656,9 @@ wysg_fail:                      ; (not in their talk: her books; not there eithe
   jld j6, j6, 01D68h
   jld j6, j6, 32728
   jst j14, j6, 6936
-  jjmp wyg_ok
-wysg_sn0:
-  ; (THE OLD VOICE UNPLUGGED (the Capitan, 2026-12-01: "conecta el pensamiento a la voz nueva, desenchufa de una vez
-  ;  la voz vieja"): when her reason finds nothing, she does not go on to loose sentences of her books; she asks him,
-  ;  and what he answers is her next reason. Kept below, not taken)
-  jjmp wysg_ak
-  jldi j10, 2
-  jst j10, j14, 05D8h
-  jjmp wysg_p
+  jldi j0, 1
+wyr_r:
+  jret
 wysg_ask:                       ; (nobody said it: his words, back to him as a question)
   jld j1, j14, 06B0h
   jjz j1, wysg_ak
@@ -42712,6 +42734,18 @@ wyg_ok:                         ; (a step of hers answered: kept, and her way go
   ; says, it links: kept, and her way goes on. The first that links with none adds nothing to what is sounding:
   ; it is left, her way is cut there, and what she keeps is woven (wy_choose). Her first answer is always kept.
   jcall wy_cand
+  ; (her books answered him in their talk: her reason is heard next, one more answer of hers, see wysg_fail)
+  jld j1, j14, 06B0h
+  jjz j1, wyo_rz
+  jld j1, j14, 05D8h
+  jldi j10, 2
+  jsub j10, j1, j10
+  jjnz j10, wyo_rz
+  jldi j10, 3
+  jst j10, j14, 05D8h
+  jcall wy_reason
+  jjnz j0, wyg_ok
+wyo_rz:
   jld j1, j14, 0620h
   jldi j10, 2
   jsub j10, j1, j10
@@ -43681,7 +43715,7 @@ wy_put:                         ; j1 = a word, written as it is (its length, its
   jret
 wy_save:                        ; her ways into "caminos" (and her steps' silhouettes into "siluetas", if they learned)
   jst j1, j14, 1880
-  jldi j1, 507
+  jldi j1, 508
   jcall fr1_r_cable
   jcall wy_msave
   jldi j6, 019Fh
@@ -66925,94 +66959,94 @@ rp_i_org:
   jldi j0, 1
   jret
 ; ---- station 2: references that do not reach from where they are (gen_leer.py, reach)
-fr2_r_open:
-  jjmp fr1_r_open
-fr2_r_get_hex:
-  jjmp fr1_r_get_hex
-fr2_r_tried:
-  jjmp fr1_r_tried
-fr2_r_alloc:
-  jjmp fr1_r_alloc
-fr2_r_rec_org:
-  jjmp fr1_r_rec_org
-fr2_r_colour:
-  jjmp fr1_r_colour
-fr2_l_ring_open:
-  jjmp fr1_l_ring_open
 fr2_r_txt:
   jjmp fr1_r_txt
-fr2_r_file:
-  jjmp fr1_r_file
-fr2_r_put_num:
-  jjmp fr1_r_put_num
-fr2_r_randmod:
-  jjmp fr1_r_randmod
-fr2_r_read_place:
-  jjmp fr1_r_read_place
-fr2_r_fit_cost:
-  jjmp fr1_r_fit_cost
-fr2_r_judge:
-  jjmp fr1_r_judge
-fr2_r_gesture:
-  jjmp fr1_r_gesture
-fr2_r_get_num:
-  jjmp fr1_r_get_num
-fr2_r_dlg_write:
-  jjmp fr1_r_dlg_write
-fr2_r_hash:
-  jjmp fr1_r_hash
-fr2_r_glyph:
-  jjmp fr1_r_glyph
-fr2_r_plot:
-  jjmp fr1_r_plot
-fr2_r_recompute:
-  jjmp fr1_r_recompute
-fr2_ul_cmp:
-  jjmp fr1_ul_cmp
-fr2_r_receta:
-  jjmp fr1_r_receta
-fr2_r_tplot:
-  jjmp fr1_r_tplot
-fr2_r_get_rec:
-  jjmp fr1_r_get_rec
-fr2_r_org_rec:
-  jjmp fr1_r_org_rec
-fr2_r_put_rec:
-  jjmp fr1_r_put_rec
-fr2_r_read_get:
-  jjmp fr1_r_read_get
-fr2_r_read_add:
-  jjmp fr1_r_read_add
-fr2_r_set_hue:
-  jjmp fr1_r_set_hue
-fr2_r_flat:
-  jjmp fr1_r_flat
-fr2_l_ring:
-  jjmp fr1_l_ring
-fr2_r_cable:
-  jjmp r_cable
 fr2_r_tocar:
   jjmp fr1_r_tocar
+fr2_r_get_hex:
+  jjmp fr1_r_get_hex
+fr2_r_flat:
+  jjmp fr1_r_flat
+fr2_r_alloc:
+  jjmp fr1_r_alloc
+fr2_l_ring:
+  jjmp fr1_l_ring
+fr2_r_dlg_write:
+  jjmp fr1_r_dlg_write
+fr2_r_receta:
+  jjmp fr1_r_receta
+fr2_r_set_hue:
+  jjmp fr1_r_set_hue
+fr2_r_put_rec:
+  jjmp fr1_r_put_rec
+fr2_r_get_rec:
+  jjmp fr1_r_get_rec
+fr2_r_tplot:
+  jjmp fr1_r_tplot
+fr2_ul_cmp:
+  jjmp fr1_ul_cmp
+fr2_r_glyph:
+  jjmp fr1_r_glyph
 fr2_r_rec_key:
   jjmp fr1_r_rec_key
+fr2_r_read_add:
+  jjmp fr1_r_read_add
+fr2_r_rec_org:
+  jjmp fr1_r_rec_org
+fr2_r_file:
+  jjmp fr1_r_file
+fr2_r_hash:
+  jjmp fr1_r_hash
+fr2_r_org_rec:
+  jjmp fr1_r_org_rec
+fr2_r_judge:
+  jjmp fr1_r_judge
+fr2_l_ring_open:
+  jjmp fr1_l_ring_open
+fr2_r_randmod:
+  jjmp fr1_r_randmod
+fr2_r_fit_cost:
+  jjmp fr1_r_fit_cost
+fr2_r_colour:
+  jjmp fr1_r_colour
+fr2_r_tried:
+  jjmp fr1_r_tried
+fr2_r_cable:
+  jjmp r_cable
 fr2_r_tone_count:
   jjmp fr1_r_tone_count
+fr2_r_read_place:
+  jjmp fr1_r_read_place
 fr2_r_cable_flush:
   jjmp r_cable_flush
-fr2_v_meal:
-  jjmp v_meal
 fr2_v_init:
   jjmp v_init
-fr2_fr_nomem:
-  jjmp fr_nomem
-fr2_r_cable_init:
-  jjmp r_cable_init
-fr2_v_frame:
-  jjmp v_frame
-fr2_v_event:
-  jjmp v_event
+fr2_r_open:
+  jjmp fr1_r_open
+fr2_r_recompute:
+  jjmp fr1_r_recompute
+fr2_r_read_get:
+  jjmp fr1_r_read_get
+fr2_r_plot:
+  jjmp fr1_r_plot
+fr2_r_get_num:
+  jjmp fr1_r_get_num
+fr2_r_gesture:
+  jjmp fr1_r_gesture
+fr2_r_put_num:
+  jjmp fr1_r_put_num
 fr2_v_show:
   jjmp v_show
+fr2_v_frame:
+  jjmp v_frame
+fr2_fr_nomem:
+  jjmp fr_nomem
+fr2_v_event:
+  jjmp v_event
+fr2_v_meal:
+  jjmp v_meal
+fr2_r_cable_init:
+  jjmp r_cable_init
 r_tramos:                       ; j9 = a recipe, JD = which statement is wanted (-1: none) -> j0 = how many statements it
   jst j1, j14, 1880
   jldi j1, 372
@@ -80997,7 +81031,7 @@ v_r_tocar:                        ; one request (j10 type, j11 a, j12 b) -> j13 
   jld j12, j13, 24
   jld j13, j13, 32
   jret
-; ---- HER LIVING CABLES (gen_leer.py, cables_vivos): 511 routines
+; ---- HER LIVING CABLES (gen_leer.py, cables_vivos): 512 routines
 r_cable:                        ; j1 = the routine that came (its S1 kept j1): one bit for the cable from the last one
   jst j2, j14, 1888
   jst j3, j14, 1896
@@ -81017,7 +81051,7 @@ r_cable:                        ; j1 = the routine that came (its S1 kept j1): o
   jjz j3, rc_out
   jldi j4, 1
   jsub j2, j2, j4
-  jldi j4, 511
+  jldi j4, 512
   jmul j2, j2, j4
   jadd j1, j2, j1
   jldi j4, 3
@@ -81239,7 +81273,7 @@ ci_cl:
   jcall fr2_r_file
   jjz j7, ci_no
   jjn j7, ci_no
-  jldi j1, 01FF8h
+  jldi j1, 02008h
   jcall fr2_r_alloc
   jst j0, j14, 1992
   jld j1, j14, 2024
@@ -81253,7 +81287,7 @@ ci_n:
   jldi j10, 10
   jsub j10, j5, j10
   jjnz j10, ci_nn
-  jldi j10, 511
+  jldi j10, 512
   jsub j10, j4, j10
   jjnn j10, ci_no
   jld j6, j14, 1992
@@ -81271,14 +81305,16 @@ ci_nn:
   jadd j1, j1, j10
   jjmp ci_n
 ci_nd:
-  jldi j10, 511
+  jldi j10, 512
   jsub j10, j4, j10
   jjnz j10, ci_no
   ; (the matrix: as her house kept it, if it is of these routines; else new)
-  jldi j1, 07F90h
+  jldi j1, 0
+  jshi j1, 08008h
   jcall fr2_r_alloc
   jst j0, j14, 2008
-  jldi j2, 07F90h
+  jldi j2, 0
+  jshi j2, 08008h
   jadd j3, j0, j2
 ci_z:
   jst j14, j0, 0
@@ -81295,17 +81331,19 @@ ci_z:
   jjn j9, ci_mx
   jldi j10, 5
   jld j11, j14, 2008
-  jldi j12, 07F90h
+  jldi j12, 0
+  jshi j12, 08008h
   jcall fr2_r_file
   jldi j10, 7
   jcall fr2_r_file
 ci_mx:
   jld j1, j14, 2008
   jld j2, j1, 0
-  jldi j10, 511
+  jldi j10, 512
   jsub j10, j2, j10
   jjz j10, ci_mk
-  jldi j2, 07F90h
+  jldi j2, 0
+  jshi j2, 08008h
   jadd j3, j1, j2
 ci_z2:
   jst j14, j1, 0
@@ -81314,7 +81352,7 @@ ci_z2:
   jsub j10, j3, j1
   jjnz j10, ci_z2
   jld j1, j14, 2008
-  jldi j10, 511
+  jldi j10, 512
   jst j10, j1, 0
 ci_mk:
   jldi j1, 04000h
@@ -81367,7 +81405,7 @@ cf_l:
   jsub j10, j8, j1
   jjnn j10, cf_w
   jld j1, j8, 0
-  jldi j10, 511
+  jldi j10, 512
   jdiv j2, j1, j10
   jmul j3, j2, j10
   jsub j3, j1, j3
@@ -81444,7 +81482,8 @@ cf_w:
   jjn j9, cf_done
   jldi j10, 6
   jld j11, j14, 2008
-  jldi j12, 07F90h
+  jldi j12, 0
+  jshi j12, 08008h
   jcall fr2_r_file
   jldi j10, 7
   jcall fr2_r_file
