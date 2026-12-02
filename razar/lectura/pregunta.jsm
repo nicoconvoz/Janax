@@ -37,7 +37,6 @@ S_KBITS = 500h
 S_KBITS2 = 540h
 S_CAMINO = 580h                 ; asking by the clues (pistas.inc): its walk, and its own program
 S_SELF  = 5C0h
-S_REST  = 640h                  ; "resto": the renglones holding one word walked, after the others (pistas.inc)
 S_SIL   = 600h                  ; "siluetas": the reading's silhouettes, decided over the library (pistas.inc)
 S_SELFN = 8
 

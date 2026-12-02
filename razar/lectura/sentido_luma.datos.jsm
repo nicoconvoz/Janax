@@ -1,8 +1,7 @@
 ; Luma's copy of sentido's data: its files by names of its own in her house, of the same length its code reads (her "libro" is the Book: "LIBRO", "P", "Q", and its words to "sr")
 ; The initial data of sentido (at the start of its room 0 from its first order): the labels of its files and the
 ; texts it writes, one every 40h bytes and ended by a 0 (all before 1000h, where the variables start).
-db 'SNLBR', 0                    ; (her reason's book: no label of hers starts so; "LIBRO" took in her libro-*: labels are
-                                ; compared without case)
+db 'LIBRO', 0
 times 10h - $ db 0
 db 'P', 0
 times 18h - $ db 0
@@ -118,7 +117,7 @@ db 'ninguna relacion de lo que leyo encaja con la pregunta', 10, 0
 times 840h - $ db 0
 db 'flechas (palabras que viven en un limite que la mayoria no cierra):', 0
 times 8C0h - $ db 0
-db 'SNSILUET', 0                 ; (her reason's silhouettes: "siluetas" is a file of hers, her steps')
+db 'siluetas', 0
 db 'diario', 0
 times 8D0h - $ db 0
 db 'pegamentos: ', 0

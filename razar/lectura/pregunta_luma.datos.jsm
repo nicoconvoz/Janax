@@ -2,8 +2,7 @@
 ; "libro" is the Book, her "pares" her song's, her "pregunta" her thinker's mailbox)
 ; The initial data of pregunta (at the start of its room 0 from its first order): the labels of its files and the
 ; texts it writes, one every 40h bytes and ended by a 0.
-db 'SNLBR', 0                    ; (her reason's book: no label of hers starts so; "LIBRO" took in her libro-*: labels are
-                                ; compared without case)
+db 'LIBRO', 0
 times 10h - $ db 0
 db 'P', 0
 times 18h - $ db 0
@@ -55,7 +54,5 @@ db 'camino', 0
 times 5C0h - $ db 0
 db 'PREGUNTA', 0
 times 600h - $ db 0
-db 'SNSILUET', 0                 ; (her reason's silhouettes: "siluetas" is a file of hers, her steps')
+db 'siluetas', 0
 times 640h - $ db 0
-db 'SNRST', 0
-times 680h - $ db 0

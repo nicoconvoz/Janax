@@ -54,5 +54,3 @@ db 'pregunta', 0
 times 600h - $ db 0
 db 'siluetas', 0
 times 640h - $ db 0
-db 'resto', 0
-times 680h - $ db 0

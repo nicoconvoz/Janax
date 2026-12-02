@@ -40,7 +40,7 @@ armar() {
   # and Razar's pregunta before it (it follows the clues comer left and leaves the renglones and their silhouettes),
   # as "PREGUNTA": her "pregunta" is her thinker's mailbox
   sbin="$carpeta/casa/$(etiqueta luma/sentido.bin)"; pbin="$carpeta/casa/$(etiqueta PREGUNTA)"
-  if [ ! -f "$sbin" ] || [ ! -f "$pbin" ] || [ "$lectura/sentido.jsm" -nt "$sbin" ] || [ "$lectura/sentido_luma.datos.jsm" -nt "$sbin" ]      || [ "$lectura/pregunta.jsm" -nt "$pbin" ] || [ "$lectura/pregunta_luma.datos.jsm" -nt "$pbin" ] || [ "$lectura/lectura.inc" -nt "$pbin" ] || [ "$lectura/pistas.inc" -nt "$pbin" ]; then
+  if [ ! -f "$sbin" ] || [ ! -f "$pbin" ] || [ "$lectura/sentido.jsm" -nt "$sbin" ] || [ "$lectura/sentido_luma.datos.jsm" -nt "$sbin" ]      || [ "$lectura/pregunta.jsm" -nt "$pbin" ] || [ "$lectura/pregunta_luma.datos.jsm" -nt "$pbin" ] || [ "$lectura/lectura.inc" -nt "$pbin" ]; then
     sd=$(mktemp -d)
     bash "$proyecto/so/herramientas/armar.sh" "$janaxos" "$sd" "$lectura/sentido.jsm" "$lectura/sentido_luma.datos.jsm"       "$lectura/pregunta.jsm" "$lectura/pregunta_luma.datos.jsm" > /dev/null       && cp "$sd/sentido.bin" "$sbin" && cp "$sd/sentido_luma.datos" "$carpeta/casa/$(etiqueta luma/sentido.datos)"       && cp "$sd/pregunta.bin" "$pbin" && cp "$sd/pregunta_luma.datos" "$carpeta/casa/$(etiqueta PREGUNTA.datos)"
     rm -rf "$sd"
