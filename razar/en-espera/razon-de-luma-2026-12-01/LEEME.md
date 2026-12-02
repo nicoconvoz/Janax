@@ -86,3 +86,30 @@ La cadena de su razón (`r_sentido`) usa la etiqueta `siluetas` para lo que `pre
 antes de cada pregunta. Luma ya tenía un archivo `siluetas` propio: las siluetas de sus nueve pasos (`wy_msave`,
 `wy_mload`). Cada pregunta con la razón enchufada se lo dejó vacío (0 bytes el 2/12 a las 06:53). Antes de volver a
 enchufar su razón, la cadena necesita un nombre propio para ese archivo.
+
+## Por qué `pregunta` no junta oraciones (banco, 2026-12-02)
+
+Instrumento: `E:\tmp\cura\banco\p4.sh` mira la caminata (`camino`) y el libro de la vuelta mientras `pregunta` corre.
+
+- **La primera vuelta anda.** Lee la pregunta y escribe su caminata: *cual, es, la, velocidad, de, luz, ?*.
+- **La segunda vuelta vuelve vacía según la palabra**, no según la pregunta:
+
+| palabra caminada | libros que la tienen en su vocabulario de base | renglones que trae |
+|---|---|---|
+| nace | 0 | 1.232.314 bytes (111.086 hechos) |
+| mamiferos | 0 | sí (57.670 hechos) |
+| glandulas | 0 | sí (42.890 hechos) |
+| donde | 46 | 0 |
+| luz | 32 | 0 |
+| cual | 14 | 0 |
+| leche | 8 | 0 |
+| velocidad | 6 | 0 |
+| la, de, es | 540, 521, 363 | 0 |
+
+- **Regla que sale de la tabla:** una palabra que está en el vocabulario de base de algún libro no trae ningún renglón;
+  una que no está en ninguno trae los suyos. Por eso *"¿de dónde nace la leche?"* lee 1,2 MB (los de "nace") y nunca
+  conoce "leche", y *"¿cuál es la velocidad de la luz?"* no lee nada: todas sus palabras están en algún vocabulario.
+- **Descartado, medido:** los 788 libros de los nidos existen donde los nidos dicen; y sin elegir idioma (`LGQ = -1`
+  forzado) da lo mismo, así que no es el filtro por idioma (`lg_ok`).
+- **Falta encontrar:** en qué punto de `pz_read` (o de lo que `comer` deja en el índice) una palabra del vocabulario de
+  base se queda sin renglones. Ahí está el agujero.
