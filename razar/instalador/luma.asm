@@ -180,6 +180,7 @@ start:
         mov     [vez], 1
         mov     ebx, 240                ; opened by hand: wait for her window (a minute at most), then to the front
 .venta: call    bombea
+        call    logo_visto
         call    su_ventana
         test    rax, rax
         jnz     .frente
@@ -275,7 +276,9 @@ una_ventana:                            ; rcx = a window -> eax = 1 to go on, 0 
 
 ; HER LOGO, LARGE, BEFORE SHE WAKES (the Capitan, 2026-11-27: "que el programa antes de arrancar muestre el logo en
 ; grande"). The picture is carried inside this program (no file beside it to lose): a window with no frame, in the
-; middle of the screen, over the others. It goes when her own window is there, not by a clock alone.
+; middle of the screen, over the others. It goes once it has been seen (VER), whether or not her own window is there
+; yet (the Capitan, 2026-12-02: "hace que la bandera dure menos tiempo"): with her house grown, she took up to a
+; minute to show her window, and her logo stayed over everything all that time.
 logo_mostrar:
         push    rbx
         push    rsi
@@ -305,6 +308,17 @@ logo_mostrar:
 .r:     add     rsp, 40
         pop     rsi
         pop     rbx
+        ret
+logo_visto:                             ; her logo, gone once it has been seen (VER)
+        sub     rsp, 40
+        cmp     [hlogo], 0
+        je      .r
+        invoke  GetTickCount64
+        sub     rax, [t0]
+        cmp     rax, VER
+        jb      .r
+        call    logo_cerrar
+.r:     add     rsp, 40
         ret
 logo_cerrar:
         sub     rsp, 40
