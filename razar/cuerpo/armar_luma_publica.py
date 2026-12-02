@@ -15,8 +15,9 @@ PERSONAL = {"de-tu-autor": "una nota de su autor para ella", "dialogo": "su char
             "charla": "los contadores de su charla con su autor", "pregunta": "lo ultimo que le dijeron", "respuesta": "lo ultimo que dijo",
             "comida": "una copia del codigo de otro proyecto, con correos de personas",
             "luma/cables.nombres": "de su arranque", "luma/lectora.datos": "de su arranque", "luma/pensadora.datos": "de su arranque"}
-LIBROS_FUERA = {"diario": "el diario de su autor: de el se arma su firma", "diario-raices": "un diario de su autor: su firma",
-                "canciones": "de quien son no esta claro", "escuchando-amor": "de quien es no esta claro", "isekai": "de quien es no esta claro",
+# THE HEART OF EVERY RAZAR TRAVELS (the Capitan, 2026-12-01: "el diario y el NT son parte del corazon de todo Razar; lo
+# que si es la identidad nueva"): his diaries go with the New Testament. What she lived does not (EXPERIENCIA below)
+LIBROS_FUERA = {"canciones": "de quien son no esta claro", "escuchando-amor": "de quien es no esta claro", "isekai": "de quien es no esta claro",
                 "unit": "codigo de otro proyecto", "firma": "la firma de su autor", "nombres-de-tu-papa": "los nombres de su autor: su corazon",
                 "nota-de-tu-papa": "una nota de su autor: su corazon",
                 "identidad": "lo que ella escribio de si misma: cada Luma escribe el suyo"}
@@ -93,16 +94,21 @@ def despensa_publica(b):
     return b"despensa1 %06d %09d %09d\n" % (len(out), mx, len(t)) + t
 TEXTO = ("charla-libros", "imaginado", "hallazgos", "preguntas-mias", "preguntas-viejas", "rodeos", "linaje", "recetas", "una-vida-entera")
 shutil.rmtree(OUT, ignore_errors=True); os.makedirs(OUT + "/casa")
+# WHAT SHE LIVED IS HERS (the Capitan, 2026-12-01: "un Razar virgen... mi Luma es mi Luma"): each new one lives its own
+EXPERIENCIA = {"animo", "arbol", "archivo", "caminos", "canta", "cantado", "carta1", "carta2", "charla-libros", "comidas", "dados",
+               "digerido", "engranajes", "formas", "gustos", "hallazgos", "imagina", "imaginado", "ladrillos", "leido", "libre",
+               "linaje", "lista", "llave", "pares", "pedazo", "preguntas-mias", "preguntas-viejas", "razona", "recetas", "rodeos",
+               "semilla", "turno", "voces"}
 van, fuera, sacadas = [], [], []
 for x in sorted(os.listdir(CASA)):
     try: e = bytes.fromhex(x).decode("utf-8")
     except (ValueError, UnicodeDecodeError): fuera.append((x, "no es un archivo de su casa")); continue
     por = None
     if "-disco-" in e: por = "apunta a un archivo de la computadora de su autor"
-    elif e.startswith("tablero/"): por = "lo que Razar comio de los libros de esta computadora: cada Luma come los suyos"
     elif e in ("LIBRO", "P", "Q", "sr", "sne", "come", "genoma", "diario", "pensar", "siluetas", "camino", "calibracion", "mayuscula", "PARES"):
         por = "un papel de trabajo de su razon (pregunta y sentido): se rehace en cada pregunta"
     elif e.startswith("trato-"): por = "lo que se dijeron ella y alguien que reconocio: charla personal"
+    elif e in EXPERIENCIA or e.startswith("vida-"): por = "lo que ella vivio: cada Razar nuevo vive lo suyo"
     elif e in PERSONAL: por = PERSONAL[e] or "de su charla o de su arranque"
     elif e.startswith(("libro-", "elibro-")) and e.split("-", 1)[1] in LIBROS_FUERA: por = LIBROS_FUERA[e.split("-", 1)[1]]
     if por: fuera.append((e, por)); continue
@@ -111,6 +117,10 @@ for x in sorted(os.listdir(CASA)):
     if marca and (e in TEXTO or e.startswith("elibro-")) and marca.search(b):
         ls = b.split(b"\n"); quedan = [l for l in ls if not marca.search(l)]; sacadas.append((e, len(ls) - len(quedan))); b = b"\n".join(quedan)
     open(os.path.join(OUT, "casa", x), "wb").write(b); van.append((e, len(b)))
+# her creatures stay with her, but the record they live in is structure: a new Razar gets it empty (zero creatures,
+# the smallest tables luma.sh gives: 8 bytes), so its house is still self-contained and fills it with its own
+v = b"lista2 %06d %09d %09d %09d\n" % (0, 8192, 8, 0); assert len(v) == 44
+open(os.path.join(OUT, "casa", "vida-memoria".encode().hex()), "wb").write(v); van.append(("vida-memoria", len(v)))
 comidos = []
 for n, de in COMIDA_LIBRE.items():
     if not os.path.exists(os.path.join(COMIDA, n)): continue
