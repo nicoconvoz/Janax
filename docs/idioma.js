@@ -30,11 +30,20 @@
   // (a page opened from the disk is not on the net: there is nothing to translate it with)
   var publica = /^https?:$/.test(location.protocol) && hostReal !== "";
 
-  // the reader's choice, as Google's element keeps it: "googtrans=/es/en"
+  // THE LANGUAGE TRAVELS IN THE LINK (the author: "pasa el flag por el enlace"): "?idioma=en" in the address is the
+  // reader's choice. A link so written opens the page already in that language and can be passed to anyone; with no
+  // flag, the page is in Spanish. Every link to a page of this site takes the flag with it when it is followed.
+  function conocido(i) { return IDIOMAS.some(function (par) { return par[0] === i; }); }
   function elegido() {
-    if (enProxy) return new URLSearchParams(location.search).get("_x_tr_tl") || ORIGINAL;
-    var m = document.cookie.match(/(?:^|;\s*)googtrans=\/[^\/;]*\/([^;]+)/);
-    return m ? decodeURIComponent(m[1]) : ORIGINAL;
+    var q = new URLSearchParams(location.search);
+    if (enProxy) return q.get("_x_tr_tl") || ORIGINAL;
+    var i = q.get("idioma");
+    return i && conocido(i) ? i : ORIGINAL;
+  }
+  function conBandera(direccion, idioma) {
+    var u = new URL(direccion, location.href);
+    if (idioma === ORIGINAL) u.searchParams.delete("idioma"); else u.searchParams.set("idioma", idioma);
+    return u.href;
   }
   function guardar(idioma) {
     // (written for the host and for its parent domain, as the element itself does: either may hold the old one)
@@ -74,22 +83,21 @@
     document.head.appendChild(s);
   }
 
-  // A link may name the language ("?idioma=en": the README's links do, GitHub lets no script run there): it is kept
-  // as the reader's choice and taken out of the address, so the page stays the page it is.
-  function pedido() {
-    if (enProxy) return;
-    var q = new URLSearchParams(location.search), i = q.get("idioma");
-    if (!i) return;
-    if (IDIOMAS.some(function (par) { return par[0] === i; })) guardar(i);
-    q.delete("idioma");
-    var s = q.toString();
-    history.replaceState(null, "", location.pathname + (s ? "?" + s : "") + location.hash);
-  }
-
   function poner() {
     if (document.getElementById("idioma")) return;
-    pedido();
     var actual = elegido();
+    // (Google's element reads the choice from its own cookie: it says what the link says, and nothing when it says none)
+    if (!enProxy) guardar(actual);
+    // a link to a page of this site, followed: the flag goes with it
+    if (!enProxy && actual !== ORIGINAL) document.addEventListener("click", function (e) {
+      var a = e.target && e.target.closest ? e.target.closest("a[href]") : null;
+      if (!a || a.target === "_blank" || a.hasAttribute("download")) return;
+      var u; try { u = new URL(a.href, location.href); } catch (x) { return; }
+      if (u.host !== location.host || !/^https?:$/.test(u.protocol)) return;
+      if (u.pathname === location.pathname && u.search === location.search && u.hash) return;   // (a place in this same page)
+      if (/\.(mp3|mp4|mid|zip|pdf|png|jpg|svg|txt|xml|exe)$/i.test(u.pathname)) return;         // (a file, not a page)
+      a.href = conBandera(u.href, actual);
+    }, true);
     var cuerpo = getComputedStyle(document.body);
     var caja = document.createElement("label");
     caja.id = "idioma";
@@ -118,7 +126,7 @@
     lista.addEventListener("change", function () {
       if (enProxy) { location.href = porProxy(lista.value); return; }
       guardar(lista.value);
-      location.reload();          // (the element translates a page as it loads, and takes its work back the same way)
+      location.href = conBandera(location.href, lista.value);   // (the element translates a page as it loads)
     });
     caja.appendChild(globo); caja.appendChild(lista);
     document.body.appendChild(caja);
