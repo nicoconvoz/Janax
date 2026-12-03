@@ -1,9 +1,14 @@
 // idioma.js: a language selector for every page of the site, with no translation written by hand (the author,
 // 2026-12-02: "una especie de boton para cambiarle el idioma; usa javascript para no tener que traducir todo").
 //
-// The pages are written in Spanish. Choosing another language opens the same page through Google's translating
-// proxy (<host>.translate.goog), which serves it translated and keeps every link inside the translation. Nothing is
-// loaded from anywhere while the page is read in Spanish: Google sees a page only when its reader asks for it.
+// The pages are written in Spanish. Choosing another language translates the page WHERE IT IS, with Google's
+// translating element (translate.google.com/translate_a/element.js): the reader stays on the same address, and the
+// choice is kept (the cookie "googtrans", which that element reads) so the next page opens translated too.
+// Nothing is loaded from anywhere while the site is read in Spanish: Google sees a page only when its reader asks.
+//
+// The first version sent the reader to Google's proxy (<host>.translate.goog). Measured the same day on the
+// author's own network: its DNS refuses that whole domain (ERR_CONNECTION_REFUSED), while translate.google.com
+// answers. So the proxy is now only what is tried when the element cannot be loaded.
 // The translation is a machine's: the Spanish text is the one that counts.
 (function () {
   "use strict";
@@ -14,19 +19,33 @@
     ["ar", "العربية"], ["hi", "हिन्दी"]
   ];
   var SUFIJO = ".translate.goog";
+  var ELEMENTO = "https://translate.google.com/translate_a/element.js?cb=__idiomaListo";
 
   // "a.b-c.io" <-> "a-b--c-io": how the proxy writes a host inside its own
   function aProxy(host) { return host.replace(/-/g, "--").replace(/\./g, "-"); }
   function deProxy(host) { return host.replace(/--/g, "\u0000").replace(/-/g, ".").replace(/\u0000/g, "-"); }
 
-  var traducida = location.hostname.slice(-SUFIJO.length) === SUFIJO;
-  var hostReal = traducida ? deProxy(location.hostname.slice(0, -SUFIJO.length)) : location.hostname;
-  var parametros = new URLSearchParams(location.search);
-  var actual = traducida ? (parametros.get("_x_tr_tl") || ORIGINAL) : ORIGINAL;
-  // (a page opened from the disk or from this machine is not on the net: the proxy cannot reach it)
-  var publica = /^https?:$/.test(location.protocol) && hostReal !== "" && hostReal !== "localhost" && !/^[0-9.]+$/.test(hostReal);
+  var enProxy = location.hostname.slice(-SUFIJO.length) === SUFIJO;
+  var hostReal = enProxy ? deProxy(location.hostname.slice(0, -SUFIJO.length)) : location.hostname;
+  // (a page opened from the disk is not on the net: there is nothing to translate it with)
+  var publica = /^https?:$/.test(location.protocol) && hostReal !== "";
 
-  function direccion(idioma) {
+  // the reader's choice, as Google's element keeps it: "googtrans=/es/en"
+  function elegido() {
+    if (enProxy) return new URLSearchParams(location.search).get("_x_tr_tl") || ORIGINAL;
+    var m = document.cookie.match(/(?:^|;\s*)googtrans=\/[^\/;]*\/([^;]+)/);
+    return m ? decodeURIComponent(m[1]) : ORIGINAL;
+  }
+  function guardar(idioma) {
+    // (written for the host and for its parent domain, as the element itself does: either may hold the old one)
+    var donde = ["", "; domain=" + location.hostname, "; domain=." + location.hostname.split(".").slice(-2).join(".")];
+    donde.forEach(function (d) {
+      document.cookie = "googtrans=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/" + d;
+      if (idioma !== ORIGINAL) document.cookie = "googtrans=/" + ORIGINAL + "/" + idioma + "; path=/" + d;
+    });
+  }
+
+  function porProxy(idioma) {
     var q = new URLSearchParams(location.search);
     ["_x_tr_sl", "_x_tr_tl", "_x_tr_hl", "_x_tr_pto", "_x_tr_hist", "_x_tr_sch"].forEach(function (k) { q.delete(k); });
     if (idioma === ORIGINAL) {
@@ -37,15 +56,34 @@
     return "https://" + aProxy(hostReal) + SUFIJO + location.pathname + "?" + q.toString() + location.hash;
   }
 
+  // Google's element, loaded only when the reader chose a language that is not the page's own
+  function traducir(idioma) {
+    if (document.getElementById("idioma-google")) return;
+    var hueco = document.createElement("div");
+    hueco.id = "idioma-google";
+    hueco.style.display = "none";
+    document.body.appendChild(hueco);
+    window.__idiomaListo = function () {
+      /* global google */
+      new google.translate.TranslateElement({ pageLanguage: ORIGINAL, autoDisplay: false }, "idioma-google");
+    };
+    var s = document.createElement("script");
+    s.src = ELEMENTO;
+    s.async = true;
+    s.onerror = function () { guardar(ORIGINAL); location.href = porProxy(idioma); };   // (the element is refused here: the proxy)
+    document.head.appendChild(s);
+  }
+
   function poner() {
     if (document.getElementById("idioma")) return;
+    var actual = elegido();
     var cuerpo = getComputedStyle(document.body);
     var caja = document.createElement("label");
     caja.id = "idioma";
     caja.className = "notranslate";
     caja.setAttribute("translate", "no");
     caja.title = "Idioma / Language (traducción automática)";
-    caja.style.cssText = "position:fixed;top:10px;right:12px;z-index:9999;display:flex;align-items:center;gap:6px;" +
+    caja.style.cssText = "position:fixed;top:10px;right:12px;z-index:2147483000;display:flex;align-items:center;gap:6px;" +
       "padding:4px 8px;border:1px solid " + cuerpo.color + ";border-radius:999px;font:14px/1.2 system-ui,sans-serif;" +
       "background:" + cuerpo.backgroundColor + ";color:" + cuerpo.color + ";opacity:.92";
     var globo = document.createElement("span");
@@ -64,12 +102,15 @@
       lista.disabled = true;
       caja.title = "La traducción necesita la página publicada en la red";
     }
-    lista.addEventListener("change", function () { location.href = direccion(lista.value); });
+    lista.addEventListener("change", function () {
+      if (enProxy) { location.href = porProxy(lista.value); return; }
+      guardar(lista.value);
+      location.reload();          // (the element translates a page as it loads, and takes its work back the same way)
+    });
     caja.appendChild(globo); caja.appendChild(lista);
     document.body.appendChild(caja);
+    if (publica && !enProxy && actual !== ORIGINAL) traducir(actual);
   }
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", poner); else poner();
-  // (for the tests: node idioma.js has no document)
-  if (typeof module !== "undefined") module.exports = { aProxy: aProxy, deProxy: deProxy };
 })();
