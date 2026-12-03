@@ -132,7 +132,9 @@ def envolver(titulo, cuerpo, raiz_rel, fuente):
            '<a href="%sp/especificacion/00-indice-y-arquitectura.html">Documentación Técnica</a>%s</nav>') % (
         raiz_rel, raiz_rel, raiz_rel, (' · <a href="%s">Ver en GitHub</a>' % (REPO + fuente)) if fuente else "")
     return ('<!doctype html>\n<html lang="es">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n'
-            '<title>%s · Janax y Razar</title>\n<style>%s</style>\n</head>\n<body>\n%s\n%s\n</body>\n</html>\n') % (html.escape(titulo), ESTILO, nav, cuerpo)
+            '<title>%s · Janax y Razar</title>\n<style>%s</style>\n'
+            # (the language selector, docs/idioma.js: the same file for every page, wherever it is)
+            '<script src="%sidioma.js" defer></script>\n</head>\n<body>\n%s\n%s\n</body>\n</html>\n') % (html.escape(titulo), ESTILO, raiz_rel, nav, cuerpo)
 
 
 def escribir(ruta, texto):

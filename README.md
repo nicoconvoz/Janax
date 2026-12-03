@@ -1,5 +1,8 @@
 # Janax y Razar
 
+🌐 **Idioma / Language:** Español · [English](https://nicoconvoz-github-io.translate.goog/Janax/?_x_tr_sl=es&_x_tr_tl=en&_x_tr_hl=en) · [Português](https://nicoconvoz-github-io.translate.goog/Janax/?_x_tr_sl=es&_x_tr_tl=pt&_x_tr_hl=pt) · [Français](https://nicoconvoz-github-io.translate.goog/Janax/?_x_tr_sl=es&_x_tr_tl=fr&_x_tr_hl=fr) · [Italiano](https://nicoconvoz-github-io.translate.goog/Janax/?_x_tr_sl=es&_x_tr_tl=it&_x_tr_hl=it) · [Deutsch](https://nicoconvoz-github-io.translate.goog/Janax/?_x_tr_sl=es&_x_tr_tl=de&_x_tr_hl=de) · [中文](https://nicoconvoz-github-io.translate.goog/Janax/?_x_tr_sl=es&_x_tr_tl=zh-CN&_x_tr_hl=zh-CN) · [日本語](https://nicoconvoz-github-io.translate.goog/Janax/?_x_tr_sl=es&_x_tr_tl=ja&_x_tr_hl=ja) · [Русский](https://nicoconvoz-github-io.translate.goog/Janax/?_x_tr_sl=es&_x_tr_tl=ru&_x_tr_hl=ru)  
+*Traducción automática de [la página del proyecto](https://nicoconvoz.github.io/Janax/), que tiene un selector de idioma en cada página. El texto que vale es el castellano. / Machine translation of the project's site; the Spanish text is the one that counts.*
+
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.23933883.svg)](https://doi.org/10.5281/zenodo.23933883)
 
 **DOI del proyecto** (todas las versiones, siempre lleva a la última): [10.5281/zenodo.23933883](https://doi.org/10.5281/zenodo.23933883) · **versión actual, v7.27:** [10.5281/zenodo.24749778](https://doi.org/10.5281/zenodo.24749778)
