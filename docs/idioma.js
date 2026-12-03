@@ -74,8 +74,21 @@
     document.head.appendChild(s);
   }
 
+  // A link may name the language ("?idioma=en": the README's links do, GitHub lets no script run there): it is kept
+  // as the reader's choice and taken out of the address, so the page stays the page it is.
+  function pedido() {
+    if (enProxy) return;
+    var q = new URLSearchParams(location.search), i = q.get("idioma");
+    if (!i) return;
+    if (IDIOMAS.some(function (par) { return par[0] === i; })) guardar(i);
+    q.delete("idioma");
+    var s = q.toString();
+    history.replaceState(null, "", location.pathname + (s ? "?" + s : "") + location.hash);
+  }
+
   function poner() {
     if (document.getElementById("idioma")) return;
+    pedido();
     var actual = elegido();
     var cuerpo = getComputedStyle(document.body);
     var caja = document.createElement("label");
