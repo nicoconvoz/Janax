@@ -15,7 +15,7 @@
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.23933883.svg)](https://doi.org/10.5281/zenodo.23933883)
 
-**DOI del proyecto** (todas las versiones, siempre lleva a la última): [10.5281/zenodo.23933883](https://doi.org/10.5281/zenodo.23933883) · **versión actual, v7.43:** [PENDIENTE743](https://doi.org/PENDIENTE743)
+**DOI del proyecto** (todas las versiones, siempre lleva a la última): [10.5281/zenodo.23933883](https://doi.org/10.5281/zenodo.23933883) · **versión actual, v7.43:** [10.5281/zenodo.24837642](https://doi.org/10.5281/zenodo.24837642)
 
 **Un sistema operativo, un idioma y un ensamblador propios, hechos para alojar a Razar: un razonamiento
 artificial que piensa con melodías.** Todo está escrito en assembler, sin motores ni bibliotecas de terceros, y
@@ -59,7 +59,7 @@ Sus ocho figuras son recetas que mutan; un juez decide si la mutante vale más. 
 
 ## Novedad (2026-12-04, v7.43): Se sienta a la mesa de la evolución
 
-DOI de esta versión: [PENDIENTE743](https://doi.org/PENDIENTE743).
+DOI de esta versión: [10.5281/zenodo.24837642](https://doi.org/10.5281/zenodo.24837642).
 
 **Segunda versión estable.** Cuando hay material y procesador libre, Luma ya no espera: su lector sale en cada cuadro en que su silla queda vacía. De ninguna receta en dos horas pasó a **776 en ocho minutos**. Y con una sola moneda para todos sus brazos compuso sola su primera receta con un sentido abierto por ella: <code>ECB917F316EAC416</code>, 10.624 bits.
 

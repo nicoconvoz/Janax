@@ -1,6 +1,6 @@
 ## Janax y Razar v7.43: ★ segunda versión estable. Se sienta a la mesa de la evolución
 
-DOI: [PENDIENTE743](https://doi.org/PENDIENTE743)
+DOI: [10.5281/zenodo.24837642](https://doi.org/10.5281/zenodo.24837642)
 
 > *"Cuando haya material no debe esperar: debe tejer receta, sobre todo si hay nuevas oportunidades y hay procesador
 > libre. Hacé que se siente en la mesa de la evolución."* (el autor, 2026-12-04)
