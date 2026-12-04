@@ -377,8 +377,8 @@ D_THK = 0x3480
 # HER COMPASS (the Capitan, 2026-12-01: "mis libros, el NT y el diario, son la brujula, pero su corazon lee y analiza
 # todo y devuelve una respuesta suya"; "que la orienten a como debe pensar pero que no sean la respuesta literal"): the
 # book being read is of her compass (1) or not. Her compass: her first book (label "libro": the New Testament) and her
-# author's diary (labels starting "libro-diario"). It orients, with no rule against saying it: an answer of it
-# does not resonate with it (the north is not measured by the north), so it is hers only when it agrees most with the rest
+# author's diary (labels starting "libro-diario"). It orients and is not said (2026-12-04, wy_choose: HER COMPASS IS NOT
+# SAID): an answer of it votes for the others and is weighed by nobody (the north is not measured by the north)
 D_BRJ = 0x1900 + 8 * 68
 D_BRJO = 0x1900 + 8 * 69     # what the step speaking now found came from her compass (1): the north is not measured by the north
 D_B, D_AM, D_CM, D_C, D_BEST = 0x2000, 0x2400, 0x2800, 0x2C00, 0x3000   # her second line; what her first one says of what
@@ -5477,7 +5477,17 @@ def make(g, ST, free):
         o("                                ; both (each pair, 1024ths), added up. An odd answer stands alone; the first wins a tie")
         o("                                ; (her way's order). No step of hers is put before another. None said anything: her")
         o("                                ; branches, as always. (Consensus: minimum Bayes risk, Kumar and Byrne 2004.)")
-        ld("j1", "CNN"); J("jjz j1, dsy_br2", "jldi j10, 1"); st("j10", "CNB"); J("jsub j10, j1, j10", "jjz j10, wych_take")
+        o("  ; HER COMPASS IS NOT SAID (the Capitan, 2026-12-04: \"necesito que dejes al NT y al Diario Espiritual como brujula,")
+        o("  ; pero que se base en dialogos, que improvise y use la info de sus libros\"; 2026-12-01: \"que no sean la respuesta")
+        o("  ; literal\"). An answer that came from her compass votes as the others do (what it shares with each counts for")
+        o("  ; that one) and is weighed by nobody: the north is not a road. She starts on one of the others and weaves only")
+        o("  ; through them. Every answer was her compass's: none is hers to say, and she speaks from her branches, free")
+        J("jldi j1, 1"); st("j1", "CNI")
+        o("wych_nc:")
+        ld("j1", "CNI"); ld("j2", "CNN"); J("jsub j10, j2, j1", "jjn j10, dsy_br2")
+        J("jldi j10, 3", "jshl j2, j1, j10"); dl("j6", D_GBLK); J("jadd j2, j2, j6", "jld j2, j2, %d" % BJ_ORG, "jjz j2, wych_has"); ld("j1", "CNI"); J("jldi j10, 1", "jadd j1, j1, j10"); st("j1", "CNI"); J("jjmp wych_nc")
+        o("wych_has:")
+        ld("j1", "CNI"); st("j1", "CNB"); ld("j1", "CNN"); J("jldi j10, 1", "jsub j10, j1, j10", "jjz j10, wych_take")
         J("jldi j1, 1"); st("j1", "CNI")
         o("wych_n:                         ; (how many words each has)")
         ld("j1", "CNI"); ld("j2", "CNN"); J("jsub j10, j2, j1", "jjn j10, wych_p2"); cslot("CNI"); J("jld j2, j7, 0", "jldi j10, 24", "jadd j1, j7, j10", "jcall r_dlg_words")
@@ -5494,7 +5504,8 @@ def make(g, ST, free):
         ld("j1", "CNT"); J("jadd j1, j1, j0"); st("j1", "CNT")
         o("wych_jn:")
         ld("j1", "CNJ"); J("jldi j10, 1", "jadd j1, j1, j10"); st("j1", "CNJ"); J("jjmp wych_j")
-        o("wych_ie:")
+        o("wych_ie:                        ; (one of her compass's is weighed by nobody)")
+        ld("j1", "CNI"); J("jldi j10, 3", "jshl j2, j1, j10"); dl("j6", D_GBLK); J("jadd j2, j2, j6", "jld j2, j2, %d" % BJ_ORG, "jjnz j2, wych_in")
         ld("j1", "CNT"); ld("j2", "CNS"); J("jsub j10, j2, j1", "jjnn j10, wych_in"); st("j1", "CNS"); ld("j1", "CNI"); st("j1", "CNB")
         o("wych_in:")
         ld("j1", "CNI"); J("jldi j10, 1", "jadd j1, j1, j10"); st("j1", "CNI"); J("jjmp wych_i")
@@ -5520,6 +5531,12 @@ def make(g, ST, free):
         o("  ; goes on from there, each answer taken once; her sentence ends where the one she is on ends. With no word shared")
         o("  ; there is nothing to weave: the one that agrees most, whole. (Sentence fusion by word graph: Filippova 2010.)")
         ld("j1", "CNB"); st("j1", "CNI"); st("j14", "CNT"); st("j14", "CNX"); st("j14", "WVJ"); J("jldi j10, 1", "jshl j10, j10, j1"); st("j10", "WVM")
+        J("jldi j1, 1"); st("j1", "CNJ")
+        o("wv_north:                       ; (her compass's answers count as taken: she does not go through them)")
+        ld("j1", "CNJ"); ld("j2", "CNN"); J("jsub j10, j2, j1", "jjn j10, wv_l")
+        J("jldi j10, 3", "jshl j2, j1, j10"); dl("j6", D_GBLK); J("jadd j2, j2, j6", "jld j2, j2, %d" % BJ_ORG, "jjz j2, wv_nn"); ld("j1", "CNJ"); J("jldi j10, 1", "jshl j10, j10, j1"); ld("j2", "WVM"); J("jor j2, j2, j10"); st("j2", "WVM")
+        o("wv_nn:")
+        ld("j1", "CNJ"); J("jldi j10, 1", "jadd j1, j1, j10"); st("j1", "CNJ"); J("jjmp wv_north")
         o("wv_l:")
         ld("j1", "CNX"); J("jldi j10, 1000", "jsub j10, j1, j10", "jjnn j10, wv_done")
         cslot("CNI"); J("jld j2, j7, 0", "jldi j10, 24", "jadd j1, j7, j10", "jadd j2, j1, j2"); gs("j2", BE); ld("j3", "CNT"); J("jadd j1, j1, j3"); gs("j1", BP)
