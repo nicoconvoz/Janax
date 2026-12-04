@@ -286,7 +286,8 @@ def organ_code():
     return b"\n".join(out)
 ALPHA = fnv(organ_code()) >> 1
 ALPHAS_SAME = (0x01109523AA87CA32,      # until 2026-12-04, before tissue 9
-               0x75B9F07346BCF291)      # 2026-12-04, with tissue 9, the print still of the whole file
+               0x75B9F07346BCF291,      # 2026-12-04, with tissue 9, the print still of the whole file
+               0x3CFAD0A8EFC3BD6C)      # 2026-12-04, until her reader counted the times a cell is said (a count more: it reads the same)
 def build_stamp():
     h = hashlib.sha256()
     for d, names in ((AQUI, ("gen_luma.py", "gen_leer.py", "gen_formas.py", "gen_comer.py", "gen_vida.py")), (LECTURA, READER)):
@@ -710,6 +711,7 @@ JZP, JZOK, JZMEAN, JZDEV = 0x1720, 0x1728, 0x1730, 0x1738
 (JZ_T, JZ_M, JZ_C, JZ_TICK, JZ_D, JZ_DE, JZ_HASE, JZ_BET, JZ_HAS, JZ_L, JZ_F, JZ_X1, JZ_X2, JZ_X3, JZ_DEAD, JZ_DP, JZ_CS,
  JZ_CW, JZ_CH, JZ_LEARN, JZ_TV, JZ_T2, JZ_N, JZ_A, JZ_E, JZ_TM, JZ_TS, JZ_TC, JZ_LO, JZ_HI, JZ_H, JZ_B0, JZ_H0,
  JZ_RAW) = (8 * i for i in range(34))
+JZ_LB3 = 304                 # the label of "armonia"
 JZ_G, JZ_GH, JZ_SVM = 272, 280, 288   # the genome being asked, its synapse, what the mutant saved in this reading
 JZ_LB, JZ_LB2, JZ_HD, JZ_LN, JZ_SV, JZ_ROOM = 384, 392, 408, 504, 536, 640
 JZ_NB, JZ_SB, JZ_EN, JZ_ES, JZ_EA, JZ_GC, JZ_GM, JZ_MN, JZ_MX, JZ_MQ, JZ_MZ = (JZ_HD + 8 * i for i in range(1, 12))
@@ -844,7 +846,7 @@ def make(g, ST, free):
         o("jzr_z:")
         J("jst j14, j7, 0", "jldi j10, 8", "jadd j7, j7, j10", "jldi j10, 1", "jsub j2, j2, j10", "jjnz j2, jzr_z")
         gl("j7", JZP)
-        for off, t in ((JZ_LB, b"nervio"), (JZ_LB2, b"nervio-linaje")):
+        for off, t in ((JZ_LB, b"nervio"), (JZ_LB2, b"nervio-linaje"), (JZ_LB3, b"armonia")):
             for i, ch in enumerate(t):
                 J("jldi j1, %d" % ch, "jstb j1, j7, %d" % (off + i))
         li("j1", 32 * 32 * JZ_NET + 64); J("jcall r_alloc"); js("j0", JZ_DP)
@@ -944,11 +946,17 @@ def make(g, ST, free):
         gl("j1", RSC); gl("j2", JZMEAN); J("jsub j1, j1, j2", "jldi j10, 10", "jshl j1, j1, j10"); gl("j2", JZDEV); J("jdiv j1, j1, j2"); js("j1", JZ_D)
         o("  ; how much her cells talked, as a surprise: against the mean of her readings so far, in units of how far they")
         o("  ; usually are from it (her own count, kept in the head of her judge's file; the first ones only begin it)")
-        js("j14", JZ_HASE); js("j14", JZ_DE); gl("j1", RGOT); J("jldi j10, 3", "jsub j10, j1, j10", "jjn j10, jzn_ne"); gl("j1", RW0); js("j1", JZ_RAW)
+        js("j14", JZ_HASE); js("j14", JZ_DE); gl("j1", RGOT); J("jldi j10, 3", "jsub j10, j1, j10", "jjn j10, jzn_ne"); gl("j1", RW0); js("j1", JZ_RAW); li("j10", 0xFFFFFFFF); J("jand j1, j1, j10")
         jl("j2", JZ_EN); J("jadd j3, j1, j14", "jjz j2, jzn_eu"); jl("j3", JZ_ES); J("jdiv j3, j3, j2"); jl("j4", JZ_EA); J("jdiv j4, j4, j2", "jjz j4, jzn_eu")
         J("jsub j5, j1, j3", "jldi j10, 10", "jshl j5, j5, j10", "jdiv j5, j5, j4"); js("j5", JZ_DE); J("jldi j5, 1"); js("j5", JZ_HASE)
         o("jzn_eu:")
         J("jsub j3, j1, j3"); absr("j3"); jl("j4", JZ_EA); J("jadd j4, j4, j3"); js("j4", JZ_EA); jl("j4", JZ_ES); J("jadd j4, j4, j1"); js("j4", JZ_ES); J("jldi j10, 1", "jadd j2, j2, j10"); js("j2", JZ_EN)
+        o("  ; KEPT (it never was): a line in \"armonia\" for every reading her reader told it of: {the reading's name (two")
+        o("  ; words), what her reader said (the times a cell heard another; above bit 32 the times a cell was said), its")
+        o("  ; surprise}. Nothing rewrites it: it is what her harmony can be measured with")
+        gl("j1", RLO); js("j1", JZ_LN); gl("j1", RHI); js("j1", JZ_LN + 8); jl("j1", JZ_RAW); js("j1", JZ_LN + 16); jl("j1", JZ_D); js("j1", JZ_LN + 24)
+        gl("j11", JZP); J("jldi j10, %d" % JZ_LB3, "jadd j11, j11, j10", "jldi j12, 7", "jcall r_open"); ld("j9", "FH"); J("jjn j9, jzn_ne")
+        J("jldi j10, 38", "jldi j11, -1", "jldi j12, 0", "jcall r_file", "jldi j10, 6"); gl("j11", JZP); J("jldi j12, %d" % JZ_LN, "jadd j11, j11, j12", "jldi j12, 32", "jcall r_file", "jldi j10, 7", "jcall r_file")
         o("jzn_ne:")
         def saved(lab):                     # -> j3: how much nearer than "as expected" the bet just made was (none: 0)
             J("jldi j3, 0"); jl("j1", JZ_HAS); J("jjz j1, %s" % lab); jl("j1", JZ_D); jl("j2", JZ_BET); J("jsub j2, j1, j2"); absr("j1"); absr("j2"); J("jsub j3, j1, j2"); o("%s:" % lab)
@@ -9588,7 +9596,7 @@ def make(g, ST, free):
         o("rd_rowed:")
         if ALEGRIA:
             o("  ; HER JOY: this reading pays her will if in it a cell heard another (it said three words: that count first)")
-            gl("j1", RKIND); J("jjz j1, rd_joy"); gl("j1", RGOT); J("jldi j10, 3", "jsub j1, j1, j10", "jjn j1, rd_joy"); gl("j1", RW0); J("jjz j1, rd_joy"); inc(S5)
+            gl("j1", RKIND); J("jjz j1, rd_joy"); gl("j1", RGOT); J("jldi j10, 3", "jsub j1, j1, j10", "jjn j1, rd_joy"); gl("j1", RW0); li("j10", 0xFFFFFFFF); J("jand j1, j1, j10", "jjz j1, rd_joy"); inc(S5)
             o("rd_joy:")
         gl("j1", SHELF); gs("j1", RSH); li("j1", BAD); gs("j1", RSC)
         gl("j1", RGOT); J("jldi j10, 2", "jsub j1, j1, j10", "jjn j1, rd_line")

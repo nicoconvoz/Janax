@@ -133,7 +133,10 @@ ORGCO = 7A90h                   ; a cell being said: its tissue before,
 ORGCN = 7A98h                   ; after,
 ORGCI = 7AA0h                   ; and its tissue's number, times 8
 ORGCE = 7AA8h                   ; how many times a cell heard another in this whole reading (never forgotten: said to
-                                ; who launched it, before its shelf and its score)
+                                ; who launched it, before its shelf and its score); and above bit 32, how many times a
+                                ; cell was said at all: of the times her cells spoke, in how many one had the others
+                                ; over it (the Capitan, 2026-11-03: "una nota encaja si no la tapan"; 2026-12-04: "el
+                                ; juez tiene que medir armonia y desentonaciones o convulsiones")
 ORGQ1 = 37F8h                   ; what is still to read after the letters being read, in order (three at most: the
 ORGQ2 = 37E8h                   ; rest of a word, the rest of the sentence, the sentence's letters beyond the sixteenth)
 ORGQ3 = 37E0h
@@ -589,6 +592,12 @@ og_t9_lap:
 og_cell:
   jldi j1, 0
   jst j3, j1, ORGCO
+  jld j14, j1, ORGCE            ; (one more time a cell was said: counted above bit 32, over the times one heard)
+  jldi j9, 1
+  jldi j13, 32
+  jshl j9, j9, j13
+  jadd j14, j14, j9
+  jst j14, j1, ORGCE
   jld j13, j1, ORGN
   jldi j1, 7
   jshl j9, j13, j1
