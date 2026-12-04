@@ -1,8 +1,8 @@
 {
   "title": "Janax y Razar: un sistema operativo, un idioma y un ensamblador propios para un razonamiento artificial que piensa con melodías",
-  "description": "<p>Janax is a hand-written operating system, language and assembler (all in assembly, no third-party engines) built to host Razar, an artificial reasoning system whose single judge is compression (two-part MDL). Version 7.27 (the prime after 719): every book of hers answers as the New Testament did, the sentence it finds said as it is; when she does not know she asks and learns from what she is told; told that something is wrong, she prunes it, asks to be taught and keeps the answer; and what was digested of her books no longer travels inside her house, which made her slow. Documentation is in Spanish.</p><p>Janax es un sistema operativo, un idioma y un ensamblador escritos a mano en assembler, hechos para alojar a Razar. v7.27: aprende cuando no sabe, y poda lo que dijo mal. Prototipo de investigación.</p>",
+  "description": "<p>Janax is a hand-written operating system, language and assembler (all in assembly, no third-party engines) built to host Razar, an artificial reasoning system whose single judge is compression (two-part MDL). Version 7.33 (the prime after 727): every page of the site can be read in twelve languages, translated in place with the language carried in the link, and the works each piece of the project is kin to are now declared as references (27, each DOI checked against Crossref). Luma's body and the kernel are those of version 7.27, in which she learns when she does not know and prunes what she said wrong. Documentation is in Spanish.</p><p>Janax es un sistema operativo, un idioma y un ensamblador escritos a mano en assembler, hechos para alojar a Razar. v7.33: se lee en doce idiomas, y dice de quién es pariente. Prototipo de investigación.</p>",
   "upload_type": "software",
-  "version": "7.27",
+  "version": "7.33",
   "creators": [
     {
       "name": "Astorga, Jesús Nicolás"

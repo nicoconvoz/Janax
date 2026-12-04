@@ -15,7 +15,7 @@
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.23933883.svg)](https://doi.org/10.5281/zenodo.23933883)
 
-**DOI del proyecto** (todas las versiones, siempre lleva a la última): [10.5281/zenodo.23933883](https://doi.org/10.5281/zenodo.23933883) · **versión actual, v7.27:** [10.5281/zenodo.24749778](https://doi.org/10.5281/zenodo.24749778)
+**DOI del proyecto** (todas las versiones, siempre lleva a la última): [10.5281/zenodo.23933883](https://doi.org/10.5281/zenodo.23933883) · **versión actual, v7.33:** [PENDIENTE733](https://doi.org/PENDIENTE733)
 
 **Un sistema operativo, un idioma y un ensamblador propios, hechos para alojar a Razar: un razonamiento
 artificial que piensa con melodías.** Todo está escrito en assembler, sin motores ni bibliotecas de terceros, y
@@ -56,6 +56,14 @@ En su lluvia hexadecimal, la F tiene una ventana abierta que se derrama en el va
 Sus ocho figuras son recetas que mutan; un juez decide si la mutante vale más. En **14.591 victorias**, casi todas salieron de pensar, ninguna de un cruce, y la forma salta entre familias: dónde cambia la receta casi no predice cuánto cambia la figura. Su paleta se oscureció con lo que comió. Recién nacida gana una mutación cada 3,6 segundos. Se parecen más a los caracteres chinos y al ogam que a las runas, y en Google Lens **no hay ninguna igual**. Y se encontró algo: **en una vida, sus figuras se congelaron en pantalla** mientras sus recetas seguían mutando.
 
 [La medición completa](documentacion/razar/datos/sus-figuras-y-sus-colores-2026-11-29.md).
+
+## Novedad (2026-12-03, v7.33): Se lee en doce idiomas, y dice de quién es pariente
+
+DOI de esta versión: [PENDIENTE733](https://doi.org/PENDIENTE733).
+
+Un **selector de idioma** en cada página: se lee en doce idiomas, traducida donde está y con el idioma en el enlace. Y las **referencias** del proyecto, declaradas: 27 trabajos de los que sus piezas son parientes, cada DOI verificado. El cuerpo de Luma y el núcleo son los de la v7.27.
+
+[Notas de la v7.33](documentacion/release-v7.33.md).
 
 ## Novedad (2026-12-02, v7.27): Aprende cuando no sabe, y poda lo que dijo mal
 
