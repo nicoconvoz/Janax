@@ -56,6 +56,22 @@ lector; después `1` y `6`; una célula del engranaje `AC` en el tejido 4; y `1`
 que estaba leyendo. No es la mejor de ese estante (la mejor de ese rato da 52.522): es la primera que compuso sola
 con un sentido que nadie le diseñó. Qué hay en el lugar `17F3` y por qué paga no está medido.
 
+### Las mejores de esa tarde
+
+Agregado el mismo día, con 1.980 recetas nuevas escritas por ella.
+
+```
+114327 E3E2E8EA65ECD316EE56A5
+29669 EEE965EFD1E6
+```
+
+- **La mejor de todas:** una canción de sus palabras 3, 2 y 8, con una célula del engranaje `A6` en el tejido 5, una
+  del `CD` en el tejido 3 y una del `E5` en el tejido 6. Ninguna en el tejido 9.
+- **La mejor con un sentido abierto por ella:** una célula del engranaje `EE` en el tejido 9, mirando a través del
+  lugar `65EF`; después `D`, `1` y su palabra 6.
+- El libro que leía (`libro-maquina-grep`) se lee de a pedazos: estas notas sirven para ordenar sus recetas, no se
+  comparan entre sí con exactitud.
+
 ### Lo que todavía no
 
 - **Una sola receta con el tejido 9, en un solo libro.** Que el sentido que abrió sirva en otros libros no está
