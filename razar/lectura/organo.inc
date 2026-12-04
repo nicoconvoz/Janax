@@ -76,6 +76,19 @@ ORGT  = 7F00h                   ; the words: 8 x {its first sixteen letters, the
 ;                       ends who reads outside its memory), and her body knows a reading that said nothing as the
 ;                       worst; one that never ends is ended by the cage she gives it (gen_leer.py: r_read_launch).
 ;                       Cut by the end of its sixteen letters, it is no cell.
+;   9  A SENSE OF HERS, opened by the cell itself (the Capitan, 2026-12-04: "que descubra, que experimente, que
+;                       aplique, que cree nuevos sentidos sensoriales incluso"). The senses A and F were made by
+;                       hand from what its own eating already measured: F is a word BLURRED, its own count in the
+;                       table ROOMC points to. This is that same look with the table said by the cell: four letters
+;                       more, a place of this reader's memory as in tissue 8. From there to the next hole the eye
+;                       looks THROUGH that place: what it sees, a word's number, becomes that word's entry in the
+;                       table the place points to; and the cell's gear is a lens on it. With the place of ROOMC
+;                       it reads bit by bit as the blurred eye (measured). It only reads, so it can not hang and
+;                       needs no cage; a place that points outside her memory ends that reading, never her. Out
+;                       of the row there is nothing to look up: the look is 0. Like her looks, it neither says
+;                       nor hears. Measured on 95 KB of the New Testament, every place of the 4080 it is born
+;                       with, before 438516: 3413 see nothing, 272 see worse, 375 end the reading and 5 see
+;                       better; the best is the row of the text itself (ROOMT), which nobody designed.
 ; Any other number is of another part of her (her body: gen_leer.py) or of no tissue yet. Nobody says which tissue a
 ; gear is for: a recipe says the cell it wants, and the cell that pays where it is expressed is the one that stays
 ; alive in her.
@@ -83,7 +96,7 @@ ORGT  = 7F00h                   ; the words: 8 x {its first sixteen letters, the
 ; y la firma"; "si quiere mover un dedo, el dedo se comunica con las celulas y musculos y esqueleto y cerebro y
 ; corazon, y cobra sentido el movimiento"). A cell does not act alone: what it changes, every other tissue hears.
 ;   - Each tissue has a word here, whether this organ uses it or not: the ones above have theirs (the frame, where
-;     the eye is, how it sees, the bolita, a place of hers); every other number, 5, 6 and 9 to F, has a word that
+;     the eye is, how it sees, the bolita, a place of hers); every other number, 5, 6 and A to F, has a word that
 ;     only carries the signal from one cell to another.
 ;   - THE DIFFERENCE. A cell says only what it changed in its tissue (after minus before), never the whole.
 ;   - THE SIGNATURE is whose it is: its tissue. Nobody hears itself.
@@ -109,6 +122,7 @@ ORGBT = 7E40h                   ; the one it was launched with: the most it may 
 ORGH  = 7E20h                   ; 1 = her heart is not at rest (a cell changed its bolita since the last hole)
 ORGS1 = 7E28h                   ; the eye, kept while the kernel is asked (a request uses its registers)
 ORGS2 = 7E30h
+ORGR  = 7AB0h                   ; tissue 9: the place her eye looks through, plus one (0: none)
 ORGA  = 7E38h                   ; a cell on a place of hers: its address
 ORGCA = 7900h                   ; her cells talking: all that was said since the last hole (the sum of the differences)
 ORGCT = 7908h                   ; what each tissue said (16 words, by its number)
@@ -170,6 +184,7 @@ og_some:
   jst j1, j1, ORGQ3
   jst j1, j1, ORGIN
   jst j1, j1, ORGP
+  jst j1, j1, ORGR
   jld j13, j1, ORGW
   jst j13, j1, ORGL
 jwhile j13
@@ -299,6 +314,7 @@ og_l5:
   jldi j11, 0
   jldi j1, 0                    ; (a hole says its word as it is: no lens)
   jst j1, j1, ORGP
+  jst j1, j1, ORGR
   jcall og_rest
   jcall og_look
   jcall0 j1, post               ; (a frame is made only of its letters: after a hole, it starts again, and the
@@ -312,6 +328,7 @@ og_l6:
   jldi j11, 0
   jldi j1, 0                    ; (a hole says its word as it is: no lens)
   jst j1, j1, ORGP
+  jst j1, j1, ORGR
   jcall og_rest
   jcall og_look
   jcall0 j1, post               ; (a frame is made only of its letters: after a hole, it starts again, and the
@@ -325,6 +342,7 @@ og_l7:
   jldi j11, 0
   jldi j1, 0                    ; (a hole says its word as it is: no lens)
   jst j1, j1, ORGP
+  jst j1, j1, ORGR
   jcall og_rest
   jcall og_look
   jcall0 j1, post               ; (a frame is made only of its letters: after a hole, it starts again, and the
@@ -338,6 +356,7 @@ og_l8:
   jldi j11, 0
   jldi j1, 0                    ; (a hole says its word as it is: no lens)
   jst j1, j1, ORGP
+  jst j1, j1, ORGR
   jcall og_rest
   jcall og_look
   jcall0 j1, post               ; (a frame is made only of its letters: after a hole, it starts again, and the
@@ -442,6 +461,9 @@ og_lens:
   jldi j1, 8
   jsub j1, j14, j1
   jjz j1, og_t8
+  jldi j1, 9
+  jsub j1, j14, j1
+  jjz j1, og_t9
   jldi j1, 0                    ; any other tissue: its word that only carries
   jld j9, j1, ORGCI
   jld j3, j9, ORGCS
@@ -533,6 +555,34 @@ og_t8_lap:
   jld j9, j1, ORGA
   jst j3, j9, 0
   jjmp og_lap
+og_t9:
+  jldi j9, 0                    ; a sense of hers: its four letters, a place (as tissue 8)
+  jldi j4, 4
+og_t9_lap:
+  jldi j1, 0
+  jld j13, j1, ORGL
+  jjz j13, og_lap               ; (cut by the end of its sixteen: no cell)
+  jldi j14, 15
+  jand j14, j13, j14
+  jldi j1, 4
+  jshr j13, j13, j1
+  jldi j1, 0
+  jst j13, j1, ORGL
+  jldi j1, 15
+  jmul j9, j9, j1
+  jadd j9, j9, j14
+  jldi j1, 1
+  jsub j9, j9, j1
+  jsub j4, j4, j1
+  jjnz j4, og_t9_lap
+  jldi j1, 3
+  jshl j9, j9, j1
+  jldi j1, 1
+  jadd j9, j9, j1
+  jldi j1, 0
+  jst j9, j1, ORGR              ; the eye looks through that place from here to the next hole,
+  jld j13, j1, ORGN
+  jjmp og_eye                   ; and its gear is a lens on what it sees there
 ; A cell is said: j3 = its tissue as it is -> j3 = as it leaves it (its gear ORGN, its tissue's number times 8 in
 ; ORGCI). Its own work, then what it had not heard of the others through its own gear, then what it changed is said.
 ; Uses j1, j4, j6, j7, j9, j13, j14 (j1 = 0 after).
@@ -688,6 +738,17 @@ og_look:
   jld j7, j1, ROOMT
   jadd j9, j9, j7
   jld j3, j9, 0
+  jld j7, j1, ORGR              ; through a place of hers (tissue 9): the word's own entry in the table
+  jjz j7, ol_own                ; that place points to
+  jldi j6, 1
+  jsub j7, j7, j6
+  jld j7, j7, 0
+  jldi j6, 3
+  jshl j3, j3, j6
+  jadd j3, j3, j7
+  jld j3, j3, 0
+  jjmp ol_out
+ol_own:
   jjz j11, ol_out               ; sharp: the word
   jshl j3, j3, j6
   jld j7, j1, ROOMC

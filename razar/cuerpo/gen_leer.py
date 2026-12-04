@@ -99,6 +99,11 @@ HER TISSUES (the Capitan: "rearticular por tipo de celula en evolucion... no es 
   her. Such a reading could also never end, so it is the only one she cages (34): it may row as much as all her
   finished readings together have rowed (so what she can lose to cages is never more than what she has read; with
   nothing read yet she does not send one).
+  A SENSE SHE OPENS HERSELF is tissue 9 (the Capitan, 2026-12-04: "no solo quiero que ahorre bits: quiero que tenga
+  funcion... que descubra, que experimente, que aplique, que cree nuevos sentidos sensoriales incluso"). Four
+  letters more say a place of her reader's memory, as in tissue 8, and from there to the next hole her eye looks
+  through the table that place points to (organo.inc). She proposes it by her luck as any other tissue, with a
+  place of what her reader is born with; it only reads, so it is not caged; her one judge keeps the ones that pay.
 SHE TAKES HER OWN CODE APART (the Capitan, 2026-11-20: "usa el antiguo creador de organos... aplicala a lo nuevo, al
   codigo maquina, al ensamblador, y completa a LUMA"). Razar wrote his own organ and built himself inside Janax, with
   nobody outside. With that same freedom she makes her gears herself now (r_gears): born without them, she reads her
@@ -267,11 +272,12 @@ FLC, FLB = 0x3000, 0x3001    # a recipe said flat, its words opened: how many le
 FLO = FLB + 0x200            # and for each the letter of the sentence it came from (1 the first)
 WORDS = 0x7F00               # in her reader's initial data: her words (organo.inc: ORGT)
 GEARS, NGEARS = 0x4400, 105  # and her gears (organo.inc: ORGGT), 80h bytes each: the file "engranajes" of her house.
-TISSUES = 8                  # the tissues a gear can be expressed in today (a cell says which, a letter from 1 to F):
+TISSUES = 9                  # the tissues a gear can be expressed in today (a cell says which, a letter from 1 to F):
                              # 1 her looks, 2 the frame, 3 where her eye is, 4 how it sees (her reader: organo.inc);
                              # 5 where her pen is, 6 where it heads (her body, here); 7 her heart (the turn the
                              # kernel gives the cabin that says it); 8 any word of her reader's memory, said by the
-                             # cell with four letters more. The other numbers are free.
+                             # cell with four letters more; 9 a sense she opens: a place of it too, which her
+                             # eye looks through. The other numbers are free.
 HB, HCH = 0x1900, 0x1908     # her heart, in her body: its bolita plus one (0: not asked yet), 1 = not at rest
 HBT = 0x1928                 # the bolita she was launched with: the most she may have
 CALL, CTOT, CHH, CTS = 0x1930, 0x1940, 0x19C0, 0x1A40   # her cells talking, in her body: all that was said since the last
@@ -8267,11 +8273,12 @@ def make(g, ST, free):
         J("jldb j2, j1, 1", "jldb j3, j1, 2", "jldb j4, j1, 3", "jldi j10, 9", "jsub j2, j2, j10", "jldi j10, 15", "jmul j2, j2, j10", "jadd j2, j2, j3",
           "jldi j10, 1", "jsub j2, j2, j10")
         st("j2", "GK"); st("j4", "GN0"); g["incg"]("GFI", 3)
-        ld("j4", "GN0"); J("jldi j10, 8", "jsub j10, j4, j10", "jjnz j10, grow_cell")
+        ld("j4", "GN0"); J("jldi j10, 8", "jsub j10, j4, j10", "jjz j10, grow_place", "jldi j3, 1", "jsub j10, j10, j3", "jjnz j10, grow_cell")
+        o("grow_place:")
         g["incg"]("GFI", 4)             # (a cell on a place of her reader: its four letters are not of her body)
         o("grow_cell:")
         ld("j2", "GK"); gl("j10", NGE); J("jsub j10, j2, j10", "jjnn j10, grow_letter")
-        ld("j4", "GN0"); J("jldi j10, 8", "jsub j10, j4, j10", "jjz j10, grow_letter",
+        ld("j4", "GN0"); J("jldi j10, 8", "jsub j10, j4, j10", "jjz j10, grow_letter", "jldi j10, 9", "jsub j10, j4, j10", "jjz j10, grow_letter",
                            "jldi j10, 5", "jsub j10, j4, j10", "jjz j10, grow_pen", "jldi j10, 7", "jsub j10, j4, j10", "jjz j10, grow_heart",
                            "jldi j10, 6", "jsub j10, j4, j10", "jjz j10, grow_head")
         o("  ; any other tissue: here it has a word that only carries what her cells say")
@@ -8518,15 +8525,20 @@ def make(g, ST, free):
             J("jldi j10, 1", "jadd j12, j11, j10", "jsub j10, j12, %s" % n, "jjnn j10, %s" % skip3,
               "jldi j10, 15", "jand j12, %s, j10" % idx, "jldi j10, 13", "jsub j12, j12, j10", "jjz j12, %s" % skip3)
             a = g["lab"]("cell")
-            J("jadd j12, %s, j11" % rec, "jldb j12, j12, 2", "jldi j10, 8", "jsub j12, j12, j10", "jjnz j12, %s" % a)
-            o("  ; on a place of her reader (tissue 8): its four letters more, if it has them in the same sixteen -> the")
-            o("  ; eight stay (FLH = 1); else her reader takes what is left of that sixteen and there is no cell")
+            J("jadd j12, %s, j11" % rec, "jldb j12, j12, 2", "jldi j10, 8", "jsub j12, j12, j10", "jjz j12, %s_pl" % a,
+              "jldi j10, 1", "jsub j10, j12, j10", "jjnz j10, %s" % a)
+            o("%s_pl:" % a)
+            o("  ; on a place of her reader (tissue 8, or 9 her sense): its four letters more, if it has them in the same")
+            o("  ; sixteen -> the eight stay (FLH = 1 for 8, the caged one); else her reader takes what is left and there is no cell")
             J("jldi j10, 15", "jand j12, %s, j10" % idx, "jldi j10, 9", "jsub j12, j12, j10", "jjnn j12, %s_cut" % a,
               "jldi j10, 7", "jadd j12, %s, j10" % idx, "jsub j10, j12, %s" % n, "jjnn j10, %s_cut" % a)
             J("jldi j5, 14"); emit("j7"); emit("j7", "j6")
             for k in range(1, 7):
                 J("jadd j5, %s, j11" % rec, "jldb j5, j5, %d" % k); emit("j7")
-            J("jldi j10, 1"); gs("j10", FLG); gs("j10", FLH); J("jldi j10, 8", "jadd %s, %s, j10" % (idx, idx), "jjmp %s" % back)
+            J("jldi j10, 1"); gs("j10", FLG)
+            J("jadd j12, %s, j11" % rec, "jldb j12, j12, 2", "jldi j10, 8", "jsub j12, j12, j10", "jjnz j12, %s_nc" % a, "jldi j10, 1"); gs("j10", FLH)
+            o("%s_nc:" % a)
+            J("jldi j10, 8", "jadd %s, %s, j10" % (idx, idx), "jjmp %s" % back)
             o("%s_cut:" % a)
             J("jldi j10, 15", "jor %s, %s, j10" % (idx, idx), "jldi j10, 1", "jadd %s, %s, j10" % (idx, idx), "jjmp %s" % back)
             o("%s:" % a)
@@ -8841,8 +8853,9 @@ def make(g, ST, free):
         li("j7", B + RREC); J("jldb j3, j7, 0", "jjz j3, rp_l_next")
         gl("j1", NGE); J("jcall r_randmod"); gs("j0", T2); J("jldi j1, %d" % TISSUES, "jcall r_randmod", "jldi j10, 1", "jadd j0, j0, j10"); gs("j0", T3)
         J("jldi j1, 4"); gs("j1", CL); gs("j14", PLC)
-        gl("j1", T3); J("jldi j10, 8", "jsub j10, j1, j10", "jjnz j10, rp_l_len")
-        o("  ; a tissue she opens: a word of what her reader is born with (its initial data), by luck; her luck with the")
+        gl("j1", T3); J("jldi j10, 8", "jsub j10, j1, j10", "jjz j10, rp_l_pl", "jldi j11, 1", "jsub j10, j10, j11", "jjnz j10, rp_l_len")
+        o("rp_l_pl:")
+        o("  ; a tissue she opens (8), or a sense (9): a word of what her reader is born with, by luck; her luck with the")
         o("  ; letters moves it from there, anywhere")
         J("jldi j1, 8"); gs("j1", CL); li("j1", DLEN // 8); J("jcall r_randmod"); gs("j0", PLC)
         o("rp_l_len:                       ; room for its letters (a recipe has room for 31)")

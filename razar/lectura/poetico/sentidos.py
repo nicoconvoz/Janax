@@ -124,10 +124,10 @@ GEARS = {1: [gear_word(0x01, 0, 0, 0), gear_word(0x02, 1, 1, 0)], 2: [gear_word(
          4: [gear_word(0x01, 0, 0, 1), gear_word(0x02, 1, 1, 0)]}        # gear 4 adds 1
 # A cell is four letters: E, the two of its gear (E91 is gear 1, E92 gear 2, E93 gear 3, which is not there) and its
 # tissue: 1 her looks, 2 the frame, 3 where her eye is, 4 how it sees; 5 and 6 are of her body, 7 her heart, 8 a place
-# of hers said with four letters more, and 9 of nothing yet.
+# of hers said with four letters more, 9 a sense she opens (a place too), and A to F of nothing yet.
 LENSES = [("38A516", None), ("E91138A516", "38A516"), ("38E911A516", "38A516"), ("E91238A516", "38A516"), ("E91438A516", None),
           ("38E921A516", None), ("E92138A516", None), ("38E922A516", None), ("38E923A516", None), ("38E924A516", None),
-          ("38E925A516", "38A516"), ("38E929A516", "38A516"), ("E93138A516", "38A516"), ("38A5E92", "38A5"), ("38A5", None),
+          ("38E925A516", "38A516"), ("38E92AA516", "38A516"), ("E93138A516", "38A516"), ("38A5E92", "38A5"), ("38A5", None),
           ("E19", "38A5169"), ("38A5169", None),
           # 7, her heart: the turn the kernel gives this reader, through the gear (what it reads does not change);
           # 8, a place of hers said with four letters more (base fifteen, each letter less one): 23F7 is a word that
@@ -137,10 +137,14 @@ LENSES = [("38A516", None), ("E91138A516", "38A516"), ("38E911A516", "38A516"), 
           # HER CELLS TALK. A cell on where her eye is, with the gear that adds 1, moves it a word ahead (as the
           # letter C) and says 1; a cell on how it sees, with the gear that adds 0, changes nothing by itself but hears
           # that 1 through its gear and blurs (as the letter D). So the two cells must read as the letters C and D;
-          # the same through a tissue that only carries (9), which hears the eye and is heard by how it sees; and the
+          # the same through a tissue that only carries (A), which hears the eye and is heard by how it sees; and the
           # one that only listens, alone, hears nobody
           ("38CDA516", None), ("38E943E914A516", "38CDA516"), ("38E943A516", "38CA516"), ("38CA516", None),
-          ("38E914A516", "38A516"), ("38E949E914A516", "38DA516"), ("38DA516", None)]
+          ("38E914A516", "38A516"), ("38E94AE914A516", "38DA516"), ("38DA516", None),
+          # 9, A SENSE SHE OPENS: four letters more say a place, and to the next hole her eye looks through the table
+          # that place points to. 1397 is the place of ROOMC, so with the gear that adds 0 it must read as the
+          # blurred eye (D); cut short, no cell
+          ("E9191397438516", "D438516"), ("D438516", None), ("E919139738516", "D38516"), ("D38516", None), ("38E9191", "38")]
 
 
 def lentes():

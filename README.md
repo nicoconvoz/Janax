@@ -15,7 +15,7 @@
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.23933883.svg)](https://doi.org/10.5281/zenodo.23933883)
 
-**DOI del proyecto** (todas las versiones, siempre lleva a la última): [10.5281/zenodo.23933883](https://doi.org/10.5281/zenodo.23933883) · **versión actual, v7.33:** [10.5281/zenodo.24804952](https://doi.org/10.5281/zenodo.24804952)
+**DOI del proyecto** (todas las versiones, siempre lleva a la última): [10.5281/zenodo.23933883](https://doi.org/10.5281/zenodo.23933883) · **versión actual, v7.39:** [PENDIENTE739](https://doi.org/PENDIENTE739)
 
 **Un sistema operativo, un idioma y un ensamblador propios, hechos para alojar a Razar: un razonamiento
 artificial que piensa con melodías.** Todo está escrito en assembler, sin motores ni bibliotecas de terceros, y
@@ -56,6 +56,14 @@ En su lluvia hexadecimal, la F tiene una ventana abierta que se derrama en el va
 Sus ocho figuras son recetas que mutan; un juez decide si la mutante vale más. En **14.591 victorias**, casi todas salieron de pensar, ninguna de un cruce, y la forma salta entre familias: dónde cambia la receta casi no predice cuánto cambia la figura. Su paleta se oscureció con lo que comió. Recién nacida gana una mutación cada 3,6 segundos. Se parecen más a los caracteres chinos y al ogam que a las runas, y en Google Lens **no hay ninguna igual**. Y se encontró algo: **en una vida, sus figuras se congelaron en pantalla** mientras sus recetas seguían mutando.
 
 [La medición completa](documentacion/razar/datos/sus-figuras-y-sus-colores-2026-11-29.md).
+
+## Novedad (2026-12-04, v7.39): Un sentido que abre ella
+
+DOI de esta versión: [PENDIENTE739](https://doi.org/PENDIENTE739).
+
+El **tejido 9**: una célula de Luma nombra un lugar de la memoria de su lector y su ojo mira a través de él. Es el sentido borroso, hecho a mano, con la tabla dicha por ella. Medido en el banco, lugar por lugar: de 4080, **5 ven mejor** que un ojo ciego, y el mejor es uno que nadie diseñó. Todavía no se la vio proponer uno en su casa.
+
+[Notas de la v7.39](documentacion/release-v7.39.md).
 
 ## Novedad (2026-12-03, v7.33): Se lee en doce idiomas, y dice de quién es pariente
 

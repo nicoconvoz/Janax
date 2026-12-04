@@ -597,6 +597,7 @@ Variables de trabajo del lector de órganos (en la misma sala):
 | `7A88h` | `ORGCD` | 1 = algo se dijo |
 | `7A90h`, `7A98h`, `7AA0h` | `ORGCO`, `ORGCN`, `ORGCI` | tejido antes, después, número de tejido × 8 |
 | `7AA8h` | `ORGCE` | veces que una célula oyó a otra en toda la lectura (no se olvida) |
+| `7AB0h` | `ORGR` | tejido 9: 8·lugar + 1 por el que mira el ojo (0: ninguno) |
 
 ### 10.2 Máquina de estado
 
@@ -646,7 +647,7 @@ en `og_lap` como cualquier letra ya ejecutada: es una letra nula que se consume 
 (`razar/lectura/organo.inc:182-228`, según el flujo de control). Ninguna de las letras 10 a 15 llama a `post`: 10 y 15
 mezclan en el marco, 11 a 13 sólo mueven o cambian el ojo y 14 abre una palabra o una célula.
 
-**Invariante de tramo.** `>` y sus argumentos (la `k` de una palabra; `g2`, `t` y, en el tejido 8, `d1..d4` de una
+**Invariante de tramo.** `>` y sus argumentos (la `k` de una palabra; `g2`, `t` y, en los tejidos 8 y 9, `d1..d4` de una
 célula) se toman sólo de `ORGL`, el tramo de 16 nibbles que se está leyendo. Si `ORGL` queda en 0 antes de completar
 la construcción, ésta se descarta y no se toman nibbles de `ORGQ1`..`ORGQ3` (`razar/lectura/organo.inc:374-375,403-404,
 416,512-513`). Una construcción no puede cruzar el límite entre la letra 16.ª y la 17.ª.
@@ -656,7 +657,10 @@ la construcción, ésta se descarta y no se toman nibbles de `ORGQ1`..`ORGQ3` (`
 `og_look(j5)` (`razar/lectura/organo.inc:665-715`): índice `i = (WAT − ROOMT)/8 + j10 + j5`.
 
 - Si `i < 0` o `i ≥ NTOK`: `j3` = 0.
-- Si no: `j3` = `ROOMT[i]`; si `j11` ≠ 0, `j3` = `ROOMC[j3]` (veces leída donde aprende).
+- Si no: `j3` = `ROOMT[i]`. Si `ORGR` ≠ 0 ([tejido 9](#106-células-y-tejidos)): `p` = `mem[ORGR − 1]`, `j3` =
+  `mem[p + 8·j3]` (la entrada de esa palabra en la tabla a la que apunta el lugar), y el ojo borroso no se aplica.
+  Si `ORGR` = 0 y `j11` ≠ 0, `j3` = `ROOMC[j3]` (veces leída donde aprende). Con el lugar de `ROOMC` (`1200h`,
+  letras `1397`) el tejido 9 lee bit a bit lo mismo que el ojo borroso (medido).
 - Luego, para cada lente de `ORGP` desde el byte bajo (la última dicha primero) hasta que no quedan bytes ≠ 0:
   `j3` = `engranaje(byte, j3)`. Las lentes se aplican también a una mirada 0.
 
@@ -696,7 +700,8 @@ Una célula son cuatro letras: `>` `g1` `g2` `t` con `g1` ∈ 9..15 (`razar/lect
 | 4 | nitidez del ojo | `j11` = `og_cell(j11)` (≠ 0 = borroso) |
 | 7 | corazón | [§10.9](#109-corazón-tejido-7) |
 | 8 | un lugar de la memoria | cuatro letras más `d1..d4`: `a = ((((d1−1)·15 + d2−1)·15 + d3−1)·15 + d4−1)`; si se cortan, no hay célula; `ORGA` = `8a`; `mem[8a]` = `og_cell(mem[8a])`. Alcanza 50625 palabras; un lugar fuera de la memoria termina al lector (el núcleo corta) |
-| 0, 5, 6, 9..15 | portador | `ORGCS[t]` = `og_cell(ORGCS[t])` |
+| 9 | un sentido que abre ella | cuatro letras más `d1..d4`, el mismo lugar `a` que en el tejido 8; si se cortan, no hay célula; `ORGR` = `8a + 1`; desde ahí el ojo mira **a través** de ese lugar ([§10.4](#104-la-mirada-og_look)), y el engranaje `G` entra como lente (`ORGP`, igual que el tejido 1). Sólo lee: no dice ni oye, no pide nada al núcleo y no necesita jaula. `ORGR` vuelve a 0 al arrancar y en los huecos 5 a 8 (no en el 9, como `ORGP`). Un lugar o una tabla fuera de la memoria terminan esa lectura (el núcleo corta), no a ella |
+| 0, 5, 6, 10..15 | portador | `ORGCS[t]` = `og_cell(ORGCS[t])` |
 
 ### 10.7 Engranajes: formato de 128 bytes
 
