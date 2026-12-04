@@ -50,6 +50,7 @@ chput
 cmchoose
 cmfind
 cmhash
+cmmeasure
 cmprio
 cmsave
 cmseen
