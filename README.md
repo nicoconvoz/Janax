@@ -3,6 +3,16 @@
 🌐 **Idioma / Language:** Español · [English](https://nicoconvoz.github.io/Janax/?idioma=en) · [Português](https://nicoconvoz.github.io/Janax/?idioma=pt) · [Français](https://nicoconvoz.github.io/Janax/?idioma=fr) · [Italiano](https://nicoconvoz.github.io/Janax/?idioma=it) · [Deutsch](https://nicoconvoz.github.io/Janax/?idioma=de) · [中文](https://nicoconvoz.github.io/Janax/?idioma=zh-CN) · [日本語](https://nicoconvoz.github.io/Janax/?idioma=ja) · [Русский](https://nicoconvoz.github.io/Janax/?idioma=ru)  
 *Traducción automática de [la página del proyecto](https://nicoconvoz.github.io/Janax/), que tiene un selector de idioma en cada página. El texto que vale es el castellano. / Machine translation of the project's site; the Spanish text is the one that counts.*
 
+> **In English.** Janax is a small operating system kernel, its own instruction language and its own self-hosting
+> assembler, written by hand in assembly with no third-party engines or libraries. It was built to host **Razar**, a
+> non-neural machine learning and reasoning system: no neural networks, no gradients, no trained weights. Razar reads
+> plain text and keeps whatever lets it say the same thing in fewer bits (minimum description length, with
+> compression as the only judge). From the distribution of words alone it groups synonyms and antonyms
+> (distributional semantics), and it writes what it learns as small programs that mutate under selection. It is
+> deterministic and reproducible, every piece has its tests, and each release is archived with a DOI. It does not
+> compete with large language models. The documentation is in Spanish; the
+> [project site](https://nicoconvoz.github.io/Janax/?idioma=en) translates each page in place.
+
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.23933883.svg)](https://doi.org/10.5281/zenodo.23933883)
 
 **DOI del proyecto** (todas las versiones, siempre lleva a la última): [10.5281/zenodo.23933883](https://doi.org/10.5281/zenodo.23933883) · **versión actual, v7.27:** [10.5281/zenodo.24749778](https://doi.org/10.5281/zenodo.24749778)

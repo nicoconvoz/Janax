@@ -13,7 +13,7 @@ contact:
     email: "ingenieriaaplicada@opendoors.com.ar"
 license: Apache-2.0
 version: "7.27"
-date-released: "2026-11-24"
+date-released: "2026-12-02"
 doi: "10.5281/zenodo.23933883"
 repository-code: "https://github.com/nicoconvoz/Janax"
 keywords:
@@ -24,3 +24,9 @@ keywords:
   - "Janax"
   - "emergent communication"
   - "Lewis signaling game"
+  - "minimum description length"
+  - "machine learning"
+  - "distributional semantics"
+  - "data compression"
+  - "programming language"
+  - "self-hosting assembler"

@@ -169,6 +169,42 @@ def ficha():
     if not n:
         s = s.replace("<style>", bloque + "<style>", 1)
     open(ruta, "w", encoding="utf-8", newline="").write(s)
+    codemeta(campo, nombre, autor, claves, actual)
+
+
+# What the project is, in English: a catalogue of research software reads this language, and the README is in Spanish
+EN_INGLES = ("Janax is a small operating system kernel, its own instruction language and its own self-hosting assembler, "
+             "written by hand in assembly with no third-party engines or libraries. It was built to host Razar, a "
+             "non-neural machine learning and reasoning system: no neural networks, no gradients, no trained weights. "
+             "Razar reads plain text and keeps whatever lets it say the same thing in fewer bits (minimum description "
+             "length, with compression as the only judge). The documentation is in Spanish.")
+
+
+def codemeta(campo, nombre, autor, claves, actual):
+    """Writes codemeta.json at the top of the project (CodeMeta 3.0, the description of research software that
+    catalogues such as science.ecosyste.ms look for). Every value comes from CITATION.cff, as the front page's
+    data does, so running this script at each release keeps it true."""
+    import json
+    doi = "https://doi.org/" + campo("doi")
+    d = {"@context": "https://w3id.org/codemeta/3.0", "@type": "SoftwareSourceCode", "name": campo("title"),
+         "description": EN_INGLES + " / " + campo("abstract"),
+         "codeRepository": campo("repository-code"), "url": SITIO, "identifier": doi,
+         "license": "https://spdx.org/licenses/" + (re.search(r"^license:\s*(\S+)", cff_texto(), re.M) or [None, "Apache-2.0"])[1],
+         "version": campo("version"), "dateModified": campo("date-released"),
+         "programmingLanguage": [{"@type": "ComputerLanguage", "name": "Assembly"}, {"@type": "ComputerLanguage", "name": "Janax"}],
+         "operatingSystem": "Windows", "applicationCategory": "Research software",
+         "developmentStatus": "active", "inLanguage": "es", "keywords": claves,
+         "author": [{"@type": "Person", "givenName": autor("given-names"), "familyName": autor("family-names"), "name": nombre}],
+         "issueTracker": campo("repository-code") + "/issues",
+         "releaseNotes": campo("repository-code") + "/blob/master/documentacion/release-v%s.md" % campo("version"),
+         "sameAs": [doi]}
+    if actual and actual.group(1) == d["version"]:
+        d["sameAs"].append("https://doi.org/" + actual.group(2))
+    open(os.path.join(RAIZ, "codemeta.json"), "w", encoding="utf-8", newline="\n").write(json.dumps(d, ensure_ascii=False, indent=2) + "\n")
+
+
+def cff_texto():
+    return open(os.path.join(RAIZ, "CITATION.cff"), encoding="utf-8").read()
 
 
 def main():
