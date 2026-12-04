@@ -113,7 +113,7 @@ cadena de `luma.jsm`.
 |---|---|---|
 | `razar/cuerpo/aprendido.txt` | Líneas `organos <ruta>`, `torrecita <letras> <usos>`, `opuesto <a> <b> <n>`; `#` comenta. | `razar/cuerpo/gen_formas.py:19-29` |
 | [Archivo de paisaje](06-razar-lectura-y-organos.md#127-paisaje-y-auditoría) nombrado por `organos` | Líneas `organo <letras> = <puntaje>`; se ordenan por puntaje descendente (estable); las 8 primeras son las semillas. | `razar/cuerpo/gen_formas.py:30-35`, `razar/cuerpo/gen_formas.py:47-48` |
-| [`razar/lectura/organo.inc`](06-razar-lectura-y-organos.md#10-el-lector-de-órganos-organoinc) | [`ALPHA`](06-razar-lectura-y-organos.md#103-el-alfabeto) = FNV-1a (sin forzar bit) del archivo con CRLF→LF, desplazado 1 bit a la derecha. | `razar/cuerpo/gen_leer.py:236` |
+| [`razar/lectura/organo.inc`](06-razar-lectura-y-organos.md#10-el-lector-de-órganos-organoinc) | [`ALPHA`](06-razar-lectura-y-organos.md#103-el-alfabeto) = FNV-1a (sin forzar bit) del código del archivo (CRLF→LF, sin comentarios `;`, sin líneas en blanco, espacios unidos: `organ_code`), desplazado 1 bit a la derecha. `ALPHAS_SAME` lista los alfabetos anteriores que leen igual. | `razar/cuerpo/gen_leer.py:236` |
 | `gen_luma.py`, `gen_leer.py`, `gen_formas.py`, `gen_comer.py`, `gen_vida.py` y los 7 archivos `READER` de `razar/lectura` | Sello de construcción: SHA-256 de todos (CRLF→LF), primeros 8 bytes en little-endian, `>> 2 | 1`. | `razar/cuerpo/gen_leer.py:227`, `razar/cuerpo/gen_leer.py:237-242` |
 | `razar/lectura/pulso.jsm` y `READER` | Texto de la lectora incluido y nombres para el renombrado `b_`. | `razar/cuerpo/gen_leer.py:8700-8707` |
 | `razar/cuerpo/gen_comer.py` | `gen_luma` extrae `CHEAD`, `TN_LIDX` y `TN_LNUM` por expresión regular. | `razar/cuerpo/gen_luma.py:199` |
@@ -380,9 +380,9 @@ Orden emitido (`razar/cuerpo/gen_formas.py:217-283`, `razar/cuerpo/gen_luma.py:1
 5. `r_load_forms`; por cada forma, su origen en el centro de su cuarto y `r_regrow`; `r_recompute`;
    `r_clear_hash`; `r_load_archive`; `r_new_walk`; `r_save_forms`.
 
-Como la pensadora recorre los pasos 1–4 hasta `RD.init()` inclusive, también ejecuta `r_un_libro` ([§8.8.7](#887-turno-y-rotación-de-libros)),
-`v_init` y `r_free_load` al nacer. Si existe `turno`, esto vuelve a rotar los libros en la casa después de que
-el cuerpo lo hizo (consecuencia deducida del orden del código; no verificada en ejecución).
+Como la pensadora recorre los pasos 1–4 hasta `RD.init()` inclusive, también ejecuta `v_init` y `r_free_load` al nacer.
+`r_un_libro` ([§8.8.7](#887-turno-y-rotación-de-libros)) sólo lo ejecuta el cuerpo (`PENS` = 0): hasta la v7.39 la pensadora
+volvía a rotar los libros después de él (medido el 2026-12-04: un libro recién puesto duró un minuto en el estante).
 
 ### 4.3 Bucle principal
 
@@ -410,6 +410,17 @@ cuadro.
 `r_pens_free` ([§5.3](#53-secuencias)). En la primera llamada de una vida: `FIRST` = 1, `WOKE` = `SLEPT`, `SLEPT` = 0, y si
 `WOKE` ≠ 0 y `NEWST` ≠ 0 (sello de construcción distinto del guardado, `razar/cuerpo/gen_leer.py:8148`),
 `S4`++; si `PMARK` ≠ 0 restaura la paleta `PALS`.
+
+**Su silla en la mesa de la evolución** (`r_read_seat`, `razar/cuerpo/gen_leer.py`; v7.43). Aparte de los actos, en cada
+cuadro (`frame:`, `razar/cuerpo/gen_formas.py`, después de `r_read_poll`) se llama `r_read_seat`: si no hay lector
+(`RKID` = 0), `r_read_pick` elige qué leer y `r_read_launch` lo lanza; devuelve `j0` = 1 si salió un lector. El acto de
+leer de su voluntad llama a la misma rutina. En `r_read_pick`, con formas sin leer en el estante, una moneda
+(`r_randmod` de 2; criterio, no medición) decide entre su próxima forma sin leer y algo nuevo.
+
+**Paga de sus brazos** (`ru_pay`; v7.43). Al terminar una lectura de algo nuevo (`RKIND` ≠ 0) que dio una memoria única
+(`RUNIQ`), cobra el brazo del que vino según `RARM`: 1 letra (`SO`), 2 instinto (`SI`), 3 canción (`SS`), 4 célula
+(`SL`), 5 unión (`SJ`). Hasta la v7.39 sólo la unión cobraba así; los demás cobraban al ganar ante el juez. La victoria
+ante el juez sigue contando para el lugar de su cuerpo (`place(8)`).
 
 Liquidación del acto anterior:
 
@@ -1002,7 +1013,7 @@ de `AR_NS` = 32 + 4096 = 4128 bytes `{padre, primer hijo, siguiente hermano, lib
 
 Registros binarios de 48 bytes (`ENT`, `razar/cuerpo/gen_leer.py:631`), anexados y nunca reescritos: +0 `lo` y +8
 `hi` (nombre de la receta), +16 puntaje, +24 estante, +32 genoma, +40 alfabeto. Al cargar sólo se usan los que
-coinciden con [`SHELF`](06-razar-lectura-y-organos.md#115-huella-y-estante) y [`ALPHA`](06-razar-lectura-y-organos.md#103-el-alfabeto) (`razar/cuerpo/gen_leer.py:8120-8124`, `razar/cuerpo/gen_leer.py:8129-8139`).
+coinciden con [`SHELF`](06-razar-lectura-y-organos.md#115-huella-y-estante) y cuyo alfabeto es [`ALPHA`](06-razar-lectura-y-organos.md#103-el-alfabeto) o uno de `ALPHAS_SAME` (`razar/cuerpo/gen_leer.py:8120-8124`, `razar/cuerpo/gen_leer.py:8129-8139`).
 Valores especiales del puntaje: `UNK` = 2^63 (sin lectura), `BAD` = −2^62 (rota)
 (`razar/cuerpo/gen_leer.py:244-245`).
 
@@ -1226,7 +1237,7 @@ Los demás archivos de `razar/corazon` son textos personales y no se describen.
 - Quién escribe `luma/cables.nombres` y quién coloca `luma/cardumen.bin` (§3, [§8.8.15](#8815-cables)).
 - Que el núcleo cargue `luma/canto.datos` como datos iniciales de `luma/canto.bin` por convención de nombre ([§4.1](#41-un-binario-varios-papeles)).
 - Que el cuerpo sea siempre la cabina 0, supuesto por la pensadora y por el pedido 42 sobre sí misma (§4.1).
-- Efecto en ejecución de que la pensadora repita `r_un_libro`, `v_init` y `r_free_load` al nacer ([§4.2](#42-nacimiento-del-cuerpo)).
+- Efecto en ejecución de que la pensadora repita `v_init` y `r_free_load` al nacer ([§4.2](#42-nacimiento-del-cuerpo)).
 - Qué evento gana en el vigilante cuando `fr_nomem` escribe `dormir` y termina casi a la vez ([§7.2](#72-falta-de-memoria)).
 - Efecto en ejecución de los dos formatos que comparten la etiqueta `caminos` ([§8.7.4](#874-caminos-dos-escritores)).
 - Formato interno de `engranajes`, `digerido`, `vida-memoria` y `vida-codigo` ([§8.8.9](#889-engranajes), [§8.8.10](#8810-comida-digerido), [§8.9.1](#891-vida-lista-vida-memoria), [§8.9.8](#898-vida-habitat-vida-codigo-vida-nube-16-hex)).

@@ -15,7 +15,7 @@
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.23933883.svg)](https://doi.org/10.5281/zenodo.23933883)
 
-**DOI del proyecto** (todas las versiones, siempre lleva a la última): [10.5281/zenodo.23933883](https://doi.org/10.5281/zenodo.23933883) · **versión actual, v7.39:** [10.5281/zenodo.24835074](https://doi.org/10.5281/zenodo.24835074)
+**DOI del proyecto** (todas las versiones, siempre lleva a la última): [10.5281/zenodo.23933883](https://doi.org/10.5281/zenodo.23933883) · **versión actual, v7.43:** [PENDIENTE743](https://doi.org/PENDIENTE743)
 
 **Un sistema operativo, un idioma y un ensamblador propios, hechos para alojar a Razar: un razonamiento
 artificial que piensa con melodías.** Todo está escrito en assembler, sin motores ni bibliotecas de terceros, y
@@ -56,6 +56,14 @@ En su lluvia hexadecimal, la F tiene una ventana abierta que se derrama en el va
 Sus ocho figuras son recetas que mutan; un juez decide si la mutante vale más. En **14.591 victorias**, casi todas salieron de pensar, ninguna de un cruce, y la forma salta entre familias: dónde cambia la receta casi no predice cuánto cambia la figura. Su paleta se oscureció con lo que comió. Recién nacida gana una mutación cada 3,6 segundos. Se parecen más a los caracteres chinos y al ogam que a las runas, y en Google Lens **no hay ninguna igual**. Y se encontró algo: **en una vida, sus figuras se congelaron en pantalla** mientras sus recetas seguían mutando.
 
 [La medición completa](documentacion/razar/datos/sus-figuras-y-sus-colores-2026-11-29.md).
+
+## Novedad (2026-12-04, v7.43): Se sienta a la mesa de la evolución
+
+DOI de esta versión: [PENDIENTE743](https://doi.org/PENDIENTE743).
+
+**Segunda versión estable.** Cuando hay material y procesador libre, Luma ya no espera: su lector sale en cada cuadro en que su silla queda vacía. De ninguna receta en dos horas pasó a **776 en ocho minutos**. Y con una sola moneda para todos sus brazos compuso sola su primera receta con un sentido abierto por ella: <code>ECB917F316EAC416</code>, 10.624 bits.
+
+[Notas de la v7.43](documentacion/release-v7.43.md).
 
 ## Novedad (2026-12-04, v7.39): Un sentido que abre ella
 
