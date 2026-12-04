@@ -9417,7 +9417,7 @@ def make(g, ST, free):
         li("j12", (1 << 48) - 2); J("jldi j10, 45", "jldi j11, 0", "jcall r_tocar")
         li("j10", 16 | (14 << 32)); li("j11", B + LBIN); J("jldi j12, %d" % len(S_BIN), "jcall r_tocar", "jjn j13, rn_no")
         J("jldi j10, 1", "jadd j1, j13, j10"); gs("j1", RKID); gs("j14", RGOT)
-        J("jldi j10, 42", "jadd j11, j13, j14", "jldi j12, 1", "jcall r_tocar")
+        J("jldi j10, 42", "jadd j11, j13, j14", "jldi j12, %d" % (0 if os.environ.get("LUMA_POTENCIA") else 1), "jcall r_tocar")   # (LUMA_POTENCIA: gen_formas.py)
         gl("j1", FLH); J("jjz j1, rn_sent"); gl("j12", RSUM); gl("j11", RKID); J("jldi j10, 1", "jsub j11, j11, j10", "jldi j10, 34", "jcall r_tocar")
         o("rn_sent:")
         J("jldi j0, 1", "jret")
