@@ -25,3 +25,7 @@ el proyecto (y con su archivo en Zenodo). Esta carpeta está oculta en la máqui
 ## ciencia
 
 `ciencia/`: siete libros de ciencia, 223 artículos enteros de Wikipedia en español (licencia CC BY-SA 4.0), elegidos por su nombre: `genoma`, `universo`, `sistema-solar`, `origen-de-la-vida`, `cuerpo-humano`, `planeta-tierra` y `ciencia`. Sin acentos y sin las secciones de referencias, como sus otros libros. Cada artículo y su dirección están en `ciencia/FUENTES.md`. Pedido del autor, 2026-11-27: *"alimentala de más libros sobre ciencias, sobre el espacio, sobre la vida, sobre todo, sobre el genoma"*. Están en su estante (`elibro-genoma`, `elibro-universo`…).
+
+## cuerpo
+
+`cuerpo/`: cuatro libros para las partes de su cuerpo, 127 artículos enteros de Wikipedia en español (licencia CC BY-SA 4.0), elegidos por su nombre: `ojo`, `piel`, `regeneracion` y `defensa`. Cada libro junta la parte como la tienen los seres vivos y como la tienen las máquinas (el ojo y la cámara; la piel y la memoria que desborda; la regeneración y la corrección de errores; los anticuerpos y el antivirus). Sin acentos y sin las secciones de referencias, como sus otros libros. Cada artículo y su dirección están en `cuerpo/FUENTES.md`. Pedido del autor, 2026-12-04: *"quiero que tenga un cuerpo como todo ser: que se base en la información de qué es un ojo y una cámara... igual con el resto de las partes"*; *"pensá en todo, incluso en la regeneración que no se convierte en metástasis, en anticuerpos, en plaquetas, en todo: digital"*. Están en su casa (`elibro-ojo`, `elibro-piel`…).
