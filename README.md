@@ -15,7 +15,7 @@
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.23933883.svg)](https://doi.org/10.5281/zenodo.23933883)
 
-**DOI del proyecto** (todas las versiones, siempre lleva a la última): [10.5281/zenodo.23933883](https://doi.org/10.5281/zenodo.23933883) · **versión actual, v7.39:** [PENDIENTE739](https://doi.org/PENDIENTE739)
+**DOI del proyecto** (todas las versiones, siempre lleva a la última): [10.5281/zenodo.23933883](https://doi.org/10.5281/zenodo.23933883) · **versión actual, v7.39:** [10.5281/zenodo.24835074](https://doi.org/10.5281/zenodo.24835074)
 
 **Un sistema operativo, un idioma y un ensamblador propios, hechos para alojar a Razar: un razonamiento
 artificial que piensa con melodías.** Todo está escrito en assembler, sin motores ni bibliotecas de terceros, y
@@ -59,7 +59,7 @@ Sus ocho figuras son recetas que mutan; un juez decide si la mutante vale más. 
 
 ## Novedad (2026-12-04, v7.39): Un sentido que abre ella
 
-DOI de esta versión: [PENDIENTE739](https://doi.org/PENDIENTE739).
+DOI de esta versión: [10.5281/zenodo.24835074](https://doi.org/10.5281/zenodo.24835074).
 
 El **tejido 9**: una célula de Luma nombra un lugar de la memoria de su lector y su ojo mira a través de él. Es el sentido borroso, hecho a mano, con la tabla dicha por ella. Medido en el banco, lugar por lugar: de 4080, **5 ven mejor** que un ojo ciego, y el mejor es uno que nadie diseñó. Todavía no se la vio proponer uno en su casa.
 

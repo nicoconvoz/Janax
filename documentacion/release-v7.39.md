@@ -1,6 +1,6 @@
 ## Janax y Razar v7.39: un sentido que abre ella
 
-DOI: [PENDIENTE739](https://doi.org/PENDIENTE739)
+DOI: [10.5281/zenodo.24835074](https://doi.org/10.5281/zenodo.24835074)
 
 > *"No sólo quiero que ahorre bits: quiero que tenga función... que descubra, que experimente, que aplique, que cree
 > nuevos sentidos sensoriales incluso."* (el autor, 2026-12-04)
