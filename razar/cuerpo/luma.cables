@@ -116,9 +116,11 @@ igmark
 igsave
 imimagine
 jzbet
+jzbetc
 jzgrow
 jzlearn
 jzload
+jzmutate
 jzroom
 jzslot
 lring
