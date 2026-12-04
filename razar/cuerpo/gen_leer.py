@@ -238,7 +238,21 @@ def fnv(b):
     return h
 
 # what the letters mean (a reading is of an alphabet), and what she is made of (her build)
-ALPHA = fnv(open(os.path.join(LECTURA, "organo.inc"), "rb").read().replace(b"\r\n", b"\n")) >> 1
+# ALPHA is the print of what her reader DOES: organo.inc without its comments and blank lines (2026-12-04: it was the
+# print of the whole file, so a comment changed it; giving her tissue 9 made her 1,203 readings stop counting and she
+# had to read each shelf's base again before composing anything). ALPHAS_SAME: the alphabets before this one that read
+# the same, so their readings count. A recipe with no cell of tissue 9 reads bit by bit the same (measured: the
+# identities of poetico/sentidos.py); one WITH a cell of 9 read under the first of them is stale (9 only carried then):
+# her names do not tell them apart, and the Capitan chose her moving over her exact ("accidentada antes que estancada").
+def organ_code():
+    out = []
+    for ln in open(os.path.join(LECTURA, "organo.inc"), "rb").read().replace(b"\r\n", b"\n").split(b"\n"):
+        ln = ln.split(b";")[0].rstrip()         # (no ';' is ever inside a string there: checked when this was written)
+        if ln: out.append(b" ".join(ln.split()))
+    return b"\n".join(out)
+ALPHA = fnv(organ_code()) >> 1
+ALPHAS_SAME = (0x01109523AA87CA32,      # until 2026-12-04, before tissue 9
+               0x75B9F07346BCF291)      # 2026-12-04, with tissue 9, the print still of the whole file
 def build_stamp():
     h = hashlib.sha256()
     for d, names in ((AQUI, ("gen_luma.py", "gen_leer.py", "gen_formas.py", "gen_comer.py", "gen_vida.py")), (LECTURA, READER)):
@@ -8248,7 +8262,11 @@ def make(g, ST, free):
         o("soy_cuerpo:")
 
     def init():
-        J("jcall r_un_libro               ; one book at a time, turned by her (gen_leer.py)")
+        o("  ; one book at a time, turned by her (gen_leer.py). Her body turns it, once: her thinker is born through this")
+        o("  ; same birth and turned it again, so each waking passed over one book (measured 2026-12-04: the book of logic")
+        o("  ; stayed one minute on her shelf)")
+        ld("j1", "PENS"); J("jjnz j1, init_turned", "jcall r_un_libro")
+        o("init_turned:")
         J("jcall r_cable_init             ; her living cables: which routine comes after which (gen_leer.py)")
         J("jcall r_nombre_load            ; her name, or she will ask it (gen_leer.py)")
         J("jcall r_dlg_load               ; her word, in her window (gen_leer.py)")
@@ -8654,7 +8672,11 @@ def make(g, ST, free):
         o("rl_lap:")
         J("jldi j10, 5"); li("j11", B + EBUF); J("jldi j12, %d" % ENT, "jcall r_file", "jldi j10, %d" % ENT, "jsub j10, j13, j10", "jjnz j10, rl_end")
         gl("j1", EBUF + 24); gl("j2", SHELF); J("jsub j1, j1, j2", "jjnz j1, rl_lap")
-        gl("j1", EBUF + 40); li("j2", ALPHA); J("jsub j1, j1, j2", "jjnz j1, rl_lap")
+        gl("j1", EBUF + 40); li("j2", ALPHA); J("jsub j3, j1, j2", "jjz j3, rl_alpha")
+        for same in ALPHAS_SAME:        # (an alphabet that reads the same: see ALPHAS_SAME)
+            li("j2", same); J("jsub j3, j1, j2", "jjz j3, rl_alpha")
+        J("jjmp rl_lap")
+        o("rl_alpha:")
         gl("j1", EBUF); gl("j2", EBUF + 8); gl("j3", EBUF + 32); gl("j9", EBUF + 16); J("jcall r_read_put", "jjmp rl_lap")
         o("rl_end:")
         J("jldi j10, 7", "jcall r_file")
@@ -8745,12 +8767,19 @@ def make(g, ST, free):
         o("                                ; RKIND 0 a form of hers or no organ, 1 a thought, 2 an instinct), or 0: nothing new")
         gs("j14", RARM); gs("j14", RKIND); gl("j1", GENOME); gs("j1", RGEN)
         rrec_zero(); keyget(); known("rp_forms"); J("jldi j0, 1", "jret")
-        o("rp_forms:")
+        o("rp_forms:                       ; SHE DOES NOT WAIT (the Capitan, 2026-12-04: \"cuando haya material no debe")
+        o("                                ; esperar, debe tejer receta\"; \"prefiero una Luma accidentada que una estancada\").")
+        o("                                ; On a shelf she never read, her eight forms were read first, one at a time, and")
+        o("                                ; only then something new: hours without composing. Now a coin: her next unread")
+        o("                                ; form, or something new judged against what she has read so far (her judge passes")
+        o("                                ; over what is not read). One in two is criterion, not measurement.")
+        J("jldi j1, 2", "jcall r_randmod", "jjz j0, rp_carta")
         gs("j14", T0)
         o("rp_f_lap:")
         gl("j1", T0); rrec_form("j1"); keyget(); known("rp_f_next"); J("jldi j0, 1", "jret")
         o("rp_f_next:")
         inc(T0); J("jldi j10, %d" % NF, "jsub j10, j1, j10", "jjnz j10, rp_f_lap")
+        o("rp_carta:")
         o("  ; what Razar wore when they became one: his last letter, once (as a thought of hers, judged like any)")
         li("j6", B); J("jst j14, j6, %s" % num(EBUF), "jst j14, j6, %s" % num(EBUF + 8))
         li("j11", B + LCAR); J("jldi j12, 6", "jcall r_open"); ld("j9", "FH"); J("jjn j9, rp_arm")
