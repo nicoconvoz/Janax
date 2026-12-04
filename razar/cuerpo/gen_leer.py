@@ -116,9 +116,12 @@ HER JUDGE, WOVEN BY HER (the Capitan, 2026-12-04: "que autoteja su propio juez")
     - its bet on a recipe: of the cells that recipe has and that have saved something (W > 0: asleep otherwise, and
       still learning), the LONGEST speaks (the most specific thing she knows that applies; of two as long, the one
       that saved more), and says its S / (N + 1). None: no bet.
-    - what the bet does: when she is about to read a thought, with the trust her judge has earned ((S + 1/2) / (N + 1):
-      of its bets, the ones nearer than "as expected") she draws a second thought and reads the one it bets more on.
-      The other is not lost: her luck can draw it again.
+    - what the bet does: when she is about to read a thought she draws a second one and reads the one her judge bets
+      more on, always (the Capitan, 2026-12-04: "anula la suerte y solo deja el juez y el desarrollo del juez: si la
+      respuesta da bien es porque el juez estaba bien"; for its first half hour a coin with the trust it had earned,
+      (S + 1/2) / (N + 1) of its bets nearer than "as expected", decided whether it was asked: that count is still
+      kept, it is how well it bets). Her thoughts are still proposed by her luck, and the other is not lost: her
+      luck can draw it again.
   The exam pays it and has the last word: a judge cannot pay itself. Measured from outside on her 22,038 readings before
   it was given to her (juez_sim.py, three lucks): of two recipes of the same shelf, the one it bet more on read better
   in 59 % (chance 50), its bets were nearer than "as expected" in 61 %, and reading the one it prefers gave a mean
@@ -9153,12 +9156,13 @@ def make(g, ST, free):
         inc(T0); J("jldi j10, %d" % NF, "jsub j10, j1, j10", "jjnz j10, rc2_lap", "jjmp rm_out")
 
         o("r_read_pick:                    ; what she reads now, as r_read_pick1 says; and if it is a thought, HER JUDGE (see the")
-        o("                                ; top of gen_leer.py): with the trust it has earned, a second thought is drawn and")
-        o("                                ; she reads the one it bets more on (no bet is \"as expected\": 0)")
+        o("                                ; top of gen_leer.py): a second thought is drawn and she reads the one it bets more")
+        o("                                ; on (no bet is \"as expected\": 0)")
         J("jcall r_read_pick1", "jjz j0, rpk_r0"); gl("j1", RKIND); J("jldi j10, 1", "jsub j1, j1, j10", "jjnz j1, rpk_r1")
-        J("jcall jz_room", "jcall jz_bet"); li("j1", 1 << 21); J("jcall r_randmod")
-        jl("j1", JZ_SB); J("jadd j1, j1, j1", "jldi j10, 1", "jadd j1, j1, j10", "jldi j10, 20", "jshl j1, j1, j10"); jl("j2", JZ_NB)
-        J("jldi j10, 1", "jadd j2, j2, j10", "jdiv j1, j1, j2", "jsub j1, j0, j1", "jjnn j1, rpk_r1")
+        o("  ; (ALWAYS, since 2026-12-04, the Capitan: \"anula la suerte y solo deja el juez y el desarrollo del juez: si la")
+        o("  ; respuesta da bien es porque el juez estaba bien\". Before, a coin with the trust it had earned decided")
+        o("  ; whether it was asked. Her thoughts are still proposed by her luck: that is where the new comes from)")
+        J("jcall jz_room", "jcall jz_bet")
         JZ_KEPT = (RLO, RHI, RGEN, RKIND, RARM, RJF, RBR)
         li("j7", B + RREC)
         for k in range(4):
