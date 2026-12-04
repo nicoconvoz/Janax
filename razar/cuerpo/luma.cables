@@ -115,6 +115,12 @@ igisbook
 igmark
 igsave
 imimagine
+jzbet
+jzgrow
+jzlearn
+jzload
+jzroom
+jzslot
 lring
 lringhead
 lringopen
@@ -350,6 +356,7 @@ rreadget
 rreadinit
 rreadlaunch
 rreadmax
+rreadpick
 rreadpick
 rreadplace
 rreadpoll
