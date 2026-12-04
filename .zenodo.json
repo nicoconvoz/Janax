@@ -46,6 +46,173 @@
       "identifier": "https://github.com/nicoconvoz/Janax",
       "relation": "isSupplementTo",
       "scheme": "url"
+    },
+    {
+      "relation": "cites",
+      "identifier": "10.1145/224056.224077",
+      "scheme": "doi",
+      "resource_type": "publication-article"
+    },
+    {
+      "relation": "cites",
+      "identifier": "10.1523/JNEUROSCI.18-24-10464.1998",
+      "scheme": "doi",
+      "resource_type": "publication-article"
+    },
+    {
+      "relation": "cites",
+      "identifier": "10.1007/978-94-011-3488-0_5",
+      "scheme": "doi",
+      "resource_type": "publication-article"
+    },
+    {
+      "relation": "cites",
+      "identifier": "10.1016/0004-3702(86)90080-9",
+      "scheme": "doi",
+      "resource_type": "publication-article"
+    },
+    {
+      "relation": "cites",
+      "identifier": "10.1016/0004-3702(79)90008-0",
+      "scheme": "doi",
+      "resource_type": "publication-article"
+    },
+    {
+      "relation": "cites",
+      "identifier": "10.1162/089120101750300490",
+      "scheme": "doi",
+      "resource_type": "publication-article"
+    },
+    {
+      "relation": "cites",
+      "identifier": "10.1080/00437956.1954.11659520",
+      "scheme": "doi",
+      "resource_type": "publication-article"
+    },
+    {
+      "relation": "cites",
+      "identifier": "10.3115/992133.992154",
+      "scheme": "doi",
+      "resource_type": "publication-article"
+    },
+    {
+      "relation": "cites",
+      "identifier": "10.1093/comjnl/42.2.100",
+      "scheme": "doi",
+      "resource_type": "publication-article"
+    },
+    {
+      "relation": "cites",
+      "identifier": "10.1109/TIT.1981.1056331",
+      "scheme": "doi",
+      "resource_type": "publication-article"
+    },
+    {
+      "relation": "cites",
+      "identifier": "10.3115/980691.980696",
+      "scheme": "doi",
+      "resource_type": "publication-article"
+    },
+    {
+      "relation": "cites",
+      "identifier": "10.1016/S0010-0277(03)00140-9",
+      "scheme": "doi",
+      "resource_type": "publication-article"
+    },
+    {
+      "relation": "cites",
+      "identifier": "10.1007/BF00275687",
+      "scheme": "doi",
+      "resource_type": "publication-article"
+    },
+    {
+      "relation": "cites",
+      "identifier": "10.1109/TSMC.1979.4310076",
+      "scheme": "doi",
+      "resource_type": "publication-article"
+    },
+    {
+      "relation": "cites",
+      "identifier": "10.1016/0005-1098(78)90005-5",
+      "scheme": "doi",
+      "resource_type": "publication-article"
+    },
+    {
+      "relation": "cites",
+      "identifier": "10.1214/aos/1176344136",
+      "scheme": "doi",
+      "resource_type": "publication-article"
+    },
+    {
+      "relation": "cites",
+      "identifier": "10.1145/238721.238779",
+      "scheme": "doi",
+      "resource_type": "publication-article"
+    },
+    {
+      "relation": "cites",
+      "identifier": "10.1145/359460.359474",
+      "scheme": "doi",
+      "resource_type": "publication-article"
+    },
+    {
+      "relation": "cites",
+      "identifier": "10.1016/0167-2789(92)90102-S",
+      "scheme": "doi",
+      "resource_type": "publication-article"
+    },
+    {
+      "relation": "cites",
+      "identifier": "10.1145/358198.358210",
+      "scheme": "doi",
+      "resource_type": "publication-article"
+    },
+    {
+      "relation": "cites",
+      "identifier": "10.1038/36103",
+      "scheme": "doi",
+      "resource_type": "publication-article"
+    },
+    {
+      "relation": "cites",
+      "identifier": "10.1145/355616.364017",
+      "scheme": "doi",
+      "resource_type": "publication-article"
+    },
+    {
+      "relation": "cites",
+      "identifier": "10.1145/3485513",
+      "scheme": "doi",
+      "resource_type": "publication-article"
     }
+  ],
+  "references": [
+    "Bershad, B. N.; Savage, S.; Pardyak, P.; Sirer, E. G.; Fiuczynski, M. E.; Becker, D.; Chambers, C.; Eggers, S. (1995). Extensibility safety and performance in the SPIN operating system. Proceedings of the fifteenth ACM symposium on Operating systems principles  - SOSP '95, 267-283. https://doi.org/10.1145/224056.224077",
+    "Bi, Guo-qiang; Poo, Mu-ming (1998). Synaptic Modifications in Cultured Hippocampal Neurons: Dependence on Spike Timing, Synaptic Strength, and Postsynaptic Cell Type. The Journal of Neuroscience 18(24), 10464-10472. https://doi.org/10.1523/JNEUROSCI.18-24-10464.1998",
+    "Boyer, Robert S.; Moore, J. Strother (1991). MJRTY—A Fast Majority Vote Algorithm. Automated Reasoning Series, 105-117. https://doi.org/10.1007/978-94-011-3488-0_5",
+    "de Kleer, Johan (1986). An assumption-based TMS. Artificial Intelligence 28(2), 127-162. https://doi.org/10.1016/0004-3702(86)90080-9",
+    "Doyle, Jon (1979). A truth maintenance system. Artificial Intelligence 12(3), 231-272. https://doi.org/10.1016/0004-3702(79)90008-0",
+    "Firth, John R. (1957). A synopsis of linguistic theory 1930-1955. Studies in Linguistic Analysis, Blackwell.",
+    "Goldsmith, John (2001). Unsupervised Learning of the Morphology of a Natural Language. Computational Linguistics 27(2), 153-198. https://doi.org/10.1162/089120101750300490",
+    "Harris, Zellig S. (1954). Distributional Structure. &lt;i&gt;WORD&lt;/i&gt; 10(2-3), 146-162. https://doi.org/10.1080/00437956.1954.11659520",
+    "Hearst, Marti A. (1992). Automatic acquisition of hyponyms from large text corpora. Proceedings of the 14th conference on Computational linguistics  - 2, 539. https://doi.org/10.3115/992133.992154",
+    "Huhtala, Y.; Kärkkäinen, J.; Porkka, P.; Toivonen, H. (1999). Tane: An Efficient Algorithm for Discovering Functional and Approximate Dependencies. The Computer Journal 42(2), 100-111. https://doi.org/10.1093/comjnl/42.2.100",
+    "Krichevsky, R.; Trofimov, V. (1981). The performance of universal encoding. IEEE Transactions on Information Theory 27(2), 199-207. https://doi.org/10.1109/TIT.1981.1056331",
+    "Lewis, David K. (1969). Convention: A Philosophical Study. Harvard University Press.",
+    "Lin, Dekang (1998). Automatic retrieval and clustering of similar words. Proceedings of the 36th annual meeting on Association for Computational Linguistics  - 2, 768-774. https://doi.org/10.3115/980691.980696",
+    "Mintz, Toben H (2003). Frequent frames as a cue for grammatical categories in child directed speech. Cognition 90(1), 91-117. https://doi.org/10.1016/S0010-0277(03)00140-9",
+    "Oja, Erkki (1982). Simplified neuron model as a principal component analyzer. Journal of Mathematical Biology 15(3), 267-273. https://doi.org/10.1007/BF00275687",
+    "Otsu, Nobuyuki (1979). A Threshold Selection Method from Gray-Level Histograms. IEEE Transactions on Systems, Man, and Cybernetics 9(1), 62-66. https://doi.org/10.1109/TSMC.1979.4310076",
+    "Plotkin, Gordon D. (1970). A note on inductive generalization. Machine Intelligence 5, 153-163.",
+    "Rissanen, J. (1978). Modeling by shortest data description. Automatica 14(5), 465-471. https://doi.org/10.1016/0005-1098(78)90005-5",
+    "Schwarz, Gideon (1978). Estimating the Dimension of a Model. The Annals of Statistics 6(2), 461-464. https://doi.org/10.1214/aos/1176344136",
+    "Seltzer, Margo I.; Endo, Yasuhiro; Small, Christopher; Smith, Keith A. (1996). Dealing with disaster. Proceedings of the second USENIX symposium on Operating systems design and implementation, 213-227. https://doi.org/10.1145/238721.238779",
+    "Snow, Rion; Jurafsky, Daniel; Ng, Andrew Y. (2004). Learning syntactic patterns for automatic hypernym discovery. Advances in Neural Information Processing Systems 17.",
+    "Szymanski, Thomas G. (1978). Assembling code for machines with span-dependent instructions. Communications of the ACM 21(4), 300-308. https://doi.org/10.1145/359460.359474",
+    "Theiler, James; Eubank, Stephen; Longtin, André; Galdrikian, Bryan; Doyne Farmer, J. (1992). Testing for nonlinearity in time series: the method of surrogate data. Physica D: Nonlinear Phenomena 58(1-4), 77-94. https://doi.org/10.1016/0167-2789(92)90102-S",
+    "Thompson, Ken (1984). Reflections on trusting trust. Communications of the ACM 27(8), 761-763. https://doi.org/10.1145/358198.358210",
+    "Turrigiano, Gina G.; Leslie, Kenneth R.; Desai, Niraj S.; Rutherford, Lana C.; Nelson, Sacha B. (1998). Activity-dependent scaling of quantal amplitude in neocortical neurons. Nature 391(6670), 892-896. https://doi.org/10.1038/36103",
+    "Wulf, W.; Cohen, E.; Corwin, W.; Jones, A.; Levin, R.; Pierson, C.; Pollack, F. (1974). HYDRA. Communications of the ACM 17(6), 337-345. https://doi.org/10.1145/355616.364017",
+    "Xu, Haoran; Kjolstad, Fredrik (2021). Copy-and-patch compilation: a fast compilation algorithm for high-level languages and bytecode. Proceedings of the ACM on Programming Languages 5(OOPSLA), 1-30. https://doi.org/10.1145/3485513"
   ]
 }

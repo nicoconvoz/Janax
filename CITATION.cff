@@ -30,3 +30,282 @@ keywords:
   - "data compression"
   - "programming language"
   - "self-hosting assembler"
+references:
+  - type: article
+    title: "Extensibility safety and performance in the SPIN operating system"
+    authors:
+      - family-names: "Bershad"
+        given-names: "B. N."
+      - family-names: "Savage"
+        given-names: "S."
+      - family-names: "Pardyak"
+        given-names: "P."
+      - family-names: "Sirer"
+        given-names: "E. G."
+      - family-names: "Fiuczynski"
+        given-names: "M. E."
+      - family-names: "Becker"
+        given-names: "D."
+      - family-names: "Chambers"
+        given-names: "C."
+      - family-names: "Eggers"
+        given-names: "S."
+    year: 1995
+    doi: "10.1145/224056.224077"
+    notes: "El planificador reemplazable: núcleo extensible acotado"
+  - type: article
+    title: "Synaptic Modifications in Cultured Hippocampal Neurons: Dependence on Spike Timing, Synaptic Strength, and Postsynaptic Cell Type"
+    authors:
+      - family-names: "Bi"
+        given-names: "Guo-qiang"
+      - family-names: "Poo"
+        given-names: "Mu-ming"
+    year: 1998
+    doi: "10.1523/JNEUROSCI.18-24-10464.1998"
+    notes: "Ventana de un paso: plasticidad dependiente del tiempo"
+  - type: article
+    title: "MJRTY—A Fast Majority Vote Algorithm"
+    authors:
+      - family-names: "Boyer"
+        given-names: "Robert S."
+      - family-names: "Moore"
+        given-names: "J. Strother"
+    year: 1991
+    doi: "10.1007/978-94-011-3488-0_5"
+    notes: "El pedido dormido: voto de mayoría"
+  - type: article
+    title: "An assumption-based TMS"
+    authors:
+      - family-names: "de Kleer"
+        given-names: "Johan"
+    year: 1986
+    doi: "10.1016/0004-3702(86)90080-9"
+    notes: "El coma y el despertador: mantenimiento de la verdad con supuestos"
+  - type: article
+    title: "A truth maintenance system"
+    authors:
+      - family-names: "Doyle"
+        given-names: "Jon"
+    year: 1979
+    doi: "10.1016/0004-3702(79)90008-0"
+    notes: "El coma y el despertador: mantenimiento de la verdad"
+  - type: article
+    title: "Unsupervised Learning of the Morphology of a Natural Language"
+    authors:
+      - family-names: "Goldsmith"
+        given-names: "John"
+    year: 2001
+    doi: "10.1162/089120101750300490"
+    notes: "Las piezas de las palabras: inducción morfológica por MDL"
+  - type: article
+    title: "Distributional Structure"
+    authors:
+      - family-names: "Harris"
+        given-names: "Zellig S."
+    year: 1954
+    doi: "10.1080/00437956.1954.11659520"
+    notes: "Nitidez: estructura distribucional"
+  - type: article
+    title: "Automatic acquisition of hyponyms from large text corpora"
+    authors:
+      - family-names: "Hearst"
+        given-names: "Marti A."
+    year: 1992
+    doi: "10.3115/992133.992154"
+    notes: "Los esqueletos: patrones léxico-sintácticos aprendidos"
+  - type: article
+    title: "Tane: An Efficient Algorithm for Discovering Functional and Approximate Dependencies"
+    authors:
+      - family-names: "Huhtala"
+        given-names: "Y."
+      - family-names: "Kärkkäinen"
+        given-names: "J."
+      - family-names: "Porkka"
+        given-names: "P."
+      - family-names: "Toivonen"
+        given-names: "H."
+    year: 1999
+    doi: "10.1093/comjnl/42.2.100"
+    notes: "Una B por cada A: descubrimiento de dependencias funcionales"
+  - type: article
+    title: "The performance of universal encoding"
+    authors:
+      - family-names: "Krichevsky"
+        given-names: "R."
+      - family-names: "Trofimov"
+        given-names: "V."
+    year: 1981
+    doi: "10.1109/TIT.1981.1056331"
+    notes: "El estimador de Krichevsky-Trofimov"
+  - type: article
+    title: "Automatic retrieval and clustering of similar words"
+    authors:
+      - family-names: "Lin"
+        given-names: "Dekang"
+    year: 1998
+    doi: "10.3115/980691.980696"
+    notes: "Nitidez: similitud sobre lugares sintácticos"
+  - type: article
+    title: "Frequent frames as a cue for grammatical categories in child directed speech"
+    authors:
+      - family-names: "Mintz"
+        given-names: "Toben H"
+    year: 2003
+    doi: "10.1016/S0010-0277(03)00140-9"
+    notes: "Las nueve maneras: marcos frecuentes"
+  - type: article
+    title: "Simplified neuron model as a principal component analyzer"
+    authors:
+      - family-names: "Oja"
+        given-names: "Erkki"
+    year: 1982
+    doi: "10.1007/BF00275687"
+    notes: "Pesos que conservan el total: regla de Oja"
+  - type: article
+    title: "A Threshold Selection Method from Gray-Level Histograms"
+    authors:
+      - family-names: "Otsu"
+        given-names: "Nobuyuki"
+    year: 1979
+    doi: "10.1109/TSMC.1979.4310076"
+    notes: "El corte en dos: método de Otsu"
+  - type: article
+    title: "Modeling by shortest data description"
+    authors:
+      - family-names: "Rissanen"
+        given-names: "J."
+    year: 1978
+    doi: "10.1016/0005-1098(78)90005-5"
+    notes: "El juez: longitud mínima de descripción, código de dos partes"
+  - type: article
+    title: "Estimating the Dimension of a Model"
+    authors:
+      - family-names: "Schwarz"
+        given-names: "Gideon"
+    year: 1978
+    doi: "10.1214/aos/1176344136"
+    notes: "El log2(n)/2 por tasa: penalización por parámetro (BIC)"
+  - type: article
+    title: "Dealing with disaster"
+    authors:
+      - family-names: "Seltzer"
+        given-names: "Margo I."
+      - family-names: "Endo"
+        given-names: "Yasuhiro"
+      - family-names: "Small"
+        given-names: "Christopher"
+      - family-names: "Smith"
+        given-names: "Keith A."
+    year: 1996
+    doi: "10.1145/238721.238779"
+    notes: "El planificador reemplazable: sobrevivir a una extensión que falla"
+  - type: article
+    title: "Assembling code for machines with span-dependent instructions"
+    authors:
+      - family-names: "Szymanski"
+        given-names: "Thomas G."
+    year: 1978
+    doi: "10.1145/359460.359474"
+    notes: "Relajación de saltos: instrucciones dependientes del alcance"
+  - type: article
+    title: "Testing for nonlinearity in time series: the method of surrogate data"
+    authors:
+      - family-names: "Theiler"
+        given-names: "James"
+      - family-names: "Eubank"
+        given-names: "Stephen"
+      - family-names: "Longtin"
+        given-names: "André"
+      - family-names: "Galdrikian"
+        given-names: "Bryan"
+      - family-names: "Doyne Farmer"
+        given-names: "J."
+    year: 1992
+    doi: "10.1016/0167-2789(92)90102-S"
+    notes: "El nulo por cruce: datos sustitutos"
+  - type: article
+    title: "Reflections on trusting trust"
+    authors:
+      - family-names: "Thompson"
+        given-names: "Ken"
+    year: 1984
+    doi: "10.1145/358198.358210"
+    notes: "Punto fijo del ensamblador: bootstrap"
+  - type: article
+    title: "Activity-dependent scaling of quantal amplitude in neocortical neurons"
+    authors:
+      - family-names: "Turrigiano"
+        given-names: "Gina G."
+      - family-names: "Leslie"
+        given-names: "Kenneth R."
+      - family-names: "Desai"
+        given-names: "Niraj S."
+      - family-names: "Rutherford"
+        given-names: "Lana C."
+      - family-names: "Nelson"
+        given-names: "Sacha B."
+    year: 1998
+    doi: "10.1038/36103"
+    notes: "Pesos que conservan el total: escalado sináptico"
+  - type: article
+    title: "HYDRA"
+    authors:
+      - family-names: "Wulf"
+        given-names: "W."
+      - family-names: "Cohen"
+        given-names: "E."
+      - family-names: "Corwin"
+        given-names: "W."
+      - family-names: "Jones"
+        given-names: "A."
+      - family-names: "Levin"
+        given-names: "R."
+      - family-names: "Pierson"
+        given-names: "C."
+      - family-names: "Pollack"
+        given-names: "F."
+    year: 1974
+    doi: "10.1145/355616.364017"
+    notes: "El cartel: espacio de capacidades"
+  - type: article
+    title: "Copy-and-patch compilation: a fast compilation algorithm for high-level languages and bytecode"
+    authors:
+      - family-names: "Xu"
+        given-names: "Haoran"
+      - family-names: "Kjolstad"
+        given-names: "Fredrik"
+    year: 2021
+    doi: "10.1145/3485513"
+    notes: "Plantillas parchadas: copy-and-patch"
+  - type: book
+    title: "Convention: A Philosophical Study"
+    authors:
+      - family-names: "Lewis"
+        given-names: "David K."
+    year: 1969
+    notes: "Harvard University Press"
+  - type: generic
+    title: "A synopsis of linguistic theory 1930-1955"
+    authors:
+      - family-names: "Firth"
+        given-names: "John R."
+    year: 1957
+    notes: "Studies in Linguistic Analysis, Blackwell"
+  - type: generic
+    title: "A note on inductive generalization"
+    authors:
+      - family-names: "Plotkin"
+        given-names: "Gordon D."
+    year: 1970
+    notes: "Machine Intelligence 5, 153-163"
+  - type: conference-paper
+    title: "Learning syntactic patterns for automatic hypernym discovery"
+    authors:
+      - family-names: "Snow"
+        given-names: "Rion"
+      - family-names: "Jurafsky"
+        given-names: "Daniel"
+      - family-names: "Ng"
+        given-names: "Andrew Y."
+    year: 2004
+    notes: "Advances in Neural Information Processing Systems 17"
