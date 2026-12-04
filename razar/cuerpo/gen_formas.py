@@ -308,6 +308,11 @@ o("frame:")
 st("j14", "GHN")
 if RD:
     J("jcall r_read_poll              ; (and once a frame while it reads: a doorbell at the last instant is not lost)")
+    if LUMA and getattr(LUMA, "free", False):
+        o("  ; her seat at the table of evolution, filled in every frame it is empty (gen_leer.py, r_read_seat). Not in her")
+        o("  ; free time: that only comes when her body is at rest with nothing left to try (measured 2026-12-04: in four")
+        o("  ; lives her reader never left)")
+        J("jcall r_read_seat")
 J("jcall r_step")
 if COMER:
     J("jcall r_meal_step")
