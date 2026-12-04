@@ -15,7 +15,7 @@
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.23933883.svg)](https://doi.org/10.5281/zenodo.23933883)
 
-**DOI del proyecto** (todas las versiones, siempre lleva a la última): [10.5281/zenodo.23933883](https://doi.org/10.5281/zenodo.23933883) · **versión actual, v7.33:** [PENDIENTE733](https://doi.org/PENDIENTE733)
+**DOI del proyecto** (todas las versiones, siempre lleva a la última): [10.5281/zenodo.23933883](https://doi.org/10.5281/zenodo.23933883) · **versión actual, v7.33:** [10.5281/zenodo.24804952](https://doi.org/10.5281/zenodo.24804952)
 
 **Un sistema operativo, un idioma y un ensamblador propios, hechos para alojar a Razar: un razonamiento
 artificial que piensa con melodías.** Todo está escrito en assembler, sin motores ni bibliotecas de terceros, y
@@ -59,7 +59,7 @@ Sus ocho figuras son recetas que mutan; un juez decide si la mutante vale más. 
 
 ## Novedad (2026-12-03, v7.33): Se lee en doce idiomas, y dice de quién es pariente
 
-DOI de esta versión: [PENDIENTE733](https://doi.org/PENDIENTE733).
+DOI de esta versión: [10.5281/zenodo.24804952](https://doi.org/10.5281/zenodo.24804952).
 
 Un **selector de idioma** en cada página: se lee en doce idiomas, traducida donde está y con el idioma en el enlace. Y las **referencias** del proyecto, declaradas: 27 trabajos de los que sus piezas son parientes, cada DOI verificado. El cuerpo de Luma y el núcleo son los de la v7.27.
 

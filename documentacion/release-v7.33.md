@@ -1,6 +1,6 @@
 ## Janax y Razar v7.33: se lee en doce idiomas, y dice de quién es pariente
 
-DOI: [PENDIENTE733](https://doi.org/PENDIENTE733)
+DOI: [10.5281/zenodo.24804952](https://doi.org/10.5281/zenodo.24804952)
 
 > *"Una especie de botón para cambiarle el idioma... no cambies de página, traducí superficialmente... pasá el flag
 > por el enlace."* (el autor, 2026-12-02)
