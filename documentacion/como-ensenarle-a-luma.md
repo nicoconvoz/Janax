@@ -23,7 +23,8 @@ Cortes entre libros puestos a mano por número de lectura.
 
 | Libro | Tipo | Lecturas | Notas | Bits a favor (notas) | Bits en contra (notas) | Neto de las que no son nota | Neto por lectura |
 |---|---|---|---|---|---|---|---|
-| Lecciones de Calcu | lección | 1.468 | 578 | 554.477 | −206.584 | **+302.838** | **443** |
+| Lecciones de Calcu | lección | 1.468 | 578 | 554.477 | −206.584 | +302.838 | 443 |
+| Lecciones de Calcu, sin la lectura 22.134 | lección | 1.467 | 578 | 554.477 | −206.584 | **+124.662** | **322** |
 | Calcu en hexadecimal | obra cruda | 326 | 97 | 80.741 | −30.675 | −23.910 | 80 |
 | Matemática de Calcu (código) | obra cruda | 540 | 185 | 200.828 | −62.451 | −108.060 | 56 |
 | Corales de Bach | obra cruda | 328 | 115 | 146.039 | −39.072 | −90.468 | 50 |
@@ -38,7 +39,8 @@ Lo que la tabla dice:
   lecciones de piano: empezaron igual (2,8 veces) y, con más lecturas, quedaron casi a mano (499.693 contra 482.871).
 - **La diferencia está en las lecturas que no llegan a nota.** En la obra cruda restan casi todo lo que las notas
   ganan. En las lecciones de Calcu también pagaron: es el único libro donde pasa.
-- **Por lectura, las lecciones de Calcu van primeras** (443 bits, contra 50 a 88 de la obra cruda). **Las de piano
+- **Por lectura, las lecciones de Calcu van primeras** (322 bits sin la lectura 22.134, contra 50 a 88 de la obra
+  cruda). **Las de piano
   no lo confirman:** arrancaron en 148 y a las 986 lecturas van en −149. La receta de arriba se apoya, por ahora, en
   un solo libro.
 - **Reusa las piezas.** Palabras nacidas en un libro se dijeron en otros y ahorraron de 4.587 a 12.272 bits en
@@ -47,6 +49,10 @@ Lo que la tabla dice:
 
 ## Lo que todavía no se puede afirmar
 
+- **Una sola lectura inflaba las lecciones de Calcu.** La 22.134, la segunda del tramo, ahorró 178.176 bits con una
+  receta corta que no es nota (`38A516`); la misma receta tiene el máximo de toda su historia (190.998, lectura
+  6.437). Sin ella, las que no son nota siguen pagando (+124.662) y el libro sigue primero, con 322 por lectura.
+  El corte del tramo está puesto a mano: esa lectura puede pertenecer al libro anterior.
 - **Las lecciones de Calcu se leyeron con el cuerpo anterior** (antes de las 09:18, cuando se le sacó el techo de 20
   palabras por oración). No es la misma vara que los demás libros.
 - **La clase de piano cambió con el tiempo** (corrección del mismo día, de a 200 lecturas): el neto por lectura
