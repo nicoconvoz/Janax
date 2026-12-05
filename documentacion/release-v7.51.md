@@ -123,11 +123,24 @@ El formato de `armonia`, `acorde` y `palabras`, y cómo su lector dice una palab
 
 ### Lo que todavía no
 
-- **Más notas no es más bits.** El examen en bits no las distingue: la sorpresa mediana de las oraciones de palabras fue 403 contra 366 de las demás, y quedaron sobre lo esperado el 74,3 % contra el 81,0 %. Son más armónicas; que ahorren más no está probado.
+- **Más notas no es más bits: en bits leen peor.** Corregido el mismo día, con una segunda medición a los 36 minutos
+  (1.273 lecturas, mismo libro). Bits ahorrados por lectura, que es lo que su cuerpo usa para decidir qué vive:
+
+  | | Lecturas | Mediana de bits | Ahorran algo |
+  |---|---|---|---|
+  | Oraciones de palabras | 612 | −1.581 | 9,0 % |
+  | Las demás, mismo rato | 661 | −1.064 | 16,2 % |
+  | De tres palabras | 36 | −13.018 | 2,8 % |
+
+  La primera versión de estas notas decía que el examen en bits no las distinguía: miraba la sorpresa contra lo que
+  ella espera, no los bits. Con los bits a la vista, la armonía subió y el ahorro no: son cosas distintas, y su juez
+  mide sólo la primera. La mejor oración de palabras ahorró 8.942 bits (`EB3A3DCFEA7A243F`); la mejor de las demás en
+  ese rato, 14.228 (`E5E2`), y fue silencio.
+- **Lee más lento, y sigue bajando:** 32 lecturas por minuto a los 36 minutos, contra 42 en los primeros 21 y 46 a 52
+  antes ese día. Una oración de palabras dice 407.268 veces de mediana por lectura; las demás, 46.890.
 - **Una palabra ya era una nota.** Una oración de una sola palabra vuelve a leer, llevada por otra célula, algo que
   ya fue nota: que el 68,6 % lo siga siendo no sorprende. Lo nuevo son las de dos y tres palabras (95,9 % y 100 %).
   Sumando todas sus lecturas del rato, 41,4 % son nota, contra 10,9 % antes.
-- **Lee un poco más lento:** 42 lecturas por minuto en esos 21 minutos, contra 46 a 52 medidas antes ese día.
 - **Una sola tarde:** 354 oraciones de palabras, en un solo libro (`libro-origen-de-la-vida`) y una sola tarde.
 - **Palabras que dicen palabras pueden alargar una lectura.** Nada lo acota salvo los 11 pisos. La lectura más larga
   con palabras dijo 2.147.244 veces; sin palabras, 424.467. Cuánto crece en horas no está medido.
