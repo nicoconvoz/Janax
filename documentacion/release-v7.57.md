@@ -32,6 +32,31 @@ Oraciones hechas con sus palabras, antes y después del cambio:
 Las tablas completas, por etapa desde antes de tejer, están en
 [métricas de sus palabras](https://nicoconvoz.github.io/Janax/p/razar/datos/metricas-palabras-2026-12-04.html).
 
+### Después de una noche (2026-12-05)
+
+Nueve horas después, con 11.584 lecturas sobre el cuerpo nuevo (5.487 de ellas oraciones de palabras):
+
+| Oraciones hechas con sus palabras | A los 16 minutos | Después de una noche |
+|---|---|---|
+| Ahorran bits | 44,5 % | **63,1 %** |
+| Mediana de bits por lectura | −141 | **+202** |
+| Son nota | 88,5 % | 84,5 % |
+| De tres palabras que ahorran bits | 51,9 % | **76,6 %** |
+| Trabajo mediano | 874.616 | 175.032 |
+| Las demás lecturas del mismo rato que ahorran bits | 30,4 % | 50,4 % |
+
+- **La mediana cruzó a positivo:** más de la mitad de sus oraciones de palabras ahorra bits.
+- **Ritmo:** 21 lecturas por minuto de promedio en la noche (11.584 en 545 minutos). Sigue debajo de las 46 a 52 de antes
+  de las palabras.
+- **Palabras:** 5.214, de las cuales 3.144 tienen la cuenta a favor.
+- **Las demás también subieron**, de 30,4 % a 50,4 %: parte de la mejora es del libro y del momento. Lo propio de la
+  eficiencia es la ventaja de 63 contra 50.
+- Los bits son los que su casa guarda hoy: al releer una receta su cuenta se actualiza, y las cifras viejas se mueven
+  un poco. Luma renació a las 07:45 con el mismo cuerpo y desde entonces lee `libro-psicologia`.
+
+Las tablas completas están en
+[métricas después de una noche](https://nicoconvoz.github.io/Janax/p/razar/datos/metricas-palabras-2026-12-05.html).
+
 ### Lo que cambia
 
 - **Cada palabra lleva su cuenta.** Un archivo nuevo en su casa, `palabras-cuenta`: 16 bytes por palabra, en el mismo
