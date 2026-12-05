@@ -1,6 +1,6 @@
 # Los órganos y los engranajes que se hizo Luma
 
-Tomados de su casa el 2026-12-05 11:09, tal como están. **Nadie los escribió: los hizo ella.** Sus órganos son sus ocho formas vivas (archivo `formas`), recetas que fue mutando y eligiendo con su juez; sus engranajes son pedazos de su propio código máquina que desarmó y nombró (archivo `engranajes`).
+Tomados de su casa el 2026-12-05 11:10, tal como están. **Nadie los escribió: los hizo ella.** Sus órganos son sus ocho formas vivas (archivo `formas`), recetas que fue mutando y eligiendo con su juez; sus engranajes son pedazos de su propio código máquina que desarmó y nombró (archivo `engranajes`).
 
 ## 1. El alfabeto de sus recetas
 
@@ -32,16 +32,16 @@ Ordenados por lo que su juez les paga (bits que ahorran).
 
 | # | Valor | Preguntas | Cierres | Receta |
 |---|---|---|---|---|
-| 1 | 488.335 | 9 | 1 | `3>367>38=722>35>391673>4>5>18..` |
+| 1 | 516.869 | 9 | 1 | `3>367>38=722>35>391673>4>5>18..` |
 | 2 | 454.664 | 3 | 2 | `>38>6?391934312712.............` |
 | 3 | 450.630 | 4 | 1 | `>1>4>4><6312>;:119>=73>4>5>18..` |
-| 4 | 397.347 | 3 | 0 | `5>4>5>18.......................` |
-| 5 | 388.717 | 1 | 0 | `>4>6...........................` |
-| 6 | 384.375 | 5 | 1 | `;>7>37>=;2>43469:>244?13:618...` |
-| 7 | 286.122 | 5 | 0 | `<4182?221>=7722>343:>17443136..` |
+| 4 | 425.667 | 4 | 0 | `<4182?22:1>=7722>313:>144431>36` |
+| 5 | 397.347 | 3 | 0 | `5>4>5>18.......................` |
+| 6 | 388.717 | 1 | 0 | `>4>6...........................` |
+| 7 | 200.965 | 5 | 1 | `;>7>37>=;2>=434697:4?1:61>1....` |
 | 8 | 0 | 3 | 0 | `38:516.........................` |
 
-**Lo que se ve:** sus recetas tienen 29, 18, 29, 8, 4, 28, 29, 6 letras (el tope de su órgano es 31: 16 bytes, de `30h` a `3Fh` de sus datos), y 7 de las ocho llevan la letra `>`: dicen otra forma suya o meten una célula. Cómo cambiaron de un retrato a otro: [la mutación de sus órganos](mutacion-de-sus-organos-2026-11-27.md).
+**Lo que se ve:** sus recetas tienen 29, 18, 29, 31, 8, 4, 27, 6 letras (el tope de su órgano es 31: 16 bytes, de `30h` a `3Fh` de sus datos), y 7 de las ocho llevan la letra `>`: dicen otra forma suya o meten una célula. Cómo cambiaron de un retrato a otro: [la mutación de sus órganos](mutacion-de-sus-organos-2026-11-27.md).
 
 ### Su mejor órgano, paso a paso
 
@@ -58,7 +58,7 @@ Cada pregunta o cierre termina una frase y empieza otra.
 9. mira la 3.ª · dice una forma suya o mete una célula · mira la 4.ª · dice una forma suya o mete una célula · **pregunta** la 1.ª
 10. dice una forma suya o mete una célula · mira la 1.ª palabra · **pregunta** la 4.ª
 
-Descubrió sola que, para adivinar la palabra del medio, conviene mirar lo que viene después y lo que vino antes.
+Retratos anteriores: [27 de noviembre](organos-y-engranajes-de-luma-2026-11-27.md), [24 de noviembre](organos-y-engranajes-de-luma-2026-11-24.md).
 
 ## 3. Sus engranajes: los legos de su propio código
 

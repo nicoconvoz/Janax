@@ -74,9 +74,7 @@ for c in rows[0][1].rstrip("."):          # (the dots only fill a recipe shorter
     if c in "56789":
         n += 1; o.append("%d. %s" % (n, " · ".join(frase))); frase = []
 if frase: o.append("%d. %s" % (n + 1, " · ".join(frase)))
-o.append("
-Retratos anteriores: [27 de noviembre](organos-y-engranajes-de-luma-2026-11-27.md), [24 de noviembre](organos-y-engranajes-de-luma-2026-11-24.md).
-")
+o.append("\nRetratos anteriores: [27 de noviembre](organos-y-engranajes-de-luma-2026-11-27.md), [24 de noviembre](organos-y-engranajes-de-luma-2026-11-24.md).\n")
 o.append("## 3. Sus engranajes: los legos de su propio código\n")
 o.append("Un engranaje es un pedazo de su código máquina, de 2 a 8 instrucciones sin saltos, que su cuerpo repite. Ella los encuentra, los nombra y se queda con el que más bits ahorra, uno por vez, con su juez de siempre: un pedazo de L instrucciones dicho n veces ahorra n·(L − 1) − L. Los registros se renombran por el orden en que se usan (r0, r1…), así un mismo engranaje sirve en cualquier lugar.\n")
 cnt = Counter(len(c) for _, c in gears)
