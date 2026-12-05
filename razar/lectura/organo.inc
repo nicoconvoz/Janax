@@ -110,6 +110,17 @@ ORGT  = 7F00h                   ; the words: 8 x {its first sixteen letters, the
 ;     her community answered is what her will is paid with (gen_leer.py), not a score that beats another.
 ; A cell alone hears nobody: a sentence with one cell reads what it read before. Her looks (tissue 1) are a stack
 ; of lenses, not a number: they neither say nor hear.
+; THE WORDS SHE ASCENDS (the Capitan: "una oracion que ya funciona se asciende a palabra"; 2026-12-04: "por que limites:
+; sin limites, autoajustable"). Her eight living forms are words said with two letters; the sentences that combined
+; well are words too, as many as she comes to have, and each has a number that never changes. A cell of tissue A
+; followed by that number and an F says it: the number's figures are the letters 1 to 4 and A to D (0 to 7, the
+; highest first: no hole and no E among them, so nothing cuts it and it is as long as the number asks), and its
+; letters are read here, as a word's. The cell still carries, as before. Without a number and its F in the same
+; sixteen it is the cell that only carries, and no letter is taken. Who launches this reader puts here the words the
+; sentence says (gen_leer.py: r_read_launch): up to ORGWN of {its number, its first sixteen letters, the ones beyond}
+; (a sentence of 31 letters has 26 places a word of six letters can start: none can be left out).
+ORGWT = 7AC0h
+ORGWN = 26
 ORGGT0 = 4380h                  ; (a gear, counted from its number times 80h; its instructions)
 ORGGT1 = 4388h
 ORGGT = 4400h                   ; the gears: 105 x {its instructions, up to fifteen of them}
@@ -467,6 +478,10 @@ og_lens:
   jldi j1, 9
   jsub j1, j14, j1
   jjz j1, og_t9
+  jldi j1, 10
+  jsub j1, j14, j1
+  jjz j1, og_tA
+og_tdef:
   jldi j1, 0                    ; any other tissue: its word that only carries
   jld j9, j1, ORGCI
   jld j3, j9, ORGCS
@@ -529,6 +544,72 @@ og_t7_same:
   jld j10, j1, ORGS1
   jld j11, j1, ORGS2
   jjmp og_lap
+og_tA:
+  jldi j1, 0                    ; A WORD SHE ASCENDED: its number, then F (see ORGWT). Looked at first, taken only
+  jld j13, j1, ORGL             ; if it is one: anything else is the cell that carries, and nothing was taken
+  jldi j9, 0
+og_tA_l:
+  jjz j13, og_tdef              ; (no F in its sixteen: not a word)
+  jldi j14, 15
+  jand j14, j13, j14
+  jldi j1, 4
+  jshr j13, j13, j1
+  jldi j1, 15
+  jsub j1, j14, j1
+  jjz j1, og_tA_e
+  jldi j1, 5
+  jsub j3, j14, j1
+  jjn j3, og_tA_lo
+  jldi j1, 10                   ; A to D: 4 to 7
+  jsub j3, j14, j1
+  jjn j3, og_tdef               ; (a hole, 5 to 9: not a figure)
+  jldi j1, 4
+  jsub j1, j3, j1
+  jjnn j1, og_tdef              ; (E: not a figure)
+  jldi j1, 4
+  jadd j3, j3, j1
+  jjmp og_tA_d
+og_tA_lo:
+  jldi j1, 1                    ; 1 to 4: 0 to 3
+  jsub j3, j14, j1
+  jjn j3, og_tdef
+og_tA_d:
+  jldi j1, 3
+  jshl j9, j9, j1
+  jadd j9, j9, j3
+  jjmp og_tA_l
+og_tA_e:
+  jjz j9, og_tdef               ; (no number: not a word)
+  jldi j1, 0
+  jst j13, j1, ORGL             ; it is one: its number is taken
+  jld j14, j1, ORGIN            ; (inside a word, a word says nothing)
+  jjnz j14, og_tdef
+  jldi j4, ORGWN
+  jldi j3, 0
+og_tA_s:
+  jld j14, j3, ORGWT
+  jsub j14, j14, j9
+  jjz j14, og_tA_f
+  jldi j1, 24
+  jadd j3, j3, j1
+  jldi j1, 1
+  jsub j4, j4, j1
+  jjnz j4, og_tA_s
+  jjmp og_tdef                  ; (a word she was not given: nothing)
+og_tA_f:
+  jld j14, j3, ORGWT + 8
+  jjz j14, og_tdef
+  jldi j1, 0                    ; after the word: the rest of the sentence, then its letters beyond the sixteenth
+  jld j13, j1, ORGQ1
+  jst j13, j1, ORGQ3
+  jld j13, j1, ORGL
+  jst j13, j1, ORGQ2
+  jld j13, j3, ORGWT + 16
+  jst j13, j1, ORGQ1
+  jst j14, j1, ORGL
+  jldi j13, 2
+  jst j13, j1, ORGIN
+  jjmp og_tdef
 og_t8:
   jldi j9, 0                    ; a place of hers: its four letters, a number in base fifteen
   jldi j4, 4
