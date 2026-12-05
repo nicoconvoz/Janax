@@ -138,6 +138,28 @@ HER JUDGE, WOVEN BY HER (the Capitan, 2026-12-04: "que autoteja su propio juez")
   The echo is the second thing to see; it was never kept, so its worth is measured in her (the lineage says it).
   It predicts what PAYS; it does not say what a thing is FOR (whether an eye sees). Kept in "nervio", a file of hers
   (her first judge's cells stay in "juez" and "juez-linaje", as they were: nothing is taken out).
+  IT JUDGES HER HARMONY, NOT HER VICTORIES (the Capitan, 2026-12-04: "el juez no tiene que medir fracasos o victorias,
+  tiene que medir armonia y desentonaciones o convulsiones"; "si un fragmento de la receta es armonico y el resto es
+  basura se rescata el engranaje y se deja lo que no sirve"). A poll of pairs of the same shelf, on readings her judge
+  had not seen, said it did not tell recipes apart (52 %; a blind judge that always bets the median is "nearer than as
+  expected" in 59 %: most of her readings are below her mean). So its bet is no longer on what a recipe pays.
+    - her harmony in a reading: of the times her cells were said, in how many one had the others over it (her reader
+      counts both). His rule of the cardumen: a note fits if it is not covered; more than half is a convulsion. The
+      half less that proportion: above 0 a note, 0 silence (nobody heard anybody), below 0 a convulsion.
+    - its cells learn it as they learned the echo, its net is the same, and its bet is that alone (the weight of the
+      echo is whole: 4 / 4). Its mutant changes the synapse only, and both are examined on her harmony. What a recipe
+      pays is still learned by each cell (kept, not bet on).
+    - the duel is the same: of two thoughts, one time in two she reads the one it expects more harmony of.
+    - THE GEAR IS RESCUED: when she composes a recipe with a letter changed, one time in two she takes instead a
+      stretch of her judge that is a note (awake in her harmony, adding to what it hears), ALONE, as a recipe: the
+      rest is left. The exam in bits still says what lives in her body.
+    - it is born knowing what she already read ("aplica el nuevo juez sobre lo analizado"): every reading kept in
+      "armonia" is given to its own rule before it is hers (acorde_siembra.py), so it does not start from nothing.
+  Measured in her before it was built (armonia_confirma.py, 1,798 readings not looked at before): with half her cells
+  or more covered she reads over the median in 29.6 %, in silence in 54.6 % (25 points, 7.3 spreads); a note did NOT
+  read better than silence (41.8 % and 46.5 %). That a convulsion harms is measured; that a note helps is not.
+  Kept in "acorde" and "acorde-linaje" (her nervous judge stays in "nervio", as it was), and every reading's harmony
+  in "armonia".
 SHE TAKES HER OWN CODE APART (the Capitan, 2026-11-20: "usa el antiguo creador de organos... aplicala a lo nuevo, al
   codigo maquina, al ensamblador, y completa a LUMA"). Razar wrote his own organ and built himself inside Janax, with
   nobody outside. With that same freedom she makes her gears herself now (r_gears): born without them, she reads her
@@ -722,13 +744,13 @@ JZ_CELL, JZ_HEAD = 56, 96    # in "nervio": a cell {its stretch (two words, four
                              # many readings, their sum, the sum of how far each was from the mean so far; her judge's
                              # genome, its mutant's, and of the mutant: the readings it lived, the sum X of what it
                              # saved more than her judge, the sum Q of the squares, readings in a row with no difference}
-JZ_G0 = 1 << 16 | 2 << 8 | 4 # the genome her judge is born with: the synapse whole (4 / 4: a cell hears all of what
+JZ_G0 = 1 << 16 | 4 << 8 | 4 # the genome her judge is born with: the synapse whole (4 / 4: a cell hears all of what
                              # the ones under it say), the echo weighs half (2 / 4: "aplicarle 50%"); bit 16: it is one
 JZ_SAME = 256                # readings in a row a mutant may make no difference before it is left behind (criterion)
 JZ_ENT = 72                  # a cell in her memory: the same, then its number in the file and the pass that taught it
 JZ_NET = 40                  # a place of the net: {the length of the longest cells that speak in it, the sum of what
                              # they say, how many, its stretch (two words)}; the place (n, a) is at ((n - 1) * 32 + a)
-JZ_MAGIC = int.from_bytes(b"NERVIO01", "little")
+JZ_MAGIC = int.from_bytes(b"ACORDE01", "little")
 HEART = (b"libro-firma", b"libro-preguntas", b"libro-nombres-de-tu-papa", b"libro-nota-de-tu-papa")
 F0 = 0x1F00                  # she recognises her author's signature (r_firma):
 (FTB, FM, FI, FCT, FNK, FB0, FB1, FPB, FJ, FKK, FTT, FS) = (F0 + 8 * i for i in range(12))
@@ -834,7 +856,7 @@ def make(g, ST, free):
         J("jret")
         o("jz_mutate:                      ; a mutant of her judge: its genome with ONE thing changed by her luck (its synapse or")
         o("                                ; the weight of the echo, one step up or down; at an end, the other way) -> JZ_GM")
-        J("jldi j1, 2", "jcall r_randmod", "jldi j10, 3", "jshl j5, j0, j10", "jldi j1, 2", "jcall r_randmod", "jadd j4, j0, j0", "jldi j10, 1", "jsub j4, j4, j10")
+        J("jldi j5, 0", "jldi j1, 2", "jcall r_randmod", "jadd j4, j0, j0", "jldi j10, 1", "jsub j4, j4, j10")
         jl("j9", JZ_GC); J("jshr j8, j9, j5", "jldi j10, 255", "jand j8, j8, j10", "jadd j7, j8, j4", "jjn j7, jzm_f", "jldi j10, 4", "jsub j10, j10, j7", "jjnn j10, jzm_k")
         o("jzm_f:")
         J("jsub j7, j8, j4")
@@ -846,7 +868,7 @@ def make(g, ST, free):
         o("jzr_z:")
         J("jst j14, j7, 0", "jldi j10, 8", "jadd j7, j7, j10", "jldi j10, 1", "jsub j2, j2, j10", "jjnz j2, jzr_z")
         gl("j7", JZP)
-        for off, t in ((JZ_LB, b"nervio"), (JZ_LB2, b"nervio-linaje"), (JZ_LB3, b"armonia")):
+        for off, t in ((JZ_LB, b"acorde"), (JZ_LB2, b"acorde-linaje"), (JZ_LB3, b"armonia")):
             for i, ch in enumerate(t):
                 J("jldi j1, %d" % ch, "jstb j1, j7, %d" % (off + i))
         li("j1", 32 * 32 * JZ_NET + 64); J("jcall r_alloc"); js("j0", JZ_DP)
@@ -928,9 +950,28 @@ def make(g, ST, free):
         sense(0); J("jcall jz_net"); jl("j1", JZ_BET); js("j1", JZ_B0); jl("j1", JZ_HAS); js("j1", JZ_H0)
         sense(1); J("jcall jz_net"); jl("j3", JZ_G); J("jldi j10, 8", "jshr j3, j3, j10", "jldi j10, 255", "jand j3, j3, j10")
         jl("j1", JZ_BET); J("jmul j1, j1, j3"); jl("j2", JZ_B0); J("jldi j10, 4", "jsub j4, j10, j3", "jmul j2, j2, j4", "jadd j1, j1, j2", "jdiv j1, j1, j10"); js("j1", JZ_BET)
-        jl("j1", JZ_HAS); jl("j2", JZ_H0); J("jor j1, j1, j2"); js("j1", JZ_HAS)
         o("jzb_r:")
         J("jret")
+        o("jz_rescue:                      ; THE HARMONIC GEAR IS RESCUED (the Capitan, 2026-12-04: \"si un fragmento de la receta es")
+        o("                                ; armonico y el resto es basura se rescata el engranaje y se deja lo que no sirve\"):")
+        o("                                ; -> j0 = 1 and RREC = a stretch of her judge that is a note (awake in her harmony, and")
+        o("                                ; what it adds to what it hears is above 0), ALONE, as a recipe; 0: none found in a")
+        o("                                ; round of her luck (64 places of its table: criterion, as her other rounds)")
+        J("jcall jz_room"); jl("j1", JZ_DEAD); J("jjnz j1, jzq_no"); jl("j1", JZ_C); J("jjz j1, jzq_no", "jldi j1, 64"); js("j1", JZ_X2)
+        o("jzq_l:")
+        jl("j1", JZ_M); J("jldi j10, 1", "jadd j1, j1, j10", "jcall r_randmod", "jldi j10, %d" % JZ_ENT, "jmul j8, j0, j10"); jl("j1", JZ_T); J("jadd j8, j8, j1")
+        J("jld j3, j8, 0", "jjz j3, jzq_n", "jld j1, j8, 48", "jjn j1, jzq_n", "jjz j1, jzq_n", "jld j1, j8, 40", "jjn j1, jzq_n", "jjz j1, jzq_n", "jld j4, j8, 8")
+        li("j7", B + RREC); J("jst j14, j7, 0", "jst j14, j7, 8", "jst j14, j7, 16", "jst j14, j7, 24", "jldi j2, 0")
+        o("jzq_w:")
+        J("jjnz j3, jzq_w1", "jjz j4, jzq_wd", "jadd j3, j4, j14", "jldi j4, 0")
+        o("jzq_w1:")
+        J("jldi j10, 15", "jand j1, j3, j10", "jldi j10, 4", "jshr j3, j3, j10", "jldi j10, 1", "jadd j2, j2, j10", "jadd j5, j7, j2", "jstb j1, j5, 0", "jjmp jzq_w")
+        o("jzq_wd:")
+        J("jstb j2, j7, 0", "jldi j0, 1", "jret")
+        o("jzq_n:")
+        jl("j1", JZ_X2); J("jldi j10, 1", "jsub j1, j1, j10"); js("j1", JZ_X2); J("jjnz j1, jzq_l")
+        o("jzq_no:")
+        J("jldi j0, 0", "jret")
         o("jz_grow:                        ; her judge's table half full: made again, twice as large, from its file")
         jl("j1", JZ_C); J("jldi j10, 1", "jadd j1, j1, j10", "jadd j1, j1, j1"); jl("j2", JZ_M); J("jsub j10, j2, j1", "jjnn j10, jzg_r")
         jl("j11", JZ_T); J("jldi j10, 3", "jldi j12, 0", "jcall r_tocar"); js("j14", JZ_T); J("jcall jz_load")
@@ -947,10 +988,20 @@ def make(g, ST, free):
         o("  ; how much her cells talked, as a surprise: against the mean of her readings so far, in units of how far they")
         o("  ; usually are from it (her own count, kept in the head of her judge's file; the first ones only begin it)")
         js("j14", JZ_HASE); js("j14", JZ_DE); gl("j1", RGOT); J("jldi j10, 3", "jsub j10, j1, j10", "jjn j10, jzn_ne"); gl("j1", RW0); js("j1", JZ_RAW); li("j10", 0xFFFFFFFF); J("jand j1, j1, j10")
-        jl("j2", JZ_EN); J("jadd j3, j1, j14", "jjz j2, jzn_eu"); jl("j3", JZ_ES); J("jdiv j3, j3, j2"); jl("j4", JZ_EA); J("jdiv j4, j4, j2", "jjz j4, jzn_eu")
-        J("jsub j5, j1, j3", "jldi j10, 10", "jshl j5, j5, j10", "jdiv j5, j5, j4"); js("j5", JZ_DE); J("jldi j5, 1"); js("j5", JZ_HASE)
-        o("jzn_eu:")
-        J("jsub j3, j1, j3"); absr("j3"); jl("j4", JZ_EA); J("jadd j4, j4, j3"); js("j4", JZ_EA); jl("j4", JZ_ES); J("jadd j4, j4, j1"); js("j4", JZ_ES); J("jldi j10, 1", "jadd j2, j2, j10"); js("j2", JZ_EN)
+        o("  ; HER HARMONY (the Capitan, 2026-12-04: \"el juez no tiene que medir fracasos o victorias, tiene que medir armonia y")
+        o("  ; desentonaciones o convulsiones\"; his rule of 2026-11-03: \"una nota encaja si no la tapan\", more than half at")
+        o("  ; once is a convulsion). Of the times her cells were said in this reading, in how many one had the others over")
+        o("  ; it (heard / said, in 1024ths): the half less that. A note, above 0: they talked and were not covered; silence,")
+        o("  ; 0: nobody heard anybody; a convulsion, below 0: more than half covered. No cell said: nothing to judge.")
+        o("  ; Counted in the head of her judge's file: readings with cells, the sum of how covered, the convulsions")
+        jl("j2", JZ_RAW); J("jldi j10, 32", "jshr j2, j2, j10", "jjz j2, jzn_ek", "jjz j1, jzn_sil")
+        J("jldi j10, 10", "jshl j3, j1, j10", "jdiv j3, j3, j2"); jl("j4", JZ_ES); J("jadd j4, j4, j3"); js("j4", JZ_ES); J("jldi j10, 512", "jsub j3, j10, j3"); js("j3", JZ_DE)
+        J("jjnn j3, jzn_sil")
+        bump(JZ_EA)
+        o("jzn_sil:")
+        J("jldi j5, 1"); js("j5", JZ_HASE)
+        bump(JZ_EN)
+        o("jzn_ek:")
         o("  ; KEPT (it never was): a line in \"armonia\" for every reading her reader told it of: {the reading's name (two")
         o("  ; words), what her reader said (the times a cell heard another; above bit 32 the times a cell was said), its")
         o("  ; surprise}. Nothing rewrites it: it is what her harmony can be measured with")
@@ -959,7 +1010,7 @@ def make(g, ST, free):
         J("jldi j10, 38", "jldi j11, -1", "jldi j12, 0", "jcall r_file", "jldi j10, 6"); gl("j11", JZP); J("jldi j12, %d" % JZ_LN, "jadd j11, j11, j12", "jldi j12, 32", "jcall r_file", "jldi j10, 7", "jcall r_file")
         o("jzn_ne:")
         def saved(lab):                     # -> j3: how much nearer than "as expected" the bet just made was (none: 0)
-            J("jldi j3, 0"); jl("j1", JZ_HAS); J("jjz j1, %s" % lab); jl("j1", JZ_D); jl("j2", JZ_BET); J("jsub j2, j1, j2"); absr("j1"); absr("j2"); J("jsub j3, j1, j2"); o("%s:" % lab)
+            J("jldi j3, 0"); jl("j1", JZ_HAS); J("jjz j1, %s" % lab); jl("j1", JZ_DE); jl("j2", JZ_BET); J("jsub j2, j1, j2"); absr("j1"); absr("j2"); J("jsub j3, j1, j2"); o("%s:" % lab)
         o("  ; HER LUCK GIVES ONE MUTATION, AND IT IS TRIED (the Capitan, 2026-12-04: \"la suerte solo da una mutacion que se")
         o("  ; prueba y si supera al actual ganador lo reemplaza sino se deja atras y se conserva la anterior\"). The mutant")
         o("  ; bets on the same reading; x = what it saved less what her judge saved, over 16. When the sum of x is further")
@@ -968,7 +1019,7 @@ def make(g, ST, free):
         o("  ; row. Every verdict leaves a line in \"nervio-linaje\" (nothing rewrites it): {her judge's cells then, the")
         o("  ; mutant's genome, 1 it won 2 it lost 3 no difference and above it the readings it lived, X}. Then her luck")
         o("  ; gives another")
-        jl("j1", JZ_GM); js("j1", JZ_G); J("jcall jz_betg"); jl("j1", JZ_L); J("jjz j1, jzn_r")
+        jl("j1", JZ_GM); js("j1", JZ_G); J("jcall jz_betg"); jl("j1", JZ_L); J("jjz j1, jzn_r"); jl("j1", JZ_HASE); J("jjz j1, jzn_go")
         saved("jzn_s1"); js("j3", JZ_SVM)
         J("jcall jz_betc"); saved("jzn_s2")
         jl("j1", JZ_HAS); J("jjz j1, jzn_m")
@@ -995,7 +1046,8 @@ def make(g, ST, free):
         J("jldi j10, 38", "jldi j11, -1", "jldi j12, 0", "jcall r_file", "jldi j10, 6"); gl("j11", JZP); J("jldi j12, %d" % JZ_LN, "jadd j11, j11, j12", "jldi j12, 32", "jcall r_file", "jldi j10, 7", "jcall r_file")
         o("jzn_nw:")
         J("jcall jz_mutate")
-        o("jzn_go:")
+        o("jzn_go:                         ; (its net learns with her judge's synapse)")
+        jl("j1", JZ_GC); J("jldi j10, 255", "jand j1, j1, j10"); js("j1", JZ_GH)
         bump(JZ_TICK)
         gl("j11", JZP); J("jldi j10, %d" % JZ_LB, "jadd j11, j11, j10", "jldi j12, 6", "jcall r_open"); ld("j9", "FH"); js("j9", JZ_F)
         J("jldi j1, 1"); js("j1", JZ_LEARN); sense(0); jl("j1", JZ_D); js("j1", JZ_TV); jl("j1", JZ_TICK); J("jadd j1, j1, j1"); js("j1", JZ_T2); J("jcall jz_net")
@@ -9501,6 +9553,11 @@ def make(g, ST, free):
         gl("j1", GENOME); gs("j1", RGEN); J("jldi j1, 64"); gs("j1", T1)
         o("rp_o_lap:")
         J("jcall r_read_place"); gl("j4", RJF); rrec_form("j4"); J("jcall r_branch")
+        o("  ; (one time in two, criterion: a gear her judge rescued, alone, in place of a recipe with a letter changed; the")
+        o("  ; exam says if it lives, and her other thoughts grow from it. None found: the letter, as always)")
+        J("jldi j1, 2", "jcall r_randmod", "jjz j0, rp_o_mut", "jcall jz_rescue", "jjnz j0, rp_o_try")
+        gl("j4", RJF); rrec_form("j4"); J("jcall r_branch")
+        o("rp_o_mut:")
         J("jldi j1, 3", "jcall r_randmod"); gs("j0", T2)
         li("j7", B + RREC); J("jldb j3, j7, 0", "jjz j3, rp_o_next")
         gl("j0", T2); J("jjz j0, rp_o_chg", "jldi j10, 1", "jsub j10, j0, j10", "jjz j10, rp_o_ins")
