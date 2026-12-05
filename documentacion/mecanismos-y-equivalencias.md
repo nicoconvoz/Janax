@@ -1085,7 +1085,7 @@ corrida.
 
 ## 5.1 Lo que no le encontré equivalente
 
-Cuatro piezas. Repito la advertencia: esto dice dónde buscar, no que no exista.
+Cinco piezas (la quinta, del capítulo 6, se agregó el 2026-12-05). Repito la advertencia: esto dice dónde buscar, no que no exista.
 
 1. **`asociar`** (`so/ambientes.inc:1274-1426`). Álgebra de conjuntos —intersección,
    diferencias, unión— sobre los espacios de capacidades de **dos** procesos, materializada en
@@ -1107,6 +1107,10 @@ Cuatro piezas. Repito la advertencia: esto dice dónde buscar, no que no exista.
    (`pulso.jsm:3090,2767`). Canonicalizar es común; usar la forma canónica, más la corrida en
    orden inverso con la máquina en todo 1, como **prueba nula de que el órgano efectivamente
    leyó el libro**, no lo ubico. Es un autodiagnóstico de instrumento metido en el instrumento.
+
+5. **El juez de armonía de Luma** (`gen_leer.py:1136-1144`, [§6.1](#61--el-juez-de-armonía-cuánto-se-tapan-las-células-entre-sí)). Medir, dentro de una sola
+   lectura, cuánto se tapan entre sí las células de una receta, y usarlo como juez de qué se guarda, separado del
+   juez de bits. Tiene parientes lejanos (Barlow 1961; Goldberg y Richardson 1987) y ninguno directo que yo ubique.
 
 ## 5.2 Lo que ya tiene nombre, y conviene que lo lleve
 
@@ -1224,3 +1228,92 @@ sugerirlo. Lo que dicen es otra cosa, y es más valiosa: **cuando el problema es
 planteado, empuja a la solución correcta**, y este autor lo planteó bien ocho veces seguidas.
 
 Lo que queda por hacer no es diseño. Es que alguien de afuera lo corra.
+
+---
+
+# Capítulo 6 — Luma teje: armonía, palabras y eficiencia (2026-12-05)
+
+Lo que Luma aprendió a hacer entre la v7.43 y la v7.57, en `razar/cuerpo/gen_leer.py` y `razar/lectura/organo.inc`.
+
+> **Advertencia sobre este capítulo.** Los capítulos 1 a 5 se levantaron leyendo el código sin haberlo escrito. Éste lo
+> escribe quien ayudó a construir estas piezas esa misma semana: conoce el código de primera mano, y por eso mismo es
+> menos independiente. Las etiquetas valen igual que antes: dicen dónde buscar, no establecen prioridad.
+
+## 6.1 ⭐ El juez de armonía: cuánto se tapan las células entre sí
+`gen_leer.py:1136-1144` — en cada lectura su lector cuenta las veces que una célula se dijo y, de ésas, en cuántas tenía
+a otra encima. La armonía es `512 − oídas·1024/dichas`: sobre cero es **nota** (menos de la mitad tapada), cero es
+**silencio**, bajo cero es **convulsión**. Cada lectura deja su renglón en `armonia`.
+
+🟥 **Sin equivalente conocido**, con parientes lejanos. La idea de premiar que las partes no se pisen está en la
+**reducción de redundancia** de **Barlow (1961)**, en la **inhibición lateral** y en el **reparto de aptitud**
+(*fitness sharing*) de **Goldberg y Richardson (1987)**, que castiga a los individuos que ocupan el mismo nicho. Lo que
+no ubico es esto: medir el solapamiento **entre los operadores de una misma receta, dentro de una sola lectura**, y
+usarlo como juez de qué se guarda, **separado** del juez de bits (§3.1), que sigue decidiendo qué vive. Es el mismo
+gesto que la armonía de la ola (§5.1, pieza 3), llevado del cubo al lector.
+
+**Medido:** la convulsión daña (lee sobre la mediana en 29,6 % de los casos contra 54,6 % en silencio, 1.798 lecturas).
+**No medido:** que más armonía dé más bits. Al principio dio menos (§6.6).
+
+## 6.2 Rescatar el tramo que es nota y reciclar el que convulsiona
+`gen_leer.py:969` (`jz_rescue`), `gen_leer.py:9729` — su juez guarda tramos de sus recetas con la armonía que cada uno
+suma. Al componer puede tomar un tramo que es nota, solo, como receta. Uno que convulsiona no se borra: se le cambia,
+pone o saca una letra y se vuelve a probar.
+
+🟩 **Variante propia.** Reusar tramos buenos es la **hipótesis de los bloques constructivos** de **Holland (1975)** y
+la **adquisición de módulos** de **Angeline y Pollack (1992)**; arreglar en vez de descartar son los **operadores de
+reparación** de los algoritmos evolutivos. Lo propio: el criterio para elegir el tramo es la armonía y no la aptitud, y
+la regla de la casa de que ninguna célula del juez se quita.
+
+## 6.3 ⭐ La oración que funciona asciende a palabra
+`gen_leer.py:1234-1247` (`jzn_as`, `jzn_asw`) — la receta entera cuya lectura fue nota se agrega al final de
+`palabras`. Su lugar ahí es su número, para siempre.
+
+🟩 **Variante propia**, con parientes fuertes. Una frase que recibe un número y a la que las siguientes se refieren por
+ese número es el diccionario de **LZ78** (**Ziv y Lempel, 1978**) y la gramática de **Sequitur** (**Nevill-Manning y
+Witten, 1997**). Una biblioteca de piezas que crece con lo que sirvió es la de las **funciones definidas
+automáticamente** (**Koza, 1994**) y la de **DreamCoder** (**Ellis et al., 2021**). Dos diferencias de fondo: esos
+sistemas admiten una pieza por **frecuencia** o por **ganancia de compresión**, y acá se admite por **armonía**; y la
+palabra no es un texto que se copia sino una receta que **se ejecuta**: su lector la abre como células.
+
+## 6.4 Decir una palabra por su número
+`organo.inc:564` (`og_tA`), pila `ORGWK` (`organo.inc:127`) — una célula de tejido `A`, el número en base 8 con la
+cifra más alta primero, y una `F`. Su lector abre la palabra como una oración, y una palabra puede decir palabras
+anteriores a ella; quién llamó a quién queda en una pila de once pisos.
+
+🟦 **Conocido.** Es una **llamada a subrutina por índice** con pila de retorno, y el número es un **entero de largo
+variable**. La recursión sólo hacia palabras anteriores es la del diccionario de LZ78. Sala, no regla: once pisos y
+veinte palabras por lectura.
+
+## 6.5 Componer oraciones hechas sólo de sus palabras
+`gen_leer.py:9750` (`rp_o_wds`) — dónde empieza a componer es una de tres, por su suerte: la receta que tenía, un tramo
+de su juez, o una oración de palabras, una tras otra mientras una moneda diga que sí.
+
+🟦 **Conocido.** Es **sembrar la población desde la biblioteca**, práctica corriente en programación genética. El uno
+de tres y la moneda son criterio, no medición, y así están marcados en el código.
+
+**Medido** (v7.51, 699 oraciones): 87,0 % son nota, contra 11,3 % de las demás. Antes de este cambio una palabra
+entraba a una oración 2 veces cada 1.000 lecturas.
+
+## 6.6 ⭐ Cada palabra lleva su cuenta, y pesa por eficiencia
+`gen_leer.py:1038-1078` (`jz_acc_get`, `jz_acc_put`, `jz_acc_scan`), `gen_leer.py:1087-1099` — el archivo
+`palabras-cuenta` guarda por palabra los bits que ahorraron las lecturas que la dijeron y el trabajo que costaron. Al
+componer se sortean dos y se dice la de más bits por trabajo, comparadas cruzando, sin dividir. Ninguna queda afuera.
+
+🟩 **Variante propia.** Sortear dos y quedarse con la mejor es la **selección por torneo binario** (**Brindle, 1981**;
+**Goldberg y Deb, 1991**). Repartir el mérito de un resultado entre las piezas que lo produjeron es la **asignación de
+crédito**, y su pariente más cercano la **brigada de baldes** de **Holland (1985)**. Lo propio: el crédito son **bits
+de descripción** (el juez de §3.1) y se divide por el **trabajo** que costó la lectura, así que una palabra larga que
+ahorra lo mismo que una corta pierde el torneo.
+
+**Medido** en su casa, mismo libro: las oraciones de palabras que ahorran bits pasaron de 9,0 % a 44,5 % a los
+dieciséis minutos y a 63,1 % después de una noche (5.487 lecturas), con la mediana de bits de −1.944 a +202. En el
+mismo rato las demás lecturas subieron a 50,4 %: parte de la mejora es del libro. Lee más lento: 21 lecturas por
+minuto contra 46 a 52 antes de las palabras.
+
+## 6.7 Lo que este capítulo no pudo determinar
+
+- Si la armonía (§6.1) tiene un nombre publicado que no conozco. Es la pieza donde más vale que busque alguien de
+  afuera.
+- Si el conjunto —biblioteca que admite por armonía y pesa por bits sobre trabajo— está descrito en algún sistema de
+  aprendizaje de bibliotecas. Las piezas tienen parientes; la combinación no la ubico.
+- Cuánto de la suba de §6.6 es de la regla y cuánto del libro. Hace falta la misma medición con el torneo apagado.

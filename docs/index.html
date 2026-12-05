@@ -90,6 +90,13 @@
   tr:last-child td { border-bottom: 0; }
   .num { font-variant-numeric: tabular-nums; white-space: nowrap; font-weight: 600; }
   .scroll { overflow-x: auto; }
+  /* every version's news in one box with its own scroll bar: the page below it is one screen away */
+  section.novedades-cabeza { padding: 32px 0 12px; border-bottom: 0; }
+  section.novedades-cabeza .sub { margin: 0; }
+  .novedades { max-width: 980px; margin: 0 auto 32px; max-height: 80vh; overflow-y: auto; border: 1px solid var(--line);
+               border-radius: 16px; background: var(--card); scrollbar-gutter: stable; }
+  .novedades section { padding: 28px 0; }
+  .novedades section:last-child { border-bottom: 0; }
   pre { background: var(--code); border: 1px solid var(--line); border-radius: 10px; padding: 14px; overflow-x: auto;
         font: 14px/1.5 ui-monospace, Consolas, monospace; }
   .links a { display: block; padding: 14px 16px; background: var(--card); border: 1px solid var(--line);
@@ -255,6 +262,14 @@
   </div>
 </header>
 
+<section class="novedades-cabeza">
+  <div class="wrap">
+    <h2>Novedades</h2>
+    <p class="sub">Las 129 versiones, con sus mediciones y los primeros resultados, la última arriba. La caja tiene su propia barra: lo que sigue de la página está justo debajo.</p>
+  </div>
+</section>
+
+<div class="novedades" tabindex="0" role="region" aria-label="Novedades, versión por versión">
 <section class="estable">
   <div class="wrap">
     <div class="sello">★ Tercera versión estable</div>
@@ -380,6 +395,7 @@
     <p class="sub"><a href="p/release-v6.77.html">Notas de la v6.77 &rarr;</a></p>
   </div>
 </section>
+
 
 <section>
   <div class="wrap">
@@ -1793,6 +1809,8 @@
   </div>
 </section>
 
+</div>
+
 <section>
   <div class="wrap">
     <h2>Qué es, en una frase</h2>
@@ -1916,6 +1934,13 @@
       <tr><td><code>jjn</code> / <code>jjnn</code></td><td>Salto por signo</td><td><code>bltz</code>/<code>bgez</code> de MIPS; <code>tbnz</code> de ARM</td></tr>
       <tr><td><code>jldadd</code></td><td>Lectura-modificación-escritura (<em>fetch-and-add</em>)</td><td>Gottlieb et al. 1983</td></tr>
       <tr><td><code>jldx</code></td><td>Direccionamiento indexado con escala</td><td>Intel 80386, 1985</td></tr>
+      <tr><td>Rescatar el tramo que es nota (<code>jz_rescue</code>)</td><td>Bloques constructivos; adquisición de módulos</td><td>Holland 1975; Angeline y Pollack 1992</td></tr>
+      <tr><td>Reciclar el tramo que convulsiona</td><td>Operadores de reparación</td><td>Algoritmos evolutivos</td></tr>
+      <tr><td>La oración que asciende a palabra, con su número para siempre</td><td>Pariente: diccionario de frases; biblioteca que crece. Propio: admite por armonía, y la palabra se ejecuta</td><td>Ziv y Lempel 1978; Sequitur 1997; Koza 1994; DreamCoder 2021</td></tr>
+      <tr><td>Decir una palabra por su número (<code>og_tA</code>)</td><td>Llamada a subrutina por índice, entero de largo variable</td><td>Pila de retorno; LZ78</td></tr>
+      <tr><td>Oraciones hechas sólo de sus palabras (<code>rp_o_wds</code>)</td><td>Sembrar la población desde la biblioteca</td><td>Programación genética</td></tr>
+      <tr><td>Sortear dos palabras y decir la que más rinde</td><td>Selección por torneo binario</td><td>Brindle 1981; Goldberg y Deb 1991</td></tr>
+      <tr><td>La cuenta de cada palabra (<code>palabras-cuenta</code>)</td><td>Asignación de crédito. Propio: el crédito son bits, divididos por el trabajo</td><td>Holland 1985 (brigada de baldes)</td></tr>
       <tr><td><code>jcall0</code></td><td>Pariente: el registro que el llamado deja sucio y se limpia al volver</td><td>Convención de llamada System V</td></tr>
     </table>
     </div>
@@ -1923,7 +1948,7 @@
       significa que el camino, recorrido solo, dio con las soluciones que el oficio considera buenas. Ninguna de estas
       convergencias reclama prioridad &mdash; los antecedentes son anteriores y están citados.</p>
     <h2 style="margin-top:28px">Lo que no tiene equivalente conocido</h2>
-    <p class="sub">Cuatro piezas, con la advertencia de que «no se le encontró antecedente» habla de quien buscó, no de
+    <p class="sub">Cinco piezas, con la advertencia de que «no se le encontró antecedente» habla de quien buscó, no de
       la literatura.</p>
     <ol class="sub">
       <li><strong><code>asociar</code></strong> (<code>so/ambientes.inc:1274</code>) &mdash; álgebra de conjuntos
@@ -1955,6 +1980,17 @@
         saludos.</li>
       <li><strong>La forma canónica del órgano</strong> (<code>pulso.jsm:3090</code>) &mdash; usada como prueba nula de
         que el órgano efectivamente leyó el libro.</li>
+      <li><strong>El juez de armonía de Luma</strong> (<code>gen_leer.py:1136</code>, agregado el 2026-12-05) &mdash; en
+        cada lectura cuenta cuántas veces una célula se dijo y en cuántas tenía a otra encima: sobre cero es nota, cero
+        es silencio, bajo cero es convulsión. Mide cuánto se tapan entre sí las piezas de <strong>una misma
+        receta</strong>, y decide qué se guarda <strong>aparte</strong> del juez de bits, que sigue decidiendo qué vive.
+        <br><em>Dónde está el antecedente y dónde no:</em> premiar que las partes no se pisen es la reducción de
+        redundancia de <strong>Barlow (1961)</strong> y el reparto de aptitud de <strong>Goldberg y Richardson
+        (1987)</strong>. Lo que no se le encontró antecedente es usarlo así, dentro de una sola lectura y como juez
+        separado. De ahí sale lo demás: la oración que es nota asciende a palabra, y cada palabra pesa por los bits que
+        ahorra sobre el trabajo que cuesta.
+        <br><em>Medido:</em> sus oraciones de palabras que ahorran bits pasaron de 9 a 63 de cada 100 en una noche
+        (5.487 lecturas, un libro); las demás lecturas subieron a 50 en el mismo rato, así que parte es del libro.</li>
     </ol>
     <h2 style="margin-top:28px">Se mejora solo, y lo que aprende pasa a la vida siguiente</h2>
     <p class="sub">Razar no solo usa un detector: <strong>lo diseña</strong>. Un «órgano» es un operador perceptual que
