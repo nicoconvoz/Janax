@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="google-site-verification" content="tC-ofBxqFj5wTSiMoDAAh7oQEq5m5FBrX2IGSedBrvE" />
+<meta name="theme-color" content="#74acdf">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Janax y Razar</title>
 <meta name="description" content="Un sistema operativo, un idioma y un ensamblador propios, hechos para alojar a Razar: un razonamiento artificial que piensa con melodías.">
@@ -46,19 +47,26 @@
 </script>
 <style>
   :root {
-    --bg: #f7f6f2; --fg: #1d2330; --muted: #5a6273; --card: #ffffff; --line: #e3e0d6;
-    --accent: #0f6e78; --accent-2: #b5562a; --code: #eef0f3;
+    --bg: #f5f9fd; --fg: #182435; --muted: #52617a; --card: #ffffff; --line: #d3e2f0;
+    --accent: #1b65a6; --accent-2: #7b1e3a; --code: #e8f1f9;
+    --celeste: #74acdf; --sol: #f6b40e; --malbec: #7b1e3a;
   }
   @media (prefers-color-scheme: dark) {
-    :root { --bg: #0f1419; --fg: #e6e8ec; --muted: #9aa3b2; --card: #171e26; --line: #27313d;
-            --accent: #4fc1c9; --accent-2: #f0925f; --code: #1f2731; }
+    :root { --bg: #0d1724; --fg: #e8eef6; --muted: #9fb2c8; --card: #142235; --line: #24374d;
+            --accent: #74acdf; --accent-2: #e58aa3; --code: #1a2b40; }
   }
   * { box-sizing: border-box; }
   body { margin: 0; background: var(--bg); color: var(--fg);
          font: 17px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
   a { color: var(--accent); }
   .wrap { max-width: 980px; margin: 0 auto; padding: 0 16px; }
-  header { padding: 64px 0 40px; border-bottom: 1px solid var(--line); }
+  /* the flag at the top of the page: sky blue, white, sky blue, and its sun in the middle */
+  body::before { content: ""; display: block; height: 30px;
+                 background: radial-gradient(circle at 50% 50%, var(--sol) 0 7px, transparent 8px),
+                             linear-gradient(180deg, var(--celeste) 0 33.3%, #ffffff 33.3% 66.6%, var(--celeste) 66.6%); }
+  header { padding: 64px 0 40px; border-bottom: 3px solid var(--malbec); }
+  footer { border-top: 3px solid var(--malbec); }
+  .tierra { text-align: center; color: var(--muted); padding: 18px 16px 0; font-size: 15px; }
   .kicker { color: var(--accent-2); font-weight: 600; letter-spacing: .04em; text-transform: uppercase; font-size: 13px; }
   h1 { font-size: clamp(34px, 6vw, 56px); line-height: 1.1; margin: 10px 0 16px; }
   .lead { font-size: 20px; color: var(--muted); max-width: 720px; }
@@ -2166,6 +2174,7 @@ bash razar/cardumen/nitidez_reproducir.sh corpus.txt MATS/es casa_nueva    # la 
 </section>
 
 <footer>
+  <div class="tierra">Hecho en Mendoza, Argentina, entre la cordillera y las viñas.</div>
   <div class="wrap">
     Janax y Razar · Copyright 2026 Nicolás Astorga y Resources Open Doors S.A.S. ·
     <a href="https://github.com/nicoconvoz/Janax/blob/master/LICENSE">Licencia Apache 2.0</a><br>

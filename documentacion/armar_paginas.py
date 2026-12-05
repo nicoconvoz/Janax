@@ -121,9 +121,9 @@ def a_html(texto, desde, todos):
     return titulo, "\n".join(out)
 
 
-ESTILO = """body{font-family:Georgia,serif;max-width:780px;margin:2rem auto;padding:0 1rem;line-height:1.6;color:#1d1d1f;background:#fbfaf7}
-a{color:#7a3e9d}pre{background:#f1efe9;padding:.8rem;overflow:auto}code{background:#f1efe9;padding:0 .2rem}
-table{border-collapse:collapse}td,th{border:1px solid #ccc;padding:.3rem .5rem}blockquote{border-left:3px solid #c9b8d6;margin-left:0;padding-left:1rem;color:#555}
+ESTILO = """body{font-family:Georgia,serif;max-width:780px;margin:2rem auto;padding:0 1rem;line-height:1.6;color:#182435;background:#f5f9fd}html{border-top:10px solid #74acdf;background:#f5f9fd}
+a{color:#1b65a6}pre{background:#e8f1f9;padding:.8rem;overflow:auto}code{background:#e8f1f9;padding:0 .2rem}
+table{border-collapse:collapse}td,th{border:1px solid #ccc;padding:.3rem .5rem}blockquote{border-left:3px solid #7b1e3a;margin-left:0;padding-left:1rem;color:#555}
 img{max-width:100%}nav{font-size:.9rem;margin-bottom:1.5rem}"""
 
 
@@ -220,7 +220,7 @@ def main():
     tecnica = [h for h in hechas if h[0].startswith("especificacion/")]
     resto = [h for h in hechas if h not in notas and h not in tecnica]
     lista = lambda hs: "<ul>" + "".join('<li><a href="%s">%s</a></li>' % (d, html.escape(t)) for d, t, _ in hs) + "</ul>"
-    cartel = ('<div style="border:3px solid #7a3e9d;background:#f3ecf8;padding:1rem;margin:1rem 0">'
+    cartel = ('<div style="border:3px solid #7b1e3a;background:#f8eef1;padding:1rem;margin:1rem 0">'
               '<strong>IMPORTANTE: Documentación Técnica para ingenieros expertos.</strong> La especificación del sistema '
               'tal como está implementado (protocolos, formatos, pedidos, estructuras y algoritmos, con su referencia en el '
               'código): <a href="especificacion/00-indice-y-arquitectura.html">entrá por el índice</a>.</div>')
