@@ -1,0 +1,175 @@
+diff --git a/razar/cuerpo/gen_leer.py b/razar/cuerpo/gen_leer.py
+index 0298e9b..44ee4ab 100644
+--- a/razar/cuerpo/gen_leer.py
++++ b/razar/cuerpo/gen_leer.py
+@@ -343,7 +343,13 @@ V = 0x1600
+ RREC = 0x1700                # the recipe being read (32 bytes)
+ LRD, LMOLD, LBIN, LDAT, LCAR = 0x1740, 0x1750, 0x1770, 0x1790, 0x17B0
+ LPAL = 0x17B8                # the label of "palabras": the words she ascended, sixteen bytes each (its letters as an organ's)
+-ORGWT, ORGWN = 0x7AC0, 20    # in her reader's initial data: the ascended words a sentence says (organo.inc: ORGWT)
++ORGWT, ORGWN, ORGWK = 0x7AC0, 0x7AC8, 0x7AD0   # in her reader's initial data (organo.inc): where the ascended words a
++                             # sentence says are (in the reader's rooms), how many, and where its floors start
++TWA, TWC = 0x7AE0, 0x7AE8    # hers, in that same gap: the room of those words while she fills it (0: none), and the bytes it
++                             # has for entries. AS LARGE AS THE SENTENCE ASKS: it doubles when it fills, and for every
++                             # entry (24 bytes) it has a floor (16) after them
++TW0 = 24 * 4                 # the first room's entries. CRITERION, not a measure of need: most sentences that say words say
++                             # four or fewer (2026-12-05, her house); a wrong guess only costs one doubling
+ ORGWZ, ORGSC = 0x7D80 - 0x7AC0, 0x7D50   # all of that room (cleared at every launch), and 40 bytes of it that are her body's
+                              # while it gathers them: a word as a recipe (32), which word is being looked into (8)
+ WBUF, EBUF = 0x17C0, 0x17E0
+@@ -9822,14 +9828,27 @@ def make(g, ST, free):
+         J("jldi j10, 3", "jshl j9, j9, j10", "jadd j9, j9, j8", "jjmp rws_f")
+         o("rws_e:")
+         J("jjz j9, rws_n"); gs("j9", T3)
+-        gl("j2", T2); li("j7", B + DBUF + ORGWT); J("jldi j4, 0")
++        gl("j2", T2); li("j7", B + DBUF + TWA); J("jld j7, j7, 0", "jldi j4, 0")
+         o("rws_s:                          ; (already there: once is enough)")
+         J("jsub j10, j4, j2", "jjnn j10, rws_new", "jadd j5, j7, j4", "jld j1, j5, 0", "jsub j1, j1, j9", "jjz j1, rws_n", "jldi j10, 24", "jadd j4, j4, j10", "jjmp rws_s")
+         o("rws_new:")
+-        li("j10", 24 * ORGWN); J("jsub j10, j2, j10", "jjnn j10, rws_n", "jadd j5, j7, j2", "jst j9, j5, 0")
++        o("  ; (no place left, or no room yet: a room twice as large (request 2, in zeros), what there was goes into it,")
++        o("  ;  and the old one leaves her (3). Nothing is refused: the room is as large as the sentence asks)")
++        li("j6", B + DBUF + TWC); J("jld j3, j6, 0", "jsub j10, j2, j3", "jjn j10, rws_room")
++        J("jadd j1, j3, j3", "jjnz j1, rws_g1", "jldi j1, %d" % TW0)
++        o("rws_g1:")
++        li("j6", B + DBUF + TWC); J("jst j1, j6, 0", "jldi j10, 5", "jmul j1, j1, j10", "jldi j10, 3", "jdiv j1, j1, j10", "jcall r_alloc")
++        li("j6", B + DBUF + TWA); J("jld j7, j6, 0", "jst j0, j6, 0", "jjz j7, rws_room")
++        gl("j2", T2); J("jldi j4, 0")
++        o("rws_cp:")
++        J("jsub j10, j4, j2", "jjnn j10, rws_cpd", "jadd j5, j7, j4", "jld j1, j5, 0", "jadd j5, j0, j4", "jst j1, j5, 0", "jldi j10, 8", "jadd j4, j4, j10", "jjmp rws_cp")
++        o("rws_cpd:")
++        J("jldi j10, 3", "jadd j11, j7, j14", "jldi j12, 0", "jcall r_tocar")
++        o("rws_room:")
++        gl("j2", T2); gl("j9", T3); li("j7", B + DBUF + TWA); J("jld j7, j7, 0", "jadd j5, j7, j2", "jst j9, j5, 0")
+         li("j11", B + LPAL); J("jldi j12, 8", "jcall r_open"); ld("j9", "FH"); J("jjn j9, rws_n")
+         gl("j11", T3); J("jldi j10, 1", "jsub j11, j11, j10", "jldi j10, 4", "jshl j11, j11, j10", "jldi j10, 38", "jldi j12, 0", "jcall r_file")
+-        gl("j2", T2); li("j11", B + DBUF + ORGWT + 8); J("jadd j11, j11, j2", "jldi j10, 5", "jldi j12, 16", "jcall r_file", "jldi j10, 7", "jcall r_file")
++        gl("j2", T2); li("j11", B + DBUF + TWA); J("jld j11, j11, 0", "jldi j10, 8", "jadd j11, j11, j10", "jadd j11, j11, j2", "jldi j10, 5", "jldi j12, 16", "jcall r_file", "jldi j10, 7", "jcall r_file")
+         gl("j2", T2); J("jldi j10, 24", "jadd j2, j2, j10"); gs("j2", T2)
+         o("rws_n:")
+         inc(T0); J("jjmp rws_l")
+@@ -9862,9 +9881,15 @@ def make(g, ST, free):
+         gs("j14", T2); li("j1", B + RREC); gs("j1", T4); J("jcall r_words_scan")
+         o("rn_wc:")
+         li("j7", B + DBUF + ORGSC); J("jld j3, j7, 32"); gl("j2", T2); J("jsub j10, j3, j2", "jjnn j10, rn_wd")
+-        li("j5", B + DBUF + ORGWT); J("jadd j5, j5, j3", "jld j1, j5, 8", "jld j2, j5, 16", "jldi j10, 24", "jadd j3, j3, j10", "jst j3, j7, 32", "jadd j9, j7, j14", "jcall r_org_rec")
++        li("j5", B + DBUF + TWA); J("jld j5, j5, 0", "jadd j5, j5, j3", "jld j1, j5, 8", "jld j2, j5, 16", "jldi j10, 24", "jadd j3, j3, j10", "jst j3, j7, 32", "jadd j9, j7, j14", "jcall r_org_rec")
+         li("j1", B + DBUF + ORGSC); gs("j1", T4); J("jcall r_words_scan", "jjmp rn_wc")
+         o("rn_wd:")
++        o("  ; her reader is told where its words are (its room 1: the room goes with it as its dowry), how many they are,")
++        o("  ; and where its floors start, after the room's entries. No word: no room, and the three stay 0")
++        gl("j2", T2); J("jjz j2, rn_wq")
++        li("j9", B + DBUF); li("j1", 1 << 32); J("jst j1, j9, %d" % ORGWT, "jldi j10, 24", "jdiv j3, j2, j10", "jst j3, j9, %d" % ORGWN)
++        J("jld j3, j9, %d" % TWC, "jadd j3, j3, j1", "jst j3, j9, %d" % ORGWK)
++        o("rn_wq:")
+         J("jldi j10, 12"); li("j11", B + LDAT); J("jldi j12, %d" % len(S_DAT), "jcall r_tocar")
+         li("j11", B + LDAT); J("jldi j12, %d" % len(S_DAT), "jcall r_open"); ld("j9", "FH"); J("jjn j9, rn_no")
+         J("jldi j10, 6"); li("j11", B + DBUF); li("j12", DLEN); J("jcall r_file", "jldi j10, 7", "jcall r_file")
+@@ -9872,13 +9897,20 @@ def make(g, ST, free):
+         o("  ; her body's signature, given once a frame. Measured 2026-12-04, thread by thread: the machine at 14 %, her")
+         o("  ; reader using 27 % of one core and waiting the rest. The Capitan: \"cuando haya material no debe esperar\")")
+         li("j12", (1 << 48) - 2); J("jldi j10, 45", "jldi j11, 0", "jcall r_tocar")
++        o("  ; (the room of its words, its dowry (22): her reader is born with it, to read and to write its floors)")
++        li("j6", B + DBUF + TWA); J("jld j11, j6, 0", "jjz j11, rn_wl", "jldi j10, 22", "jldi j12, 3", "jcall r_tocar")
++        o("rn_wl:")
+         li("j10", 16 | (14 << 32)); li("j11", B + LBIN); J("jldi j12, %d" % len(S_BIN), "jcall r_tocar", "jjn j13, rn_no")
+         J("jldi j10, 1", "jadd j1, j13, j10"); gs("j1", RKID); gs("j14", RGOT)
+         J("jldi j10, 42", "jadd j11, j13, j14", "jldi j12, %d" % (0 if os.environ.get("LUMA_POTENCIA") else 1), "jcall r_tocar")   # (LUMA_POTENCIA: gen_formas.py)
+         gl("j1", FLH); J("jjz j1, rn_sent"); gl("j12", RSUM); gl("j11", RKID); J("jldi j10, 1", "jsub j11, j11, j10", "jldi j10, 34", "jcall r_tocar")
+-        o("rn_sent:")
++        o("rn_sent:                        ; (the room leaves her (3): her reader keeps it while it reads, and it ends with it)")
++        li("j6", B + DBUF + TWA); J("jld j11, j6, 0", "jjz j11, rn_sf", "jst j14, j6, 0", "jldi j10, 3", "jldi j12, 0", "jcall r_tocar")
++        o("rn_sf:")
+         J("jldi j0, 1", "jret")
+         o("rn_no:")
++        li("j6", B + DBUF + TWA); J("jld j11, j6, 0", "jjz j11, rn_nf", "jst j14, j6, 0", "jldi j10, 3", "jldi j12, 0", "jcall r_tocar")
++        o("rn_nf:")
+         J("jldi j0, 0", "jret")
+         o("r_read_end:                     ; her window closes: her reader ends with her (33)")
+         gl("j1", RKID); J("jjz j1, re_done", "jldi j10, 33", "jldi j11, 1", "jsub j11, j1, j11", "jldi j12, 0", "jcall r_tocar"); gs("j14", RKID)
+diff --git a/razar/lectura/organo.inc b/razar/lectura/organo.inc
+index f2bdaee..d212c19 100644
+--- a/razar/lectura/organo.inc
++++ b/razar/lectura/organo.inc
+@@ -120,12 +120,14 @@ ORGT  = 7F00h                   ; the words: 8 x {its first sixteen letters, the
+ ; kept in ORGWK and taken up again when it ends. The cell still carries, as before. Without a number and its F in the
+ ; same sixteen it is the cell that only carries, and no letter is taken. Who launches this reader puts here the
+ ; words the sentence says and the ones those say (gen_leer.py: r_read_launch): {its number, its first sixteen
+-; letters, the ones beyond}. ROOM, NOT RULE: ORGWN words and ORGWKN / 16 floors are what fits between her cells and
+-; her little machine (7AC0h to 7D80h); a word that is not here, or one said deeper, says nothing.
+-ORGWT = 7AC0h
+-ORGWN = 20
+-ORGWK = 7CA0h                   ; who said the word being read: {what was left of its letters, what waited after them}
+-ORGWKN = 176                    ; (eleven floors)
++; letters, the ones beyond}, in a room of their own, AS LARGE AS THE SENTENCE ASKS (it came with this reader as its
++; dowry): here are only where that room is, how many words it holds and where its floors start. A word only says
++; words older than itself, so the floors never pass the words: that count is their only limit. A word that is not
++; there says nothing; with no room (0 words) none does.
++ORGWT = 7AC0h                   ; where the words are (an address in another room; 0 with none)
++ORGWN = 7AC8h                   ; how many
++ORGWK = 7AD0h                   ; where the floors start: who said the word being read {what was left of its letters,
++                                ; what waited after them}, sixteen bytes a floor
+ ORGWS = 7D78h                   ; how deep she is, times 16
+ ORGGT0 = 4380h                  ; (a gear, counted from its number times 80h; its instructions)
+ ORGGT1 = 4388h
+@@ -312,9 +314,11 @@ og_pop3:
+   jldi j13, 16
+   jsub j14, j14, j13
+   jst j14, j1, ORGWS
+-  jld j13, j14, ORGWK + 8
++  jld j13, j1, ORGWK
++  jadd j14, j14, j13
++  jld j13, j14, 8
+   jst j13, j1, ORGQ1
+-  jld j13, j14, ORGWK
++  jld j13, j14, 0
+   jst j13, j1, ORGL
+   jjmp og_lap
+ og_more:
+@@ -601,10 +605,11 @@ og_tA_e:
+   jst j13, j1, ORGL             ; it is one: its number is taken
+   jld j14, j1, ORGIN            ; (inside one of her forms a word says nothing, as E there)
+   jjnz j14, og_tdef
+-  jldi j4, ORGWN
+-  jldi j3, 0
++  jld j4, j1, ORGWN             ; (the words this sentence was given: none, and it says nothing)
++  jjz j4, og_tdef
++  jld j3, j1, ORGWT
+ og_tA_s:
+-  jld j14, j3, ORGWT
++  jld j14, j3, 0
+   jsub j14, j14, j9
+   jjz j14, og_tA_f
+   jldi j1, 24
+@@ -614,21 +619,25 @@ og_tA_s:
+   jjnz j4, og_tA_s
+   jjmp og_tdef                  ; (a word she was not given: nothing)
+ og_tA_f:
+-  jld j14, j3, ORGWT + 8
++  jld j14, j3, 8
+   jjz j14, og_tdef
+   jldi j1, 0                    ; who says it is kept (what is left of its letters, what waits after them) and the
+   jld j4, j1, ORGWS             ; word is read as a sentence is: its forms open, and a word it says is said the same
+-  jldi j13, ORGWKN
++  jld j13, j1, ORGWN
++  jldi j9, 4
++  jshl j13, j13, j9
+   jsub j13, j4, j13
+-  jjnn j13, og_tdef             ; (deeper than there is room to come back from: nothing)
++  jjnn j13, og_tdef             ; (as deep as it has words: only a word that said itself gets here, and it says nothing)
++  jld j9, j1, ORGWK
++  jadd j9, j9, j4
+   jld j13, j1, ORGL
+-  jst j13, j4, ORGWK
++  jst j13, j9, 0
+   jld j13, j1, ORGQ1
+-  jst j13, j4, ORGWK + 8
++  jst j13, j9, 8
+   jldi j13, 16
+   jadd j4, j4, j13
+   jst j4, j1, ORGWS
+-  jld j13, j3, ORGWT + 16
++  jld j13, j3, 16
+   jst j13, j1, ORGQ1
+   jst j14, j1, ORGL
+   jjmp og_tdef

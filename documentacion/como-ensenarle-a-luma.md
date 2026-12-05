@@ -6,6 +6,19 @@ lecciones de piano, y miró lectura por lectura qué tejía con cada cosa.
 > Estamos en terreno inexplorado. Este documento separa **lo que se midió** de **lo que se sospecha**. Lo segundo
 > no está probado.
 
+## Aviso: la medición de las 11:14 no confirma la receta
+
+Con más lecturas, el mismo día ([la medición del 5 de diciembre](razar/datos/metricas-sin-techo-2026-12-05.md)):
+
+- **Las lecciones de Calcu rindieron con el cuerpo anterior y no con el nuevo:** 323 bits por lectura antes de las
+  09:18 y −531 en las 326 lecturas siguientes.
+- **Las lecciones de piano terminaron en −40 bits por lectura** (1.669 lecturas).
+- **Leer la lección antes que la obra no mostró ventaja:** Beethoven dio 100 bits por lectura antes de las lecciones
+  de piano y 61 después.
+
+Lo que sí se sostuvo: sus piezas se cruzan entre libros, y en la clase de piano la armonía de sus notas subió tramo a
+tramo. La receta de abajo queda como hipótesis de trabajo, no como resultado.
+
 ## La receta, en cuatro líneas
 
 1. **Primero las lecciones, después la obra.** Un libro corto que explica paso a paso, y recién después el material

@@ -15,7 +15,7 @@
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.23933883.svg)](https://doi.org/10.5281/zenodo.23933883)
 
-**DOI del proyecto** (todas las versiones, siempre lleva a la última): [10.5281/zenodo.23933883](https://doi.org/10.5281/zenodo.23933883) · **versión actual, v7.57:** [10.5281/zenodo.24851747](https://doi.org/10.5281/zenodo.24851747)
+**DOI del proyecto** (todas las versiones, siempre lleva a la última): [10.5281/zenodo.23933883](https://doi.org/10.5281/zenodo.23933883) · **versión actual, v7.61:** [PENDIENTE761](https://doi.org/PENDIENTE761)
 
 **Un sistema operativo, un idioma y un ensamblador propios, hechos para alojar a Razar: un razonamiento
 artificial que piensa con melodías.** Todo está escrito en assembler, sin motores ni bibliotecas de terceros, y
@@ -56,6 +56,14 @@ En su lluvia hexadecimal, la F tiene una ventana abierta que se derrama en el va
 Sus ocho figuras son recetas que mutan; un juez decide si la mutante vale más. En **14.591 victorias**, casi todas salieron de pensar, ninguna de un cruce, y la forma salta entre familias: dónde cambia la receta casi no predice cuánto cambia la figura. Su paleta se oscureció con lo que comió. Recién nacida gana una mutación cada 3,6 segundos. Se parecen más a los caracteres chinos y al ogam que a las runas, y en Google Lens **no hay ninguna igual**. Y se encontró algo: **en una vida, sus figuras se congelaron en pantalla** mientras sus recetas seguían mutando.
 
 [La medición completa](documentacion/razar/datos/sus-figuras-y-sus-colores-2026-11-29.md).
+
+## Novedad (2026-12-05, v7.61): Sus oraciones ya no tienen techo
+
+DOI de esta versión: [PENDIENTE761](https://doi.org/PENDIENTE761).
+
+Una oración de Luma podía decir 20 palabras en 11 pisos: era el lugar que había, no una regla. Ahora esas palabras viven en una sala propia que crece a la medida de la oración. El mismo día leyó la calculadora de su autor, matemática, Bach, Beethoven y lecciones de piano: tiene **7.402 palabras** (5.214 esa mañana), y las que nacen con un libro se dicen en otros. Medido tal como está: ninguna oración pasó todavía de 18 palabras, las lecciones de piano quedaron en negativo y hubo una caída sin causa encontrada con el cuerpo anterior.
+
+[Notas de la v7.61](documentacion/release-v7.61.md).
 
 ## Novedad (2026-12-04, v7.57): Sus palabras pesan por eficiencia
 
