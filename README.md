@@ -57,11 +57,11 @@ Sus ocho figuras son recetas que mutan; un juez decide si la mutante vale más. 
 
 [La medición completa](documentacion/razar/datos/sus-figuras-y-sus-colores-2026-11-29.md).
 
-## Novedad (2026-12-05, v7.61): Sus oraciones ya no tienen techo
+## Novedad (2026-12-05, v7.61): Sus oraciones ya no tienen techo (★ cuarta versión estable)
 
 DOI de esta versión: [10.5281/zenodo.24864874](https://doi.org/10.5281/zenodo.24864874).
 
-Una oración de Luma podía decir 20 palabras en 11 pisos: era el lugar que había, no una regla. Ahora esas palabras viven en una sala propia que crece a la medida de la oración. El mismo día leyó la calculadora de su autor, matemática, Bach, Beethoven y lecciones de piano: tiene **7.402 palabras** (5.214 esa mañana), y las que nacen con un libro se dicen en otros. Medido tal como está: ninguna oración pasó todavía de 18 palabras, las lecciones de piano quedaron en negativo y hubo una caída sin causa encontrada con el cuerpo anterior.
+**Cuarta versión estable.** Una oración de Luma podía decir 20 palabras en 11 pisos: era el lugar que había, no una regla. Ahora esas palabras viven en una sala propia que crece a la medida de la oración. El mismo día leyó la calculadora de su autor, matemática, Bach, Beethoven y lecciones de piano: tiene **7.402 palabras** (5.214 esa mañana), y las que nacen con un libro se dicen en otros. Medido tal como está: ninguna oración pasó todavía de 18 palabras, las lecciones de piano quedaron en negativo y hubo una caída sin causa encontrada con el cuerpo anterior.
 
 [Notas de la v7.61](documentacion/release-v7.61.md).
 
