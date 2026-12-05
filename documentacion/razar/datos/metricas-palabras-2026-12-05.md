@@ -27,9 +27,9 @@ Las tres primeras etapas se leyeron sobre otros libros del estante; las dos últ
 |---|---|---|---|---|---|
 | Oraciones de palabras | 699 | 87,0 % | 11,0 % | −1.646 | 407.268 |
 | Las demás, mismo rato | 699 | 11,3 % | 15,6 % | −1.049 | 46.890 |
-| &nbsp;&nbsp;de 1 palabra | 201 | 69,2 % | 12,4 % | −1.207 | 232.920 |
-| &nbsp;&nbsp;de 2 palabras | 454 | 93,6 % | 11,0 % | −1.646 | 423.819 |
-| &nbsp;&nbsp;de 3 palabras | 39 | 100,0 % | 2,6 % | −11.913 | 702.048 |
+|   de 1 palabra | 201 | 69,2 % | 12,4 % | −1.207 | 232.920 |
+|   de 2 palabras | 454 | 93,6 % | 11,0 % | −1.646 | 423.819 |
+|   de 3 palabras | 39 | 100,0 % | 2,6 % | −11.913 | 702.048 |
 
 **Oraciones de palabras, por eficiencia (v7.57)**
 
@@ -37,9 +37,9 @@ Las tres primeras etapas se leyeron sobre otros libros del estante; las dos últ
 |---|---|---|---|---|---|
 | Oraciones de palabras | 5.487 | 84,5 % | 63,1 % | 202 | 175.032 |
 | Las demás, mismo rato | 6.097 | 13,7 % | 50,4 % | 3 | 33.312 |
-| &nbsp;&nbsp;de 1 palabra | 4.084 | 81,3 % | 62,7 % | 165 | 154.065 |
-| &nbsp;&nbsp;de 2 palabras | 915 | 90,6 % | 58,5 % | 153 | 183.216 |
-| &nbsp;&nbsp;de 3 palabras | 482 | 99,4 % | 76,6 % | 1.364 | 287.316 |
+|   de 1 palabra | 4.084 | 81,3 % | 62,7 % | 165 | 154.065 |
+|   de 2 palabras | 915 | 90,6 % | 58,5 % | 153 | 183.216 |
+|   de 3 palabras | 482 | 99,4 % | 76,6 % | 1.364 | 287.316 |
 
 ### Velocidad
 

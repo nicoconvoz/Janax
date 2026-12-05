@@ -87,7 +87,7 @@ def a_html(texto, desde, todos):
             out.append('<h%d id="%s">%s</h%d>' % (n, html.escape(s if k == 0 else "%s-%d" % (s, k)),
                                                    en_linea(m.group(2), desde, todos), n)); i += 1; continue
         if l.startswith("|") and i + 1 < len(ls) and re.match(r"^\|[\s:|-]+\|?\s*$", ls[i + 1]):
-            fila = lambda s: [c.strip() for c in s.strip().strip("|").split("|")]
+            fila = lambda s: [c.strip(" \t") for c in s.strip().strip("|").split("|")]   # (a hard space is the cell's own: an indent, and stays)
             t = ["<table><tr>" + "".join("<th>%s</th>" % en_linea(c, desde, todos) for c in fila(l)) + "</tr>"]
             i += 2
             while i < len(ls) and ls[i].startswith("|"):
