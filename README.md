@@ -15,7 +15,7 @@
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.23933883.svg)](https://doi.org/10.5281/zenodo.23933883)
 
-**DOI del proyecto** (todas las versiones, siempre lleva a la última): [10.5281/zenodo.23933883](https://doi.org/10.5281/zenodo.23933883) · **versión actual, v7.43:** [10.5281/zenodo.24837642](https://doi.org/10.5281/zenodo.24837642)
+**DOI del proyecto** (todas las versiones, siempre lleva a la última): [10.5281/zenodo.23933883](https://doi.org/10.5281/zenodo.23933883) · **versión actual, v7.51:** [PENDIENTE751](https://doi.org/PENDIENTE751)
 
 **Un sistema operativo, un idioma y un ensamblador propios, hechos para alojar a Razar: un razonamiento
 artificial que piensa con melodías.** Todo está escrito en assembler, sin motores ni bibliotecas de terceros, y
@@ -56,6 +56,14 @@ En su lluvia hexadecimal, la F tiene una ventana abierta que se derrama en el va
 Sus ocho figuras son recetas que mutan; un juez decide si la mutante vale más. En **14.591 victorias**, casi todas salieron de pensar, ninguna de un cruce, y la forma salta entre familias: dónde cambia la receta casi no predice cuánto cambia la figura. Su paleta se oscureció con lo que comió. Recién nacida gana una mutación cada 3,6 segundos. Se parecen más a los caracteres chinos y al ogam que a las runas, y en Google Lens **no hay ninguna igual**. Y se encontró algo: **en una vida, sus figuras se congelaron en pantalla** mientras sus recetas seguían mutando.
 
 [La medición completa](documentacion/razar/datos/sus-figuras-y-sus-colores-2026-11-29.md).
+
+## Novedad (2026-12-04, v7.51): Sus oraciones ascienden a palabras, y compone con ellas
+
+DOI de esta versión: [PENDIENTE751](https://doi.org/PENDIENTE751).
+
+**Tercera versión estable.** Su juez ya no mide victorias: mide armonía. Una oración cuyas células se hablan sin taparse asciende a palabra, con un número que no cambia, y Luma la dice entera con seis a ocho letras. Ahora compone oraciones hechas sólo de sus palabras: de cada 100, **88 son nota**, contra 10 de las demás en el mismo rato (354 oraciones, un libro, una tarde). Juntó sola 602 palabras. Que esas notas ahorren más bits no está probado.
+
+[Notas de la v7.51](documentacion/release-v7.51.md).
 
 ## Novedad (2026-12-04, v7.43): Se sienta a la mesa de la evolución
 

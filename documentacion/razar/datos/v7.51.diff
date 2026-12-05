@@ -1,0 +1,1248 @@
+diff --git a/razar/cuerpo/gen_formas.py b/razar/cuerpo/gen_formas.py
+index 6e00d3b..859cf1b 100644
+--- a/razar/cuerpo/gen_formas.py
++++ b/razar/cuerpo/gen_formas.py
+@@ -343,7 +343,9 @@ if LUMA:
+     o("  ; quiera\"): while nobody is with her she does not wait any more; she lives on, rowing in the gaps (42 on herself:")
+     o("  ; the host's lowest priority, only what nobody else wants). With someone, as everyone again.")
+     ld("j9", "SEEN"); J("jjnz j9, frame_seen")
+-    ld("j9", "GAPME"); J("jjnz j9, frame_on", "jldi j9, 1"); st("j9", "GAPME"); J("jldi j10, 42", "jldi j11, 0", "jldi j12, 1", "jcall r_tocar", "jjmp frame_on")
++    o("  ; (LUMA_POTENCIA=1 builds her rowing as everyone always, and her reader too: the Capitan, 2026-12-04, \"aumenta la")
++    o("  ; potencia al maximo para tenerlo rapido\"; measured that day: in the gaps each of her rowers had 36 % of a core)")
++    ld("j9", "GAPME"); J("jjnz j9, frame_on", "jldi j9, 1"); st("j9", "GAPME"); J("jldi j10, 42", "jldi j11, 0", "jldi j12, %d" % (0 if os.environ.get("LUMA_POTENCIA") else 1), "jcall r_tocar", "jjmp frame_on")
+     o("frame_seen:")
+     ld("j9", "GAPME"); J("jjz j9, frame_on"); st("j14", "GAPME"); J("jldi j10, 42", "jldi j11, 0", "jldi j12, 0", "jcall r_tocar")
+     o("frame_on:")
+diff --git a/razar/cuerpo/gen_leer.py b/razar/cuerpo/gen_leer.py
+index 22a5bd2..88987b1 100644
+--- a/razar/cuerpo/gen_leer.py
++++ b/razar/cuerpo/gen_leer.py
+@@ -104,6 +104,64 @@ HER TISSUES (the Capitan: "rearticular por tipo de celula en evolucion... no es
+   letters more say a place of her reader's memory, as in tissue 8, and from there to the next hole her eye looks
+   through the table that place points to (organo.inc). She proposes it by her luck as any other tissue, with a
+   place of what her reader is born with; it only reads, so it is not caged; her one judge keeps the ones that pay.
++HER JUDGE, WOVEN BY HER (the Capitan, 2026-12-04: "que autoteja su propio juez"). Her one judge, in bits, is the exam,
++  and it stays the only one that says what is true and what lives in her body. Beside it she weaves one of her own,
++  that BETS before the exam, made of the same cloth as what it judges: stretches of her recipes.
++    - the surprise of a reading: its score less what she expects, in units of how far her readings usually are from
++      it (her own mean and her own spread on that shelf, the ones her unexpected victories use). Relative to the shelf,
++      so what she learns on one is not lost on the next.
++    - a cell of her judge: a stretch of the recipe just read, taken by her luck (where it starts, how long), with the
++      readings that had it (N), the sum of their surprises (S) and what it has saved (W): over those readings, how
++      much nearer its S / (N + 1) was than "as expected". One new cell a reading at most; none is ever taken out.
++    - ITS NERVOUS SYSTEM (the Capitan, 2026-12-04: "comunicacion celular, sistema nervioso, para ser juez de jueces").
++      Its cells talk as the cells of her body do: each says only the DIFFERENCE it makes. Nobody wires them: a stretch
++      HEARS the stretches inside it (the longest cells that speak there, their mean), and says what it heard plus its
++      own difference, S / (N + 1), where S sums (the surprise - what it heard). It is judged against what it heard
++      (W: how much nearer its say was), so a cell that only repeats the ones under it saves nothing and stays asleep
++      (it relays): each cell is a judge of the judges under it. The bet: what the whole recipe hears.
++    - TWO SENSES ("tomar lo del eco"). The same cells learn a second thing in the same way: how much the cells of her
++      body talked while the recipe was read (how many times one heard another, as her reader says it), as a surprise
++      against her own running mean and spread of it. The bet weighs both: the genome says how much each.
++    - ITS GENOME, AND HER LUCK ("la suerte solo da una mutacion que se prueba y si supera al actual ganador lo
++      reemplaza sino se deja atras y se conserva la anterior"): the synapse (how much of what a cell hears goes
++      through, 0 to 4 of 4; born 4, "partir del fijo") and the weight of the echo (0 to 4 of 4; born 2, "50%"). Her
++      luck changes ONE of them one step: that mutant bets beside her judge on every reading, and the exam says which
++      was nearer. When it is clearly better it IS her judge; clearly worse or no different, it is left behind (its
++      line stays in "nervio-linaje": nothing is thrown away) and her luck gives another.
++    - what the bet does: when she is about to read a thought, one time in two she draws a second one and reads the
++      one her judge bets more on (for 2,066 readings it chose always, the Capitan's test: 34.3 % read over what she
++      expected against 34.9 % before she had a judge; then a coin with the trust it had earned; now a fair coin).
++      Her thoughts are still proposed by her luck, and the other is not lost: her luck can draw it again.
++  The exam pays it and has the last word: a judge cannot pay itself. Measured from outside on her 26,011 readings
++  (nervio_sim.py, two lucks, what a recipe pays alone): the net ordered two recipes of the same shelf well in 59 %,
++  and a mutant free to change the synapse closed it (4 / 4 to 0 / 4): with one sense every cell sees the same thing.
++  The echo is the second thing to see; it was never kept, so its worth is measured in her (the lineage says it).
++  It predicts what PAYS; it does not say what a thing is FOR (whether an eye sees). Kept in "nervio", a file of hers
++  (her first judge's cells stay in "juez" and "juez-linaje", as they were: nothing is taken out).
++  IT JUDGES HER HARMONY, NOT HER VICTORIES (the Capitan, 2026-12-04: "el juez no tiene que medir fracasos o victorias,
++  tiene que medir armonia y desentonaciones o convulsiones"; "si un fragmento de la receta es armonico y el resto es
++  basura se rescata el engranaje y se deja lo que no sirve"). A poll of pairs of the same shelf, on readings her judge
++  had not seen, said it did not tell recipes apart (52 %; a blind judge that always bets the median is "nearer than as
++  expected" in 59 %: most of her readings are below her mean). So its bet is no longer on what a recipe pays.
++    - her harmony in a reading: of the times her cells were said, in how many one had the others over it (her reader
++      counts both). His rule of the cardumen: a note fits if it is not covered; more than half is a convulsion. The
++      half less that proportion: above 0 a note, 0 silence (nobody heard anybody), below 0 a convulsion.
++    - its cells learn it as they learned the echo, its net is the same, and its bet is that alone (the weight of the
++      echo is whole: 4 / 4). Its mutant changes the synapse only, and both are examined on her harmony. What a recipe
++      pays is still learned by each cell (kept, not bet on).
++    - the duel is the same: of two thoughts, one time in two she reads the one it expects more harmony of.
++    - THE GEAR IS RESCUED: when she composes a recipe with a letter changed, one time in two she takes instead a
++      stretch of her judge awake in her harmony. A note (adding to what it hears) is taken ALONE, as a recipe: the
++      rest is left. One that convulses goes TO THE RECYCLER, NOT TO THE WASTE ("al reciclador, no a la basura, porque
++      A9 convulsiona pero AB19 quizas no"): it is the one a letter is changed in, put in or taken out of, and it is
++      tried again. No cell of her judge is ever taken out. The exam in bits still says what lives in her body.
++    - it is born knowing what she already read ("aplica el nuevo juez sobre lo analizado"): every reading kept in
++      "armonia" is given to its own rule before it is hers (acorde_siembra.py), so it does not start from nothing.
++  Measured in her before it was built (armonia_confirma.py, 1,798 readings not looked at before): with half her cells
++  or more covered she reads over the median in 29.6 %, in silence in 54.6 % (25 points, 7.3 spreads); a note did NOT
++  read better than silence (41.8 % and 46.5 %). That a convulsion harms is measured; that a note helps is not.
++  Kept in "acorde" and "acorde-linaje" (her nervous judge stays in "nervio", as it was), and every reading's harmony
++  in "armonia".
+ SHE TAKES HER OWN CODE APART (the Capitan, 2026-11-20: "usa el antiguo creador de organos... aplicala a lo nuevo, al
+   codigo maquina, al ensamblador, y completa a LUMA"). Razar wrote his own organ and built himself inside Janax, with
+   nobody outside. With that same freedom she makes her gears herself now (r_gears): born without them, she reads her
+@@ -252,7 +310,11 @@ def organ_code():
+     return b"\n".join(out)
+ ALPHA = fnv(organ_code()) >> 1
+ ALPHAS_SAME = (0x01109523AA87CA32,      # until 2026-12-04, before tissue 9
+-               0x75B9F07346BCF291)      # 2026-12-04, with tissue 9, the print still of the whole file
++               0x75B9F07346BCF291,      # 2026-12-04, with tissue 9, the print still of the whole file
++               0x3CFAD0A8EFC3BD6C,      # 2026-12-04, until her reader counted the times a cell is said (a count more: it reads the same)
++               0x6BE8EB92F7197123,      # 2026-12-04, minutes: her ascended words of two floors (none was ever ascended with it)
++               0x4AB25C8A2CB8C217)      # 2026-12-04, before the words she ascends (a cell of tissue A followed by a number and an F
++                                        # said nothing then; she composes no tissue above 9, so only a letter changed by luck made one)
+ def build_stamp():
+     h = hashlib.sha256()
+     for d, names in ((AQUI, ("gen_luma.py", "gen_leer.py", "gen_formas.py", "gen_comer.py", "gen_vida.py")), (LECTURA, READER)):
+@@ -280,6 +342,10 @@ V = 0x1600
+  BEST, HAVE, BESTF, RWF, RSC, RSH, WO, WI, FLN, WS, FLE) = (V + 8 * i for i in range(32))
+ RREC = 0x1700                # the recipe being read (32 bytes)
+ LRD, LMOLD, LBIN, LDAT, LCAR = 0x1740, 0x1750, 0x1770, 0x1790, 0x17B0
++LPAL = 0x17B8                # the label of "palabras": the words she ascended, sixteen bytes each (its letters as an organ's)
++ORGWT, ORGWN = 0x7AC0, 20    # in her reader's initial data: the ascended words a sentence says (organo.inc: ORGWT)
++ORGWZ, ORGSC = 0x7D80 - 0x7AC0, 0x7D50   # all of that room (cleared at every launch), and 40 bytes of it that are her body's
++                             # while it gathers them: a word as a recipe (32), which word is being looked into (8)
+ WBUF, EBUF = 0x17C0, 0x17E0
+ PBUF = 0x2000                # what waits for her signature (4096)
+ FLC, FLB = 0x3000, 0x3001    # a recipe said flat, its words opened: how many letters (when they fit a byte), the letters
+@@ -342,8 +408,8 @@ D_THK = 0x3480
+ # HER COMPASS (the Capitan, 2026-12-01: "mis libros, el NT y el diario, son la brujula, pero su corazon lee y analiza
+ # todo y devuelve una respuesta suya"; "que la orienten a como debe pensar pero que no sean la respuesta literal"): the
+ # book being read is of her compass (1) or not. Her compass: her first book (label "libro": the New Testament) and her
+-# author's diary (labels starting "libro-diario"). It orients, with no rule against saying it: an answer of it
+-# does not resonate with it (the north is not measured by the north), so it is hers only when it agrees most with the rest
++# author's diary (labels starting "libro-diario"). It orients and is not said (2026-12-04, wy_choose: HER COMPASS IS NOT
++# SAID): an answer of it votes for the others and is weighed by nobody (the north is not measured by the north)
+ D_BRJ = 0x1900 + 8 * 68
+ D_BRJO = 0x1900 + 8 * 69     # what the step speaking now found came from her compass (1): the north is not measured by the north
+ D_B, D_AM, D_CM, D_C, D_BEST = 0x2000, 0x2400, 0x2800, 0x2C00, 0x3000   # her second line; what her first one says of what
+@@ -598,6 +664,7 @@ RT_MAX = 4096                    # (criterion, not a measure: what is read of he
+ IG_END = BJ_ORG + 8 * 13 + 8 * 15
+ assert IG_END < 0x8000, "her tastes' room is reached with offsets under 32768"
+ VC = 32 * 32 * 32 * 8             # a signature: how often each sign follows each two (qwords), then how often each two
++LG_MAGIC = int.from_bytes(b"LENGUAS2", "little")   # "lenguas" as it is kept since 2026-12-04 (lj_load)
+ VB = VC + 32 * 32 * 8             # came before anything
+ IG_CH = 1 << 16                   # a book is searched this many bytes at a time (memory, not a measure: any size finds the same)
+ # HER TREE OF THEMES (the Capitan, 2026-11-23: "ramifica un tema general, de ahi hijos de temas que nacen de ese tema
+@@ -653,6 +720,47 @@ def glyph_bits(ch):
+ UL0 = 0x1EA0                 # she turns her books (r_un_libro): the list, its room, how many, where, the turn's length, the next's
+ (ULB, ULN, ULC, ULP, ULK, ULT, ULX, ULXL, ULM, ULML, ULS) = (UL0 + 8 * i for i in range(11))
+ ULTB, ULXB, ULMB, ULRB, ULHB, ULTU = 0x2800, 0x2900, 0x2A00, 0x2B00, 0x2C00, 0x2D00   # in PBUF, free while she is born
++# HER COMPANION ON THE SHELF (the Capitan, 2026-12-04: "que pueda mezclar dominios, logica con mitocondria por ejemplo o
++# con fisica cuantica: lo que mas le resuene"; "50% de cada una: promedia la prioridad"). Her room for it, kept in ULM
++# while she lives: the companion's entry {its name's print, readings beside it, the ones that gave a unique memory},
++# where that entry is in "companeros", her two tables and what the lot needs, and the two labels.
++(CM_H, CM_N, CM_S, CM_O, CM_T, CM_TS, CM_Q, CM_QS, CM_TOT, CM_PICK, CM_I, CM_P) = (8 * i for i in range(12))
++(CM_QM, CM_B, CM_BS, CM_BP, CM_SUM, CM_CNT, CM_DONE, CM_TMP) = (96 + 8 * i for i in range(8))
++CM_LC, CM_LR, CM_ROOM = 256, 272, 512
++CM_PIECE = 102400            # how much of a book her thinker measures against her compass: a piece of her reader's
++                             # (lectura.inc: "de 100 kb en 100 kb", the Capitan, 2026-11-24)
++# HER JUDGE, WOVEN BY HER (see the top of this file). In her block: its room (made the first time), and what she expects
++# of the reading that just ended (that it could be said, her mean, how far her readings usually are from it). In its
++# room: the table of its cells, its places less one, how many, the reading's number, its two surprises (what it paid,
++# how much her cells talked) and that the second could be said, the bet and that there is one, the recipe's length, the
++# file open, scratch, a file not hers; its net (JZ_DP: a place for every stretch of a recipe), the sense being worked
++# (where a cell keeps its sum and what it saved in it, which), learning or not, what is learned, the pass's number, the
++# place of the net being made (its length, where it starts, its address, what is under it, its stretch, what it
++# hears), what the first sense bet; then its label, the head of its file, and the candidate set apart while another is
++# drawn.
++JZP, JZOK, JZMEAN, JZDEV = 0x1720, 0x1728, 0x1730, 0x1738
++(JZ_T, JZ_M, JZ_C, JZ_TICK, JZ_D, JZ_DE, JZ_HASE, JZ_BET, JZ_HAS, JZ_L, JZ_F, JZ_X1, JZ_X2, JZ_X3, JZ_DEAD, JZ_DP, JZ_CS,
++ JZ_CW, JZ_CH, JZ_LEARN, JZ_TV, JZ_T2, JZ_N, JZ_A, JZ_E, JZ_TM, JZ_TS, JZ_TC, JZ_LO, JZ_HI, JZ_H, JZ_B0, JZ_H0,
++ JZ_RAW) = (8 * i for i in range(34))
++JZ_LB3 = 304                 # the label of "armonia"
++JZ_NW, JZ_WB, JZ_AS = 296, 328, 344   # how many words she ascended, a word being written (sixteen bytes), 1 = this reading ascends
++JZ_G, JZ_GH, JZ_SVM = 272, 280, 288   # the genome being asked, its synapse, what the mutant saved in this reading
++JZ_LB, JZ_LB2, JZ_HD, JZ_LN, JZ_SV, JZ_ROOM = 384, 392, 408, 504, 536, 640
++JZ_NB, JZ_SB, JZ_EN, JZ_ES, JZ_EA, JZ_GC, JZ_GM, JZ_MN, JZ_MX, JZ_MQ, JZ_MZ = (JZ_HD + 8 * i for i in range(1, 12))
++JZ_CELL, JZ_HEAD = 56, 96    # in "nervio": a cell {its stretch (two words, four bits a letter), N, S, W, E, V}: the
++                             # readings that had it; what it adds to what it hears about what a recipe pays, and what
++                             # that saved; the same about how much her cells talk. Before them the head {JZ_MAGIC, its
++                             # bets, the ones nearer than "as expected"; of how much her cells talk in a reading: how
++                             # many readings, their sum, the sum of how far each was from the mean so far; her judge's
++                             # genome, its mutant's, and of the mutant: the readings it lived, the sum X of what it
++                             # saved more than her judge, the sum Q of the squares, readings in a row with no difference}
++JZ_G0 = 1 << 16 | 4 << 8 | 4 # the genome her judge is born with: the synapse whole (4 / 4: a cell hears all of what
++                             # the ones under it say), the echo weighs half (2 / 4: "aplicarle 50%"); bit 16: it is one
++JZ_SAME = 256                # readings in a row a mutant may make no difference before it is left behind (criterion)
++JZ_ENT = 72                  # a cell in her memory: the same, then its number in the file and the pass that taught it
++JZ_NET = 40                  # a place of the net: {the length of the longest cells that speak in it, the sum of what
++                             # they say, how many, its stretch (two words)}; the place (n, a) is at ((n - 1) * 32 + a)
++JZ_MAGIC = int.from_bytes(b"ACORDE01", "little")
+ HEART = (b"libro-firma", b"libro-preguntas", b"libro-nombres-de-tu-papa", b"libro-nota-de-tu-papa")
+ F0 = 0x1F00                  # she recognises her author's signature (r_firma):
+ (FTB, FM, FI, FCT, FNK, FB0, FB1, FPB, FJ, FKK, FTT, FS) = (F0 + 8 * i for i in range(12))
+@@ -693,6 +801,388 @@ def make(g, ST, free):
+     assert FLO + 0x200 <= LTAB and DBUF + DLEN <= 0x10000
+     def gl(r, off): li("j6", B); J("jld %s, j6, %s" % (r, num(off)))
+     def gs(r, off): li("j6", B); J("jst %s, j6, %s" % (r, num(off)))
++    def jl(r, off): gl("j6", JZP); J("jld %s, j6, %d" % (r, off))     # a word of her judge's room
++    def js(r, off): gl("j6", JZP); J("jst %s, j6, %d" % (r, off))
++    def juez_routines():
++        """HER JUDGE, WOVEN BY HER, AND ITS NERVOUS SYSTEM (see the top of this file; nervio_sim.py is the instrument that
++        measured the net on what a recipe pays; how much her cells talk was never kept, so that sense is measured in her)."""
++        def absr(r):
++            a = g["lab"]("jza"); J("jjnn %s, %s" % (r, a), "jsub %s, j14, %s" % (r, r)); o("%s:" % a)
++        def seek_cell(reg):                 # the file open at FH, at the cell whose number is in reg (uses j10-j13, j8, j9)
++            J("jldi j10, %d" % JZ_CELL, "jmul j11, %s, j10" % reg, "jldi j10, %d" % JZ_HEAD, "jadd j11, j11, j10", "jldi j10, 38", "jldi j12, 0", "jcall r_file")
++        def sense(ch):                      # the sense worked from now on: 0 what a recipe pays, 1 how much her cells talk
++            J("jldi j1, %d" % (24 + 16 * ch)); js("j1", JZ_CS); J("jldi j1, %d" % (32 + 16 * ch)); js("j1", JZ_CW); J("jldi j1, %d" % ch); js("j1", JZ_CH)
++        def bump(off):
++            jl("j1", off); J("jldi j10, 1", "jadd j1, j1, j10"); js("j1", off)
++        o("jz_slot:                        ; j3, j4 = a stretch -> j8 = its cell in her judge's table, or the free place it would")
++        o("                                ; take; j0 = 1 if it is there. Uses j5-j7, j10; keeps j1-j4, j9, j11-j13")
++        J("jldi j10, 1", "jshl j5, j4, j10", "jxor j5, j5, j3"); li("j10", GOLD); J("jmul j5, j5, j10", "jldi j10, 29", "jshr j5, j5, j10"); jl("j7", JZ_M); jl("j6", JZ_T)
++        o("jzs_l:")
++        J("jand j5, j5, j7", "jldi j10, %d" % JZ_ENT, "jmul j8, j5, j10", "jadd j8, j8, j6", "jld j10, j8, 0", "jjz j10, jzs_e", "jsub j10, j10, j3", "jjnz j10, jzs_n",
++          "jld j10, j8, 8", "jsub j10, j10, j4", "jjnz j10, jzs_n", "jldi j0, 1", "jret")
++        o("jzs_n:")
++        J("jldi j10, 1", "jadd j5, j5, j10", "jjmp jzs_l")
++        o("jzs_e:")
++        J("jldi j0, 0", "jret")
++        o("jz_load:                        ; \"nervio\" into her memory: a table twice as large as its cells ask (made again, larger,")
++        o("                                ; when it is half full: jz_grow). Plastic: it grows with what she weaves. A file that")
++        o("                                ; is not her judge's is left as it is, and she has no judge while she lives (JZ_DEAD)")
++        js("j14", JZ_C); js("j14", JZ_X1); js("j14", JZ_X2); li("j1", JZ_MAGIC); js("j1", JZ_HD)
++        gl("j11", JZP); J("jldi j10, %d" % JZ_LB, "jadd j11, j11, j10", "jldi j12, 6", "jcall r_open"); ld("j9", "FH"); J("jjn j9, jzl_tab")
++        J("jldi j10, 38", "jldi j11, -1", "jldi j12, 0", "jcall r_file"); js("j13", JZ_X2); J("jldi j10, 38", "jldi j11, 0", "jldi j12, 0", "jcall r_file")
++        jl("j1", JZ_X2); J("jldi j10, %d" % JZ_HEAD, "jsub j10, j1, j10", "jjnn j10, jzl_has")
++        o("  ; (no judge yet: its head)")
++        J("jldi j10, 6"); gl("j11", JZP); J("jldi j12, %d" % JZ_HD, "jadd j11, j11, j12", "jldi j12, %d" % JZ_HEAD, "jcall r_file", "jldi j10, 7", "jcall r_file", "jjmp jzl_tab")
++        o("jzl_has:")
++        J("jldi j10, 64", "jadd j1, j1, j10", "jcall r_alloc"); js("j0", JZ_X1)
++        J("jldi j10, 5"); jl("j11", JZ_X1); jl("j12", JZ_X2); J("jcall r_file", "jldi j10, 7", "jcall r_file")
++        jl("j9", JZ_X1); J("jld j1, j9, 0"); li("j2", JZ_MAGIC); J("jsub j1, j1, j2", "jjz j1, jzl_mine", "jldi j1, 1"); js("j1", JZ_DEAD); J("jjmp jzl_tab")
++        o("jzl_mine:")
++        for k in range(1, JZ_HEAD // 8):
++            J("jld j1, j9, %d" % (8 * k)); js("j1", JZ_HD + 8 * k)
++        jl("j1", JZ_X2); J("jldi j10, %d" % JZ_HEAD, "jsub j1, j1, j10", "jldi j10, %d" % JZ_CELL, "jdiv j1, j1, j10"); js("j1", JZ_C)
++        o("jzl_tab:")
++        jl("j1", JZ_C); J("jldi j10, 64", "jadd j1, j1, j10", "jadd j1, j1, j1", "jldi j2, 256")
++        o("jzl_pow:")
++        J("jsub j10, j2, j1", "jjnn j10, jzl_room", "jadd j2, j2, j2", "jjmp jzl_pow")
++        o("jzl_room:")
++        J("jldi j10, 1", "jsub j1, j2, j10"); js("j1", JZ_M); js("j2", JZ_X3); J("jldi j10, %d" % JZ_ENT, "jmul j1, j2, j10", "jcall r_alloc"); js("j0", JZ_T)
++        jl("j2", JZ_X3); J("jldi j10, %d" % (JZ_ENT // 8), "jmul j2, j2, j10")
++        o("jzl_z:")
++        J("jst j14, j0, 0", "jldi j10, 8", "jadd j0, j0, j10", "jldi j10, 1", "jsub j2, j2, j10", "jjnz j2, jzl_z")
++        jl("j9", JZ_X1); J("jjz j9, jzl_r", "jldi j10, %d" % JZ_HEAD, "jadd j9, j9, j10", "jldi j1, 0"); jl("j2", JZ_C)
++        o("jzl_c:")
++        J("jsub j10, j1, j2", "jjnn j10, jzl_free", "jld j3, j9, 0", "jld j4, j9, 8", "jjz j3, jzl_cn", "jcall jz_slot", "jjnz j0, jzl_cn")
++        for k in range(JZ_CELL // 8):
++            J("jld j10, j9, %d" % (8 * k), "jst j10, j8, %d" % (8 * k))
++        J("jst j1, j8, 56", "jst j14, j8, 64")
++        o("jzl_cn:")
++        J("jldi j10, %d" % JZ_CELL, "jadd j9, j9, j10", "jldi j10, 1", "jadd j1, j1, j10", "jjmp jzl_c")
++        o("jzl_free:")
++        jl("j11", JZ_X1); J("jldi j10, 3", "jldi j12, 0", "jcall r_tocar"); js("j14", JZ_X1)
++        o("jzl_r:                          ; (no genome yet: the one it is born with, and its first mutant)")
++        jl("j1", JZ_GC); J("jjnz j1, jzl_rr"); li("j1", JZ_G0); js("j1", JZ_GC); J("jcall jz_mutate")
++        o("jzl_rr:")
++        J("jret")
++        o("jz_mutate:                      ; a mutant of her judge: its genome with ONE thing changed by her luck (its synapse or")
++        o("                                ; the weight of the echo, one step up or down; at an end, the other way) -> JZ_GM")
++        J("jldi j5, 0", "jldi j1, 2", "jcall r_randmod", "jadd j4, j0, j0", "jldi j10, 1", "jsub j4, j4, j10")
++        jl("j9", JZ_GC); J("jshr j8, j9, j5", "jldi j10, 255", "jand j8, j8, j10", "jadd j7, j8, j4", "jjn j7, jzm_f", "jldi j10, 4", "jsub j10, j10, j7", "jjnn j10, jzm_k")
++        o("jzm_f:")
++        J("jsub j7, j8, j4")
++        o("jzm_k:")
++        J("jshl j8, j8, j5", "jsub j9, j9, j8", "jshl j7, j7, j5", "jadd j9, j9, j7"); js("j9", JZ_GM); js("j14", JZ_MN); js("j14", JZ_MX); js("j14", JZ_MQ); js("j14", JZ_MZ)
++        J("jret")
++        o("jz_room:                        ; her judge's room, its net and its table, the first time it is needed while she lives")
++        gl("j1", JZP); J("jjnz j1, jzr_r"); li("j1", JZ_ROOM); J("jcall r_alloc"); gs("j0", JZP); J("jadd j7, j0, j14"); li("j2", JZ_ROOM // 8)
++        o("jzr_z:")
++        J("jst j14, j7, 0", "jldi j10, 8", "jadd j7, j7, j10", "jldi j10, 1", "jsub j2, j2, j10", "jjnz j2, jzr_z")
++        gl("j7", JZP)
++        for off, t in ((JZ_LB, b"acorde"), (JZ_LB2, b"acorde-linaje"), (JZ_LB3, b"armonia")):
++            for i, ch in enumerate(t):
++                J("jldi j1, %d" % ch, "jstb j1, j7, %d" % (off + i))
++        li("j1", 32 * 32 * JZ_NET + 64); J("jcall r_alloc"); js("j0", JZ_DP)
++        J("jcall jz_load")
++        o("jzr_r:")
++        J("jret")
++        o("jz_net:                         ; HER JUDGE'S NERVOUS SYSTEM (see the top of gen_leer.py), over the recipe at RREC (JZ_L")
++        o("                                ; letters), in the sense set (JZ_CS, JZ_CW, JZ_CH) -> JZ_BET, and JZ_HAS = 1 if it bets.")
++        o("                                ; Every stretch, from the shortest up, is a place of the net: under it the two places")
++        o("                                ; one letter shorter (the one whose cells are longer; as long: both, less what they")
++        o("                                ; share); it HEARS the mean of what those cells say; if it is a cell that saved")
++        o("                                ; something in this sense it SAYS what it hears plus its own difference, S / (N + 1),")
++        o("                                ; else it only relays. With JZ_LEARN, each cell, the first time it is met in the pass")
++        o("                                ; JZ_T2, learns from JZ_TV: what it saved (how much nearer than what it heard), its")
++        o("                                ; sum of differences, and (in the first sense) its readings; written where it is")
++        J("jldi j1, 1"); js("j1", JZ_N)
++        o("jzt_n:")
++        jl("j1", JZ_N); jl("j2", JZ_L); J("jsub j10, j2, j1", "jjn j10, jzt_x"); js("j14", JZ_A)
++        o("jzt_a:")
++        jl("j1", JZ_N); jl("j2", JZ_A); jl("j3", JZ_L); J("jsub j3, j3, j1", "jsub j10, j3, j2", "jjn j10, jzt_nn")
++        J("jldi j10, 1", "jsub j4, j1, j10", "jldi j10, 5", "jshl j4, j4, j10", "jadd j4, j4, j2", "jldi j10, %d" % JZ_NET, "jmul j4, j4, j10"); jl("j5", JZ_DP); J("jadd j4, j4, j5"); js("j4", JZ_E)
++        li("j7", B + RREC); J("jadd j7, j7, j2", "jadd j7, j7, j1", "jldb j5, j7, 0", "jldi j10, 1", "jsub j10, j1, j10", "jjnz j10, jzt_up")
++        js("j5", JZ_LO); js("j14", JZ_HI); js("j14", JZ_TM); js("j14", JZ_TS); js("j14", JZ_TC); J("jjmp jzt_cell")
++        o("jzt_up:                         ; (its stretch: the one of the place under it, and one letter more)")
++        li("j10", 32 * JZ_NET); J("jsub j9, j4, j10", "jld j2, j9, 24", "jld j3, j9, 32", "jldi j10, 1", "jsub j7, j1, j10", "jldi j10, 16", "jsub j10, j7, j10", "jjnn j10, jzt_kh",
++                                  "jldi j10, 2", "jshl j7, j7, j10", "jshl j5, j5, j7", "jor j2, j2, j5", "jjmp jzt_kk")
++        o("jzt_kh:")
++        J("jldi j11, 2", "jshl j10, j10, j11", "jshl j5, j5, j10", "jor j3, j3, j5")
++        o("jzt_kk:")
++        js("j2", JZ_LO); js("j3", JZ_HI)
++        J("jld j1, j9, 0", "jld j2, j9, %d" % JZ_NET, "jsub j10, j1, j2", "jjz j10, jzt_eq", "jjn j10, jzt_b", "jld j2, j9, 8", "jld j3, j9, 16", "jjmp jzt_set")
++        o("jzt_b:")
++        J("jadd j1, j2, j14", "jld j2, j9, %d" % (JZ_NET + 8), "jld j3, j9, %d" % (JZ_NET + 16), "jjmp jzt_set")
++        o("jzt_eq:")
++        J("jjnz j1, jzt_both", "jldi j2, 0", "jldi j3, 0", "jjmp jzt_set")
++        o("jzt_both:")
++        J("jld j2, j9, 8", "jld j10, j9, %d" % (JZ_NET + 8), "jadd j2, j2, j10", "jld j3, j9, 16", "jld j10, j9, %d" % (JZ_NET + 16), "jadd j3, j3, j10")
++        jl("j4", JZ_N); J("jldi j10, 2", "jsub j10, j4, j10", "jjz j10, jzt_set"); jl("j4", JZ_E); li("j10", 2 * 32 * JZ_NET - JZ_NET)
++        J("jsub j4, j4, j10", "jld j10, j4, 0", "jsub j10, j10, j1", "jjnz j10, jzt_set", "jld j10, j4, 8", "jsub j2, j2, j10", "jld j10, j4, 16", "jsub j3, j3, j10")
++        o("jzt_set:")
++        js("j1", JZ_TM); js("j2", JZ_TS); js("j3", JZ_TC)
++        o("jzt_cell:")
++        jl("j2", JZ_TS); jl("j3", JZ_TC); J("jldi j1, 0", "jjz j3, jzt_h", "jdiv j1, j2, j3")
++        o("jzt_h:                          ; (through the synapse: JZ_GH / 4 of it)")
++        jl("j2", JZ_GH); J("jmul j1, j1, j2", "jldi j10, 4", "jdiv j1, j1, j10"); js("j1", JZ_H); jl("j3", JZ_LO); jl("j4", JZ_HI); J("jcall jz_slot", "jjz j0, jzt_st")
++        jl("j1", JZ_LEARN); J("jjz j1, jzt_sp", "jld j1, j8, 64"); jl("j2", JZ_T2); J("jsub j10, j1, j2", "jjz j10, jzt_sp", "jst j2, j8, 64")
++        jl("j7", JZ_CS); J("jadd j7, j7, j8", "jld j1, j7, 0", "jld j2, j8, 16", "jldi j10, 1", "jadd j2, j2, j10", "jdiv j1, j1, j2")
++        jl("j3", JZ_TV); jl("j4", JZ_H); J("jsub j5, j3, j4", "jadd j9, j5, j14"); absr("j9"); J("jsub j1, j5, j1"); absr("j1"); J("jsub j9, j9, j1")
++        jl("j2", JZ_CW); J("jadd j2, j2, j8", "jld j1, j2, 0", "jadd j1, j1, j9", "jst j1, j2, 0", "jld j1, j7, 0", "jadd j1, j1, j5", "jst j1, j7, 0")
++        jl("j1", JZ_CH); J("jjnz j1, jzt_w", "jld j1, j8, 16", "jldi j10, 1", "jadd j1, j1, j10", "jst j1, j8, 16")
++        o("jzt_w:")
++        jl("j1", JZ_F); J("jjn j1, jzt_sp"); js("j8", JZ_X3); J("jld j1, j8, 56"); seek_cell("j1")
++        J("jldi j10, 6"); jl("j11", JZ_X3); J("jldi j12, %d" % JZ_CELL, "jcall r_file"); jl("j8", JZ_X3)
++        o("jzt_sp:")
++        jl("j2", JZ_CW); J("jadd j2, j2, j8", "jld j1, j2, 0", "jjn j1, jzt_st", "jjz j1, jzt_st")
++        jl("j7", JZ_CS); J("jadd j7, j7, j8", "jld j1, j7, 0", "jld j2, j8, 16", "jldi j10, 1", "jadd j2, j2, j10", "jdiv j1, j1, j2"); jl("j4", JZ_H); J("jadd j1, j1, j4"); js("j1", JZ_TS)
++        jl("j1", JZ_N); js("j1", JZ_TM); J("jldi j1, 1"); js("j1", JZ_TC)
++        o("jzt_st:")
++        jl("j4", JZ_E)
++        for k, src in enumerate((JZ_TM, JZ_TS, JZ_TC, JZ_LO, JZ_HI)):
++            jl("j1", src); J("jst j1, j4, %d" % (8 * k))
++        jl("j2", JZ_A); J("jldi j10, 1", "jadd j2, j2, j10"); js("j2", JZ_A); J("jjmp jzt_a")
++        o("jzt_nn:")
++        jl("j1", JZ_N); J("jldi j10, 1", "jadd j1, j1, j10"); js("j1", JZ_N); J("jjmp jzt_n")
++        o("jzt_x:                          ; (the bet: what the place of the whole recipe holds)")
++        js("j14", JZ_BET); js("j14", JZ_HAS)
++        jl("j1", JZ_L); J("jldi j10, 1", "jsub j1, j1, j10"); li("j10", 32 * JZ_NET); J("jmul j1, j1, j10"); jl("j5", JZ_DP); J("jadd j4, j1, j5", "jld j2, j4, 8", "jld j3, j4, 16", "jjz j3, jzt_r", "jdiv j2, j2, j3"); js("j2", JZ_BET)
++        J("jldi j1, 1"); js("j1", JZ_HAS)
++        o("jzt_r:")
++        J("jret")
++        o("jz_betc:                        ; her judge's bet on the recipe at RREC -> JZ_BET, JZ_HAS (its genome, JZ_GC)")
++        jl("j1", JZ_GC); js("j1", JZ_G)
++        o("jz_betg:                        ; the bet of the genome JZ_G: what its net says of what the recipe pays and of how much")
++        o("                                ; her cells will talk reading it, weighed by the genome: (4 - E) parts the first, E the")
++        o("                                ; second, of 4 (a sense that says nothing is \"as expected\": 0). JZ_B0, JZ_H0: the first")
++        js("j14", JZ_LEARN); js("j14", JZ_BET); js("j14", JZ_HAS); js("j14", JZ_B0); js("j14", JZ_H0); jl("j1", JZ_DEAD); J("jjnz j1, jzb_r")
++        li("j7", B + RREC); J("jldb j1, j7, 0"); js("j1", JZ_L); J("jjz j1, jzb_r")
++        jl("j1", JZ_G); J("jldi j10, 255", "jand j1, j1, j10"); js("j1", JZ_GH)
++        sense(0); J("jcall jz_net"); jl("j1", JZ_BET); js("j1", JZ_B0); jl("j1", JZ_HAS); js("j1", JZ_H0)
++        sense(1); J("jcall jz_net"); jl("j3", JZ_G); J("jldi j10, 8", "jshr j3, j3, j10", "jldi j10, 255", "jand j3, j3, j10")
++        jl("j1", JZ_BET); J("jmul j1, j1, j3"); jl("j2", JZ_B0); J("jldi j10, 4", "jsub j4, j10, j3", "jmul j2, j2, j4", "jadd j1, j1, j2", "jdiv j1, j1, j10"); js("j1", JZ_BET)
++        o("jzb_r:")
++        J("jret")
++        o("jz_rescue:                      ; THE HARMONIC GEAR IS RESCUED (the Capitan, 2026-12-04: \"si un fragmento de la receta es")
++        o("                                ; armonico y el resto es basura se rescata el engranaje y se deja lo que no sirve\"):")
++        o("                                ; -> RREC = a stretch of her judge awake in her harmony, ALONE, as a recipe, and j0 = 1")
++        o("                                ; if it is a note (what it adds to what it hears is above 0) or 2 if it convulses")
++        o("                                ; (below 0: for the recycler); 0 and RREC as it was: none found in a round of her luck")
++        o("                                ; (64 places of its table: criterion, as her other rounds). None is ever taken out")
++        J("jcall jz_room"); jl("j1", JZ_DEAD); J("jjnz j1, jzq_no"); jl("j1", JZ_C); J("jjz j1, jzq_no", "jldi j1, 64"); js("j1", JZ_X2)
++        o("jzq_l:")
++        jl("j1", JZ_M); J("jldi j10, 1", "jadd j1, j1, j10", "jcall r_randmod", "jldi j10, %d" % JZ_ENT, "jmul j8, j0, j10"); jl("j1", JZ_T); J("jadd j8, j8, j1")
++        J("jld j3, j8, 0", "jjz j3, jzq_n", "jld j1, j8, 48", "jjn j1, jzq_n", "jjz j1, jzq_n", "jld j1, j8, 40", "jjz j1, jzq_n", "jldi j9, 1", "jjnn j1, jzq_k", "jldi j9, 2")
++        o("jzq_k:")
++        J("jld j4, j8, 8")
++        li("j7", B + RREC); J("jst j14, j7, 0", "jst j14, j7, 8", "jst j14, j7, 16", "jst j14, j7, 24", "jldi j2, 0")
++        o("jzq_w:")
++        J("jjnz j3, jzq_w1", "jjz j4, jzq_wd", "jadd j3, j4, j14", "jldi j4, 0")
++        o("jzq_w1:")
++        J("jldi j10, 15", "jand j1, j3, j10", "jldi j10, 4", "jshr j3, j3, j10", "jldi j10, 1", "jadd j2, j2, j10", "jadd j5, j7, j2", "jstb j1, j5, 0", "jjmp jzq_w")
++        o("jzq_wd:")
++        J("jstb j2, j7, 0", "jadd j0, j9, j14", "jret")
++        o("jzq_n:")
++        jl("j1", JZ_X2); J("jldi j10, 1", "jsub j1, j1, j10"); js("j1", JZ_X2); J("jjnz j1, jzq_l")
++        o("jzq_no:")
++        J("jldi j0, 0", "jret")
++        o("jz_note_add:                    ; A NOTE JOINED TO WHAT SHE IS MAKING (the Capitan, 2026-12-04: \"teje con lo que")
++        o("                                ; verdaderamente sirve, los engranajes armonicos y lo que anduvo\"): a stretch of her")
++        o("                                ; judge that is a note (awake in her harmony, adding above 0), whole, after the letters")
++        o("                                ; RREC has -> j0 = 1; 0 and RREC as it was: none that fits found in a round of her luck")
++        o("                                ; (64 places: criterion, as her other rounds; a recipe has room for 31, none is cut)")
++        J("jcall jz_room"); jl("j1", JZ_DEAD); J("jjnz j1, jza_no"); jl("j1", JZ_C); J("jjz j1, jza_no", "jldi j1, 64"); js("j1", JZ_X2)
++        o("jza_l:")
++        jl("j1", JZ_M); J("jldi j10, 1", "jadd j1, j1, j10", "jcall r_randmod", "jldi j10, %d" % JZ_ENT, "jmul j8, j0, j10"); jl("j1", JZ_T); J("jadd j8, j8, j1")
++        J("jld j3, j8, 0", "jjz j3, jza_n", "jld j1, j8, 48", "jjn j1, jza_n", "jjz j1, jza_n", "jld j1, j8, 40", "jjn j1, jza_n", "jjz j1, jza_n", "jld j4, j8, 8")
++        J("jadd j5, j3, j14", "jadd j9, j4, j14", "jldi j2, 0")
++        o("jza_c:                          ; (how many letters it has)")
++        J("jjnz j5, jza_c1", "jjz j9, jza_cd", "jadd j5, j9, j14", "jldi j9, 0")
++        o("jza_c1:")
++        J("jldi j10, 4", "jshr j5, j5, j10", "jldi j10, 1", "jadd j2, j2, j10", "jjmp jza_c")
++        o("jza_cd:")
++        li("j7", B + RREC); J("jldb j1, j7, 0", "jadd j5, j1, j2", "jldi j10, 32", "jsub j10, j5, j10", "jjnn j10, jza_t", "jadd j2, j1, j14")
++        J("jjmp jza_w")
++        o("jza_t:                          ; TWO LONG ONES CAN BE MIXED (the Capitan, 2026-12-04: \"si mezclas esta con la que nos")
++        o("                                ; toco recien tenemos una bomba\"; the two were 24 and 13 letters, a recipe has room")
++        o("                                ; for 31): a note that does not fit whole gives one statement of it, by her luck (a")
++        o("                                ; word or a cell is never cut: r_tramos). Written first in the line of her judge's")
++        o("                                ; room (free while she composes), as a recipe")
++        J("jldi j10, 32", "jsub j10, j2, j10", "jjnn j10, jza_n")
++        gl("j7", JZP); J("jldi j10, %d" % JZ_LN, "jadd j7, j7, j10", "jst j14, j7, 0", "jst j14, j7, 8", "jst j14, j7, 16", "jst j14, j7, 24", "jldi j2, 0")
++        o("jza_tw:")
++        J("jjnz j3, jza_tw1", "jjz j4, jza_td", "jadd j3, j4, j14", "jldi j4, 0")
++        o("jza_tw1:")
++        J("jldi j10, 15", "jand j1, j3, j10", "jldi j10, 4", "jshr j3, j3, j10", "jldi j10, 1", "jadd j2, j2, j10", "jadd j5, j7, j2", "jstb j1, j5, 0", "jjmp jza_tw")
++        o("jza_td:")
++        J("jstb j2, j7, 0", "jadd j9, j7, j14", "jcall r_tramo_add", "jjz j0, jza_n", "jldi j0, 1", "jret")
++        o("jza_w:")
++        J("jjnz j3, jza_w1", "jjz j4, jza_wd", "jadd j3, j4, j14", "jldi j4, 0")
++        o("jza_w1:")
++        J("jldi j10, 15", "jand j1, j3, j10", "jldi j10, 4", "jshr j3, j3, j10", "jldi j10, 1", "jadd j2, j2, j10", "jadd j5, j7, j2", "jstb j1, j5, 0", "jjmp jza_w")
++        o("jza_wd:")
++        J("jstb j2, j7, 0", "jldi j0, 1", "jret")
++        o("jza_n:")
++        jl("j1", JZ_X2); J("jldi j10, 1", "jsub j1, j1, j10"); js("j1", JZ_X2); J("jjnz j1, jza_l")
++        o("jza_no:")
++        J("jldi j0, 0", "jret")
++        o("jz_wn:                          ; -> j0 = how many words she ascended (the length of \"palabras\" over sixteen)")
++        li("j11", B + LPAL); J("jldi j12, 8", "jcall r_open"); ld("j9", "FH"); J("jjn j9, jzw_0")
++        J("jldi j10, 38", "jldi j11, -1", "jldi j12, 0", "jcall r_file"); js("j13", JZ_NW); J("jldi j10, 7", "jcall r_file")
++        jl("j0", JZ_NW); J("jldi j10, 4", "jshr j0, j0, j10"); js("j0", JZ_NW); J("jret")
++        o("jzw_0:")
++        J("jldi j0, 0", "jret")
++        o("jz_word_add:                    ; A WORD OF HERS JOINED TO WHAT SHE IS MAKING (the Capitan: \"una oracion que ya funciona")
++        o("                                ; se asciende a palabra\"; 2026-12-04: \"por que limites: sin limites, autoajustable\"):")
++        o("                                ; a cell of tissue A (its gear by her luck), the number of one of her ascended words")
++        o("                                ; by her luck (figures 1-4 and A-D, the highest first, as many as it asks), an F.")
++        o("                                ; Whole in one sixteen of the recipe, or her reader would not say it -> j0 = 1; 0 and")
++        o("                                ; RREC as it was: no word yet, no gear, or no room there")
++        J("jcall jz_room"); jl("j1", JZ_DEAD); J("jjnz j1, jzv_no")
++        J("jcall jz_wn", "jjz j0, jzv_no", "jadd j1, j0, j14", "jcall r_randmod", "jldi j10, 1", "jadd j0, j0, j10"); js("j0", JZ_WB)
++        gl("j1", NGE); J("jjz j1, jzv_no", "jcall r_randmod"); js("j0", JZ_WB + 8)
++        jl("j1", JZ_WB); J("jldi j2, 0")
++        o("jzv_k:                          ; (how many figures its number has)")
++        J("jldi j10, 1", "jadd j2, j2, j10", "jldi j10, 3", "jshr j1, j1, j10", "jjnz j1, jzv_k")
++        li("j7", B + RREC); J("jldb j3, j7, 0", "jldi j10, 4", "jadd j4, j3, j10", "jadd j4, j4, j2")
++        J("jldi j10, 31", "jsub j10, j4, j10", "jjnn j10, jzv_no")
++        J("jldi j10, 4", "jshr j5, j3, j10", "jshr j8, j4, j10", "jsub j10, j5, j8", "jjnz j10, jzv_no")
++        J("jadd j5, j7, j3", "jldi j10, 14", "jstb j10, j5, 1"); jl("j1", JZ_WB + 8)
++        J("jldi j10, 15", "jdiv j8, j1, j10", "jmul j9, j8, j10", "jsub j9, j1, j9", "jldi j10, 9", "jadd j8, j8, j10", "jstb j8, j5, 2",
++          "jldi j10, 1", "jadd j9, j9, j10", "jstb j9, j5, 3", "jldi j10, 10", "jstb j10, j5, 4")
++        jl("j1", JZ_WB); J("jldi j10, 5", "jadd j5, j5, j10")
++        o("jzv_f:")
++        J("jldi j10, 1", "jsub j2, j2, j10", "jldi j10, 3", "jmul j8, j2, j10", "jshr j8, j1, j8", "jldi j10, 7", "jand j8, j8, j10",
++          "jldi j10, 4", "jsub j10, j8, j10", "jjn j10, jzv_lo", "jldi j10, 6", "jadd j8, j8, j10", "jjmp jzv_put")
++        o("jzv_lo:")
++        J("jldi j10, 1", "jadd j8, j8, j10")
++        o("jzv_put:")
++        J("jstb j8, j5, 0", "jldi j10, 1", "jadd j5, j5, j10", "jjnz j2, jzv_f")
++        J("jldi j10, 15", "jstb j10, j5, 0", "jldi j10, 1", "jadd j4, j4, j10", "jstb j4, j7, 0", "jldi j0, 1", "jret")
++        o("jzv_no:")
++        J("jldi j0, 0", "jret")
++        o("jz_grow:                        ; her judge's table half full: made again, twice as large, from its file")
++        jl("j1", JZ_C); J("jldi j10, 1", "jadd j1, j1, j10", "jadd j1, j1, j1"); jl("j2", JZ_M); J("jsub j10, j2, j1", "jjnn j10, jzg_r")
++        jl("j11", JZ_T); J("jldi j10, 3", "jldi j12, 0", "jcall r_tocar"); js("j14", JZ_T); J("jcall jz_load")
++        o("jzg_r:")
++        J("jret")
++        o("jz_learn:                       ; a thought was read (RREC, its score RSC; what she expected of it JZMEAN, JZDEV; how")
++        o("                                ; many times a cell of hers heard another while it was read, RW0, if her reader said")
++        o("                                ; it): the exam pays her judge. Its bet on what the recipe pays is counted (nearer than")
++        o("                                ; \"as expected\", or not); its net learns in both senses; and one stretch of the recipe,")
++        o("                                ; by her luck, becomes a new cell if it was not one")
++        gl("j1", RKIND); J("jldi j10, 1", "jsub j1, j1, j10", "jjnz j1, jzn_r"); gl("j1", JZOK); J("jjz j1, jzn_r"); gl("j1", JZDEV); J("jjn j1, jzn_r", "jjz j1, jzn_r")
++        J("jcall jz_room"); jl("j1", JZ_DEAD); J("jjnz j1, jzn_r", "jcall jz_grow")
++        gl("j1", RSC); gl("j2", JZMEAN); J("jsub j1, j1, j2", "jldi j10, 10", "jshl j1, j1, j10"); gl("j2", JZDEV); J("jdiv j1, j1, j2"); js("j1", JZ_D)
++        o("  ; how much her cells talked, as a surprise: against the mean of her readings so far, in units of how far they")
++        o("  ; usually are from it (her own count, kept in the head of her judge's file; the first ones only begin it)")
++        js("j14", JZ_HASE); js("j14", JZ_DE); gl("j1", RGOT); J("jldi j10, 3", "jsub j10, j1, j10", "jjn j10, jzn_ne"); gl("j1", RW0); js("j1", JZ_RAW); li("j10", 0xFFFFFFFF); J("jand j1, j1, j10")
++        o("  ; HER HARMONY (the Capitan, 2026-12-04: \"el juez no tiene que medir fracasos o victorias, tiene que medir armonia y")
++        o("  ; desentonaciones o convulsiones\"; his rule of 2026-11-03: \"una nota encaja si no la tapan\", more than half at")
++        o("  ; once is a convulsion). Of the times her cells were said in this reading, in how many one had the others over")
++        o("  ; it (heard / said, in 1024ths): the half less that. A note, above 0: they talked and were not covered; silence,")
++        o("  ; 0: nobody heard anybody; a convulsion, below 0: more than half covered. No cell said: nothing to judge.")
++        o("  ; Counted in the head of her judge's file: readings with cells, the sum of how covered, the convulsions")
++        jl("j2", JZ_RAW); J("jldi j10, 32", "jshr j2, j2, j10", "jjz j2, jzn_ek", "jjz j1, jzn_sil")
++        J("jldi j10, 10", "jshl j3, j1, j10", "jdiv j3, j3, j2"); jl("j4", JZ_ES); J("jadd j4, j4, j3"); js("j4", JZ_ES); J("jldi j10, 512", "jsub j3, j10, j3"); js("j3", JZ_DE)
++        J("jjnn j3, jzn_sil")
++        bump(JZ_EA)
++        o("jzn_sil:")
++        J("jldi j5, 1"); js("j5", JZ_HASE)
++        bump(JZ_EN)
++        o("jzn_ek:")
++        o("  ; KEPT (it never was): a line in \"armonia\" for every reading her reader told it of: {the reading's name (two")
++        o("  ; words), what her reader said (the times a cell heard another; above bit 32 the times a cell was said), its")
++        o("  ; surprise}. Nothing rewrites it: it is what her harmony can be measured with")
++        gl("j1", RLO); js("j1", JZ_LN); gl("j1", RHI); js("j1", JZ_LN + 8); jl("j1", JZ_RAW); js("j1", JZ_LN + 16); jl("j1", JZ_D); js("j1", JZ_LN + 24)
++        gl("j11", JZP); J("jldi j10, %d" % JZ_LB3, "jadd j11, j11, j10", "jldi j12, 7", "jcall r_open"); ld("j9", "FH"); J("jjn j9, jzn_ne")
++        J("jldi j10, 38", "jldi j11, -1", "jldi j12, 0", "jcall r_file", "jldi j10, 6"); gl("j11", JZP); J("jldi j12, %d" % JZ_LN, "jadd j11, j11, j12", "jldi j12, 32", "jcall r_file", "jldi j10, 7", "jcall r_file")
++        o("jzn_ne:")
++        def saved(lab):                     # -> j3: how much nearer than "as expected" the bet just made was (none: 0)
++            J("jldi j3, 0"); jl("j1", JZ_HAS); J("jjz j1, %s" % lab); jl("j1", JZ_DE); jl("j2", JZ_BET); J("jsub j2, j1, j2"); absr("j1"); absr("j2"); J("jsub j3, j1, j2"); o("%s:" % lab)
++        o("  ; HER LUCK GIVES ONE MUTATION, AND IT IS TRIED (the Capitan, 2026-12-04: \"la suerte solo da una mutacion que se")
++        o("  ; prueba y si supera al actual ganador lo reemplaza sino se deja atras y se conserva la anterior\"). The mutant")
++        o("  ; bets on the same reading; x = what it saved less what her judge saved, over 16. When the sum of x is further")
++        o("  ; from 0 than two of its own spreads (X^2 > 4 Q, Q the sum of x^2: two is the usual bar, criterion) the mutant")
++        o("  ; IS her judge if it saved more, or is left behind; so is one that made no difference JZ_SAME readings in a")
++        o("  ; row. Every verdict leaves a line in \"nervio-linaje\" (nothing rewrites it): {her judge's cells then, the")
++        o("  ; mutant's genome, 1 it won 2 it lost 3 no difference and above it the readings it lived, X}. Then her luck")
++        o("  ; gives another")
++        jl("j1", JZ_GM); js("j1", JZ_G); J("jcall jz_betg"); jl("j1", JZ_L); J("jjz j1, jzn_r"); jl("j1", JZ_HASE); J("jjz j1, jzn_go")
++        saved("jzn_s1"); js("j3", JZ_SVM)
++        J("jcall jz_betc"); saved("jzn_s2")
++        jl("j1", JZ_HAS); J("jjz j1, jzn_m")
++        bump(JZ_NB)
++        J("jjn j3, jzn_m", "jjz j3, jzn_m")
++        bump(JZ_SB)
++        o("jzn_m:")
++        jl("j2", JZ_SVM); J("jsub j3, j2, j3", "jldi j10, 4", "jsar j3, j3, j10")
++        jl("j1", JZ_MN); J("jldi j10, 1", "jadd j1, j1, j10"); js("j1", JZ_MN); jl("j1", JZ_MX); J("jadd j1, j1, j3"); js("j1", JZ_MX)
++        jl("j1", JZ_MQ); J("jmul j2, j3, j3", "jadd j1, j1, j2"); js("j1", JZ_MQ); jl("j1", JZ_MZ); J("jldi j10, 1", "jadd j1, j1, j10", "jjz j3, jzn_mz", "jldi j1, 0")
++        o("jzn_mz:")
++        js("j1", JZ_MZ)
++        jl("j1", JZ_MX); J("jmul j2, j1, j1"); jl("j3", JZ_MQ); J("jldi j10, 2", "jshl j3, j3, j10", "jsub j10, j3, j2", "jjn j10, jzn_dec")
++        jl("j2", JZ_MZ); li("j10", JZ_SAME); J("jsub j10, j2, j10", "jjn j10, jzn_go", "jldi j5, 3", "jjmp jzn_out")
++        o("jzn_dec:")
++        J("jldi j5, 1", "jjn j1, jzn_lost", "jjnz j1, jzn_out")
++        o("jzn_lost:")
++        J("jldi j5, 2")
++        o("jzn_out:")
++        jl("j1", JZ_MN); J("jldi j10, 8", "jshl j1, j1, j10", "jor j1, j1, j5"); js("j1", JZ_LN + 16); jl("j1", JZ_C); js("j1", JZ_LN); jl("j1", JZ_GM); js("j1", JZ_LN + 8); jl("j1", JZ_MX); js("j1", JZ_LN + 24)
++        J("jldi j10, 1", "jsub j10, j5, j10", "jjnz j10, jzn_lin"); jl("j1", JZ_GM); js("j1", JZ_GC); J("jldi j10, 255", "jand j1, j1, j10"); js("j1", JZ_GH)
++        o("jzn_lin:")
++        gl("j11", JZP); J("jldi j10, %d" % JZ_LB2, "jadd j11, j11, j10", "jldi j12, 13", "jcall r_open"); ld("j9", "FH"); J("jjn j9, jzn_nw")
++        J("jldi j10, 38", "jldi j11, -1", "jldi j12, 0", "jcall r_file", "jldi j10, 6"); gl("j11", JZP); J("jldi j12, %d" % JZ_LN, "jadd j11, j11, j12", "jldi j12, 32", "jcall r_file", "jldi j10, 7", "jcall r_file")
++        o("jzn_nw:")
++        J("jcall jz_mutate")
++        o("jzn_go:                         ; (its net learns with her judge's synapse)")
++        jl("j1", JZ_GC); J("jldi j10, 255", "jand j1, j1, j10"); js("j1", JZ_GH)
++        bump(JZ_TICK)
++        gl("j11", JZP); J("jldi j10, %d" % JZ_LB, "jadd j11, j11, j10", "jldi j12, 6", "jcall r_open"); ld("j9", "FH"); js("j9", JZ_F)
++        J("jldi j1, 1"); js("j1", JZ_LEARN); sense(0); jl("j1", JZ_D); js("j1", JZ_TV); jl("j1", JZ_TICK); J("jadd j1, j1, j1"); js("j1", JZ_T2); J("jcall jz_net")
++        jl("j1", JZ_HASE); J("jjz j1, jzn_new"); sense(1); jl("j1", JZ_DE); js("j1", JZ_TV); jl("j1", JZ_TICK); J("jadd j1, j1, j1", "jldi j10, 1", "jadd j1, j1, j10"); js("j1", JZ_T2); J("jcall jz_net")
++        o("jzn_new:                        ; a new cell: a stretch of it by her luck (where it starts, how long)")
++        o("  ; THE ONES THAT COMBINE WELL ARE WRITTEN DOWN (the Capitan, 2026-12-04: \"anota las que combinan bien\"): a recipe")
++        o("  ; whose reading was a note (her cells talked and did not cover each other) becomes a cell WHOLE, not a stretch")
++        o("  ; of it by luck. It is born as every cell (asleep: it wakes by what it saves when it is read inside another)")
++        js("j14", JZ_LEARN); js("j14", JZ_AS)
++        jl("j1", JZ_DE); J("jjn j1, jzn_nl", "jjz j1, jzn_nl", "jldi j1, 0"); jl("j2", JZ_L); J("jldi j10, 1", "jsub j2, j2, j10", "jjmp jzn_nh")
++        o("jzn_nl:")
++        jl("j1", JZ_L); J("jcall r_randmod"); js("j0", JZ_A); jl("j1", JZ_L); J("jsub j1, j1, j0", "jcall r_randmod"); jl("j1", JZ_A); J("jadd j2, j0, j1")
++        o("jzn_nh:")
++        J("jldi j3, 0", "jldi j4, 0", "jldi j9, 0")
++        o("jzn_h:")
++        li("j7", B + RREC); J("jadd j7, j7, j1", "jldb j5, j7, 1", "jldi j10, 16", "jsub j10, j9, j10", "jjnn j10, jzn_hh", "jldi j10, 2", "jshl j10, j9, j10", "jshl j5, j5, j10", "jor j3, j3, j5", "jjmp jzn_hk")
++        o("jzn_hh:")
++        J("jldi j10, 16", "jsub j10, j9, j10", "jldi j11, 2", "jshl j10, j10, j11", "jshl j5, j5, j10", "jor j4, j4, j5")
++        o("jzn_hk:")
++        J("jsub j10, j1, j2", "jjz j10, jzn_hd", "jldi j10, 1", "jadd j1, j1, j10", "jadd j9, j9, j10", "jjmp jzn_h")
++        o("jzn_hd:")
++        J("jjz j3, jzn_hdr", "jcall jz_slot", "jjnz j0, jzn_hdr", "jst j3, j8, 0", "jst j4, j8, 8", "jldi j1, 1", "jst j1, j8, 16"); jl("j1", JZ_D); J("jst j1, j8, 24", "jst j14, j8, 32")
++        o("  ; IT IS USED AT ONCE (the Capitan, 2026-12-04: \"nunca sabemos si se van a dar las condiciones para una pieza maestra:")
++        o("  ; esa pasa a guardarse ya y usarse; si se rompe se vuelve a revisar y listo\"): the one that combined well is")
++        o("  ; born AWAKE. What it is born having saved is what its own claim saves on the reading that made it: it claims")
++        o("  ; half of that harmony (its sum over its count and one), so half of it. If later readings cover it, the same")
++        o("  ; count puts it to sleep or sends it to the recycler. A stretch by luck (no note) is born asleep, as before")
++        jl("j1", JZ_DE); J("jst j1, j8, 40", "jjn j1, jzn_hz", "jldi j10, 1", "jsar j1, j1, j10", "jst j1, j8, 48"); jl("j1", JZ_DE); J("jjz j1, jzn_hw", "jldi j1, 1"); js("j1", JZ_AS); J("jjmp jzn_hw")
++        o("jzn_hz:")
++        J("jst j14, j8, 48")
++        o("jzn_hw:")
++        jl("j1", JZ_C); J("jst j1, j8, 56"); jl("j2", JZ_T2); J("jst j2, j8, 64", "jldi j10, 1", "jadd j2, j1, j10"); js("j2", JZ_C)
++        jl("j2", JZ_F); J("jjn j2, jzn_hdr"); js("j8", JZ_X3); seek_cell("j1"); J("jldi j10, 6"); jl("j11", JZ_X3); J("jldi j12, %d" % JZ_CELL, "jcall r_file")
++        o("jzn_hdr:                        ; (its head: its counts)")
++        jl("j1", JZ_F); J("jjn j1, jzn_as")
++        J("jldi j10, 38", "jldi j11, 0", "jldi j12, 0", "jcall r_file", "jldi j10, 6"); gl("j11", JZP); J("jldi j12, %d" % JZ_HD, "jadd j11, j11, j12", "jldi j12, %d" % JZ_HEAD, "jcall r_file", "jldi j10, 7", "jcall r_file")
++        o("jzn_as:                         ; IT IS ASCENDED TO A WORD (the Capitan: \"una oracion que ya funciona se asciende a")
++        o("                                ; palabra\"): the recipe that combined well and was just written down whole goes, as it")
++        o("                                ; is, to the end of \"palabras\"; its place there is its number, for ever. Whatever it")
++        o("                                ; says: her forms and her words open in it as in a sentence (organo.inc: og_tA)")
++        jl("j1", JZ_AS); J("jjz j1, jzn_r")
++        o("jzn_asw:")
++        li("j9", B + RREC); J("jcall r_rec_org"); js("j1", JZ_WB); js("j2", JZ_WB + 8)
++        li("j11", B + LPAL); J("jldi j12, 8", "jcall r_open"); ld("j9", "FH"); J("jjn j9, jzn_r")
++        J("jldi j10, 38", "jldi j11, -1", "jldi j12, 0", "jcall r_file", "jldi j10, 6"); gl("j11", JZP); J("jldi j12, %d" % JZ_WB, "jadd j11, j11, j12", "jldi j12, 16", "jcall r_file", "jldi j10, 7", "jcall r_file")
++        o("jzn_r:")
++        J("jret")
+     def thought(t, lab):            # HER MIND: something happened in her; she will weigh whether to say it (r_dlg_mind)
+         gl("j6", DLR); J("jjz j6, %s" % lab)
+         for i, ch in enumerate(t):
+@@ -4437,7 +4927,7 @@ def make(g, ST, free):
+         li("j11", GA["PR1"]); J("jldi j12, 9", "jcall r_open"); ld("j9", "FH"); J("jjn j9, pz_tell")
+         J("jcall lj_rlen", "jadd j12, j0, j14", "jcall lj_rptr", "jadd j11, j0, j14", "jldi j10, 6", "jcall r_file", "jldi j10, 7", "jcall r_file")
+         o("pz_tell:")
+-        J("jldi j10, 30", "jldi j11, 0", "jldi j12, 4", "jcall r_tocar", "jjmp pz_wait")
++        J("jldi j10, 30", "jldi j11, 0", "jldi j12, 4", "jcall r_tocar", "jcall cm_measure", "jjmp pz_wait")
+         o("pz_end:                         ; (nobody is left who could speak to it: its mother is gone)")
+         J("jldi j0, 0", "jhalt")
+         o("r_isdisk:                       ; j9 = a book of her list (its label's bytes, then its label) -> j0 = 1 if it is a book")
+@@ -5150,7 +5640,17 @@ def make(g, ST, free):
+         o("                                ; both (each pair, 1024ths), added up. An odd answer stands alone; the first wins a tie")
+         o("                                ; (her way's order). No step of hers is put before another. None said anything: her")
+         o("                                ; branches, as always. (Consensus: minimum Bayes risk, Kumar and Byrne 2004.)")
+-        ld("j1", "CNN"); J("jjz j1, dsy_br2", "jldi j10, 1"); st("j10", "CNB"); J("jsub j10, j1, j10", "jjz j10, wych_take")
++        o("  ; HER COMPASS IS NOT SAID (the Capitan, 2026-12-04: \"necesito que dejes al NT y al Diario Espiritual como brujula,")
++        o("  ; pero que se base en dialogos, que improvise y use la info de sus libros\"; 2026-12-01: \"que no sean la respuesta")
++        o("  ; literal\"). An answer that came from her compass votes as the others do (what it shares with each counts for")
++        o("  ; that one) and is weighed by nobody: the north is not a road. She starts on one of the others and weaves only")
++        o("  ; through them. Every answer was her compass's: none is hers to say, and she speaks from her branches, free")
++        J("jldi j1, 1"); st("j1", "CNI")
++        o("wych_nc:")
++        ld("j1", "CNI"); ld("j2", "CNN"); J("jsub j10, j2, j1", "jjn j10, dsy_br2")
++        J("jldi j10, 3", "jshl j2, j1, j10"); dl("j6", D_GBLK); J("jadd j2, j2, j6", "jld j2, j2, %d" % BJ_ORG, "jjz j2, wych_has"); ld("j1", "CNI"); J("jldi j10, 1", "jadd j1, j1, j10"); st("j1", "CNI"); J("jjmp wych_nc")
++        o("wych_has:")
++        ld("j1", "CNI"); st("j1", "CNB"); ld("j1", "CNN"); J("jldi j10, 1", "jsub j10, j1, j10", "jjz j10, wych_take")
+         J("jldi j1, 1"); st("j1", "CNI")
+         o("wych_n:                         ; (how many words each has)")
+         ld("j1", "CNI"); ld("j2", "CNN"); J("jsub j10, j2, j1", "jjn j10, wych_p2"); cslot("CNI"); J("jld j2, j7, 0", "jldi j10, 24", "jadd j1, j7, j10", "jcall r_dlg_words")
+@@ -5167,7 +5667,8 @@ def make(g, ST, free):
+         ld("j1", "CNT"); J("jadd j1, j1, j0"); st("j1", "CNT")
+         o("wych_jn:")
+         ld("j1", "CNJ"); J("jldi j10, 1", "jadd j1, j1, j10"); st("j1", "CNJ"); J("jjmp wych_j")
+-        o("wych_ie:")
++        o("wych_ie:                        ; (one of her compass's is weighed by nobody)")
++        ld("j1", "CNI"); J("jldi j10, 3", "jshl j2, j1, j10"); dl("j6", D_GBLK); J("jadd j2, j2, j6", "jld j2, j2, %d" % BJ_ORG, "jjnz j2, wych_in")
+         ld("j1", "CNT"); ld("j2", "CNS"); J("jsub j10, j2, j1", "jjnn j10, wych_in"); st("j1", "CNS"); ld("j1", "CNI"); st("j1", "CNB")
+         o("wych_in:")
+         ld("j1", "CNI"); J("jldi j10, 1", "jadd j1, j1, j10"); st("j1", "CNI"); J("jjmp wych_i")
+@@ -5193,6 +5694,12 @@ def make(g, ST, free):
+         o("  ; goes on from there, each answer taken once; her sentence ends where the one she is on ends. With no word shared")
+         o("  ; there is nothing to weave: the one that agrees most, whole. (Sentence fusion by word graph: Filippova 2010.)")
+         ld("j1", "CNB"); st("j1", "CNI"); st("j14", "CNT"); st("j14", "CNX"); st("j14", "WVJ"); J("jldi j10, 1", "jshl j10, j10, j1"); st("j10", "WVM")
++        J("jldi j1, 1"); st("j1", "CNJ")
++        o("wv_north:                       ; (her compass's answers count as taken: she does not go through them)")
++        ld("j1", "CNJ"); ld("j2", "CNN"); J("jsub j10, j2, j1", "jjn j10, wv_l")
++        J("jldi j10, 3", "jshl j2, j1, j10"); dl("j6", D_GBLK); J("jadd j2, j2, j6", "jld j2, j2, %d" % BJ_ORG, "jjz j2, wv_nn"); ld("j1", "CNJ"); J("jldi j10, 1", "jshl j10, j10, j1"); ld("j2", "WVM"); J("jor j2, j2, j10"); st("j2", "WVM")
++        o("wv_nn:")
++        ld("j1", "CNJ"); J("jldi j10, 1", "jadd j1, j1, j10"); st("j1", "CNJ"); J("jjmp wv_north")
+         o("wv_l:")
+         ld("j1", "CNX"); J("jldi j10, 1000", "jsub j10, j1, j10", "jjnn j10, wv_done")
+         cslot("CNI"); J("jld j2, j7, 0", "jldi j10, 24", "jadd j1, j7, j10", "jadd j2, j1, j2"); gs("j2", BE); ld("j3", "CNT"); J("jadd j1, j1, j3"); gs("j1", BP)
+@@ -5993,7 +6500,15 @@ def make(g, ST, free):
+         J("jldi j0, 30")
+         o("ljs2_r:")
+         J("jret")
+-        o("lj_hash:                        ; j1 = a label, j3 its bytes -> j2 = its print (uses j4, j10)")
++        o("lj_hash:                        ; j1 = a label, j3 its bytes -> j2 = its print (uses j4, j10). A BOOK WAITING ITS")
++        o("                                ; TURN IS THE SAME BOOK (2026-12-04, measured in her house: 695 of her 1487")
++        o("                                ; signatures, 188 MB, were the same book counted twice, once as \"libro-x\" and once")
++        o("                                ; as \"elibro-x\"): its print is taken without the \"e\"")
++        J("jldi j10, 6", "jsub j10, j3, j10", "jjn j10, ljh_s")
++        for i, ch in enumerate(b"elibro"):
++            J("jldb j4, j1, %d" % i, "jldi j10, %d" % ch, "jsub j10, j4, j10", "jjnz j10, ljh_s")
++        J("jldi j10, 1", "jadd j1, j1, j10", "jsub j3, j3, j10")
++        o("ljh_s:")
+         J("jldi j2, 0")
+         o("ljh_l:")
+         J("jjz j3, ljh_r", "jldb j4, j1, 0", "jldi j10, 31", "jmul j2, j2, j10", "jadd j2, j2, j4", "jldi j10, 1", "jadd j1, j1, j10", "jsub j3, j3, j10", "jjmp ljh_l")
+@@ -6179,24 +6694,54 @@ def make(g, ST, free):
+         li("j1", 1008); J("jcall r_alloc"); gbs("j0", LG_TKB)
+         li("j1", 1008); J("jcall r_alloc"); gbs("j0", LG_RPS)
+         li("j1", D_FLB + FL_CAP - D_FL + 8); J("jcall r_alloc"); gbs("j0", LG_SN + 8)
++        o("  ; ONLY WHAT A SIGNATURE HAS (the Capitan, 2026-12-04: \"borra lo que ocupa lugar y no se usa; deja un indice\").")
++        o("  ; Measured in her house: \"lenguas\" was 402 MB of her 503, and of each signature's 33792 places 2.2 % held")
++        o("  ; something. The file is now: the word LENGUAS2, then per book its 24 bytes (print, size, cost), how many places")
++        o("  ; hold something, and those places, a word each: the place above its 40 low bits, the count in them. In her")
++        o("  ; memory a signature is whole, as before. A file that does not start with that word is not hers of today:")
++        o("  ; nothing is taken from it, and her signatures are counted again as she meets each book")
+         dl("j6", D_GBLK); J("jldi j10, %d" % LG_LBL, "jadd j11, j6, j10", "jldi j12, 7", "jcall r_open"); ld("j9", "FH"); J("jjn j9, ljl_r")
++        li("j11", B + ULXL); J("jldi j12, 8", "jcall r_read_all", "jldi j10, 8", "jsub j10, j0, j10", "jjnz j10, ljl_cl"); gl("j1", ULXL); li("j10", LG_MAGIC); J("jsub j10, j1, j10", "jjnz j10, ljl_cl")
++        li("j1", VB + 8); J("jcall r_alloc"); gs("j0", ULX)
+         o("ljl_l:")
+         J("jcall lj_grow"); gbs("j2", LG_E); J("jadd j11, j2, j14", "jldi j12, 32", "jcall r_read_all", "jldi j10, 32", "jsub j10, j0, j10", "jjnz j10, ljl_bad")
+-        li("j1", VB + 8); J("jcall r_alloc"); gb("j2", LG_E); J("jst j0, j2, 24", "jadd j11, j0, j14"); li("j12", VB); J("jcall r_read_all"); li("j10", VB); J("jsub j10, j0, j10", "jjz j10, ljl_l")
++        gb("j2", LG_E); J("jld j1, j2, 24"); gs("j1", ULK); J("jst j14, j2, 24", "jjn j1, ljl_bad"); li("j10", VB // 8); J("jsub j10, j10, j1", "jjn j10, ljl_bad")
++        li("j1", VB + 8); J("jcall r_alloc"); gb("j2", LG_E); J("jst j0, j2, 24", "jadd j3, j0, j14"); li("j4", VB // 8)
++        o("ljl_z:")
++        J("jst j14, j3, 0", "jldi j10, 8", "jadd j3, j3, j10", "jldi j10, 1", "jsub j4, j4, j10", "jjnz j4, ljl_z")
++        gl("j1", ULK); J("jjz j1, ljl_l", "jldi j10, 3", "jshl j12, j1, j10"); gl("j11", ULX); J("jcall r_read_all"); gl("j1", ULK); J("jldi j10, 3", "jshl j1, j1, j10", "jsub j10, j0, j1", "jjnz j10, ljl_bad")
++        gb("j2", LG_E); J("jld j3, j2, 24"); gl("j4", ULX); gl("j5", ULK); li("j8", (1 << 40) - 1)
++        o("ljl_x:")
++        J("jjz j5, ljl_l", "jld j7, j4, 0", "jldi j10, 40", "jshr j9, j7, j10", "jand j7, j7, j8"); li("j10", VB // 8); J("jsub j10, j9, j10", "jjnn j10, ljl_xn", "jldi j10, 3", "jshl j9, j9, j10", "jadd j9, j9, j3", "jst j7, j9, 0")
++        o("ljl_xn:")
++        J("jldi j10, 8", "jadd j4, j4, j10", "jldi j10, 1", "jsub j5, j5, j10", "jjmp ljl_x")
+         o("ljl_bad:                        ; (an entry not read whole is not kept)")
+-        gb("j1", LG_N); J("jldi j10, 1", "jsub j1, j1, j10"); gbs("j1", LG_N); J("jldi j10, 7", "jcall r_file")
++        gb("j1", LG_N); J("jldi j10, 1", "jsub j1, j1, j10"); gbs("j1", LG_N)
++        J("jldi j10, 3"); gl("j11", ULX); J("jldi j12, 0", "jcall r_tocar")
++        o("ljl_cl:")
++        J("jldi j10, 7", "jcall r_file")
+         o("ljl_r:")
+         J("jret")
+-        o("lj_save:                        ; her books' signatures into \"lenguas\", when they changed")
++        o("lj_save:                        ; her books' signatures into \"lenguas\", when they changed (see lj_load)")
+         gb("j1", LG_D); J("jjz j1, ljsv_r"); dl("j6", D_GBLK); J("jldi j10, %d" % LG_LBL, "jadd j11, j6, j10", "jldi j12, 7", "jldi j10, 12", "jcall r_tocar")
+         dl("j6", D_GBLK); J("jldi j10, %d" % LG_LBL, "jadd j11, j6, j10", "jldi j12, 7", "jcall r_open"); ld("j9", "FH"); J("jjn j9, ljsv_r"); gbs("j14", LG_IN)
++        li("j1", LG_MAGIC); gs("j1", ULXL); J("jldi j10, 6"); li("j11", B + ULXL); J("jldi j12, 8", "jcall r_file")
++        li("j1", VB + 8); J("jcall r_alloc"); gs("j0", ULX)
+         o("ljsv_l:")
+         gb("j1", LG_IN); gb("j2", LG_N); J("jsub j10, j1, j2", "jjnn j10, ljsv_d"); gb("j2", LG_TB); J("jldi j10, 6", "jshl j3, j1, j10", "jadd j2, j2, j3"); gbs("j2", LG_E)
+-        J("jld j3, j2, 24", "jjz j3, ljsv_n", "jadd j11, j2, j14", "jldi j12, 32", "jldi j10, 6", "jcall r_file"); gb("j2", LG_E); J("jld j11, j2, 24"); li("j12", VB); J("jldi j10, 6", "jcall r_file")
++        J("jld j3, j2, 24", "jjz j3, ljsv_n", "jldi j4, 0"); gl("j5", ULX); li("j8", VB // 8)
++        o("ljsv_p:                         ; (its places that hold something)")
++        J("jsub j10, j4, j8", "jjnn j10, ljsv_w", "jld j7, j3, 0", "jjz j7, ljsv_pn", "jldi j10, 40", "jshl j9, j4, j10", "jor j7, j7, j9", "jst j7, j5, 0", "jldi j10, 8", "jadd j5, j5, j10")
++        o("ljsv_pn:")
++        J("jldi j10, 8", "jadd j3, j3, j10", "jldi j10, 1", "jadd j4, j4, j10", "jjmp ljsv_p")
++        o("ljsv_w:")
++        gl("j1", ULX); J("jsub j5, j5, j1", "jldi j10, 3", "jshr j5, j5, j10"); gs("j5", ULXL)
++        gb("j2", LG_E); J("jadd j11, j2, j14", "jldi j12, 24", "jldi j10, 6", "jcall r_file", "jldi j10, 6"); li("j11", B + ULXL); J("jldi j12, 8", "jcall r_file")
++        gl("j12", ULXL); J("jjz j12, ljsv_n", "jldi j10, 3", "jshl j12, j12, j10", "jldi j10, 6"); gl("j11", ULX); J("jcall r_file")
+         o("ljsv_n:")
+         gb("j1", LG_IN); J("jldi j10, 1", "jadd j1, j1, j10"); gbs("j1", LG_IN); J("jjmp ljsv_l")
+         o("ljsv_d:")
+-        J("jldi j10, 7", "jcall r_file"); gbs("j14", LG_D)
++        J("jldi j10, 7", "jcall r_file", "jldi j10, 3"); gl("j11", ULX); J("jldi j12, 0", "jcall r_tocar"); gbs("j14", LG_D)
+         o("ljsv_r:")
+         J("jret")
+         o("lj_isdlg:                       ; j9 = a book as ul_list gives it -> j0 = 1 if it is their talk (\"dialogo\")")
+@@ -8199,6 +8744,167 @@ def make(g, ST, free):
+         gs("j3", ULX); gs("j4", ULXL); li("j9", B + ULRB); gs("j2", ULK); J("jadd j3, j2, j14", "jadd j2, j9, j14", "jcall ul_cpy")
+         gl("j1", ULX); gl("j3", ULXL); li("j2", B + ULRB); gl("j10", ULK); J("jadd j2, j2, j10", "jcall ul_cpy")
+         gl("j10", ULXL); J("jldi j11, 32", "jshl j10, j10, j11", "jldi j11, 13", "jor j10, j10, j11"); li("j11", B + ULRB); gl("j12", ULK); J("jcall r_tocar", "jret")
++        FNVO_, FNVP_ = 0xCBF29CE484222325, 0x100000001B3
++        def cl(r, off): gl("j6", ULM); J("jld %s, j6, %d" % (r, off))
++        def cs(r, off): gl("j6", ULM); J("jst %s, j6, %d" % (r, off))
++        def cwhole(label, n, room, size):   # a file of her house, whole, in a room of its own (none: empty)
++            a = g["lab"]("cmw")
++            gl("j11", ULM); J("jldi j10, %d" % label, "jadd j11, j11, j10", "jldi j12, %d" % n, "jcall r_open"); ld("j9", "FH"); J("jjn j9, %s" % a)
++            J("jldi j10, 38", "jldi j11, -1", "jldi j12, 0", "jcall r_file"); cs("j13", size); J("jldi j10, 38", "jldi j11, 0", "jldi j12, 0", "jcall r_file")
++            cl("j1", size); J("jldi j10, 64", "jadd j1, j1, j10", "jcall r_alloc"); cs("j0", room)
++            J("jldi j10, 5"); cl("j11", room); cl("j12", size); J("jcall r_file", "jldi j10, 7", "jcall r_file")
++            o("%s:" % a)
++        def cnext():                        # the next entry of her house's list
++            cl("j9", CM_P); J("jld j3, j9, 0", "jldi j10, 7", "jadd j3, j3, j10", "jldi j10, -8", "jand j3, j3, j10", "jldi j10, 8", "jadd j3, j3, j10", "jadd j9, j9, j3"); cs("j9", CM_P)
++            cl("j1", CM_I); J("jldi j10, 1", "jadd j1, j1, j10"); cs("j1", CM_I)
++        o("cm_hash:                        ; j1 = bytes, j2 = how many -> j4 = their print (FNV-1a). Uses j5, j7, j10")
++        li("j4", FNVO_); li("j7", FNVP_)
++        o("cmh_l:")
++        J("jjz j2, cmh_d", "jldb j5, j1, 0", "jxor j4, j4, j5", "jmul j4, j4, j7", "jldi j10, 1", "jadd j1, j1, j10", "jsub j2, j2, j10", "jjmp cmh_l")
++        o("cmh_d:")
++        J("jret")
++        o("cm_find:                        ; j4 = a print, j1 = a table, j2 = its bytes, j3 = the bytes of an entry -> j9 = its")
++        o("                                ; entry, j0 = 1 if it is there. Uses j10; j4 kept")
++        J("jadd j2, j1, j2")
++        o("cmf_l:")
++        J("jsub j10, j1, j2", "jjnn j10, cmf_no", "jld j10, j1, 0", "jsub j10, j10, j4", "jjz j10, cmf_yes", "jadd j1, j1, j3", "jjmp cmf_l")
++        o("cmf_yes:")
++        J("jadd j9, j1, j14", "jldi j0, 1", "jret")
++        o("cmf_no:")
++        J("jldi j0, 0", "jret")
++        o("cm_prio:                        ; j9 = an entry of her house's list -> j0 = its priority as her companion (0: it is")
++        o("                                ; not a book waiting), j4 = the print of its name as a book. ONE RULE, nothing left")
++        o("                                ; out: the average of what she knows of it. What it paid her, as her wishes are")
++        o("                                ; ((S + 1/2) / (N + 1): of the readings she made beside it, the ones that gave her a")
++        o("                                ; unique memory), and how it resonates with her compass (per thousand, in")
++        o("                                ; \"resuena\", when it was measured; not yet: what it paid, alone)")
++        J("jld j2, j9, 0", "jldi j10, 6", "jsub j10, j2, j10", "jjn j10, cmp_no")
++        for i, ch in enumerate(b"elibro"):
++            J("jldb j10, j9, %d" % (8 + i), "jldi j11, %d" % ch, "jsub j10, j10, j11", "jjnz j10, cmp_no")
++        J("jldi j10, 9", "jadd j1, j9, j10", "jldi j10, 1", "jsub j2, j2, j10", "jcall cm_hash")
++        cl("j1", CM_T); cl("j2", CM_TS); J("jldi j3, 24", "jldi j7, 0", "jldi j8, 0", "jcall cm_find", "jjz j0, cmp_w", "jld j7, j9, 8", "jld j8, j9, 16")
++        o("cmp_w:")
++        J("jadd j8, j8, j8", "jldi j10, 1", "jadd j8, j8, j10", "jldi j10, 20", "jshl j8, j8, j10", "jldi j10, 1", "jadd j7, j7, j10", "jdiv j8, j8, j7")
++        cl("j1", CM_Q); cl("j2", CM_QS); J("jldi j3, 16", "jcall cm_find", "jjz j0, cmp_m", "jld j7, j9, 8", "jjmp cmp_a")
++        o("cmp_m:                          ; (not measured yet: as the ones measured are, on average; none: what it paid, alone)")
++        cl("j7", CM_QM); J("jjn j7, cmp_r")
++        o("cmp_a:")
++        J("jldi j10, 21", "jshl j7, j7, j10", "jldi j10, 1000", "jdiv j7, j7, j10", "jadd j8, j8, j7", "jldi j10, 1", "jshr j8, j8, j10")
++        o("cmp_r:")
++        J("jadd j0, j8, j14", "jret")
++        o("cmp_no:")
++        J("jldi j0, 0", "jret")
++        o("cm_save:                        ; her companion's entry, written where it is in \"companeros\"")
++        gl("j1", ULM); J("jjz j1, cms_r"); cl("j1", CM_H); J("jjz j1, cms_r")
++        gl("j11", ULM); J("jldi j10, %d" % CM_LC, "jadd j11, j11, j10", "jldi j12, 10", "jcall r_open"); ld("j9", "FH"); J("jjn j9, cms_r")
++        J("jldi j10, 38"); cl("j11", CM_O); J("jldi j12, 0", "jcall r_file", "jldi j10, 6"); gl("j11", ULM); J("jldi j12, 24", "jcall r_file", "jldi j10, 7", "jcall r_file")
++        o("cms_r:")
++        J("jret")
++        o("cm_seen:                        ; she read something new beside her companion: one more; and one more that paid if")
++        o("                                ; it gave her a unique memory (the same coin as her arms)")
++        gl("j1", ULM); J("jjz j1, cmn_r"); cl("j1", CM_H); J("jjz j1, cmn_r")
++        cl("j1", CM_N); J("jldi j10, 1", "jadd j1, j1, j10"); cs("j1", CM_N)
++        gl("j1", RUNIQ); J("jjz j1, cmn_w"); cl("j1", CM_S); J("jldi j10, 1", "jadd j1, j1, j10"); cs("j1", CM_S)
++        o("cmn_w:")
++        J("jcall cm_save")
++        o("cmn_r:")
++        J("jret")
++        def cback(room):
++            a = g["lab"]("cmb")
++            cl("j11", room); J("jjz j11, %s" % a, "jldi j10, 3", "jldi j12, 0", "jcall r_tocar"); cs("j14", room); o("%s:" % a)
++        def cpiece(room, size):             # the file open at FH: its first piece, in a room of its own; closed
++            a = g["lab"]("cmp")
++            li("j1", CM_PIECE + 64); J("jcall r_alloc"); cs("j0", room)
++            J("jldi j10, 5"); cl("j11", room); li("j12", CM_PIECE); J("jcall r_file", "jjnn j13, %s" % a, "jldi j13, 0")
++            o("%s:" % a)
++            cs("j13", size); J("jldi j10, 7", "jcall r_file")
++        o("cm_measure:                     ; HOW THE BOOKS OF HER SHELF RESONATE WITH HER COMPASS (the other half of a")
++        o("                                ; companion's priority). Her thinker measures it, after it has answered: one book of")
++        o("                                ; her shelf that has no measure yet, each time; none left: nothing more is looked")
++        o("                                ; at while it lives. A book is measured once in her life. Its first piece (a piece")
++        o("                                ; of her reader's), thirty-two words at a time, as an answer is (bj_res): the mean,")
++        o("                                ; per thousand. Kept in \"resuena\": {the print of its name, the measure}")
++        gl("j1", WFT); J("jjz j1, cmm_r"); gl("j1", DLR); J("jjz j1, cmm_r", "jld j1, j1, %d" % D_GBLK, "jjz j1, cmm_r"); gl("j1", ULM); J("jjnz j1, cmm_has")
++        li("j1", CM_ROOM); J("jcall r_alloc"); gs("j0", ULM); J("jadd j7, j0, j14"); li("j2", CM_ROOM // 8)
++        o("cmm_z:")
++        J("jst j14, j7, 0", "jldi j10, 8", "jadd j7, j7, j10", "jldi j10, 1", "jsub j2, j2, j10", "jjnz j2, cmm_z")
++        gl("j7", ULM)
++        for i, ch in enumerate(b"resuena"):
++            J("jldi j1, %d" % ch, "jstb j1, j7, %d" % (CM_LR + i))
++        o("cmm_has:")
++        cl("j1", CM_DONE); J("jjnz j1, cmm_r", "jcall dh_half")
++        cwhole(CM_LR, 7, CM_Q, CM_QS)
++        J("jcall ul_list"); gl("j1", ULB); cs("j1", CM_P); cs("j14", CM_I)
++        o("cmm_a:")
++        cl("j1", CM_I); gl("j2", ULN); J("jsub j10, j1, j2", "jjnn j10, cmm_all"); cl("j9", CM_P); J("jld j2, j9, 0", "jldi j10, 5", "jsub j10, j2, j10", "jjn j10, cmm_n")
++        for i, ch in enumerate(b"libro"):
++            J("jldb j10, j9, %d" % (8 + i), "jldi j11, %d" % ch, "jsub j10, j10, j11", "jjnz j10, cmm_n")
++        J("jldi j10, 8", "jadd j1, j9, j10", "jcall cm_hash"); cs("j4", CM_H)
++        cl("j1", CM_Q); cl("j2", CM_QS); J("jldi j3, 16", "jcall cm_find", "jjnz j0, cmm_n")
++        o("  ; (this one: its text; a book of the disk holds the address of its text)")
++        cl("j9", CM_P); J("jldi j10, 8", "jadd j11, j9, j10", "jld j12, j9, 0", "jcall r_open"); ld("j9", "FH"); J("jjn j9, cmm_n")
++        cpiece(CM_B, CM_BS)
++        cl("j9", CM_P); J("jcall r_isdisk", "jjz j0, cmm_txt")
++        cl("j12", CM_BS); J("jldi j10, 16", "jsub j12, j12, j10", "jjn j12, cmm_un", "jjz j12, cmm_un"); cl("j11", CM_B); J("jadd j11, j11, j10", "jldi j10, 37", "jcall r_tocar"); cs("j13", CM_TMP)
++        cback(CM_B); cl("j13", CM_TMP); J("jjn j13, cmm_n"); st("j13", "FH")
++        cpiece(CM_B, CM_BS); J("jjmp cmm_txt")
++        o("cmm_un:")
++        cback(CM_B); J("jjmp cmm_n")
++        o("cmm_txt:")
++        cl("j1", CM_B); cs("j1", CM_BP); cs("j14", CM_SUM); cs("j14", CM_CNT)
++        o("cmm_c:")
++        cl("j1", CM_BP); cl("j2", CM_B); cl("j3", CM_BS); J("jadd j2, j2, j3", "jsub j2, j2, j1", "jjn j2, cmm_d", "jjz j2, cmm_d", "jcall bj_res"); cs("j0", CM_TMP)
++        gl("j6", DLR); J("jld j6, j6, %d" % D_GBLK, "jld j2, j6, %d" % BJ_T); cl("j1", CM_BP); J("jsub j10, j2, j1", "jjn j10, cmm_d", "jjz j10, cmm_d"); cs("j2", CM_BP)
++        cl("j1", CM_SUM); cl("j2", CM_TMP); J("jadd j1, j1, j2"); cs("j1", CM_SUM); cl("j1", CM_CNT); J("jldi j10, 1", "jadd j1, j1, j10"); cs("j1", CM_CNT); J("jjmp cmm_c")
++        o("cmm_d:                          ; (measured: written at the end of \"resuena\"; one book each time)")
++        J("jldi j1, 0"); cl("j2", CM_CNT); J("jjz j2, cmm_w"); cl("j1", CM_SUM); J("jdiv j1, j1, j2")
++        o("cmm_w:")
++        cs("j1", CM_N)
++        gl("j11", ULM); J("jldi j10, %d" % CM_LR, "jadd j11, j11, j10", "jldi j12, 7", "jcall r_open"); ld("j9", "FH"); J("jjn j9, cmm_e")
++        J("jldi j10, 38", "jldi j11, -1", "jldi j12, 0", "jcall r_file", "jldi j10, 6"); gl("j11", ULM); J("jldi j12, 16", "jcall r_file", "jldi j10, 7", "jcall r_file")
++        o("cmm_e:")
++        cback(CM_B); cback(CM_Q); J("jret")
++        o("cmm_n:")
++        cnext(); J("jjmp cmm_a")
++        o("cmm_all:")
++        J("jldi j1, 1"); cs("j1", CM_DONE); cback(CM_Q)
++        o("cmm_r:")
++        J("jret")
++        o("cm_choose:                      ; ONE BOOK MORE BESIDE THE TURN'S, CHOSEN BY HER: of all the books waiting in her")
++        o("                                ; house, by lot, each weighing its priority (cm_prio). It comes back to her shelf")
++        li("j1", CM_ROOM); J("jcall r_alloc"); gs("j0", ULM); J("jadd j7, j0, j14"); li("j2", CM_ROOM // 8)
++        o("cmc_z:")
++        J("jst j14, j7, 0", "jldi j10, 8", "jadd j7, j7, j10", "jldi j10, 1", "jsub j2, j2, j10", "jjnz j2, cmc_z")
++        gl("j7", ULM)
++        for off, t in ((CM_LC, b"companeros"), (CM_LR, b"resuena")):
++            for i, ch in enumerate(t):
++                J("jldi j1, %d" % ch, "jstb j1, j7, %d" % (off + i))
++        cwhole(CM_LC, 10, CM_T, CM_TS); cwhole(CM_LR, 7, CM_Q, CM_QS)
++        J("jldi j1, -1"); cs("j1", CM_QM); cl("j1", CM_Q); J("jjz j1, cmc_q"); cl("j2", CM_QS); J("jadd j2, j1, j2", "jldi j3, 0", "jldi j4, 0")
++        o("cmc_m:                          ; (the mean of what is measured)")
++        J("jsub j10, j1, j2", "jjnn j10, cmc_md", "jld j10, j1, 8", "jadd j3, j3, j10", "jldi j10, 1", "jadd j4, j4, j10", "jldi j10, 16", "jadd j1, j1, j10", "jjmp cmc_m")
++        o("cmc_md:")
++        J("jjz j4, cmc_q", "jdiv j3, j3, j4"); cs("j3", CM_QM)
++        o("cmc_q:")
++        J("jcall ul_list"); gl("j1", ULB); cs("j1", CM_P); cs("j14", CM_I); cs("j14", CM_TOT)
++        o("cmc_a:")
++        cl("j1", CM_I); gl("j2", ULN); J("jsub j10, j1, j2", "jjnn j10, cmc_lot"); cl("j9", CM_P); J("jcall cm_prio"); cl("j1", CM_TOT); J("jadd j1, j1, j0"); cs("j1", CM_TOT)
++        cnext(); J("jjmp cmc_a")
++        o("cmc_lot:")
++        cl("j1", CM_TOT); J("jjz j1, cmc_r", "jcall r_randmod"); cs("j0", CM_PICK); gl("j1", ULB); cs("j1", CM_P); cs("j14", CM_I)
++        o("cmc_b:")
++        cl("j1", CM_I); gl("j2", ULN); J("jsub j10, j1, j2", "jjnn j10, cmc_r"); cl("j9", CM_P); J("jcall cm_prio"); cl("j1", CM_PICK); J("jsub j1, j1, j0"); cs("j1", CM_PICK); J("jjn j1, cmc_it")
++        cnext(); J("jjmp cmc_b")
++        o("cmc_it:                         ; (this one: its counts, if it has them; else a new entry at the end of the file)")
++        cs("j4", CM_H); cl("j1", CM_TS); cs("j1", CM_O)
++        cl("j1", CM_T); cl("j2", CM_TS); J("jldi j3, 24", "jcall cm_find", "jjz j0, cmc_n", "jld j1, j9, 8"); cs("j1", CM_N); J("jld j1, j9, 16"); cs("j1", CM_S)
++        cl("j1", CM_T); J("jsub j1, j9, j1"); cs("j1", CM_O)
++        o("cmc_n:")
++        cl("j9", CM_P); J("jldi j10, 8", "jadd j1, j9, j10", "jld j2, j9, 0", "jldi j10, 9", "jadd j3, j9, j10", "jldi j10, 1", "jsub j4, j2, j10", "jcall ul_ren", "jcall cm_save")
++        o("cmc_r:                          ; (her two tables, given back)")
++        for k, room in enumerate((CM_T, CM_Q)):
++            cl("j11", room); J("jjz j11, cmc_g%d" % k, "jldi j10, 3", "jldi j12, 0", "jcall r_tocar"); cs("j14", room); o("cmc_g%d:" % k)
++        J("jret")
+         o("r_un_libro:                     ; ONE BOOK AT A TIME, TURNED BY HER (see the top of gen_leer.py)")
+         text(ULTU, b"turno")
+         for k, h in enumerate(HEART):
+@@ -8245,8 +8951,8 @@ def make(g, ST, free):
+         J("jldi j10, 12"); li("j11", B + ULTU); J("jldi j12, 5", "jcall r_tocar")
+         li("j11", B + ULTU); J("jldi j12, 5", "jcall r_open"); ld("j9", "FH"); J("jjn j9, ul_free")
+         J("jldi j10, 6"); li("j11", B + ULXB); gl("j12", ULXL); J("jcall r_file", "jldi j10, 7", "jcall r_file")
+-        o("ul_free:")
+-        J("jldi j10, 3"); gl("j11", ULB); J("jldi j12, 0", "jcall r_tocar")
++        o("ul_free:                        ; (and her companion, chosen by her)")
++        J("jcall cm_choose", "jldi j10, 3"); gl("j11", ULB); J("jldi j12, 0", "jcall r_tocar")
+         o("ul_ret:")
+         J("jret")
+ 
+@@ -8695,7 +9401,7 @@ def make(g, ST, free):
+         J("jcall r_reads_load", "jret")
+ 
+         o("r_read_init:")
+-        text(LRD, b"leido"); text(LMOLD, S_MOLD); text(LBIN, S_BIN); text(LDAT, S_DAT); text(LCAR, b"carta1")
++        text(LRD, b"leido"); text(LMOLD, S_MOLD); text(LBIN, S_BIN); text(LDAT, S_DAT); text(LCAR, b"carta1"); text(LPAL, b"palabras")
+         for names, word in ((("PQ",), b"pregunta"), (("PR1", "PR2"), b"respuesta"), (("PB1", "PB2", "PB3"), b"luma/pensadora.bin"),
+                             (("PD1", "PD2", "PD3"), b"luma/pensadora.datos")):
+             for i, nm in enumerate(names):
+@@ -8734,6 +9440,7 @@ def make(g, ST, free):
+         gears_routines()
+         firma_routines()
+         un_libro_routines()
++        juez_routines()
+         nombre_routines()
+         dialogo_routines()
+         busca_routines()
+@@ -8763,7 +9470,34 @@ def make(g, ST, free):
+         o("rc2_next:")
+         inc(T0); J("jldi j10, %d" % NF, "jsub j10, j1, j10", "jjnz j10, rc2_lap", "jjmp rm_out")
+ 
+-        o("r_read_pick:                    ; what she reads now -> j0 = 1 (RREC the recipe, RLO RHI its name, RGEN the instincts,")
++        o("r_read_pick:                    ; what she reads now, as r_read_pick1 says; and if it is a thought, HER JUDGE (see the")
++        o("                                ; top of gen_leer.py): one time in two a second thought is drawn and")
++        o("                                ; she reads the one it bets more on (no bet is \"as expected\": 0)")
++        J("jcall r_read_pick1", "jjz j0, rpk_r0"); gl("j1", RKIND); J("jldi j10, 1", "jsub j1, j1, j10", "jjnz j1, rpk_r1")
++        o("  ; (for 2,066 readings her judge chose ALWAYS, the Capitan's test, 2026-12-04: 34.3 % read over what she")
++        o("  ; expected, against 34.9 % before she had a judge. Then a coin with the trust it had earned)")
++        o("  ; (HALF LUCK: the Capitan, 2026-12-04, \"aplicarle 50% de suerte\". One time in two her luck alone chooses)")
++        J("jldi j1, 2", "jcall r_randmod", "jjz j0, rpk_r1", "jcall jz_room", "jcall jz_betc")
++        JZ_KEPT = (RLO, RHI, RGEN, RKIND, RARM, RJF, RBR)
++        li("j7", B + RREC)
++        for k in range(4):
++            J("jld j1, j7, %d" % (8 * k)); js("j1", JZ_SV + 8 * k)
++        for k, src in enumerate(JZ_KEPT):
++            gl("j1", src); js("j1", JZ_SV + 32 + 8 * k)
++        jl("j1", JZ_BET); js("j1", JZ_SV + 88)
++        J("jcall r_read_pick1", "jjz j0, rpk_back"); gl("j1", RKIND); J("jldi j10, 1", "jsub j1, j1, j10", "jjnz j1, rpk_back")
++        J("jcall jz_betc"); jl("j1", JZ_BET); jl("j2", JZ_SV + 88); J("jsub j1, j1, j2", "jjn j1, rpk_back", "jjz j1, rpk_back", "jjmp rpk_r1")
++        o("rpk_back:                       ; (the first one, as it was)")
++        li("j7", B + RREC)
++        for k in range(4):
++            jl("j1", JZ_SV + 8 * k); J("jst j1, j7, %d" % (8 * k))
++        for k, src in enumerate(JZ_KEPT):
++            jl("j1", JZ_SV + 32 + 8 * k); gs("j1", src)
++        o("rpk_r1:")
++        J("jldi j0, 1", "jret")
++        o("rpk_r0:")
++        J("jldi j0, 0", "jret")
++        o("r_read_pick1:                   ; what she reads now -> j0 = 1 (RREC the recipe, RLO RHI its name, RGEN the instincts,")
+         o("                                ; RKIND 0 a form of hers or no organ, 1 a thought, 2 an instinct), or 0: nothing new")
+         gs("j14", RARM); gs("j14", RKIND); gl("j1", GENOME); gs("j1", RGEN)
+         rrec_zero(); keyget(); known("rp_forms"); J("jldi j0, 1", "jret")
+@@ -8930,6 +9664,42 @@ def make(g, ST, free):
+         gl("j1", GENOME); gs("j1", RGEN); J("jldi j1, 64"); gs("j1", T1)
+         o("rp_o_lap:")
+         J("jcall r_read_place"); gl("j4", RJF); rrec_form("j4"); J("jcall r_branch")
++        o("  ; (one time in three, criterion: a gear of her judge in place of that recipe. A note is rescued ALONE, as it is.")
++        o("  ; One that convulses goes TO THE RECYCLER, NOT TO THE WASTE (the Capitan, 2026-12-04: \"al reciclador, no a la")
++        o("  ; basura, porque A9 convulsiona pero AB19 quizas no\"): it is the one a letter is changed in, put in or taken")
++        o("  ; out of, and tried again. The exam says what lives. None found: the recipe she had, as always.")
++        o("  ; SHE GOES ON FROM IT (the Capitan, 2026-12-04: \"si ya tenes un juez que mide armonia parti de ese para adelante,")
++        o("  ; por que crear la rueda de cero, crear a partir de ahi\"): a note she already read alone is not passed over, it is")
++        o("  ; where she starts: a letter is changed in it, put in or taken out, and that is what she reads)")
++        o("  ; SHE WEAVES WITH WHAT SERVES (the Capitan, 2026-12-04: \"teje con lo que verdaderamente sirve, los engranajes")
++        o("  ; armonicos y lo que anduvo, y si sale algo bueno ahi lo tenes\"): to a note she already read, another piece is")
++        o("  ; joined, by her luck one of two: another note of her judge, whole, or a statement of the form of the place she")
++        o("  ; took (by her count of each place: what worked for her). Still one she read: one more piece, as many as it")
++        o("  ; takes and a recipe has room for. No piece found or no room: a letter, as before. The exam says if it is good)")
++        o("  ; A SENTENCE OF HER WORDS (the Capitan, 2026-12-04: \"ya tenemos muchisimas palabras, no hay para tejer una receta")
++        o("  ; ya?\"). Measured that day: a word was woven in only after four lucks in a row, twice in a thousand readings, with")
++        o("  ; 251 words ascended. Where she starts is now one of three, by her luck (criterion: none is preferred): the recipe")
++        o("  ; she had, a gear of her judge, or a sentence made only of her words, one after another while her luck says so")
++        o("  ; (a coin: criterion) and they fit. No word yet: nothing this lap)")
++        J("jldi j1, 3", "jcall r_randmod", "jjz j0, rp_o_mut", "jldi j10, 1", "jsub j10, j0, j10", "jjz j10, rp_o_wds",
++          "jcall jz_rescue", "jldi j10, 1", "jsub j10, j0, j10", "jjnz j10, rp_o_mut")
++        o("rp_o_wv:")
++        keyget(); known("rp_o_wv1")
++        J("jjmp rp_o_try")
++        o("rp_o_wds:")
++        rrec_zero(); J("jcall jz_word_add", "jjz j0, rp_o_mut")
++        o("rp_o_wdl:")
++        J("jldi j1, 2", "jcall r_randmod", "jjz j0, rp_o_wv", "jcall jz_word_add", "jjnz j0, rp_o_wdl", "jjmp rp_o_wv")
++        o("rp_o_wv1:")
++        o("  ; (one of three now: a WORD she ascended, said with its number. Two long pieces are then a few letters each, and")
++        o("  ; the sentence has room to go on. No room for it after what she has: the sentence starts again from that word)")
++        J("jldi j1, 3", "jcall r_randmod", "jjz j0, rp_o_wvf", "jldi j10, 1", "jsub j10, j0, j10", "jjz j10, rp_o_wvn")
++        J("jcall jz_word_add", "jjnz j0, rp_o_wv"); rrec_zero(); J("jcall jz_word_add", "jjz j0, rp_o_mut", "jjmp rp_o_wv")
++        o("rp_o_wvn:")
++        J("jcall jz_note_add", "jjz j0, rp_o_mut", "jjmp rp_o_wv")
++        o("rp_o_wvf:")
++        gl("j1", RJF); form_addr("j9", "j1"); J("jldi j10, %d" % F_REC, "jadd j9, j9, j10", "jcall r_tramo_add", "jjz j0, rp_o_mut", "jjmp rp_o_wv")
++        o("rp_o_mut:")
+         J("jldi j1, 3", "jcall r_randmod"); gs("j0", T2)
+         li("j7", B + RREC); J("jldb j3, j7, 0", "jjz j3, rp_o_next")
+         gl("j0", T2); J("jjz j0, rp_o_chg", "jldi j10, 1", "jsub j10, j0, j10", "jjz j10, rp_o_ins")
+@@ -8970,6 +9740,40 @@ def make(g, ST, free):
+             J("jldi j1, 1"); gs("j1", RBR)
+         o("rb_done:")
+         J("jret")
++        o("r_words_scan:                   ; T4 = a recipe: wherever a cell of tissue A, a number and an F are written in it (every")
++        o("                                ; place they could start is looked at: one her reader does not read as a word only")
++        o("                                ; leaves a word there that nobody says), that word is read from \"palabras\" and put")
++        o("                                ; with its number in her reader's data, if it is not there and there is room (T2: how")
++        o("                                ; much of it is taken). Uses T0, T3")
++        gs("j14", T0)
++        o("rws_l:")
++        gl("j4", T0); gl("j7", T4); J("jldb j3, j7, 0", "jldi j10, 6", "jadd j10, j4, j10", "jsub j10, j3, j10", "jjn j10, rws_d")
++        J("jadd j5, j7, j4", "jldb j1, j5, 1", "jldi j10, 14", "jsub j10, j1, j10", "jjnz j10, rws_n", "jldb j1, j5, 2", "jldi j10, 9", "jsub j10, j1, j10", "jjn j10, rws_n",
++          "jldb j1, j5, 4", "jldi j10, 10", "jsub j10, j1, j10", "jjnz j10, rws_n")
++        J("jldi j10, 4", "jadd j2, j4, j10", "jldi j9, 0")
++        o("rws_f:")
++        J("jsub j10, j2, j3", "jjnn j10, rws_n", "jadd j5, j7, j2", "jldb j1, j5, 1", "jldi j10, 1", "jadd j2, j2, j10", "jldi j10, 15", "jsub j10, j1, j10", "jjz j10, rws_e",
++          "jldi j10, 5", "jsub j8, j1, j10", "jjn j8, rws_lo", "jldi j10, 10", "jsub j8, j1, j10", "jjn j8, rws_n", "jldi j10, 4", "jsub j10, j8, j10", "jjnn j10, rws_n",
++          "jldi j10, 4", "jadd j8, j8, j10", "jjmp rws_dg")
++        o("rws_lo:")
++        J("jldi j10, 1", "jsub j8, j1, j10", "jjn j8, rws_n")
++        o("rws_dg:")
++        J("jldi j10, 3", "jshl j9, j9, j10", "jadd j9, j9, j8", "jjmp rws_f")
++        o("rws_e:")
++        J("jjz j9, rws_n"); gs("j9", T3)
++        gl("j2", T2); li("j7", B + DBUF + ORGWT); J("jldi j4, 0")
++        o("rws_s:                          ; (already there: once is enough)")
++        J("jsub j10, j4, j2", "jjnn j10, rws_new", "jadd j5, j7, j4", "jld j1, j5, 0", "jsub j1, j1, j9", "jjz j1, rws_n", "jldi j10, 24", "jadd j4, j4, j10", "jjmp rws_s")
++        o("rws_new:")
++        li("j10", 24 * ORGWN); J("jsub j10, j2, j10", "jjnn j10, rws_n", "jadd j5, j7, j2", "jst j9, j5, 0")
++        li("j11", B + LPAL); J("jldi j12, 8", "jcall r_open"); ld("j9", "FH"); J("jjn j9, rws_n")
++        gl("j11", T3); J("jldi j10, 1", "jsub j11, j11, j10", "jldi j10, 4", "jshl j11, j11, j10", "jldi j10, 38", "jldi j12, 0", "jcall r_file")
++        gl("j2", T2); li("j11", B + DBUF + ORGWT + 8); J("jadd j11, j11, j2", "jldi j10, 5", "jldi j12, 16", "jcall r_file", "jldi j10, 7", "jcall r_file")
++        gl("j2", T2); J("jldi j10, 24", "jadd j2, j2, j10"); gs("j2", T2)
++        o("rws_n:")
++        inc(T0); J("jjmp rws_l")
++        o("rws_d:")
++        J("jret")
+         o("r_read_launch:                  ; her reader: herself, with the recipe in its initial data (pulso.datos with the")
+         o("                                ; candidate's words: 18h and 30h its letters, 20h that it is one, 28h the instincts),")
+         o("                                ; rowing in the gaps (42). No cage (34): any string of letters is an organ and none")
+@@ -8989,6 +9793,17 @@ def make(g, ST, free):
+         gl("j1", T0); form_addr("j9", "j1"); J("jldi j10, %d" % F_REC, "jadd j9, j9, j10", "jcall r_rec_org")
+         gl("j3", T0); J("jldi j10, 4", "jshl j3, j3, j10"); li("j10", B + DBUF + WORDS); J("jadd j3, j3, j10", "jst j1, j3, 0", "jst j2, j3, 8")
+         inc(T0); J("jldi j10, %d" % NF, "jsub j10, j1, j10", "jjnz j10, rn_words")
++        o("  ; the words she ascended that this sentence says, and the ones those say, and so on (organo.inc: ORGWT). Each is")
++        o("  ; looked into once, as a recipe, in the order they were found")
++        li("j7", B + DBUF + ORGWT); li("j3", ORGWZ // 8)
++        o("rn_wz:")
++        J("jst j14, j7, 0", "jldi j10, 8", "jadd j7, j7, j10", "jldi j10, 1", "jsub j3, j3, j10", "jjnz j3, rn_wz")
++        gs("j14", T2); li("j1", B + RREC); gs("j1", T4); J("jcall r_words_scan")
++        o("rn_wc:")
++        li("j7", B + DBUF + ORGSC); J("jld j3, j7, 32"); gl("j2", T2); J("jsub j10, j3, j2", "jjnn j10, rn_wd")
++        li("j5", B + DBUF + ORGWT); J("jadd j5, j5, j3", "jld j1, j5, 8", "jld j2, j5, 16", "jldi j10, 24", "jadd j3, j3, j10", "jst j3, j7, 32", "jadd j9, j7, j14", "jcall r_org_rec")
++        li("j1", B + DBUF + ORGSC); gs("j1", T4); J("jcall r_words_scan", "jjmp rn_wc")
++        o("rn_wd:")
+         J("jldi j10, 12"); li("j11", B + LDAT); J("jldi j12, %d" % len(S_DAT), "jcall r_tocar")
+         li("j11", B + LDAT); J("jldi j12, %d" % len(S_DAT), "jcall r_open"); ld("j9", "FH"); J("jjn j9, rn_no")
+         J("jldi j10, 6"); li("j11", B + DBUF); li("j12", DLEN); J("jcall r_file", "jldi j10, 7", "jcall r_file")
+@@ -8998,7 +9813,7 @@ def make(g, ST, free):
+         li("j12", (1 << 48) - 2); J("jldi j10, 45", "jldi j11, 0", "jcall r_tocar")
+         li("j10", 16 | (14 << 32)); li("j11", B + LBIN); J("jldi j12, %d" % len(S_BIN), "jcall r_tocar", "jjn j13, rn_no")
+         J("jldi j10, 1", "jadd j1, j13, j10"); gs("j1", RKID); gs("j14", RGOT)
+-        J("jldi j10, 42", "jadd j11, j13, j14", "jldi j12, 1", "jcall r_tocar")
++        J("jldi j10, 42", "jadd j11, j13, j14", "jldi j12, %d" % (0 if os.environ.get("LUMA_POTENCIA") else 1), "jcall r_tocar")   # (LUMA_POTENCIA: gen_formas.py)
+         gl("j1", FLH); J("jjz j1, rn_sent"); gl("j12", RSUM); gl("j11", RKID); J("jldi j10, 1", "jsub j11, j11, j10", "jldi j10, 34", "jcall r_tocar")
+         o("rn_sent:")
+         J("jldi j0, 1", "jret")
+@@ -9042,7 +9857,7 @@ def make(g, ST, free):
+         o("rd_rowed:")
+         if ALEGRIA:
+             o("  ; HER JOY: this reading pays her will if in it a cell heard another (it said three words: that count first)")
+-            gl("j1", RKIND); J("jjz j1, rd_joy"); gl("j1", RGOT); J("jldi j10, 3", "jsub j1, j1, j10", "jjn j1, rd_joy"); gl("j1", RW0); J("jjz j1, rd_joy"); inc(S5)
++            gl("j1", RKIND); J("jjz j1, rd_joy"); gl("j1", RGOT); J("jldi j10, 3", "jsub j1, j1, j10", "jjn j1, rd_joy"); gl("j1", RW0); li("j10", 0xFFFFFFFF); J("jand j1, j1, j10", "jjz j1, rd_joy"); inc(S5)
+             o("rd_joy:")
+         gl("j1", SHELF); gs("j1", RSH); li("j1", BAD); gs("j1", RSC)
+         gl("j1", RGOT); J("jldi j10, 2", "jsub j1, j1, j10", "jjn j1, rd_line")
+@@ -9055,7 +9870,7 @@ def make(g, ST, free):
+         li("j1", ALPHA); gs("j1", EBUF + 40)
+         o("  ; A UNIQUE MEMORY: no reading she remembers of this shelf gave this score; AN UNEXPECTED VICTORY: it is better")
+         o("  ; than the best she had (looked at before it is written among them)")
+-        gs("j14", RUNIQ); gs("j14", RVIC)
++        gs("j14", RUNIQ); gs("j14", RVIC); gs("j14", JZOK)
+         gl("j1", RSC); li("j2", BAD); J("jsub j1, j1, j2", "jjz j1, ru_done")
+         o("  ; AN UNEXPECTED VICTORY, with no ceiling (the Capitan: \"que sea autoajustable, no le pongas techos\"). Not a")
+         o("  ; record to beat, which only rises: what she EXPECTS, taken from her own readings of this shelf and nothing")
+@@ -9067,7 +9882,7 @@ def make(g, ST, free):
+         o("ru_mn:")
+         J("jldi j10, 32", "jadd j4, j4, j10", "jldi j10, 1", "jsub j2, j2, j10", "jjmp ru_m")
+         o("ru_md:")
+-        J("jjz j8, ru_scan", "jdiv j7, j7, j8"); gl("j4", RTAB); gl("j2", RTN); J("jldi j9, 0")
++        J("jjz j8, ru_scan", "jdiv j7, j7, j8"); gs("j7", JZMEAN); gl("j4", RTAB); gl("j2", RTN); J("jldi j9, 0")
+         o("ru_d:")
+         J("jjz j2, ru_dd", "jld j1, j4, 24", "jsub j10, j1, j11", "jjz j10, ru_dn", "jsub j10, j1, j12", "jjz j10, ru_dn", "jsub j1, j1, j7", "jjnn j1, ru_da", "jsub j1, j14, j1")
+         o("ru_da:")
+@@ -9075,7 +9890,8 @@ def make(g, ST, free):
+         o("ru_dn:")
+         J("jldi j10, 32", "jadd j4, j4, j10", "jldi j10, 1", "jsub j2, j2, j10", "jjmp ru_d")
+         o("ru_dd:")
+-        J("jdiv j9, j9, j8", "jadd j7, j7, j9"); gl("j1", RSC); J("jsub j1, j1, j7", "jjn j1, ru_scan", "jjz j1, ru_scan", "jldi j1, 1"); gs("j1", RVIC)
++        J("jdiv j9, j9, j8"); gs("j9", JZDEV); J("jldi j1, 1"); gs("j1", JZOK)      # (what she expects, for her judge: jz_learn)
++        J("jadd j7, j7, j9"); gl("j1", RSC); J("jsub j1, j1, j7", "jjn j1, ru_scan", "jjz j1, ru_scan", "jldi j1, 1"); gs("j1", RVIC)
+         o("ru_scan:")
+         gl("j4", RTAB); J("jldi j0, 1", "jjz j4, ru_set"); gl("j2", RTN); gl("j3", RSC)
+         o("ru_lap:")
+@@ -9091,7 +9907,7 @@ def make(g, ST, free):
+         if UNICO:
+             gl("j1", RBR); J("jjz j1, ru_pay"); inc(NB); gl("j1", RUNIQ); J("jjz j1, ru_pay"); inc(SB)
+             o("ru_pay:")
+-            gl("j1", RKIND); J("jjz j1, ru_vic"); gl("j1", RUNIQ); J("jjz j1, ru_vic"); inc(S5)
++            gl("j1", RKIND); J("jjz j1, ru_vic", "jcall cm_seen", "jcall jz_learn"); gl("j1", RUNIQ); J("jjz j1, ru_vic"); inc(S5)
+             o("  ; ONE COIN FOR EVERY ARM (the Capitan, 2026-12-04: \"misma moneda\"): a unique memory pays the arm it came")
+             o("  ; from, whichever. Before, only joining was paid so; a letter, a song and a cell were paid only by a victory")
+             o("  ; before her judge. Measured in her counts: 368 joinings, and 24 cells in her life with none paid, so her")
+diff --git a/razar/lectura/organo.inc b/razar/lectura/organo.inc
+index a12c796..f2bdaee 100644
+--- a/razar/lectura/organo.inc
++++ b/razar/lectura/organo.inc
+@@ -110,6 +110,23 @@ ORGT  = 7F00h                   ; the words: 8 x {its first sixteen letters, the
+ ;     her community answered is what her will is paid with (gen_leer.py), not a score that beats another.
+ ; A cell alone hears nobody: a sentence with one cell reads what it read before. Her looks (tissue 1) are a stack
+ ; of lenses, not a number: they neither say nor hear.
++; THE WORDS SHE ASCENDS (the Capitan: "una oracion que ya funciona se asciende a palabra"; 2026-12-04: "por que limites:
++; sin limites, autoajustable"). Her eight living forms are words said with two letters; the sentences that combined
++; well are words too, as many as she comes to have, and each has a number that never changes. A cell of tissue A
++; followed by that number and an F says it: the number's figures are the letters 1 to 4 and A to D (0 to 7, the
++; highest first: no hole and no E among them, so nothing cuts it and it is as long as the number asks), and its
++; letters are read here AS A SENTENCE'S: her forms open in it, and a word it says is said the same way, as deep as
++; they go (a word can only say words older than itself: its number came later, so none says itself). Who says it is
++; kept in ORGWK and taken up again when it ends. The cell still carries, as before. Without a number and its F in the
++; same sixteen it is the cell that only carries, and no letter is taken. Who launches this reader puts here the
++; words the sentence says and the ones those say (gen_leer.py: r_read_launch): {its number, its first sixteen
++; letters, the ones beyond}. ROOM, NOT RULE: ORGWN words and ORGWKN / 16 floors are what fits between her cells and
++; her little machine (7AC0h to 7D80h); a word that is not here, or one said deeper, says nothing.
++ORGWT = 7AC0h
++ORGWN = 20
++ORGWK = 7CA0h                   ; who said the word being read: {what was left of its letters, what waited after them}
++ORGWKN = 176                    ; (eleven floors)
++ORGWS = 7D78h                   ; how deep she is, times 16
+ ORGGT0 = 4380h                  ; (a gear, counted from its number times 80h; its instructions)
+ ORGGT1 = 4388h
+ ORGGT = 4400h                   ; the gears: 105 x {its instructions, up to fifteen of them}
+@@ -133,7 +150,10 @@ ORGCO = 7A90h                   ; a cell being said: its tissue before,
+ ORGCN = 7A98h                   ; after,
+ ORGCI = 7AA0h                   ; and its tissue's number, times 8
+ ORGCE = 7AA8h                   ; how many times a cell heard another in this whole reading (never forgotten: said to
+-                                ; who launched it, before its shelf and its score)
++                                ; who launched it, before its shelf and its score); and above bit 32, how many times a
++                                ; cell was said at all: of the times her cells spoke, in how many one had the others
++                                ; over it (the Capitan, 2026-11-03: "una nota encaja si no la tapan"; 2026-12-04: "el
++                                ; juez tiene que medir armonia y desentonaciones o convulsiones")
+ ORGQ1 = 37F8h                   ; what is still to read after the letters being read, in order (three at most: the
+ ORGQ2 = 37E8h                   ; rest of a word, the rest of the sentence, the sentence's letters beyond the sixteenth)
+ ORGQ3 = 37E0h
+@@ -183,6 +203,7 @@ og_some:
+   jst j1, j1, ORGQ2
+   jst j1, j1, ORGQ3
+   jst j1, j1, ORGIN
++  jst j1, j1, ORGWS
+   jst j1, j1, ORGP
+   jst j1, j1, ORGR
+   jld j13, j1, ORGW
+@@ -286,6 +307,16 @@ og_pop2:
+   jst j14, j1, ORGIN
+ og_pop3:
+   jjnz j13, og_more
++  jld j14, j1, ORGWS            ; a word she ascended ended: back to who said it (what was left of its letters, and
++  jjz j14, og_more              ; what waited after them); nobody said it: the sentence ended
++  jldi j13, 16
++  jsub j14, j14, j13
++  jst j14, j1, ORGWS
++  jld j13, j14, ORGWK + 8
++  jst j13, j1, ORGQ1
++  jld j13, j14, ORGWK
++  jst j13, j1, ORGL
++  jjmp og_lap
+ og_more:
+ jwend
+ jjmp og_done
+@@ -464,6 +495,10 @@ og_lens:
+   jldi j1, 9
+   jsub j1, j14, j1
+   jjz j1, og_t9
++  jldi j1, 10
++  jsub j1, j14, j1
++  jjz j1, og_tA
++og_tdef:
+   jldi j1, 0                    ; any other tissue: its word that only carries
+   jld j9, j1, ORGCI
+   jld j3, j9, ORGCS
+@@ -526,6 +561,77 @@ og_t7_same:
+   jld j10, j1, ORGS1
+   jld j11, j1, ORGS2
+   jjmp og_lap
++og_tA:
++  jldi j1, 0                    ; A WORD SHE ASCENDED: its number, then F (see ORGWT). Looked at first, taken only
++  jld j13, j1, ORGL             ; if it is one: anything else is the cell that carries, and nothing was taken
++  jldi j9, 0
++og_tA_l:
++  jjz j13, og_tdef              ; (no F in its sixteen: not a word)
++  jldi j14, 15
++  jand j14, j13, j14
++  jldi j1, 4
++  jshr j13, j13, j1
++  jldi j1, 15
++  jsub j1, j14, j1
++  jjz j1, og_tA_e
++  jldi j1, 5
++  jsub j3, j14, j1
++  jjn j3, og_tA_lo
++  jldi j1, 10                   ; A to D: 4 to 7
++  jsub j3, j14, j1
++  jjn j3, og_tdef               ; (a hole, 5 to 9: not a figure)
++  jldi j1, 4
++  jsub j1, j3, j1
++  jjnn j1, og_tdef              ; (E: not a figure)
++  jldi j1, 4
++  jadd j3, j3, j1
++  jjmp og_tA_d
++og_tA_lo:
++  jldi j1, 1                    ; 1 to 4: 0 to 3
++  jsub j3, j14, j1
++  jjn j3, og_tdef
++og_tA_d:
++  jldi j1, 3
++  jshl j9, j9, j1
++  jadd j9, j9, j3
++  jjmp og_tA_l
++og_tA_e:
++  jjz j9, og_tdef               ; (no number: not a word)
++  jldi j1, 0
++  jst j13, j1, ORGL             ; it is one: its number is taken
++  jld j14, j1, ORGIN            ; (inside one of her forms a word says nothing, as E there)
++  jjnz j14, og_tdef
++  jldi j4, ORGWN
++  jldi j3, 0
++og_tA_s:
++  jld j14, j3, ORGWT
++  jsub j14, j14, j9
++  jjz j14, og_tA_f
++  jldi j1, 24
++  jadd j3, j3, j1
++  jldi j1, 1
++  jsub j4, j4, j1
++  jjnz j4, og_tA_s
++  jjmp og_tdef                  ; (a word she was not given: nothing)
++og_tA_f:
++  jld j14, j3, ORGWT + 8
++  jjz j14, og_tdef
++  jldi j1, 0                    ; who says it is kept (what is left of its letters, what waits after them) and the
++  jld j4, j1, ORGWS             ; word is read as a sentence is: its forms open, and a word it says is said the same
++  jldi j13, ORGWKN
++  jsub j13, j4, j13
++  jjnn j13, og_tdef             ; (deeper than there is room to come back from: nothing)
++  jld j13, j1, ORGL
++  jst j13, j4, ORGWK
++  jld j13, j1, ORGQ1
++  jst j13, j4, ORGWK + 8
++  jldi j13, 16
++  jadd j4, j4, j13
++  jst j4, j1, ORGWS
++  jld j13, j3, ORGWT + 16
++  jst j13, j1, ORGQ1
++  jst j14, j1, ORGL
++  jjmp og_tdef
+ og_t8:
+   jldi j9, 0                    ; a place of hers: its four letters, a number in base fifteen
+   jldi j4, 4
+@@ -589,6 +695,12 @@ og_t9_lap:
+ og_cell:
+   jldi j1, 0
+   jst j3, j1, ORGCO
++  jld j14, j1, ORGCE            ; (one more time a cell was said: counted above bit 32, over the times one heard)
++  jldi j9, 1
++  jldi j13, 32
++  jshl j9, j9, j13
++  jadd j14, j14, j9
++  jst j14, j1, ORGCE
+   jld j13, j1, ORGN
+   jldi j1, 7
+   jshl j9, j13, j1

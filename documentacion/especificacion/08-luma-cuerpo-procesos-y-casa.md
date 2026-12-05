@@ -1120,6 +1120,77 @@ del anfitrión (UTF-8, sin terminador). Los lectores de libros lo reconocen con 
 
 Mismo formato que [§8.8.17](#8817-libro-disco-16-hex-elibro-disco-16-hex) (`razar/cuerpo/gen_luma.py:386-390`); marca un archivo que crece al final y no se come.
 
+#### 8.8.19 `armonia`, `acorde`, `palabras` (v7.51)
+
+Tres archivos de su lectura, escritos por el cuerpo (`razar/cuerpo/gen_leer.py`). Ninguno se recorta ni se borra.
+
+**`armonia`**: un registro de 32 bytes por lectura terminada, agregado al final.
+
+| Desplazamiento | Contenido |
+|---|---|
+| +0, +8 | Nombre de la receta leída (`RLO`, `RHI`), el mismo de [`leido`](#881-leido). |
+| +16 | Palabra `ORGCE` de su lector (`razar/lectura/organo.inc`): bits 0–31, veces que una célula oyó a otra; bits 32–63, veces que una célula se dijo. |
+| +24 | Sorpresa de la lectura, con signo, en 1024-avos de su propia dispersión en ese estante. |
+
+**Armonía de una lectura** (`JZ_DE`, `gen_leer.py`, comentario `HER HARMONY`). Con `dichas` = bits altos y `oídas` = bits
+bajos de esa palabra: si `dichas` = 0 no hay nada que juzgar; si `oídas` = 0 es **silencio** (0); en otro caso
+`512 − (oídas · 1024) / dichas` (división entera). Sobre 0 es **nota** (se hablaron y menos de la mitad quedó tapada);
+bajo 0, **convulsión** (más de la mitad tapada).
+
+**`acorde`**: su juez de armonía. Cabecera de 96 bytes (comienza con `ACORDE01`), luego células de 56 bytes:
+
+| Desplazamiento | Contenido |
+|---|---|
+| +0, +8 | El tramo de receta que es la célula: cuatro bits por letra desde la más baja, dieciséis letras por palabra. |
+| +16, +24, +32 | `N` lecturas que lo llevaron, `S` suma de sus sorpresas, `W` lo que ahorró. |
+| +40 | `E`: la armonía que suma a lo que oye de las células que tiene adentro (con signo). |
+| +48 | `V`: mayor que 0, despierta. |
+
+Una célula con `V` > 0 y `E` > 0 es una nota de su juez; con `E` < 0, una que convulsiona. Ninguna célula se quita.
+Cuando una lectura es nota, la receta entera se vuelve célula y nace despierta, con `V` = armonía / 2 (`jzn_hz`,
+`jzn_hw`). Cada veredicto entre el juez y su mutante queda en `acorde-linaje`.
+
+**`palabras`**: las recetas que ascendieron a palabra. Dieciséis bytes por palabra (sus letras como las de un órgano:
++0 las dieciséis primeras, +8 las siguientes), sólo se agrega al final. **El número de una palabra es su posición,
+contada desde 1, y no cambia nunca.** Asciende toda receta que nace como célula entera y despierta de una lectura que
+fue nota (`jzn_as`), diga lo que diga: sus formas y sus palabras se abren en ella igual que en una oración.
+
+**Cómo se dice una palabra** (`organo.inc`, `og_tA`). Una célula de tejido `A`, seguida del número y de una `F`:
+
+```
+E <g1> <g2> A <cifras> F
+```
+
+`<g1> <g2>` es el engranaje de la célula que la lleva. Las cifras van en base 8, la más alta primero, tantas como pida
+el número: las letras `1` a `4` valen 0 a 3 y las letras `A` a `D` valen 4 a 7 (no hay hueco ni `E` entre ellas, así
+nada las corta). Ejemplo medido: `EBCA32BF` es el engranaje `BC`, tejido `A`, cifras `3 2 B` = 2·64 + 1·8 + 5 = palabra
+141. Sin número y sin su `F` dentro de los mismos dieciséis, es la célula que sólo lleva y no se toma ninguna letra.
+
+El lector lee las letras de la palabra como las de una oración. Quien la dijo (lo que le quedaba de letras y lo que
+esperaba después) se guarda en `ORGWK` y se retoma cuando la palabra termina (`og_pop3`). Una palabra puede decir
+palabras: sólo anteriores a ella, porque su número vino después, así que ninguna se dice a sí misma. Dentro de una de
+sus ocho formas, una palabra no dice nada (igual que `E` ahí).
+
+Quien lanza al lector (`r_read_launch`, `r_words_scan`) deja en sus datos iniciales, desde `ORGWT` = `7AC0h`, las
+palabras que la oración dice y las que esas dicen: {número, primeras dieciséis letras, las siguientes}, 24 bytes cada
+una, sin repetir. La sala entera (`7AC0h` a `7D80h`) se pone en cero en cada lanzamiento.
+
+**Cómo compone con ellas** (`rp_org`). Dónde empieza es una de tres, por su suerte: la receta que tenía (una letra
+cambiada, puesta o sacada); un tramo de su juez (`jz_rescue`: una nota se toma sola, una que convulsiona va a la
+letra cambiada); o una oración hecha sólo de sus palabras (`rp_o_wds`, `jz_word_add`: una palabra y su engranaje por
+suerte, y otra mientras una moneda lo diga y entre). Si lo que armó ya lo leyó, le une una pieza más, una de tres:
+una palabra, otra nota de su juez (`jz_note_add`) o una frase de la forma del lugar.
+
+**Sala, no regla.** 20 palabras distintas y 11 pisos de profundidad por lectura (`ORGWN`, `ORGWKN`): es lo que entra
+entre sus células y su máquina chica; una palabra que no está en la sala, o dicha más hondo, no dice nada. Una receta
+tiene 31 letras, y la dicha de una palabra tiene que quedar entera en uno de sus dos dieciséis.
+
+**Criterio, no medición:** el uno de tres de dónde empieza, el uno de tres de qué pieza une, la moneda con que suma
+otra palabra y las 64 vueltas de suerte con que busca un tramo.
+
+**No verificado:** cuánto se alarga una lectura cuando una palabra dice palabras que dicen palabras; nada lo acota
+salvo los 11 pisos.
+
 ### 8.9 Archivos de las criaturas (`vida-*`)
 
 Con [`VIDA_MOD`](#22-orden-de-ejecución-mecanismo-de-ganchos), `gen_vida` antepone `vida-` a sus etiquetas (`razar/cuerpo/gen_vida.py:51`,
