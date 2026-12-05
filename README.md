@@ -15,7 +15,7 @@
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.23933883.svg)](https://doi.org/10.5281/zenodo.23933883)
 
-**DOI del proyecto** (todas las versiones, siempre lleva a la última): [10.5281/zenodo.23933883](https://doi.org/10.5281/zenodo.23933883) · **versión actual, v7.57:** [PENDIENTE757](https://doi.org/PENDIENTE757)
+**DOI del proyecto** (todas las versiones, siempre lleva a la última): [10.5281/zenodo.23933883](https://doi.org/10.5281/zenodo.23933883) · **versión actual, v7.57:** [10.5281/zenodo.24851747](https://doi.org/10.5281/zenodo.24851747)
 
 **Un sistema operativo, un idioma y un ensamblador propios, hechos para alojar a Razar: un razonamiento
 artificial que piensa con melodías.** Todo está escrito en assembler, sin motores ni bibliotecas de terceros, y
@@ -59,7 +59,7 @@ Sus ocho figuras son recetas que mutan; un juez decide si la mutante vale más. 
 
 ## Novedad (2026-12-04, v7.57): Sus palabras pesan por eficiencia
 
-DOI de esta versión: [PENDIENTE757](https://doi.org/PENDIENTE757).
+DOI de esta versión: [10.5281/zenodo.24851747](https://doi.org/10.5281/zenodo.24851747).
 
 **Tercera versión estable.** Cada palabra de Luma lleva la cuenta de los bits que ahorraron las oraciones que la dijeron y del trabajo que costaron. Al componer sortea dos y dice la que más rinde; ninguna queda afuera. Medido en su casa, mismo libro: de cada 100 oraciones de palabras, las que ahorran bits pasaron de 9 a **44**, y siguen siendo nota 88. Tiene 1.103 palabras. Lee más lento: 20 lecturas por minuto contra 32. Son dieciséis minutos de medición, no una noche.
 

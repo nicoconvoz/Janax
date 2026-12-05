@@ -1,6 +1,6 @@
 ## Janax y Razar v7.57: sus palabras pesan por eficiencia (★ tercera versión estable)
 
-DOI: [PENDIENTE757](https://doi.org/PENDIENTE757)
+DOI: [10.5281/zenodo.24851747](https://doi.org/10.5281/zenodo.24851747)
 
 > *"Que pesen por eficiencia o por ahorro de bits."* (el autor, 2026-12-04)
 
