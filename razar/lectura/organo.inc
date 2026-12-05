@@ -115,12 +115,18 @@ ORGT  = 7F00h                   ; the words: 8 x {its first sixteen letters, the
 ; well are words too, as many as she comes to have, and each has a number that never changes. A cell of tissue A
 ; followed by that number and an F says it: the number's figures are the letters 1 to 4 and A to D (0 to 7, the
 ; highest first: no hole and no E among them, so nothing cuts it and it is as long as the number asks), and its
-; letters are read here, as a word's. The cell still carries, as before. Without a number and its F in the same
-; sixteen it is the cell that only carries, and no letter is taken. Who launches this reader puts here the words the
-; sentence says (gen_leer.py: r_read_launch): up to ORGWN of {its number, its first sixteen letters, the ones beyond}
-; (a sentence of 31 letters has 26 places a word of six letters can start: none can be left out).
+; letters are read here AS A SENTENCE'S: her forms open in it, and a word it says is said the same way, as deep as
+; they go (a word can only say words older than itself: its number came later, so none says itself). Who says it is
+; kept in ORGWK and taken up again when it ends. The cell still carries, as before. Without a number and its F in the
+; same sixteen it is the cell that only carries, and no letter is taken. Who launches this reader puts here the
+; words the sentence says and the ones those say (gen_leer.py: r_read_launch): {its number, its first sixteen
+; letters, the ones beyond}. ROOM, NOT RULE: ORGWN words and ORGWKN / 16 floors are what fits between her cells and
+; her little machine (7AC0h to 7D80h); a word that is not here, or one said deeper, says nothing.
 ORGWT = 7AC0h
-ORGWN = 26
+ORGWN = 20
+ORGWK = 7CA0h                   ; who said the word being read: {what was left of its letters, what waited after them}
+ORGWKN = 176                    ; (eleven floors)
+ORGWS = 7D78h                   ; how deep she is, times 16
 ORGGT0 = 4380h                  ; (a gear, counted from its number times 80h; its instructions)
 ORGGT1 = 4388h
 ORGGT = 4400h                   ; the gears: 105 x {its instructions, up to fifteen of them}
@@ -197,6 +203,7 @@ og_some:
   jst j1, j1, ORGQ2
   jst j1, j1, ORGQ3
   jst j1, j1, ORGIN
+  jst j1, j1, ORGWS
   jst j1, j1, ORGP
   jst j1, j1, ORGR
   jld j13, j1, ORGW
@@ -300,6 +307,16 @@ og_pop2:
   jst j14, j1, ORGIN
 og_pop3:
   jjnz j13, og_more
+  jld j14, j1, ORGWS            ; a word she ascended ended: back to who said it (what was left of its letters, and
+  jjz j14, og_more              ; what waited after them); nobody said it: the sentence ended
+  jldi j13, 16
+  jsub j14, j14, j13
+  jst j14, j1, ORGWS
+  jld j13, j14, ORGWK + 8
+  jst j13, j1, ORGQ1
+  jld j13, j14, ORGWK
+  jst j13, j1, ORGL
+  jjmp og_lap
 og_more:
 jwend
 jjmp og_done
@@ -582,7 +599,7 @@ og_tA_e:
   jjz j9, og_tdef               ; (no number: not a word)
   jldi j1, 0
   jst j13, j1, ORGL             ; it is one: its number is taken
-  jld j14, j1, ORGIN            ; (inside a word, a word says nothing)
+  jld j14, j1, ORGIN            ; (inside one of her forms a word says nothing, as E there)
   jjnz j14, og_tdef
   jldi j4, ORGWN
   jldi j3, 0
@@ -599,16 +616,21 @@ og_tA_s:
 og_tA_f:
   jld j14, j3, ORGWT + 8
   jjz j14, og_tdef
-  jldi j1, 0                    ; after the word: the rest of the sentence, then its letters beyond the sixteenth
-  jld j13, j1, ORGQ1
-  jst j13, j1, ORGQ3
+  jldi j1, 0                    ; who says it is kept (what is left of its letters, what waits after them) and the
+  jld j4, j1, ORGWS             ; word is read as a sentence is: its forms open, and a word it says is said the same
+  jldi j13, ORGWKN
+  jsub j13, j4, j13
+  jjnn j13, og_tdef             ; (deeper than there is room to come back from: nothing)
   jld j13, j1, ORGL
-  jst j13, j1, ORGQ2
+  jst j13, j4, ORGWK
+  jld j13, j1, ORGQ1
+  jst j13, j4, ORGWK + 8
+  jldi j13, 16
+  jadd j4, j4, j13
+  jst j4, j1, ORGWS
   jld j13, j3, ORGWT + 16
   jst j13, j1, ORGQ1
   jst j14, j1, ORGL
-  jldi j13, 2
-  jst j13, j1, ORGIN
   jjmp og_tdef
 og_t8:
   jldi j9, 0                    ; a place of hers: its four letters, a number in base fifteen
