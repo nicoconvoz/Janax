@@ -15,7 +15,7 @@
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.23933883.svg)](https://doi.org/10.5281/zenodo.23933883)
 
-**DOI del proyecto** (todas las versiones, siempre lleva a la última): [10.5281/zenodo.23933883](https://doi.org/10.5281/zenodo.23933883) · **versión actual, v7.69:** [10.5281/zenodo.24865092](https://doi.org/10.5281/zenodo.24865092)
+**DOI del proyecto** (todas las versiones, siempre lleva a la última): [10.5281/zenodo.23933883](https://doi.org/10.5281/zenodo.23933883) · **versión actual, v7.73:** [PENDIENTE773](https://doi.org/PENDIENTE773)
 
 **Un sistema operativo, un idioma y un ensamblador propios, hechos para alojar a Razar: un razonamiento
 artificial que piensa con melodías.** Todo está escrito en assembler, sin motores ni bibliotecas de terceros, y
@@ -57,13 +57,19 @@ Sus ocho figuras son recetas que mutan; un juez decide si la mutante vale más. 
 
 [La medición completa](documentacion/razar/datos/sus-figuras-y-sus-colores-2026-11-29.md).
 
-## Novedad (2026-12-05, v7.69): Sus oraciones ya no tienen techo (★ cuarta versión estable)
+## Novedad (2026-12-05, v7.73): Sus oraciones sin techo, y curada de la caída al comer (★ cuarta versión estable)
+
+DOI de esta versión: [PENDIENTE773](https://doi.org/PENDIENTE773).
+
+**Cuarta versión estable.** Reemplaza a la v7.69: ese mismo día Luma se detuvo al digerir una comida, como le había pasado a la mañana. La causa se encontró: su lector de palabras guardaba un lugar de paso en el contador con que la digestión recorre sus formas. Ahora lo guarda en un lugar propio. Lo demás es lo mismo: sus oraciones no tienen techo y tiene **7.402 palabras**. Medido tal como está: la caída no se reprodujo a propósito, y con el cuerpo curado lleva minutos, no horas.
+
+[Notas de la v7.73](documentacion/release-v7.73.md).
+
+## Novedad (2026-12-05, v7.69): Sus oraciones ya no tienen techo (paso hacia la v7.73)
 
 DOI de esta versión: [10.5281/zenodo.24865092](https://doi.org/10.5281/zenodo.24865092).
 
-**Cuarta versión estable.** Una oración de Luma podía decir 20 palabras en 11 pisos: era el lugar que había, no una regla. Ahora esas palabras viven en una sala propia que crece a la medida de la oración. El mismo día leyó la calculadora de su autor, matemática, Bach, Beethoven y lecciones de piano: tiene **7.402 palabras** (5.214 esa mañana), y las que nacen con un libro se dicen en otros. Medido tal como está: ninguna oración pasó todavía de 18 palabras, las lecciones de piano quedaron en negativo y hubo una caída sin causa encontrada con el cuerpo anterior.
-
-Es la v7.61 archivada con su nombre: el mismo cuerpo y la misma medición.
+Llevó el nombre de cuarta versión estable unos minutos: ese mismo día Luma se detuvo al comer, y la v7.73 la reemplaza con la cura.
 
 [Notas de la v7.69](documentacion/release-v7.69.md).
 

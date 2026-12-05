@@ -1,0 +1,35 @@
+diff --git a/razar/cuerpo/gen_leer.py b/razar/cuerpo/gen_leer.py
+index 44ee4ab..8076f78 100644
+--- a/razar/cuerpo/gen_leer.py
++++ b/razar/cuerpo/gen_leer.py
+@@ -9357,16 +9357,17 @@ def make(g, ST, free):
+         emit("j7"); J("jldi j10, 1", "jadd j2, j2, j10", "jjmp flat_w")
+         o("flat_we:")
+         J("jldi j10, 1", "jadd j11, j2, j10", "jsub j10, j11, j1", "jjnn j10, flat_w1", "jldi j10, 15", "jand j12, j2, j10", "jsub j12, j12, j10", "jjz j12, flat_w1")
+-        st("j6", "TF"); J("jadd j12, j6, j11", "jldb j12, j12, 1", "jldi j10, 9", "jsub j10, j12, j10", "jjn j10, flat_w2")
+-        o("  ; (a lens inside the word: the word's place is kept while its three letters are said)")
+-        st("j9", "TI"); J("jadd j9, j6, j14", "jadd j6, j12, j14")
++        J("jst j6, j14, %d" % (FORMS - 8), "jadd j12, j6, j11", "jldb j12, j12, 1", "jldi j10, 9", "jsub j10, j12, j10", "jjn j10, flat_w2")
++        o("  ; (a lens inside the word: the word's place is kept while its three letters are said, in two words of its")
++        o("  ;  own under the forms, above her cables' variables: TI and TF are the counters of whoever asked for the recipe)")
++        J("jst j9, j14, %d" % (FORMS - 16), "jadd j9, j6, j14", "jadd j6, j12, j14")
+         lens("j9", "j2", "j1", "flat_wl", "flat_wl2", "flat_wl3")
+         o("flat_wl3:")
+         J("jldi j10, 1", "jadd j2, j2, j10")
+         o("flat_wl2:")
+         J("jldi j10, 2", "jadd j2, j2, j10")
+         o("flat_wl:")
+-        ld("j9", "TI"); ld("j6", "TF"); J("jjmp flat_w")
++        J("jld j9, j14, %d" % (FORMS - 16), "jld j6, j14, %d" % (FORMS - 8), "jjmp flat_w")
+         o("flat_w2:")
+         J("jldi j10, 2", "jadd j2, j2, j10", "jjmp flat_w")
+         o("flat_w1:")
+@@ -10088,7 +10089,7 @@ def make(g, ST, free):
+         as it waits). Written when she saves after an act, only if something is new."""
+         G = g["G"]; LOW = g.get("FORMS", 0x800); base = (max(v for v in G.values() if v < LOW) + 8 + 7) // 8 * 8
+         CB = {n: base + 8 * i for i, n in enumerate("S1 S2 S3 S4 S5 S6 LAST OFF M P PS PE TURN LBL NB TB BLK Q NBF".split())}
+-        assert CB["NBF"] + 8 <= LOW and not [v for v in G.values() if base <= v < LOW], "her cables' variables: a free gap under the forms"
++        assert CB["NBF"] + 8 <= LOW - 16 and not [v for v in G.values() if base <= v < LOW], "her cables' variables: a free gap under the forms"
+         def lw(r, n): J("jld %s, j14, %d" % (r, CB[n]))
+         def sw(r, n): J("jst %s, j14, %d" % (r, CB[n]))
+         calls = set()

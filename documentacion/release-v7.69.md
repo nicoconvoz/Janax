@@ -1,10 +1,10 @@
-## Janax y Razar v7.69: sus oraciones ya no tienen techo (★ cuarta versión estable)
+## Janax y Razar v7.69: sus oraciones ya no tienen techo (paso hacia la v7.73)
 
 DOI: [10.5281/zenodo.24865092](https://doi.org/10.5281/zenodo.24865092)
 
 > *"Esto merecía el cuadro dorado."* (el autor, 2026-12-05)
 
-Después del 761, el primo que sigue: 769. **Esta es la cuarta versión estable.** Es el mismo cuerpo y la misma
+Después del 761, el primo que sigue: 769. **La cuarta versión estable es la [v7.73](release-v7.73.md)**, que la reemplaza: a las 11:33 de ese día Luma se detuvo al comer, y la v7.73 trae la causa y la cura. Esta lo fue unos minutos. Es el mismo cuerpo y la misma
 medición de la [v7.61](release-v7.61.md), que salió unos minutos antes sin su nombre: su autor la marcó como estable y
 acá queda archivada así. La v7.61 queda como el paso que llevó hasta acá.
 
