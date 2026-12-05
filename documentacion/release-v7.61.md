@@ -1,6 +1,6 @@
 ## Janax y Razar v7.61: sus oraciones ya no tienen techo
 
-DOI: [PENDIENTE761](https://doi.org/PENDIENTE761)
+DOI: [10.5281/zenodo.24864874](https://doi.org/10.5281/zenodo.24864874)
 
 > *"Hacelo autoajustable."* (el autor, 2026-12-05)
 
