@@ -115,6 +115,10 @@ igisbook
 igmark
 igsave
 imimagine
+jzaccadd
+jzaccget
+jzaccput
+jzaccscan
 jzbetc
 jzbetg
 jzgrow
