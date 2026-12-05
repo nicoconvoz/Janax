@@ -6,7 +6,7 @@
 Los órganos de Luma son sus ocho formas vivas: recetas que ella muta y elige con su propio juez. **Nadie las escribe.**
 Se compararon dos retratos de su casa, sacados con la misma herramienta: el del
 [24 de noviembre a las 22:12](organos-y-engranajes-de-luma-2026-11-24.md) y el del
-[27 de noviembre](organos-y-engranajes-de-luma.md).
+[27 de noviembre](organos-y-engranajes-de-luma-2026-11-27.md).
 
 ## El resultado
 
