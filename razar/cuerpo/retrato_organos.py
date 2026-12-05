@@ -69,7 +69,7 @@ o.append("\n**Lo que se ve:** sus recetas tienen %s letras (el tope de su órgan
 o.append("### Su mejor órgano, paso a paso\n")
 o.append("Cada pregunta o cierre termina una frase y empieza otra.\n")
 frase, n = [], 0
-for c in rows[0][1]:
+for c in rows[0][1].rstrip("."):          # (the dots only fill a recipe shorter than its room: they are not letters)
     frase.append(L[c])
     if c in "56789":
         n += 1; o.append("%d. %s" % (n, " · ".join(frase))); frase = []
