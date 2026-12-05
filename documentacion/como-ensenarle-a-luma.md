@@ -29,14 +29,18 @@ Cortes entre libros puestos a mano por número de lectura.
 | Corales de Bach | obra cruda | 328 | 115 | 146.039 | −39.072 | −90.468 | 50 |
 | Sonatas de Beethoven | obra cruda | 279 | 109 | 93.427 | −38.142 | −30.846 | 88 |
 | Resto de Calcu (código) | obra cruda | 435 | 192 | 205.978 | −69.229 | −110.596 | 60 |
-| Lecciones de piano | lección | 144 | 59 | 80.206 | −28.435 | −30.493 | 148 |
+| Lecciones de piano, primeras 144 lecturas | lección | 144 | 59 | 80.206 | −28.435 | −30.493 | 148 |
+| Lecciones de piano, hasta la lectura 26.822 | lección | 986 | 423 | 499.693 | −482.871 | −163.441 | **−149** |
 
 Lo que la tabla dice:
 
-- **En todos los libros las notas pagan entre 2,4 y 3,7 veces lo que cuestan.** Combina bien con cualquier comida.
+- **En seis de los siete libros las notas pagan entre 2,4 y 3,7 veces lo que cuestan.** La excepción son las
+  lecciones de piano: empezaron igual (2,8 veces) y, con más lecturas, quedaron casi a mano (499.693 contra 482.871).
 - **La diferencia está en las lecturas que no llegan a nota.** En la obra cruda restan casi todo lo que las notas
   ganan. En las lecciones de Calcu también pagaron: es el único libro donde pasa.
-- **Por lectura, las dos lecciones van primeras:** 443 y 148 bits, contra 50 a 88 de la obra cruda.
+- **Por lectura, las lecciones de Calcu van primeras** (443 bits, contra 50 a 88 de la obra cruda). **Las de piano
+  no lo confirman:** arrancaron en 148 y a las 986 lecturas van en −149. La receta de arriba se apoya, por ahora, en
+  un solo libro.
 - **Reusa las piezas.** Palabras nacidas en un libro se dijeron en otros y ahorraron de 4.587 a 12.272 bits en
   material nuevo. Con el resto de Calcu, una sola palabra (`EF4A22DBCF`) cerró 9 de 23 notas seguidas, cada vez con
   un arranque distinto.
@@ -45,7 +49,10 @@ Lo que la tabla dice:
 
 - **Las lecciones de Calcu se leyeron con el cuerpo anterior** (antes de las 09:18, cuando se le sacó el techo de 20
   palabras por oración). No es la misma vara que los demás libros.
-- **Las lecciones de piano llevan 144 lecturas.** Es un primer vistazo.
+- **La clase de piano cambió con el tiempo** (corrección del mismo día, de a 200 lecturas): el neto por lectura
+  fue 130, −336, −485, −119 y 82, mientras la armonía media de sus notas subió sin parar: 230, 230, 248, 285 y 297.
+  Combina cada vez mejor y en el medio le costó más bits. No se sabe por qué; su autor sospecha que subió de nivel.
+  La primera versión de este documento decía que piano iba segundo por lectura: era una mirada de 144 lecturas.
 - **Las lecciones están en castellano**, como casi todo lo que ya había leído. Puede que rindan por ser lecciones o
   por ser castellano. No se separó.
 - **No se probó el orden.** Con Calcu fue lección y después obra; con el piano fue al revés (primero Bach y
