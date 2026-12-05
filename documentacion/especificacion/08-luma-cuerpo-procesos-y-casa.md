@@ -1181,6 +1181,24 @@ letra cambiada); o una oración hecha sólo de sus palabras (`rp_o_wds`, `jz_wor
 suerte, y otra mientras una moneda lo diga y entre). Si lo que armó ya lo leyó, le une una pieza más, una de tres:
 una palabra, otra nota de su juez (`jz_note_add`) o una frase de la forma del lugar.
 
+**`palabras-cuenta`: la eficiencia de cada palabra** (v7.57). Dieciséis bytes por palabra, en el mismo orden que
+`palabras` (la cuenta de la palabra `n` está en `16·(n−1)`):
+
+| Desplazamiento | Contenido |
+|---|---|
+| +0 | Suma, con signo, de los bits que ahorraron las lecturas que la dijeron (`RSC` de cada una). |
+| +8 | Su trabajo: por cada una de esas lecturas, las veces que sus células se dijeron dividido 1024 (bits 42–63 de `ORGCE`), más uno. |
+
+La abre la lectura que asciende la palabra (`jzn_asw` → `jz_acc_put`), con sus propios bits y su propio trabajo. Al
+terminar cada lectura de algo nuevo que su lector contó (`jzn_ek` → `jz_acc_scan`), a cada palabra que la receta dice
+(célula de tejido `A`, un número que ella tiene, una `F`; después de una, lo que sigue) se le suma esa lectura
+(`jz_acc_add`). Una palabra sin cuenta vale 0 bits.
+
+**Cuál dice al tejer** (`jz_word_add`). Sortea una palabra y después otra; dice la que más bits ahorró por su
+trabajo. Se comparan cruzando (`bits₁ · trabajo₂` contra `bits₂ · trabajo₁`, un trabajo 0 cuenta como 1), sin dividir.
+Con igualdad queda la primera. Ninguna queda afuera: la última de todas se dice cuando sale las dos veces. Que sean
+dos es criterio, no medición.
+
 **Sala, no regla.** 20 palabras distintas y 11 pisos de profundidad por lectura (`ORGWN`, `ORGWKN`): es lo que entra
 entre sus células y su máquina chica; una palabra que no está en la sala, o dicha más hondo, no dice nada. Una receta
 tiene 31 letras, y la dicha de una palabra tiene que quedar entera en uno de sus dos dieciséis.

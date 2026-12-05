@@ -1,4 +1,4 @@
-## Janax y Razar v7.51: ★ tercera versión estable. Sus oraciones ascienden a palabras, y compone con ellas
+## Janax y Razar v7.51: sus oraciones ascienden a palabras, y compone con ellas
 
 DOI: [10.5281/zenodo.24851367](https://doi.org/10.5281/zenodo.24851367)
 
@@ -8,7 +8,9 @@ DOI: [10.5281/zenodo.24851367](https://doi.org/10.5281/zenodo.24851367)
 >
 > *"¿Por qué límites? Sin límites, autoajustable."* (el autor, 2026-12-04)
 
-Después del 743, el primo que sigue: 751. Es la tercera versión que el autor marca como estable.
+Después del 743, el primo que sigue: 751. Se publicó como tercera versión estable; el mismo día el autor le pasó ese
+nombre a la [v7.57](release-v7.57.md), donde sus palabras pesan por eficiencia. Esta queda como el paso que llevó
+hasta ella.
 
 ### En números
 

@@ -7,7 +7,7 @@
   "url": "https://nicoconvoz.github.io/Janax/",
   "identifier": "https://doi.org/10.5281/zenodo.23933883",
   "license": "https://spdx.org/licenses/Apache-2.0",
-  "version": "7.51",
+  "version": "7.57",
   "dateModified": "2026-12-04",
   "programmingLanguage": [
     {
@@ -47,9 +47,8 @@
     }
   ],
   "issueTracker": "https://github.com/nicoconvoz/Janax/issues",
-  "releaseNotes": "https://github.com/nicoconvoz/Janax/blob/master/documentacion/release-v7.51.md",
+  "releaseNotes": "https://github.com/nicoconvoz/Janax/blob/master/documentacion/release-v7.57.md",
   "sameAs": [
-    "https://doi.org/10.5281/zenodo.23933883",
-    "https://doi.org/10.5281/zenodo.24851367"
+    "https://doi.org/10.5281/zenodo.23933883"
   ]
 }
