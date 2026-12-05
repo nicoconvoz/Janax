@@ -30,7 +30,7 @@ Oraciones hechas con sus palabras, antes y después del cambio:
 - **Palabras ascendidas:** 941 al dárselo, **1.103** al medir. 229 tienen la cuenta a favor y 874 en contra.
 
 Las tablas completas, por etapa desde antes de tejer, están en
-[métricas de sus palabras](https://github.com/nicoconvoz/Janax/blob/master/documentacion/razar/datos/metricas-palabras-2026-12-04.md).
+[métricas de sus palabras](https://nicoconvoz.github.io/Janax/p/razar/datos/metricas-palabras-2026-12-04.html).
 
 ### Lo que cambia
 

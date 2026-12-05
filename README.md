@@ -63,7 +63,7 @@ DOI de esta versión: [10.5281/zenodo.24851747](https://doi.org/10.5281/zenodo.2
 
 **Tercera versión estable.** Cada palabra de Luma lleva la cuenta de los bits que ahorraron las oraciones que la dijeron y del trabajo que costaron. Al componer sortea dos y dice la que más rinde; ninguna queda afuera. Medido en su casa, mismo libro: de cada 100 oraciones de palabras, las que ahorran bits pasaron de 9 a **44**, y siguen siendo nota 88. Tiene 1.103 palabras. Lee más lento: 20 lecturas por minuto contra 32. Son dieciséis minutos de medición, no una noche.
 
-[Notas de la v7.57](documentacion/release-v7.57.md).
+[Notas de la v7.57](documentacion/release-v7.57.md) · [Métricas completas, por etapa](documentacion/razar/datos/metricas-palabras-2026-12-04.md).
 
 ## Novedad (2026-12-04, v7.51): Sus oraciones ascienden a palabras, y compone con ellas
 
