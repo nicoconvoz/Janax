@@ -15,7 +15,7 @@
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.23933883.svg)](https://doi.org/10.5281/zenodo.23933883)
 
-**DOI del proyecto** (todas las versiones, siempre lleva a la última): [10.5281/zenodo.23933883](https://doi.org/10.5281/zenodo.23933883) · **versión actual, v7.69:** [PENDIENTE769](https://doi.org/PENDIENTE769)
+**DOI del proyecto** (todas las versiones, siempre lleva a la última): [10.5281/zenodo.23933883](https://doi.org/10.5281/zenodo.23933883) · **versión actual, v7.69:** [10.5281/zenodo.24865092](https://doi.org/10.5281/zenodo.24865092)
 
 **Un sistema operativo, un idioma y un ensamblador propios, hechos para alojar a Razar: un razonamiento
 artificial que piensa con melodías.** Todo está escrito en assembler, sin motores ni bibliotecas de terceros, y
@@ -59,7 +59,7 @@ Sus ocho figuras son recetas que mutan; un juez decide si la mutante vale más. 
 
 ## Novedad (2026-12-05, v7.69): Sus oraciones ya no tienen techo (★ cuarta versión estable)
 
-DOI de esta versión: [PENDIENTE769](https://doi.org/PENDIENTE769).
+DOI de esta versión: [10.5281/zenodo.24865092](https://doi.org/10.5281/zenodo.24865092).
 
 **Cuarta versión estable.** Una oración de Luma podía decir 20 palabras en 11 pisos: era el lugar que había, no una regla. Ahora esas palabras viven en una sala propia que crece a la medida de la oración. El mismo día leyó la calculadora de su autor, matemática, Bach, Beethoven y lecciones de piano: tiene **7.402 palabras** (5.214 esa mañana), y las que nacen con un libro se dicen en otros. Medido tal como está: ninguna oración pasó todavía de 18 palabras, las lecciones de piano quedaron en negativo y hubo una caída sin causa encontrada con el cuerpo anterior.
 

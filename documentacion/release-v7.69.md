@@ -1,6 +1,6 @@
 ## Janax y Razar v7.69: sus oraciones ya no tienen techo (★ cuarta versión estable)
 
-DOI: [PENDIENTE769](https://doi.org/PENDIENTE769)
+DOI: [10.5281/zenodo.24865092](https://doi.org/10.5281/zenodo.24865092)
 
 > *"Esto merecía el cuadro dorado."* (el autor, 2026-12-05)
 
