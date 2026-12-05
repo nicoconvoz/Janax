@@ -1,6 +1,6 @@
 ## Janax y Razar v7.51: ★ tercera versión estable. Sus oraciones ascienden a palabras, y compone con ellas
 
-DOI: [PENDIENTE751](https://doi.org/PENDIENTE751)
+DOI: [10.5281/zenodo.24851367](https://doi.org/10.5281/zenodo.24851367)
 
 > *"El juez no tiene que medir fracasos o victorias: tiene que medir armonía y desentonaciones o convulsiones."*
 >
