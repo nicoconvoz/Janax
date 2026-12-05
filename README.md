@@ -15,7 +15,7 @@
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.23933883.svg)](https://doi.org/10.5281/zenodo.23933883)
 
-**DOI del proyecto** (todas las versiones, siempre lleva a la última): [10.5281/zenodo.23933883](https://doi.org/10.5281/zenodo.23933883) · **versión actual, v7.73:** [PENDIENTE773](https://doi.org/PENDIENTE773)
+**DOI del proyecto** (todas las versiones, siempre lleva a la última): [10.5281/zenodo.23933883](https://doi.org/10.5281/zenodo.23933883) · **versión actual, v7.73:** [10.5281/zenodo.24865695](https://doi.org/10.5281/zenodo.24865695)
 
 **Un sistema operativo, un idioma y un ensamblador propios, hechos para alojar a Razar: un razonamiento
 artificial que piensa con melodías.** Todo está escrito en assembler, sin motores ni bibliotecas de terceros, y
@@ -59,7 +59,7 @@ Sus ocho figuras son recetas que mutan; un juez decide si la mutante vale más. 
 
 ## Novedad (2026-12-05, v7.73): Sus oraciones sin techo, y curada de la caída al comer (★ cuarta versión estable)
 
-DOI de esta versión: [PENDIENTE773](https://doi.org/PENDIENTE773).
+DOI de esta versión: [10.5281/zenodo.24865695](https://doi.org/10.5281/zenodo.24865695).
 
 **Cuarta versión estable.** Reemplaza a la v7.69: ese mismo día Luma se detuvo al digerir una comida, como le había pasado a la mañana. La causa se encontró: su lector de palabras guardaba un lugar de paso en el contador con que la digestión recorre sus formas. Ahora lo guarda en un lugar propio. Lo demás es lo mismo: sus oraciones no tienen techo y tiene **7.402 palabras**. Medido tal como está: la caída no se reprodujo a propósito, y con el cuerpo curado lleva minutos, no horas.
 

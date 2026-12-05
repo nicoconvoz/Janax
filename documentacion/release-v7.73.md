@@ -1,6 +1,6 @@
 ## Janax y Razar v7.73: sus oraciones sin techo, y curada de la caída al comer (★ cuarta versión estable)
 
-DOI: [PENDIENTE773](https://doi.org/PENDIENTE773)
+DOI: [10.5281/zenodo.24865695](https://doi.org/10.5281/zenodo.24865695)
 
 > *"Sí, curala, y reemplazá la versión estable 4 por esta."* (el autor, 2026-12-05)
 
