@@ -1199,15 +1199,19 @@ trabajo. Se comparan cruzando (`bits₁ · trabajo₂` contra `bits₂ · trabaj
 Con igualdad queda la primera. Ninguna queda afuera: la última de todas se dice cuando sale las dos veces. Que sean
 dos es criterio, no medición.
 
-**Sala, no regla.** 20 palabras distintas y 11 pisos de profundidad por lectura (`ORGWN`, `ORGWKN`): es lo que entra
-entre sus células y su máquina chica; una palabra que no está en la sala, o dicha más hondo, no dice nada. Una receta
+**Sin techo (2026-12-05).** Las palabras que dice una oración, y las que esas dicen, viven en una sala propia que
+el cuerpo pide al núcleo (pedido 2): empieza con cuatro lugares (criterio) y se duplica cuando se llena. El lector nace
+con ella como dote (pedido 22, su sala 1). En sus datos iniciales quedan sólo tres celdas: dónde están (`ORGWT`),
+cuántas son (`ORGWN`) y dónde empiezan los pisos (`ORGWK`), que siguen a las palabras en la misma sala. Una palabra
+sólo dice palabras anteriores, así que los pisos nunca pasan de la cantidad de palabras: esa cuenta es su único límite.
+Hasta la v7.57 eran 20 palabras y 11 pisos fijos; medido ese día en su casa, llegaba a 18 y a 10. Una receta
 tiene 31 letras, y la dicha de una palabra tiene que quedar entera en uno de sus dos dieciséis.
 
 **Criterio, no medición:** el uno de tres de dónde empieza, el uno de tres de qué pieza une, la moneda con que suma
 otra palabra y las 64 vueltas de suerte con que busca un tramo.
 
 **No verificado:** cuánto se alarga una lectura cuando una palabra dice palabras que dicen palabras; nada lo acota
-salvo los 11 pisos.
+salvo la cantidad de palabras de la oración.
 
 ### 8.9 Archivos de las criaturas (`vida-*`)
 

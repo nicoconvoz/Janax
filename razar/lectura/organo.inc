@@ -120,12 +120,14 @@ ORGT  = 7F00h                   ; the words: 8 x {its first sixteen letters, the
 ; kept in ORGWK and taken up again when it ends. The cell still carries, as before. Without a number and its F in the
 ; same sixteen it is the cell that only carries, and no letter is taken. Who launches this reader puts here the
 ; words the sentence says and the ones those say (gen_leer.py: r_read_launch): {its number, its first sixteen
-; letters, the ones beyond}. ROOM, NOT RULE: ORGWN words and ORGWKN / 16 floors are what fits between her cells and
-; her little machine (7AC0h to 7D80h); a word that is not here, or one said deeper, says nothing.
-ORGWT = 7AC0h
-ORGWN = 20
-ORGWK = 7CA0h                   ; who said the word being read: {what was left of its letters, what waited after them}
-ORGWKN = 176                    ; (eleven floors)
+; letters, the ones beyond}, in a room of their own, AS LARGE AS THE SENTENCE ASKS (it came with this reader as its
+; dowry): here are only where that room is, how many words it holds and where its floors start. A word only says
+; words older than itself, so the floors never pass the words: that count is their only limit. A word that is not
+; there says nothing; with no room (0 words) none does.
+ORGWT = 7AC0h                   ; where the words are (an address in another room; 0 with none)
+ORGWN = 7AC8h                   ; how many
+ORGWK = 7AD0h                   ; where the floors start: who said the word being read {what was left of its letters,
+                                ; what waited after them}, sixteen bytes a floor
 ORGWS = 7D78h                   ; how deep she is, times 16
 ORGGT0 = 4380h                  ; (a gear, counted from its number times 80h; its instructions)
 ORGGT1 = 4388h
@@ -312,9 +314,11 @@ og_pop3:
   jldi j13, 16
   jsub j14, j14, j13
   jst j14, j1, ORGWS
-  jld j13, j14, ORGWK + 8
+  jld j13, j1, ORGWK
+  jadd j14, j14, j13
+  jld j13, j14, 8
   jst j13, j1, ORGQ1
-  jld j13, j14, ORGWK
+  jld j13, j14, 0
   jst j13, j1, ORGL
   jjmp og_lap
 og_more:
@@ -601,10 +605,11 @@ og_tA_e:
   jst j13, j1, ORGL             ; it is one: its number is taken
   jld j14, j1, ORGIN            ; (inside one of her forms a word says nothing, as E there)
   jjnz j14, og_tdef
-  jldi j4, ORGWN
-  jldi j3, 0
+  jld j4, j1, ORGWN             ; (the words this sentence was given: none, and it says nothing)
+  jjz j4, og_tdef
+  jld j3, j1, ORGWT
 og_tA_s:
-  jld j14, j3, ORGWT
+  jld j14, j3, 0
   jsub j14, j14, j9
   jjz j14, og_tA_f
   jldi j1, 24
@@ -614,21 +619,25 @@ og_tA_s:
   jjnz j4, og_tA_s
   jjmp og_tdef                  ; (a word she was not given: nothing)
 og_tA_f:
-  jld j14, j3, ORGWT + 8
+  jld j14, j3, 8
   jjz j14, og_tdef
   jldi j1, 0                    ; who says it is kept (what is left of its letters, what waits after them) and the
   jld j4, j1, ORGWS             ; word is read as a sentence is: its forms open, and a word it says is said the same
-  jldi j13, ORGWKN
+  jld j13, j1, ORGWN
+  jldi j9, 4
+  jshl j13, j13, j9
   jsub j13, j4, j13
-  jjnn j13, og_tdef             ; (deeper than there is room to come back from: nothing)
+  jjnn j13, og_tdef             ; (as deep as it has words: only a word that said itself gets here, and it says nothing)
+  jld j9, j1, ORGWK
+  jadd j9, j9, j4
   jld j13, j1, ORGL
-  jst j13, j4, ORGWK
+  jst j13, j9, 0
   jld j13, j1, ORGQ1
-  jst j13, j4, ORGWK + 8
+  jst j13, j9, 8
   jldi j13, 16
   jadd j4, j4, j13
   jst j4, j1, ORGWS
-  jld j13, j3, ORGWT + 16
+  jld j13, j3, 16
   jst j13, j1, ORGQ1
   jst j14, j1, ORGL
   jjmp og_tdef

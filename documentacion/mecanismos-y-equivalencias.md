@@ -1278,11 +1278,11 @@ palabra no es un texto que se copia sino una receta que **se ejecuta**: su lecto
 ## 6.4 Decir una palabra por su número
 `organo.inc:564` (`og_tA`), pila `ORGWK` (`organo.inc:127`) — una célula de tejido `A`, el número en base 8 con la
 cifra más alta primero, y una `F`. Su lector abre la palabra como una oración, y una palabra puede decir palabras
-anteriores a ella; quién llamó a quién queda en una pila de once pisos.
+anteriores a ella; quién llamó a quién queda en una pila que tiene un piso por cada palabra de la oración.
 
 🟦 **Conocido.** Es una **llamada a subrutina por índice** con pila de retorno, y el número es un **entero de largo
-variable**. La recursión sólo hacia palabras anteriores es la del diccionario de LZ78. Sala, no regla: once pisos y
-veinte palabras por lectura.
+variable**. La recursión sólo hacia palabras anteriores es la del diccionario de LZ78. Desde el 2026-12-05 no hay tope: las palabras de
+la oración viajan al lector en una sala propia que crece al doble cuando se llena (antes: veinte palabras y once pisos).
 
 ## 6.5 Componer oraciones hechas sólo de sus palabras
 `gen_leer.py:9750` (`rp_o_wds`) — dónde empieza a componer es una de tres, por su suerte: la receta que tenía, un tramo
