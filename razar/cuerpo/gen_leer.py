@@ -151,8 +151,10 @@ HER JUDGE, WOVEN BY HER (the Capitan, 2026-12-04: "que autoteja su propio juez")
       pays is still learned by each cell (kept, not bet on).
     - the duel is the same: of two thoughts, one time in two she reads the one it expects more harmony of.
     - THE GEAR IS RESCUED: when she composes a recipe with a letter changed, one time in two she takes instead a
-      stretch of her judge that is a note (awake in her harmony, adding to what it hears), ALONE, as a recipe: the
-      rest is left. The exam in bits still says what lives in her body.
+      stretch of her judge awake in her harmony. A note (adding to what it hears) is taken ALONE, as a recipe: the
+      rest is left. One that convulses goes TO THE RECYCLER, NOT TO THE WASTE ("al reciclador, no a la basura, porque
+      A9 convulsiona pero AB19 quizas no"): it is the one a letter is changed in, put in or taken out of, and it is
+      tried again. No cell of her judge is ever taken out. The exam in bits still says what lives in her body.
     - it is born knowing what she already read ("aplica el nuevo juez sobre lo analizado"): every reading kept in
       "armonia" is given to its own rule before it is hers (acorde_siembra.py), so it does not start from nothing.
   Measured in her before it was built (armonia_confirma.py, 1,798 readings not looked at before): with half her cells
@@ -954,20 +956,23 @@ def make(g, ST, free):
         J("jret")
         o("jz_rescue:                      ; THE HARMONIC GEAR IS RESCUED (the Capitan, 2026-12-04: \"si un fragmento de la receta es")
         o("                                ; armonico y el resto es basura se rescata el engranaje y se deja lo que no sirve\"):")
-        o("                                ; -> j0 = 1 and RREC = a stretch of her judge that is a note (awake in her harmony, and")
-        o("                                ; what it adds to what it hears is above 0), ALONE, as a recipe; 0: none found in a")
-        o("                                ; round of her luck (64 places of its table: criterion, as her other rounds)")
+        o("                                ; -> RREC = a stretch of her judge awake in her harmony, ALONE, as a recipe, and j0 = 1")
+        o("                                ; if it is a note (what it adds to what it hears is above 0) or 2 if it convulses")
+        o("                                ; (below 0: for the recycler); 0 and RREC as it was: none found in a round of her luck")
+        o("                                ; (64 places of its table: criterion, as her other rounds). None is ever taken out")
         J("jcall jz_room"); jl("j1", JZ_DEAD); J("jjnz j1, jzq_no"); jl("j1", JZ_C); J("jjz j1, jzq_no", "jldi j1, 64"); js("j1", JZ_X2)
         o("jzq_l:")
         jl("j1", JZ_M); J("jldi j10, 1", "jadd j1, j1, j10", "jcall r_randmod", "jldi j10, %d" % JZ_ENT, "jmul j8, j0, j10"); jl("j1", JZ_T); J("jadd j8, j8, j1")
-        J("jld j3, j8, 0", "jjz j3, jzq_n", "jld j1, j8, 48", "jjn j1, jzq_n", "jjz j1, jzq_n", "jld j1, j8, 40", "jjn j1, jzq_n", "jjz j1, jzq_n", "jld j4, j8, 8")
+        J("jld j3, j8, 0", "jjz j3, jzq_n", "jld j1, j8, 48", "jjn j1, jzq_n", "jjz j1, jzq_n", "jld j1, j8, 40", "jjz j1, jzq_n", "jldi j9, 1", "jjnn j1, jzq_k", "jldi j9, 2")
+        o("jzq_k:")
+        J("jld j4, j8, 8")
         li("j7", B + RREC); J("jst j14, j7, 0", "jst j14, j7, 8", "jst j14, j7, 16", "jst j14, j7, 24", "jldi j2, 0")
         o("jzq_w:")
         J("jjnz j3, jzq_w1", "jjz j4, jzq_wd", "jadd j3, j4, j14", "jldi j4, 0")
         o("jzq_w1:")
         J("jldi j10, 15", "jand j1, j3, j10", "jldi j10, 4", "jshr j3, j3, j10", "jldi j10, 1", "jadd j2, j2, j10", "jadd j5, j7, j2", "jstb j1, j5, 0", "jjmp jzq_w")
         o("jzq_wd:")
-        J("jstb j2, j7, 0", "jldi j0, 1", "jret")
+        J("jstb j2, j7, 0", "jadd j0, j9, j14", "jret")
         o("jzq_n:")
         jl("j1", JZ_X2); J("jldi j10, 1", "jsub j1, j1, j10"); js("j1", JZ_X2); J("jjnz j1, jzq_l")
         o("jzq_no:")
@@ -9553,10 +9558,11 @@ def make(g, ST, free):
         gl("j1", GENOME); gs("j1", RGEN); J("jldi j1, 64"); gs("j1", T1)
         o("rp_o_lap:")
         J("jcall r_read_place"); gl("j4", RJF); rrec_form("j4"); J("jcall r_branch")
-        o("  ; (one time in two, criterion: a gear her judge rescued, alone, in place of a recipe with a letter changed; the")
-        o("  ; exam says if it lives, and her other thoughts grow from it. None found: the letter, as always)")
-        J("jldi j1, 2", "jcall r_randmod", "jjz j0, rp_o_mut", "jcall jz_rescue", "jjnz j0, rp_o_try")
-        gl("j4", RJF); rrec_form("j4"); J("jcall r_branch")
+        o("  ; (one time in two, criterion: a gear of her judge in place of that recipe. A note is rescued ALONE, as it is.")
+        o("  ; One that convulses goes TO THE RECYCLER, NOT TO THE WASTE (the Capitan, 2026-12-04: \"al reciclador, no a la")
+        o("  ; basura, porque A9 convulsiona pero AB19 quizas no\"): it is the one a letter is changed in, put in or taken")
+        o("  ; out of, and tried again. The exam says what lives. None found: the recipe she had, as always)")
+        J("jldi j1, 2", "jcall r_randmod", "jjz j0, rp_o_mut", "jcall jz_rescue", "jldi j10, 1", "jsub j10, j0, j10", "jjz j10, rp_o_try")
         o("rp_o_mut:")
         J("jldi j1, 3", "jcall r_randmod"); gs("j0", T2)
         li("j7", B + RREC); J("jldb j3, j7, 0", "jjz j3, rp_o_next")
