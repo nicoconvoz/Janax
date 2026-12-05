@@ -58,6 +58,8 @@ Cada pregunta o cierre termina una frase y empieza otra.
 9. mira la 3.ª · dice una forma suya o mete una célula · mira la 4.ª · dice una forma suya o mete una célula · **pregunta** la 1.ª
 10. dice una forma suya o mete una célula · mira la 1.ª palabra · **pregunta** la 4.ª
 
+Sus órganos de esa noche, leídos uno por uno: [sus ocho órganos, abiertos](sus-ocho-organos-abiertos-2026-12-05.md).
+
 Retratos anteriores: [27 de noviembre](organos-y-engranajes-de-luma-2026-11-27.md), [24 de noviembre](organos-y-engranajes-de-luma-2026-11-24.md).
 
 ## 3. Sus engranajes: los legos de su propio código

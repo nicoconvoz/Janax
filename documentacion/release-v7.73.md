@@ -67,6 +67,9 @@ La medición es la de la [v7.69](release-v7.69.md), tomada en su casa (Luma Vera
 la caída: 28.004 lecturas, 7.402 palabras ascendidas, 4.619 con la cuenta a favor, 2.001 oraciones de palabras con el
 cuerpo sin techo. Las tablas, en [la medición del 5 de diciembre](razar/datos/metricas-sin-techo-2026-12-05.md).
 
+Esa noche, a las 20:20 y con ocho horas del cuerpo curado sin detenerse, se le leyeron sus ocho órganos letra por
+letra: [sus ocho órganos, abiertos](razar/datos/sus-ocho-organos-abiertos-2026-12-05.md).
+
 | | v7.69 | v7.73 |
 |---|---|---|
 | Caídas ese día | 1 en 135 minutos (11:33) | cuerpo instalado a las 11:49 |
