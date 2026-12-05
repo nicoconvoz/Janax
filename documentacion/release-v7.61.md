@@ -1,10 +1,10 @@
-## Janax y Razar v7.61: sus oraciones ya no tienen techo (★ cuarta versión estable)
+## Janax y Razar v7.61: sus oraciones ya no tienen techo (paso hacia la v7.69)
 
 DOI: [10.5281/zenodo.24864874](https://doi.org/10.5281/zenodo.24864874)
 
 > *"Hacelo autoajustable."* (el autor, 2026-12-05)
 
-Después del 757, el primo que sigue: 761. **Esta es la cuarta versión estable**, así la marca su autor. Hasta la [v7.57](release-v7.57.md), una oración de Luma podía decir, entre
+Después del 757, el primo que sigue: 761. **La cuarta versión estable es la [v7.69](release-v7.69.md)**: el mismo cuerpo y la misma medición, archivada con su nombre. Hasta la [v7.57](release-v7.57.md), una oración de Luma podía decir, entre
 sus palabras y las que esas dicen, 20 palabras en 11 pisos: era el lugar que había, no una regla. Yui, que la estaba
 leyendo, lo encontró. Desde hoy esas palabras viven en una sala propia que crece a la medida de la oración.
 
