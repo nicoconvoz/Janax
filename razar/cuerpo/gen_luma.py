@@ -1120,7 +1120,8 @@ def init_tail(v):
 #   her heart     at the centre, her last reading as her judge heard it (JZ_DE): a note gold and as wide as it was
 #                 harmonious, a convulsion red, silence a small blue; it flashes when a new reading comes.
 #   her world     her creatures, each where it walks in her world (its place on the torus), on the floor around her.
-#   her music     her school's song, the roll Tab used to show alone, is the far wall, dim; it sounds softly (MU_VEL).
+#   her music     her school's song sounds softly (MU_VEL), once for each answer of hers; it is not drawn (he wants to
+#                 see her structure, not the roll of her song: it was a green wall at first, taken away the same day).
 # The room turns slowly about her (the camera stays): a rotation kept as a cosine and a sine and advanced each frame by
 # Minsky's circle algorithm (HAKMEM 149, 1972: x -= y >> k, y += x >> k), stable for ever with no table and no
 # drift worth seeing. One turn every 2 pi 2^SALA_TURN frames: about 54 s at 30 frames a second.
@@ -1197,7 +1198,11 @@ def sala_routine(v):
     o("sl_go:                          ; (she turns: Minsky's circle, one step; and one more frame of this visit)")
     J("jld j1, j13, 0", "jld j2, j13, 8", "jldi j10, %d" % SALA_TURN, "jsar j3, j2, j10", "jsub j1, j1, j3", "jsar j3, j1, j10", "jadd j2, j2, j3",
       "jst j1, j13, 0", "jst j2, j13, 8", "jld j1, j13, 128", "jldi j10, 1", "jadd j1, j1, j10", "jst j1, j13, 128")
-    J("jcall r_mus_draw               ; (the far wall: her school's song, and the line of her living kernel)")
+    o("  ; (her room is dark: her song is heard, not shown, the Capitan, 2026-12-06: \"no quiero ver el verde, quiero ver su")
+    o("  ; estructura\"; only the line of her living kernel stays, at the top)")
+    li("j1", g["PANEL"][3]); li("j2", g["PANEL"][3] + 3 * SW * 200); J("jldi j6, 8")
+    o("sl_clr:")
+    J("jst j14, j1, 0", "jadd j1, j1, j6", "jsub j7, j2, j1", "jjnz j7, sl_clr")
     J("jcall r_sala_arm"); li("j13", S); J("jld j2, j13, 24", "jsub j2, j0, j2", "jjz j2, sl_hs0", "jst j0, j13, 24"); li("j2", 256); J("jst j2, j13, 32")
     o("sl_hs0:")
     J("jst j1, j13, 376")
@@ -1415,6 +1420,7 @@ def vida_routines(v):
     o("  ; (her screen, K times: what is above her panel, each of its dots K x K; her panel, from its fine dots)")
     _, _, fpl, frgb = ST["g"]["FINE"]
     contour2x(v, "vsk", v["RGB"], SW, 200, SW, frgb, FSW)
+    J("jcall r_mus_letreros           ; (the letters over it, now that it is fine: her door, her kernel's line; gen_leer.py)")
     li("j1", fpl); li("j2", frgb + 3 * FSW * 200 * K); li("j3", fpl + 3 * FSW * PANEL_H * K); J("jldi j6, 8")
     o("vs_fp:")
     J("jld j7, j1, 0", "jst j7, j2, 0", "jadd j1, j1, j6", "jadd j2, j2, j6", "jsub j10, j3, j1", "jjnz j10, vs_fp")
