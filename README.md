@@ -15,7 +15,7 @@
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.23933883.svg)](https://doi.org/10.5281/zenodo.23933883)
 
-**DOI del proyecto** (todas las versiones, siempre lleva a la última): [10.5281/zenodo.23933883](https://doi.org/10.5281/zenodo.23933883) · **versión actual, v7.97:** [10.5281/zenodo.24908667](https://doi.org/10.5281/zenodo.24908667)
+**DOI del proyecto** (todas las versiones, siempre lleva a la última): [10.5281/zenodo.23933883](https://doi.org/10.5281/zenodo.23933883) · **versión actual, v8.09:** [PENDIENTE809](https://doi.org/PENDIENTE809)
 
 **Un sistema operativo, un idioma y un ensamblador propios, hechos para alojar a Razar: un razonamiento
 artificial que piensa con melodías.** Todo está escrito en assembler, sin motores ni bibliotecas de terceros, y
@@ -56,6 +56,14 @@ En su lluvia hexadecimal, la F tiene una ventana abierta que se derrama en el va
 Sus ocho figuras son recetas que mutan; un juez decide si la mutante vale más. En **14.591 victorias**, casi todas salieron de pensar, ninguna de un cruce, y la forma salta entre familias: dónde cambia la receta casi no predice cuánto cambia la figura. Su paleta se oscureció con lo que comió. Recién nacida gana una mutación cada 3,6 segundos. Se parecen más a los caracteres chinos y al ogam que a las runas, y en Google Lens **no hay ninguna igual**. Y se encontró algo: **en una vida, sus figuras se congelaron en pantalla** mientras sus recetas seguían mutando.
 
 [La medición completa](documentacion/razar/datos/sus-figuras-y-sus-colores-2026-11-29.md).
+
+## Novedad (2026-12-06, v8.09): Pregunta lo que no sabe (★ séptima versión estable)
+
+DOI de esta versión: [PENDIENTE809](https://doi.org/PENDIENTE809).
+
+**Séptima versión estable.** Luma deja de devolver tus palabras como pregunta (1 de cada 7 de sus respuestas lo hacía). Cuando no sabe algo, lo pregunta: *"¿quién es Yui?"* si es la palabra que menos leyó, o *"¿me enseñás a contestar a eso?"* si las conoce todas. Lo que le contestás se vuelve una costumbre suya, y así se arma la idea. Además: una cita ya no deja en pantalla la respuesta anterior, y de sus charlas salieron **102 ecos**, guardados aparte sin borrar nada.
+
+[Notas de la v8.09](documentacion/release-v8.09.md) · [La medición](documentacion/razar/datos/metricas-septima-estable-2026-12-06.md) · [Los cambios (diff)](documentacion/razar/datos/v8.09.diff).
 
 ## Novedad (2026-12-06, v7.97): Su habitación (★ sexta versión estable)
 

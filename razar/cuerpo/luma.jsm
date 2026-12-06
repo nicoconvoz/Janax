@@ -10490,52 +10490,52 @@ rc_colour:
   jjnz j10, rc_colour
   jret
 ; ---- station 0: references that do not reach from where they are (gen_leer.py, reach)
-fr0_r_tramo_add:
-  jjmp fr1_r_tramo_add
-fr0_v_event:
-  jjmp fr1_v_event
-fr0_r_flujo_trial:
-  jjmp fr1_r_flujo_trial
-fr0_fr_nomem:
-  jjmp fr1_fr_nomem
-fr0_r_read_seat:
-  jjmp fr1_r_read_seat
-fr0_r_char:
-  jjmp fr1_r_char
-fr0_r_read_end:
-  jjmp fr1_r_read_end
-fr0_r_mus_init:
-  jjmp fr1_r_mus_init
-fr0_r_free_load:
-  jjmp fr1_r_free_load
-fr0_r_read_max:
-  jjmp fr1_r_read_max
-fr0_v_init:
-  jjmp fr1_v_init
 fr0_v_frame:
   jjmp fr1_v_frame
-fr0_r_read_poll:
-  jjmp fr1_r_read_poll
-fr0_r_gustos_load:
-  jjmp fr1_r_gustos_load
-fr0_r_free:
-  jjmp fr1_r_free
-fr0_r_read_cand:
-  jjmp fr1_r_read_cand
 fr0_r_host_eat:
   jjmp fr1_r_host_eat
-fr0_r_dlg_mind:
-  jjmp fr1_r_dlg_mind
-fr0_r_busca:
-  jjmp fr1_r_busca
-fr0_v_show:
-  jjmp fr1_v_show
-fr0_v_meal:
-  jjmp fr1_v_meal
 fr0_r_cable_init:
   jjmp fr1_r_cable_init
+fr0_v_meal:
+  jjmp fr1_v_meal
+fr0_r_mus_init:
+  jjmp fr1_r_mus_init
+fr0_r_read_cand:
+  jjmp fr1_r_read_cand
+fr0_r_gustos_load:
+  jjmp fr1_r_gustos_load
+fr0_v_init:
+  jjmp fr1_v_init
+fr0_r_read_seat:
+  jjmp fr1_r_read_seat
+fr0_r_free_load:
+  jjmp fr1_r_free_load
+fr0_fr_nomem:
+  jjmp fr1_fr_nomem
+fr0_r_read_max:
+  jjmp fr1_r_read_max
+fr0_r_busca:
+  jjmp fr1_r_busca
+fr0_v_event:
+  jjmp fr1_v_event
+fr0_r_tramo_add:
+  jjmp fr1_r_tramo_add
+fr0_r_read_end:
+  jjmp fr1_r_read_end
 fr0_r_cable:
   jjmp fr1_r_cable
+fr0_v_show:
+  jjmp fr1_v_show
+fr0_r_flujo_trial:
+  jjmp fr1_r_flujo_trial
+fr0_r_free:
+  jjmp fr1_r_free
+fr0_r_char:
+  jjmp fr1_r_char
+fr0_r_dlg_mind:
+  jjmp fr1_r_dlg_mind
+fr0_r_read_poll:
+  jjmp fr1_r_read_poll
 r_colour:                       ; the form j9: its hue (its slot) at 0.6 + 0.4 worth / best; grey when it rests
   jst j1, j14, 1880
   jldi j1, 207
@@ -19163,10 +19163,10 @@ r_read_init:
   jldi j6, 019Fh
   jshi j6, 0
   jld j1, j6, 01540h
-  jldi j2, 02ABh
-  jshi j2, 02C9Fh
-  jshi j2, 0BCA9h
-  jshi j2, 0D099h
+  jldi j2, 0110Bh
+  jshi j2, 040E0h
+  jshi j2, 043FEh
+  jshi j2, 066B7h
   jsub j3, j1, j2
   jjz j3, ri_same
   jldi j6, 019Fh
@@ -32717,7 +32717,7 @@ dpc_w0:
   jshi j6, 0
   jld j6, j6, 01D68h
   jst j1, j6, 31344
-  jcall r_winfo
+  jcall fr1_r_winfo
   jldi j10, 2
   jsub j10, j2, j10
   jjn j10, dpc_w
@@ -32953,7 +32953,7 @@ dpc_b:
   jst j8, j6, 31456
   jld j4, j8, 32
   jldi j0, 1
-  jcall r_winfo
+  jcall fr1_r_winfo
   jldi j6, 019Fh
   jshi j6, 0
   jld j6, j6, 01D68h
@@ -41534,145 +41534,6 @@ pna_c:
   jldi j10, 1
   jst j10, j14, 0210h
   jret
-; ---- station 1: references that do not reach from where they are (gen_leer.py, reach)
-fr1_r_alloc:
-  jjmp r_alloc
-fr1_r_read_all:
-  jjmp r_read_all
-fr1_r_tramo_add:
-  jjmp r_tramo_add
-fr1_r_read_add:
-  jjmp r_read_add
-fr1_l_ring:
-  jjmp l_ring
-fr1_r_rec_org:
-  jjmp r_rec_org
-fr1_r_flujo_trial:
-  jjmp r_flujo_trial
-fr1_jz_note_add:
-  jjmp jz_note_add
-fr1_r_char:
-  jjmp r_char
-fr1_r_dlg_write:
-  jjmp r_dlg_write
-fr1_bw_letter:
-  jjmp bw_letter
-fr1_r_get_num:
-  jjmp r_get_num
-fr1_r_put_num:
-  jjmp r_put_num
-fr1_r_glyph:
-  jjmp r_glyph
-fr1_r_read_get:
-  jjmp r_read_get
-fr1_r_recompute:
-  jjmp r_recompute
-fr1_v_init:
-  jjmp fr2_v_init
-fr1_r_cable:
-  jjmp fr2_r_cable
-fr1_r_winfo:
-  jjmp r_winfo
-fr1_r_open:
-  jjmp r_open
-fr1_v_event:
-  jjmp fr2_v_event
-fr1_jz_learn:
-  jjmp jz_learn
-fr1_r_file:
-  jjmp r_file
-fr1_r_tried:
-  jjmp r_tried
-fr1_r_hash:
-  jjmp r_hash
-fr1_fr_nomem:
-  jjmp fr2_fr_nomem
-fr1_r_read_place:
-  jjmp r_read_place
-fr1_r_cable_flush:
-  jjmp fr2_r_cable_flush
-fr1_r_free:
-  jjmp fr2_r_free
-fr1_r_read_seat:
-  jjmp fr2_r_read_seat
-fr1_cm_seen:
-  jjmp cm_seen
-fr1_r_randmod:
-  jjmp r_randmod
-fr1_r_get_rec:
-  jjmp r_get_rec
-fr1_r_fit_cost:
-  jjmp r_fit_cost
-fr1_r_read_end:
-  jjmp r_read_end
-fr1_r_sala_arm:
-  jjmp r_sala_arm
-fr1_r_tocar:
-  jjmp r_tocar
-fr1_r_receta:
-  jjmp r_receta
-fr1_jz_rescue:
-  jjmp jz_rescue
-fr1_r_host_eat:
-  jjmp r_host_eat
-fr1_r_busca:
-  jjmp r_busca
-fr1_r_mus_init:
-  jjmp r_mus_init
-fr1_l_ring_open:
-  jjmp l_ring_open
-fr1_jz_betc:
-  jjmp jz_betc
-fr1_r_get_hex:
-  jjmp r_get_hex
-fr1_r_txt:
-  jjmp r_txt
-fr1_r_rec_key:
-  jjmp r_rec_key
-fr1_r_free_load:
-  jjmp r_free_load
-fr1_jz_room:
-  jjmp jz_room
-fr1_r_read_max:
-  jjmp r_read_max
-fr1_jz_word_add:
-  jjmp jz_word_add
-fr1_r_judge:
-  jjmp r_judge
-fr1_r_read_cand:
-  jjmp r_read_cand
-fr1_v_frame:
-  jjmp fr2_v_frame
-fr1_r_tone_count:
-  jjmp r_tone_count
-fr1_r_read_poll:
-  jjmp r_read_poll
-fr1_r_flat:
-  jjmp r_flat
-fr1_r_gustos_load:
-  jjmp r_gustos_load
-fr1_r_colour:
-  jjmp r_colour
-fr1_r_set_hue:
-  jjmp r_set_hue
-fr1_r_put_rec:
-  jjmp r_put_rec
-fr1_ul_cmp:
-  jjmp ul_cmp
-fr1_r_dlg_mind:
-  jjmp r_dlg_mind
-fr1_v_show:
-  jjmp fr2_v_show
-fr1_r_gesture:
-  jjmp r_gesture
-fr1_v_meal:
-  jjmp fr2_v_meal
-fr1_r_org_rec:
-  jjmp r_org_rec
-fr1_r_plot:
-  jjmp r_plot
-fr1_r_cable_init:
-  jjmp fr2_r_cable_init
 pna_go:
   jldi j6, 019Fh
   jshi j6, 0
@@ -41807,6 +41668,147 @@ pnd_sn:
   jldi j10, 1
   jst j10, j14, 0210h
   jjmp pnd_r
+; ---- station 1: references that do not reach from where they are (gen_leer.py, reach)
+fr1_r_randmod:
+  jjmp r_randmod
+fr1_l_ring_open:
+  jjmp l_ring_open
+fr1_r_alloc:
+  jjmp r_alloc
+fr1_r_cable:
+  jjmp fr2_r_cable
+fr1_r_flat:
+  jjmp r_flat
+fr1_r_set_hue:
+  jjmp r_set_hue
+fr1_r_receta:
+  jjmp r_receta
+fr1_r_winfo:
+  jjmp r_winfo
+fr1_bw_letter:
+  jjmp bw_letter
+fr1_r_fit_cost:
+  jjmp r_fit_cost
+fr1_r_recompute:
+  jjmp r_recompute
+fr1_jz_word_add:
+  jjmp jz_word_add
+fr1_r_tone_count:
+  jjmp r_tone_count
+fr1_r_colour:
+  jjmp r_colour
+fr1_r_get_rec:
+  jjmp r_get_rec
+fr1_r_sala_arm:
+  jjmp r_sala_arm
+fr1_r_read_cand:
+  jjmp r_read_cand
+fr1_r_plot:
+  jjmp r_plot
+fr1_cm_seen:
+  jjmp cm_seen
+fr1_r_read_all:
+  jjmp r_read_all
+fr1_r_txt:
+  jjmp r_txt
+fr1_ul_cmp:
+  jjmp ul_cmp
+fr1_r_read_seat:
+  jjmp fr2_r_read_seat
+fr1_r_file:
+  jjmp r_file
+fr1_fr_nomem:
+  jjmp fr2_fr_nomem
+fr1_r_put_num:
+  jjmp r_put_num
+fr1_jz_learn:
+  jjmp jz_learn
+fr1_r_busca:
+  jjmp r_busca
+fr1_v_event:
+  jjmp fr2_v_event
+fr1_v_frame:
+  jjmp fr2_v_frame
+fr1_r_tramo_add:
+  jjmp r_tramo_add
+fr1_r_cable_flush:
+  jjmp fr2_r_cable_flush
+fr1_r_host_eat:
+  jjmp r_host_eat
+fr1_r_open:
+  jjmp r_open
+fr1_r_org_rec:
+  jjmp r_org_rec
+fr1_r_cable_init:
+  jjmp fr2_r_cable_init
+fr1_r_read_add:
+  jjmp r_read_add
+fr1_r_flujo_trial:
+  jjmp r_flujo_trial
+fr1_v_meal:
+  jjmp fr2_v_meal
+fr1_r_glyph:
+  jjmp r_glyph
+fr1_r_tocar:
+  jjmp r_tocar
+fr1_r_rec_org:
+  jjmp r_rec_org
+fr1_r_mus_init:
+  jjmp r_mus_init
+fr1_r_judge:
+  jjmp r_judge
+fr1_l_ring:
+  jjmp l_ring
+fr1_jz_betc:
+  jjmp jz_betc
+fr1_r_tplot:
+  jjmp r_tplot
+fr1_r_gustos_load:
+  jjmp r_gustos_load
+fr1_r_get_num:
+  jjmp r_get_num
+fr1_v_init:
+  jjmp fr2_v_init
+fr1_r_rec_key:
+  jjmp r_rec_key
+fr1_r_tried:
+  jjmp r_tried
+fr1_r_free_load:
+  jjmp r_free_load
+fr1_r_read_place:
+  jjmp r_read_place
+fr1_r_put_rec:
+  jjmp r_put_rec
+fr1_jz_rescue:
+  jjmp jz_rescue
+fr1_jz_room:
+  jjmp jz_room
+fr1_r_read_max:
+  jjmp r_read_max
+fr1_r_read_get:
+  jjmp r_read_get
+fr1_r_read_end:
+  jjmp r_read_end
+fr1_v_show:
+  jjmp fr2_v_show
+fr1_r_hash:
+  jjmp r_hash
+fr1_r_free:
+  jjmp fr2_r_free
+fr1_jz_note_add:
+  jjmp jz_note_add
+fr1_r_char:
+  jjmp r_char
+fr1_r_get_hex:
+  jjmp r_get_hex
+fr1_r_gesture:
+  jjmp r_gesture
+fr1_r_dlg_write:
+  jjmp r_dlg_write
+fr1_r_dlg_mind:
+  jjmp r_dlg_mind
+fr1_r_read_poll:
+  jjmp r_read_poll
 pnd_him:
   jldi j6, 019Fh
   jshi j6, 0
@@ -47146,11 +47148,31 @@ wysg_a1:
   jldi j10, 1
   jst j10, j14, 06B8h
 wysg_ak:
+  ; (SHE ASKS WHAT SHE DOES NOT KNOW, NOT HIS WORDS BACK (the Capitan, 2026-12-06: "repite lo que le digo"; "que se
+  ;  haga la idea, o leyendo o con la charla"). His words back with a '?' were 1 answer in 7 of their talk (57 of
+  ;  417, measured): to "conoces a Yui?" she said "Mi las conoces?". Now: the word of his she has read least
+  ;  (dh_wl, not her name, two letters or more). Read in fewer than two lines, it says nothing to her (her own
+  ;  measure in r_dlg_quien): she asks who it is (a capital: a name) or what it is. Every word known and still
+  ;  nothing: she asks him to teach her. Either way what he says next becomes a custom of hers (r_guarda_q,
+  ;  r_ensenado): the idea she makes of it, from their talk)
   jldi j6, 019Fh
   jshi j6, 0
   jld j6, j6, 01D68h
   jld j3, j6, 17656
   jjz j3, wyg_l
+  jldi j10, 0
+  jldi j6, 019Fh
+  jshi j6, 0
+  jld j6, j6, 01D68h
+  jst j10, j6, 31288
+  jldi j6, 019Fh
+  jshi j6, 0
+  jld j1, j6, 01D68h
+  jldi j15, 18200
+  jadd j1, j1, j15
+  jldi j6, 019Fh
+  jshi j6, 0
+  jst j1, j6, 07F00h
   jldi j6, 019Fh
   jshi j6, 0
   jld j2, j6, 01D68h
@@ -47158,25 +47180,229 @@ wysg_ak:
   jadd j2, j2, j15
   jldi j6, 019Fh
   jshi j6, 0
+  jld j6, j6, 01D68h
+  jld j3, j6, 17656
+  jadd j2, j2, j3
+  jldi j6, 019Fh
+  jshi j6, 0
+  jst j2, j6, 07F08h
+wysq_w:
+  jcall bw_word
+  jjz j0, wysq_d
+  jldi j10, 2
+  jsub j10, j0, j10
+  jjn j10, wysq_w
+  jcall dh_isname
+  jjnz j0, wysq_w
+  jcall dh_wl
+  jldi j6, 019Fh
+  jshi j6, 0
+  jld j6, j6, 01D68h
+  jld j1, j6, 31288
+  jjz j1, wysq_b
+  jldi j6, 019Fh
+  jshi j6, 0
+  jld j6, j6, 01D68h
+  jld j1, j6, 31224
+  jsub j10, j0, j1
+  jjnn j10, wysq_w
+wysq_b:
+  jldi j6, 019Fh
+  jshi j6, 0
+  jld j6, j6, 01D68h
+  jst j0, j6, 31224
+  jldi j6, 019Fh
+  jshi j6, 0
+  jld j1, j6, 01D78h
+  jldi j6, 019Fh
+  jshi j6, 0
+  jld j6, j6, 01D68h
+  jst j1, j6, 31280
+  jldi j6, 019Fh
+  jshi j6, 0
+  jld j2, j6, 07F00h
+  jsub j2, j2, j1
+  jldi j6, 019Fh
+  jshi j6, 0
+  jld j6, j6, 01D68h
+  jst j2, j6, 31288
+  jjmp wysq_w
+wysq_d:
+  jcall r_guarda_q
+  jldi j6, 019Fh
+  jshi j6, 0
   jld j7, j6, 01D68h
   jldi j15, 1024
   jadd j7, j7, j15
-  jldi j4, 0
-  jldi j8, 998
-  jcall brg_cp
-  jjz j4, wyg_l
-  jldi j10, 1
-  jsub j9, j4, j10
-  jadd j10, j7, j9
+  jldi j6, 019Fh
+  jshi j6, 0
+  jld j6, j6, 01D68h
+  jld j3, j6, 31288
+  jjz j3, wysq_t
+  jldi j6, 019Fh
+  jshi j6, 0
+  jld j6, j6, 01D68h
+  jld j1, j6, 31224
+  jldi j10, 2
+  jsub j10, j1, j10
+  jjnn j10, wysq_t
+  ; (a word she never read: "quien es" for a name, "que es" for the rest)
+  jldi j6, 019Fh
+  jshi j6, 0
+  jld j6, j6, 01D68h
+  jld j1, j6, 31280
+  jldb j1, j1, 0
+  jldi j10, 65
+  jsub j10, j1, j10
+  jjn j10, wysq_qe
+  jldi j10, 90
+  jsub j10, j10, j1
+  jjn j10, wysq_qe
+  jldi j10, 194
+  jstb j10, j7, 0
+  jldi j10, 191
+  jstb j10, j7, 1
+  jldi j10, 113
+  jstb j10, j7, 2
+  jldi j10, 117
+  jstb j10, j7, 3
+  jldi j10, 105
+  jstb j10, j7, 4
+  jldi j10, 195
+  jstb j10, j7, 5
+  jldi j10, 169
+  jstb j10, j7, 6
+  jldi j10, 110
+  jstb j10, j7, 7
+  jldi j10, 32
+  jstb j10, j7, 8
+  jldi j10, 101
+  jstb j10, j7, 9
+  jldi j10, 115
+  jstb j10, j7, 10
+  jldi j10, 32
+  jstb j10, j7, 11
+  jldi j4, 12
+  jjmp wysq_wd
+wysq_qe:
+  jldi j10, 194
+  jstb j10, j7, 0
+  jldi j10, 191
+  jstb j10, j7, 1
+  jldi j10, 113
+  jstb j10, j7, 2
+  jldi j10, 117
+  jstb j10, j7, 3
+  jldi j10, 195
+  jstb j10, j7, 4
+  jldi j10, 169
+  jstb j10, j7, 5
+  jldi j10, 32
+  jstb j10, j7, 6
+  jldi j10, 101
+  jstb j10, j7, 7
+  jldi j10, 115
+  jstb j10, j7, 8
+  jldi j10, 32
+  jstb j10, j7, 9
+  jldi j4, 10
+wysq_wd:
+  jldi j6, 019Fh
+  jshi j6, 0
+  jld j6, j6, 01D68h
+  jld j2, j6, 31280
+  jldi j6, 019Fh
+  jshi j6, 0
+  jld j6, j6, 01D68h
+  jld j3, j6, 31288
+  jldi j9, 0
+wysq_c:
+  jsub j10, j9, j3
+  jjnn j10, wysq_e
+  jadd j10, j2, j9
   jldb j11, j10, 0
-  jldi j12, 63
-  jsub j11, j11, j12
-  jjz j11, wysg_aq
+  jadd j10, j7, j4
+  jstb j11, j10, 0
+  jldi j10, 1
+  jadd j9, j9, j10
+  jadd j4, j4, j10
+  jjmp wysq_c
+wysq_e:
   jadd j10, j7, j4
   jldi j11, 63
   jstb j11, j10, 0
   jldi j10, 1
   jadd j4, j4, j10
+  jjmp wysg_aq
+wysq_t:                         ; (every word known: she asks him to teach her)
+  jldi j10, 194
+  jstb j10, j7, 0
+  jldi j10, 191
+  jstb j10, j7, 1
+  jldi j10, 109
+  jstb j10, j7, 2
+  jldi j10, 101
+  jstb j10, j7, 3
+  jldi j10, 32
+  jstb j10, j7, 4
+  jldi j10, 101
+  jstb j10, j7, 5
+  jldi j10, 110
+  jstb j10, j7, 6
+  jldi j10, 115
+  jstb j10, j7, 7
+  jldi j10, 101
+  jstb j10, j7, 8
+  jldi j10, 195
+  jstb j10, j7, 9
+  jldi j10, 177
+  jstb j10, j7, 10
+  jldi j10, 195
+  jstb j10, j7, 11
+  jldi j10, 161
+  jstb j10, j7, 12
+  jldi j10, 115
+  jstb j10, j7, 13
+  jldi j10, 32
+  jstb j10, j7, 14
+  jldi j10, 97
+  jstb j10, j7, 15
+  jldi j10, 32
+  jstb j10, j7, 16
+  jldi j10, 99
+  jstb j10, j7, 17
+  jldi j10, 111
+  jstb j10, j7, 18
+  jldi j10, 110
+  jstb j10, j7, 19
+  jldi j10, 116
+  jstb j10, j7, 20
+  jldi j10, 101
+  jstb j10, j7, 21
+  jldi j10, 115
+  jstb j10, j7, 22
+  jldi j10, 116
+  jstb j10, j7, 23
+  jldi j10, 97
+  jstb j10, j7, 24
+  jldi j10, 114
+  jstb j10, j7, 25
+  jldi j10, 32
+  jstb j10, j7, 26
+  jldi j10, 97
+  jstb j10, j7, 27
+  jldi j10, 32
+  jstb j10, j7, 28
+  jldi j10, 101
+  jstb j10, j7, 29
+  jldi j10, 115
+  jstb j10, j7, 30
+  jldi j10, 111
+  jstb j10, j7, 31
+  jldi j10, 63
+  jstb j10, j7, 32
+  jldi j4, 33
+  jjmp wysg_aq
 wysg_aq:
   ; (SHE LEARNS WHEN SHE DOES NOT KNOW (the Capitan, 2026-12-02: 'que emerja y que aprenda cuando no sepa'). Her
   ;  question back is said as it is, not woven: what he explains stays in their talk after it, and the next time
@@ -48245,7 +48471,7 @@ wy_save:                        ; her ways into "caminos" (and her steps' silhou
   jadd j11, j6, j10
   jldi j12, 7
   jldi j10, 12
-  jcall r_tocar
+  jcall fr1_r_tocar
   jldi j6, 019Fh
   jshi j6, 0
   jld j6, j6, 01D68h
@@ -55668,7 +55894,14 @@ lj_note:                        ; (a line of hers being written, j1 = 1, j2 its 
                                 ; -> j0 = 1 if it is what she said last, again: not said (NOT AN ECHO, whichever way)
   jldi j10, 1
   jsub j10, j1, j10
+  jjz j10, ljn_ok
+  jldi j10, 4
+  jsub j10, j1, j10
+  jjz j10, ljn_ok
+  jldi j10, 5
+  jsub j10, j1, j10
   jjnz j10, ljn_r0
+ljn_ok:
   jldi j6, 019Fh
   jshi j6, 0
   jld j6, j6, 01D68h
@@ -56017,9 +56250,18 @@ lj_answer:                      ; j1 = who speaks, j2 her text, j3 its bytes: a 
   jldi j1, 138
   jcall r_cable
                                 ; the first after his line begins it again. Its room grows as it does
+  ; (A QUOTE OF HERS IS HER ANSWER TOO (2026-12-06): only her signed lines (1) went into her one answer; a quote (5)
+  ;  or a union (4) left the one before it on his screen, and she seemed to say the same twice)
   jldi j10, 1
   jsub j10, j1, j10
+  jjz j10, ljan_ok
+  jldi j10, 4
+  jsub j10, j1, j10
+  jjz j10, ljan_ok
+  jldi j10, 5
+  jsub j10, j1, j10
   jjnz j10, ljan_r
+ljan_ok:
   jjz j3, ljan_r
   jldi j6, 019Fh
   jshi j6, 0
@@ -57048,7 +57290,7 @@ dsm_j:
   jshi j6, 0
   jld j6, j6, 01D68h
   jst j1, j6, 17920
-  jcall fr1_r_randmod
+  jcall fr2_r_randmod
   jldi j6, 019Fh
   jshi j6, 0
   jld j6, j6, 01D68h
@@ -62097,7 +62339,7 @@ dpl_nb:
   jjnn j10, dpl_in
   jldi j1, 318
   jldi j2, 301
-  jcall r_tplot
+  jcall fr2_r_tplot
 dpl_in:                         ; (her thoughts are on the side of her thoughts, her flow: the Capitan, 2026-11-22)
   jjmp dpl_in2
   jldi j10, 0
@@ -62193,7 +62435,7 @@ dpl_cur:
   jshi j6, 0
   jld j6, j6, 01D68h
   jst j9, j6, 6592
-  jcall r_tplot
+  jcall fr2_r_tplot
   jldi j6, 019Fh
   jshi j6, 0
   jld j6, j6, 01D68h
@@ -72678,112 +72920,114 @@ ru_mn:
   jsub j2, j2, j10
   jjmp ru_m
 ; ---- station 2: references that do not reach from where they are (gen_leer.py, reach)
-fr2_r_read_add:
-  jjmp fr1_r_read_add
-fr2_l_ring:
-  jjmp fr1_l_ring
-fr2_r_rec_org:
-  jjmp fr1_r_rec_org
-fr2_jz_note_add:
-  jjmp fr1_jz_note_add
-fr2_r_tried:
-  jjmp fr1_r_tried
-fr2_r_dlg_write:
-  jjmp fr1_r_dlg_write
-fr2_r_get_num:
-  jjmp fr1_r_get_num
-fr2_r_receta:
-  jjmp fr1_r_receta
-fr2_jz_rescue:
-  jjmp fr1_jz_rescue
-fr2_r_tone_count:
-  jjmp fr1_r_tone_count
-fr2_r_get_hex:
-  jjmp fr1_r_get_hex
-fr2_r_put_num:
-  jjmp fr1_r_put_num
-fr2_r_glyph:
-  jjmp fr1_r_glyph
-fr2_r_read_get:
-  jjmp fr1_r_read_get
-fr2_r_recompute:
-  jjmp fr1_r_recompute
-fr2_r_open:
-  jjmp fr1_r_open
-fr2_jz_room:
-  jjmp fr1_jz_room
-fr2_jz_word_add:
-  jjmp fr1_jz_word_add
-fr2_jz_learn:
-  jjmp fr1_jz_learn
-fr2_r_file:
-  jjmp fr1_r_file
-fr2_r_hash:
-  jjmp fr1_r_hash
-fr2_r_gesture:
-  jjmp fr1_r_gesture
-fr2_r_read_place:
-  jjmp fr1_r_read_place
-fr2_cm_seen:
-  jjmp fr1_cm_seen
-fr2_r_randmod:
-  jjmp fr1_r_randmod
-fr2_r_flat:
-  jjmp fr1_r_flat
-fr2_r_get_rec:
-  jjmp fr1_r_get_rec
-fr2_r_fit_cost:
-  jjmp fr1_r_fit_cost
-fr2_r_sala_arm:
-  jjmp fr1_r_sala_arm
-fr2_r_colour:
-  jjmp fr1_r_colour
-fr2_r_tocar:
-  jjmp fr1_r_tocar
-fr2_r_set_hue:
-  jjmp fr1_r_set_hue
-fr2_ul_cmp:
-  jjmp fr1_ul_cmp
-fr2_r_put_rec:
-  jjmp fr1_r_put_rec
 fr2_l_ring_open:
   jjmp fr1_l_ring_open
-fr2_jz_betc:
-  jjmp fr1_jz_betc
-fr2_r_txt:
-  jjmp fr1_r_txt
-fr2_r_rec_key:
-  jjmp fr1_r_rec_key
+fr2_r_flat:
+  jjmp fr1_r_flat
+fr2_r_set_hue:
+  jjmp fr1_r_set_hue
+fr2_r_receta:
+  jjmp fr1_r_receta
 fr2_r_org_rec:
   jjmp fr1_r_org_rec
-fr2_r_alloc:
-  jjmp fr1_r_alloc
+fr2_r_read_add:
+  jjmp fr1_r_read_add
+fr2_r_fit_cost:
+  jjmp fr1_r_fit_cost
+fr2_r_recompute:
+  jjmp fr1_r_recompute
+fr2_r_rec_org:
+  jjmp fr1_r_rec_org
+fr2_jz_word_add:
+  jjmp fr1_jz_word_add
+fr2_r_tone_count:
+  jjmp fr1_r_tone_count
+fr2_r_colour:
+  jjmp fr1_r_colour
+fr2_r_get_rec:
+  jjmp fr1_r_get_rec
+fr2_r_sala_arm:
+  jjmp fr1_r_sala_arm
 fr2_r_plot:
   jjmp fr1_r_plot
+fr2_cm_seen:
+  jjmp fr1_cm_seen
+fr2_r_txt:
+  jjmp fr1_r_txt
+fr2_ul_cmp:
+  jjmp fr1_ul_cmp
+fr2_r_tplot:
+  jjmp fr1_r_tplot
+fr2_r_rec_key:
+  jjmp fr1_r_rec_key
+fr2_r_put_num:
+  jjmp fr1_r_put_num
+fr2_jz_learn:
+  jjmp fr1_jz_learn
+fr2_r_read_get:
+  jjmp fr1_r_read_get
+fr2_r_alloc:
+  jjmp fr1_r_alloc
+fr2_r_open:
+  jjmp fr1_r_open
+fr2_r_glyph:
+  jjmp fr1_r_glyph
+fr2_r_tocar:
+  jjmp fr1_r_tocar
+fr2_r_hash:
+  jjmp fr1_r_hash
 fr2_r_judge:
   jjmp fr1_r_judge
-fr2_r_free:
-  jjmp r_free
-fr2_v_init:
-  jjmp v_init
-fr2_r_cable:
-  jjmp r_cable
+fr2_l_ring:
+  jjmp fr1_l_ring
+fr2_jz_betc:
+  jjmp fr1_jz_betc
+fr2_r_randmod:
+  jjmp fr1_r_randmod
+fr2_jz_note_add:
+  jjmp fr1_jz_note_add
+fr2_r_get_num:
+  jjmp fr1_r_get_num
+fr2_r_get_hex:
+  jjmp fr1_r_get_hex
+fr2_r_gesture:
+  jjmp fr1_r_gesture
+fr2_r_file:
+  jjmp fr1_r_file
+fr2_r_tried:
+  jjmp fr1_r_tried
+fr2_r_read_place:
+  jjmp fr1_r_read_place
+fr2_r_put_rec:
+  jjmp fr1_r_put_rec
+fr2_jz_rescue:
+  jjmp fr1_jz_rescue
+fr2_r_dlg_write:
+  jjmp fr1_r_dlg_write
+fr2_jz_room:
+  jjmp fr1_jz_room
 fr2_v_event:
   jjmp v_event
-fr2_fr_nomem:
-  jjmp fr_nomem
-fr2_r_cable_flush:
-  jjmp r_cable_flush
+fr2_r_cable:
+  jjmp r_cable
 fr2_r_read_seat:
   jjmp r_read_seat
+fr2_fr_nomem:
+  jjmp fr_nomem
 fr2_v_frame:
   jjmp v_frame
-fr2_v_show:
-  jjmp v_show
-fr2_v_meal:
-  jjmp v_meal
+fr2_r_cable_flush:
+  jjmp r_cable_flush
 fr2_r_cable_init:
   jjmp r_cable_init
+fr2_v_meal:
+  jjmp v_meal
+fr2_v_init:
+  jjmp v_init
+fr2_v_show:
+  jjmp v_show
+fr2_r_free:
+  jjmp r_free
 ru_md:
   jjz j8, ru_scan
   jdiv j7, j7, j8
