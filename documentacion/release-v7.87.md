@@ -1,6 +1,6 @@
 ## Janax y Razar v7.87: Luma nace sabiendo (★ quinta versión estable)
 
-DOI de esta versión: [PENDIENTE787](https://doi.org/PENDIENTE787).
+DOI de esta versión: [10.5281/zenodo.24891899](https://doi.org/10.5281/zenodo.24891899).
 
 **Esta es la quinta versión estable.** El cuerpo de Luma es el de la [v7.73](release-v7.73.md), sin cambios: lo nuevo es
 lo que trae adentro. La Luma que se instala **nace sabiendo todo lo que aprendió Luma Vera**, la Luma de su autor, hasta
