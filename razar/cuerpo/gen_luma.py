@@ -94,6 +94,8 @@ def layout(g):
     g["ROOM"] = (fpl + 3 * FSW * PANEL_H * K + 0xFFFF) & ~0xFFFF
     ST["free"] = g["ROOM"]                  # her freedom's block (free_routine), after everything else
     g["ROOM"] += 0x10000
+    ST["sala"] = g["ROOM"]                  # her room's block (sala_routine): how far she has turned, her heart's flash
+    g["ROOM"] += 0x10000
 
 def reader(g):
     """reading, an act of hers: what makes her and Razar one (gen_leer.py); asked for once gen_formas has its helpers"""
@@ -1108,6 +1110,126 @@ def init_tail(v):
         J("jcall r_fsize")
     o("vt_end:")
 
+# HER ROOM (the Capitan, 2026-12-06: "podemos con particulas que Luma se autoretrate en tiempo real para ver como es";
+# "como el tab ya no funciona con la musica de su cardumen podemos montar una sala especial donde habite Luma
+# tridimensionalmente alli"; "ambiente con musica suave, mundo y ella dentro: su habitacion"). Tab takes him into it
+# and out again. Nothing in it is drawn for show: every point is something of hers, read where it lives, each frame.
+#   her organs    her eight forms, every particle of each (the same particles her forms are drawn with), standing on a
+#                 ring around her centre, one form every eighth of a turn, each in its own colour (the one she
+#                 painted). A particle not grown yet is not there.
+#   her heart     at the centre, her last reading as her judge heard it (JZ_DE): a note gold and as wide as it was
+#                 harmonious, a convulsion red, silence a small blue; it flashes when a new reading comes.
+#   her world     her creatures, each where it walks in her world (its place on the torus), on the floor around her.
+#   her music     her school's song, the roll Tab used to show alone, is the far wall, dim; it sounds softly (MU_VEL).
+# The room turns slowly about her (the camera stays): a rotation kept as a cosine and a sine and advanced each frame by
+# Minsky's circle algorithm (HAKMEM 149, 1972: x -= y >> k, y += x >> k), stable for ever with no table and no
+# drift worth seeing. One turn every 2 pi 2^SALA_TURN frames: about 54 s at 30 frames a second.
+# Measured: nothing. What is chosen is where things stand (the ring, the floor, the camera) and how big: criterion, said
+# here. What each point MEANS is hers. It costs only while it is shown: Tab out, and none of this runs.
+SALA_TURN = 8                 # the rotation's step, 2^-8 of a radian a frame (criterion)
+SALA_D, SALA_F = 400, 360     # the camera's distance from her centre and its focal length, in cells (criterion)
+SALA_CY = 100                 # the row of the horizon (half of the 200 rows above her panel)
+SALA_R = 90                   # the ring of her organs, in cells; each organ drawn at twice its own size (criterion)
+SALA_FLOOR = 60               # how far below the eye her creatures walk (criterion)
+SALA_HY = -10                 # her heart and her organs' middle, a little above the eye (criterion)
+
+def sala_routine(v):
+    """v_sala: her room, drawn once (see SALA_*): called every frame while Tab shows it (gen_leer.py: r_mus_frame)."""
+    import math
+    o, J, ld, li, rec = v["o"], v["J"], v["ld"], v["li"], v["rec"]
+    g = ST["g"]; gst = g["st"]; S = ST["sala"]
+    FORMS, NF = g["FORMS"], g["NF"]
+    F_FIRST, F_COUNT, F_GROWN, F_CR, F_CG, F_CB = (g[k] for k in ("F_FIRST", "F_COUNT", "F_GROWN", "F_CR", "F_CG", "F_CB"))
+    P_PX, P_PY, P_BIRTH = g["P_PX"], g["P_PY"], g["P_BIRTH"]
+    C_STATE, C_CX, C_CY = v["C_STATE"], v["C_CX"], v["C_CY"]
+    VW, VH = v["W"], v["H"]
+    # her block: +0 cos, +8 sin (x4096), +16 begun, +24 the harmony last seen, +32 her heart's flash (of 256),
+    # +48 the particle, +56 its end, +64 letters grown, +72 the creature, +80 her heart's radius squared
+    o("v_sala:                         ; HER ROOM (see gen_luma.py: SALA_*): her song as its wall, her world, her organs, her heart")
+    li("j13", S); J("jld j1, j13, 16", "jjnz j1, sl_go")
+    li("j1", 4096); J("jst j1, j13, 0", "jst j14, j13, 8", "jldi j1, 1", "jst j1, j13, 16")
+    o("sl_go:                          ; (she turns: Minsky's circle, one step)")
+    J("jld j1, j13, 0", "jld j2, j13, 8", "jldi j10, %d" % SALA_TURN, "jsar j3, j2, j10", "jsub j1, j1, j3", "jsar j3, j1, j10", "jadd j2, j2, j3",
+      "jst j1, j13, 0", "jst j2, j13, 8")
+    J("jcall r_mus_draw               ; (the far wall: her school's song, and the line of her living kernel)")
+    o("  ; (her world: every creature that walks, on the floor, where it is)")
+    li("j13", S); J("jst j14, j13, 72")
+    o("sl_cl:")
+    li("j13", S); J("jld j0, j13, 72"); ld("j1", "N"); J("jsub j1, j1, j0", "jjz j1, sl_ce", "jjn j1, sl_ce")
+    rec("j9", "j0"); J("jld j1, j9, %d" % C_STATE, "jldi j2, 2", "jsub j1, j1, j2", "jjnz j1, sl_cn")
+    J("jld j1, j9, %d" % C_CX, "jldi j2, 8", "jsar j1, j1, j2"); li("j2", VW // 2); J("jsub j1, j1, j2")
+    J("jld j3, j9, %d" % C_CY, "jldi j2, 8", "jsar j3, j3, j2"); li("j2", VH // 2); J("jsub j3, j3, j2")
+    li("j2", SALA_FLOOR); li("j4", 255); li("j5", 170); li("j6", 60); J("jldi j7, 1", "jcall sl_put")
+    o("sl_cn:")
+    li("j13", S); J("jld j0, j13, 72", "jldi j1, 1", "jadd j0, j0, j1", "jst j0, j13, 72", "jjmp sl_cl")
+    o("sl_ce:")
+    for f in range(NF):
+        a = 2 * math.pi * f / NF
+        RC, RS = round(SALA_R * math.cos(a)), round(SALA_R * math.sin(a))
+        TX, TZ = round(-256 * math.sin(a)), round(256 * math.cos(a))
+        CXF, CYF = 20 + 40 * (f % 4), 25 + 50 * (f // 4)      # the centre of its own room (gen_formas.py)
+        o("  ; (her organ %d: its particles, on the ring)" % (f + 1))
+        li("j9", FORMS + 256 * f); li("j13", S)
+        J("jld j1, j9, %d" % F_FIRST, "jst j1, j13, 48", "jld j2, j9, %d" % F_COUNT, "jldi j3, 7", "jshl j2, j2, j3", "jadd j2, j2, j1", "jst j2, j13, 56",
+          "jld j1, j9, %d" % F_GROWN, "jst j1, j13, 64", "jld j4, j9, %d" % F_CR, "jld j5, j9, %d" % F_CG, "jld j6, j9, %d" % F_CB, "jldi j7, 0")
+        o("sl_f%d:" % f)
+        li("j13", S); J("jld j0, j13, 48", "jld j1, j13, 56", "jsub j1, j1, j0", "jjz j1, sl_e%d" % f, "jjn j1, sl_e%d" % f)
+        J("jld j1, j0, %d" % P_BIRTH, "jld j2, j13, 64", "jsub j1, j2, j1", "jjn j1, sl_n%d" % f)
+        J("jld j1, j0, %d" % P_PX, "jldi j2, 128", "jadd j1, j1, j2", "jldi j2, 8", "jsar j1, j1, j2"); li("j2", CXF); J("jsub j1, j1, j2", "jadd j1, j1, j1")
+        J("jld j2, j0, %d" % P_PY, "jldi j3, 128", "jadd j2, j2, j3", "jldi j3, 8", "jsar j2, j2, j3"); li("j3", CYF); J("jsub j2, j2, j3", "jadd j2, j2, j2")
+        li("j3", SALA_HY); J("jadd j2, j2, j3")
+        li("j3", TZ); J("jmul j3, j1, j3", "jldi j8, 8", "jsar j3, j3, j8"); li("j8", RS); J("jadd j3, j3, j8")
+        li("j8", TX); J("jmul j1, j1, j8", "jldi j8, 8", "jsar j1, j1, j8"); li("j8", RC); J("jadd j1, j1, j8")
+        J("jcall sl_put")
+        o("sl_n%d:" % f)
+        li("j13", S); J("jld j0, j13, 48"); li("j1", 128); J("jadd j0, j0, j1", "jst j0, j13, 48", "jjmp sl_f%d" % f)
+        o("sl_e%d:" % f)
+    o("  ; (her heart: her last reading, as her judge heard it)")
+    J("jcall r_sala_arm"); li("j13", S); J("jld j2, j13, 24", "jsub j2, j0, j2", "jjz j2, sl_hs0", "jst j0, j13, 24"); li("j2", 256); J("jst j2, j13, 32")
+    o("sl_hs0:")
+    J("jld j2, j13, 32", "jldi j3, 4", "jsar j3, j2, j3", "jsub j2, j2, j3", "jst j2, j13, 32")
+    J("jjn j0, sl_hred", "jjnz j0, sl_hgold", "jjnz j1, sl_hblue")
+    for lab_, col in (("sl_hgray", (90, 90, 90)), ("sl_hred", (255, 50, 50)), ("sl_hgold", (255, 200, 90)), ("sl_hblue", (90, 120, 255))):
+        o("%s:" % lab_)
+        li("j4", col[0]); li("j5", col[1]); li("j6", col[2]); J("jjmp sl_hi")
+    o("sl_hi:                          ; (as bright as her flash: from 112 of 255 at rest to all of it when a reading comes)")
+    J("jld j2, j13, 32"); li("j3", 143); J("jmul j2, j2, j3", "jldi j3, 8", "jsar j2, j2, j3"); li("j3", 112); J("jadd j8, j2, j3")
+    for r, c in (("j4", "PR"), ("j5", "PG"), ("j6", "PB")):
+        J("jmul %s, %s, j8" % (r, r), "jldi j3, 8", "jsar %s, %s, j3" % (r, r)); gst(r, c)
+    o("  ; (its radius: 3 cells, and one more for every 64 of its harmony or of its flash)")
+    J("jadd j9, j0, j14", "jjnn j9, sl_hp", "jsub j9, j14, j9")
+    o("sl_hp:")
+    J("jldi j3, 6", "jsar j9, j9, j3", "jldi j3, 3", "jadd j9, j9, j3", "jld j2, j13, 32", "jldi j3, 6", "jsar j2, j2, j3", "jadd j9, j9, j2", "jmul j2, j9, j9", "jst j2, j13, 80")
+    J("jsub j12, j14, j9")
+    o("sl_hy:")
+    J("jsub j7, j14, j9")
+    o("sl_hx:")
+    J("jmul j2, j7, j7", "jmul j3, j12, j12", "jadd j2, j2, j3"); li("j13", S); J("jld j3, j13, 80", "jsub j2, j3, j2", "jjn j2, sl_hk")
+    li("j1", 320); J("jadd j1, j1, j7"); li("j2", SALA_CY + SALA_HY * SALA_F // SALA_D); J("jadd j2, j2, j12", "jcall r_splot")
+    o("sl_hk:")
+    J("jldi j3, 1", "jadd j7, j7, j3", "jsub j3, j9, j7", "jjnn j3, sl_hx", "jldi j3, 1", "jadd j12, j12, j3", "jsub j3, j9, j12", "jjnn j3, sl_hy")
+    J("jret")
+    o("sl_put:                         ; a point of her room: j1 X, j2 Y, j3 Z (cells, her centre at 0), j4 j5 j6 its colour,")
+    o("                                ; j7 = 1 for a 2 x 2 dot: turned with her room, seen in perspective, dimmer far away")
+    o("                                ; (keeps j0, j4-j7, j9; uses j1-j3, j8, j10-j13)")
+    li("j13", S); J("jld j8, j13, 0", "jld j12, j13, 8")
+    J("jmul j10, j1, j8", "jmul j11, j3, j12", "jsub j10, j10, j11", "jldi j11, 12", "jsar j10, j10, j11")
+    J("jmul j11, j1, j12", "jmul j12, j3, j8", "jadd j11, j11, j12", "jldi j12, 12", "jsar j11, j11, j12")
+    li("j12", SALA_D); J("jadd j11, j11, j12", "jldi j12, 16", "jsub j12, j11, j12", "jjn j12, sp_r")
+    li("j12", SALA_F); J("jmul j10, j10, j12", "jdiv j10, j10, j11"); li("j12", 320); J("jadd j10, j10, j12")
+    li("j12", SALA_F); J("jmul j2, j2, j12", "jdiv j2, j2, j11"); li("j12", SALA_CY); J("jadd j2, j2, j12")
+    o("  ; (only above her panel: a point of her floor near the eye would fall on her words)")
+    J("jjn j2, sp_r"); li("j12", 2 * SALA_CY - 1); J("jsub j12, j2, j12", "jjnn j12, sp_r")
+    li("j12", SALA_D * 256); J("jdiv j12, j12, j11", "jldi j13, 255", "jsub j13, j12, j13", "jjn j13, sp_k", "jldi j12, 255")
+    o("sp_k:")
+    for src, c in (("j4", "PR"), ("j5", "PG"), ("j6", "PB")):
+        J("jmul j1, %s, j12" % src, "jldi j13, 8", "jsar j1, j1, j13", "jldi j13, 255", "jsub j13, j1, j13", "jjn j13, sp_%s" % c, "jldi j1, 255")
+        o("sp_%s:" % c)
+        gst("j1", c)
+    J("jadd j1, j10, j14", "jcall r_splot", "jjz j7, sp_r", "jldi j3, 1", "jadd j1, j1, j3", "jcall r_splot", "jadd j2, j2, j3", "jcall r_splot", "jsub j1, j1, j3", "jcall r_splot")
+    o("sp_r:")
+    J("jret")
+
 def vida_routines(v):
     o, J, ld, st, li, rec, num, incg, setg = v["o"], v["J"], v["ld"], v["st"], v["li"], v["rec"], v["num"], v["incg"], v["setg"]
     FRAME_MS, EV = v["FRAME_MS"], v["EV"]
@@ -1142,6 +1264,7 @@ def vida_routines(v):
     o("vs_fp:")
     J("jld j7, j1, 0", "jst j7, j2, 0", "jadd j1, j1, j6", "jadd j2, j2, j6", "jsub j10, j3, j1", "jjnz j10, vs_fp")
     J("jldi j10, 40"); li("j11", ST["fcl"]); li("j12", 28 + FSW * FSH // 8 + 3 * FSW * FSH); J("jcall r_tocar", "jret")
+    sala_routine(v)
     o("v_alive:                        ; j0 = nonzero while the creatures have something new")
     J("jldi j0, %d" % (1 if ALWAYS else 0)); ld("j1", "N"); J("jjz j1, va_ret")
     if ALWAYS:

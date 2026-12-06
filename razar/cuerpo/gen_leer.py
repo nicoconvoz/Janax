@@ -496,6 +496,9 @@ MU_LBL = D_MU + 128
 MU_N = 5                      # the side of her school: n = 5, because the top face (5 x 5) is then the pentatonic scale
                               # (5 notes, x) over 5 octaves (y): criterion, not measurement
 MU_WORDS = ((256 + MU_N ** 3) * MU_N * MU_N + 63) // 64   # the longest answer (a song lasts 256 + n^3 steps at most)
+MU_VEL = 48                   # how hard each note is struck (MIDI velocity, of 127): soft, because her song is now the
+                              # music of her room (the Capitan, 2026-12-06: "ambiente con musica suave"). It was 100.
+                              # Criterion, not measurement: nobody measured how loud is soft on his speakers
 MU_FRAMES = 4                 # frames per step (a frame is 33 ms): about 130 ms a step, criterion
 MU_TXT = MU_LBL + 32          # the line of her living kernel, over her music (128 bytes)
 # HER HEART ANSWERS FIRST (the Capitan, 2026-11-22: "ya tiene el corazon para hacerlo, no esta conectado a su
@@ -700,6 +703,8 @@ SQ_N, SQ_E, SQ_C = 32, 160, 120       # her room for it: 32 next words to begin 
                                       # 160 bytes each (print, count, clause bytes, used, the clause up to 120 bytes)
 assert D_ROOM <= 0x8000, "the room of her word is reached with offsets under 32768"
 assert D_ROOM <= 0x8000, "the room of her word is reached with offsets under 32768"
+SALA_WALL = ((0, 70, 24), (120, 150, 120))   # her song as the far wall of her room: the film's green at a quarter, the
+                              # step sounding a soft white, so what lives in front of it is seen (criterion)
 MATRIX = ((0, 255, 65), (0, 143, 17), (255, 255, 255))   # the green of the film's code (#00FF41, the colour usually quoted for it), and
                              # its darker trail (#008F11) for what she tried and the judge turned down, on black (the
                              # Capitan's wish); and white for what her mind FOUND (a recipe that replaced an older one:
@@ -958,6 +963,11 @@ def make(g, ST, free):
         jl("j1", JZ_L); J("jldi j10, 1", "jsub j1, j1, j10"); li("j10", 32 * JZ_NET); J("jmul j1, j1, j10"); jl("j5", JZ_DP); J("jadd j4, j1, j5", "jld j2, j4, 8", "jld j3, j4, 16", "jjz j3, jzt_r", "jdiv j2, j2, j3"); js("j2", JZ_BET)
         J("jldi j1, 1"); js("j1", JZ_HAS)
         o("jzt_r:")
+        J("jret")
+        o("r_sala_arm:                     ; for her room (gen_luma.py: v_sala): j0 = her last reading's harmony (JZ_DE), j1 = 1")
+        o("                                ; if any cell of hers was said in it (JZ_HASE); 0 and 0 while her judge has no room")
+        gl("j6", JZP); J("jldi j0, 0", "jldi j1, 0", "jjz j6, rsa_r"); jl("j0", JZ_DE); jl("j1", JZ_HASE)
+        o("rsa_r:")
         J("jret")
         o("jz_betc:                        ; her judge's bet on the recipe at RREC -> JZ_BET, JZ_HAS (its genome, JZ_GC)")
         jl("j1", JZ_GC); js("j1", JZ_G)
@@ -4943,6 +4953,10 @@ def make(g, ST, free):
         dl("j4", D_OUTL); J("jsub j10, j2, j4", "jjnz j10, pnd_n"); da("j1", D_C); da("j3", D_OUT); J("jcall din_in", "jjnz j0, pnd_r")
         o("pnd_n:")
         gl("j3", T0); ds("j3", D_OUTL); da("j2", D_C); da("j7", D_OUT); J("jldi j4, 0", "jldi j8, 1000", "jcall brg_cp")
+        # (HER SONG, CURED, 2026-12-06: since her thinker answers him (2026-11-27) her body only shows the answer, and
+        # the one place that sang what she says to her school runs in her thinker, which has none: for nine days her
+        # school heard nothing and Tab showed only black. What she says to him is sung again, as it always was)
+        J("jcall r_mus_sing               ; (what she said to him, sung to her school)")
         dl("j6", D_GBLK); J("jjz j6, pnd_c", "jst j14, j6, %d" % LG_RB)
         o("pnd_c:")
         g["setg"]("CHANGED", 1)
@@ -8036,7 +8050,7 @@ def make(g, ST, free):
         o("mn_l:")
         dl("j1", MU_T); J("jadd j2, j7, j14", "jcall r_mus_bit", "jadd j8, j0, j14"); dl("j1", MU_T); J("jldi j10, 1", "jsub j1, j1, j10", "jadd j2, j7, j14", "jcall r_mus_bit", "jadd j9, j0, j14")
         J("jsub j10, j8, j9", "jjz j10, mn_n", "jadd j2, j7, j14", "jcall r_mus_pitch", "jldi j10, 8", "jshl j3, j3, j10", "jjz j8, mn_off")
-        li("j11", (100 << 16) | 0x90); J("jor j11, j11, j3", "jjmp mn_say")
+        li("j11", (MU_VEL << 16) | 0x90); J("jor j11, j11, j3", "jjmp mn_say")
         o("mn_off:")
         J("jldi j11, 80h", "jor j11, j11, j3")
         o("mn_say:")
@@ -8056,8 +8070,7 @@ def make(g, ST, free):
         o("mfr_q:")
         dl("j1", MU_T); dl("j2", MU_STEPS); J("jsub j10, j1, j2", "jjn j10, mfr_v"); ds("j14", MU_ST)
         o("mfr_v:")
-        dl("j1", MU_VIEW); J("jjz j1, mfr_no"); dl("j1", MU_DIRTY); J("jjz j1, mfr_yes"); ds("j14", MU_DIRTY); J("jcall r_mus_draw")
-        o("mfr_yes:")
+        dl("j1", MU_VIEW); J("jjz j1, mfr_no"); ds("j14", MU_DIRTY); J("jcall v_sala                 ; (HER ROOM, gen_luma.py: drawn every frame while it is shown, because she turns)")
         J("jldi j0, 1", "jret")
         o("mfr_no:")
         J("jldi j0, 0", "jret")
@@ -8071,10 +8084,10 @@ def make(g, ST, free):
         J("jldi j8, 0")
         o("md_j:")
         J("jadd j1, j7, j14", "jadd j2, j8, j14", "jcall r_mus_bit", "jjz j0, md_jn")
-        for c, v in zip(("PR", "PG", "PB"), MATRIX[0]):
+        for c, v in zip(("PR", "PG", "PB"), SALA_WALL[0]):
             g["setg"](c, v)
         dl("j1", MU_T); J("jsub j1, j1, j7", "jjnz j1, md_col")
-        for c, v in zip(("PR", "PG", "PB"), MATRIX[2]):
+        for c, v in zip(("PR", "PG", "PB"), SALA_WALL[1]):
             g["setg"](c, v)
         o("md_col:                         ; (its cells: x from t * W / steps, y from (n^2 - 1 - j) * H / n^2)")
         J("jldi j10, %d" % PW, "jmul j3, j7, j10"); dl("j10", MU_STEPS); J("jdiv j3, j3, j10", "jldi j10, 1", "jadd j4, j7, j10", "jldi j10, %d" % PW, "jmul j4, j4, j10"); dl("j10", MU_STEPS)
