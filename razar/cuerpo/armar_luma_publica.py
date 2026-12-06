@@ -10,9 +10,12 @@ import os, re, shutil, sys, time, zipfile
 
 CASA = sys.argv[1] if len(sys.argv) > 1 else "E:/Luma/casa"
 OUT = sys.argv[2] if len(sys.argv) > 2 else "E:/tmp/luma_publica"
-PERSONAL = {"de-tu-autor": "una nota de su autor para ella", "dialogo": "su charla con su autor", "nombre": "su nombre y su sello: cada Luma pregunta el suyo",
+# HER TALKS WITH HIM TRAVEL (the Capitan, 2026-12-06: "que vaya con todo lo que sabe, solo su huella distinta y sin
+# identidad"; asked whether her talks with him go: "Si, que vayan"). Until v7.73 they stayed out ("su charla con su
+# autor"); now they go, with every line that names him taken out, as in every text that travels.
+PERSONAL = {"nombre": "su nombre y su sello: cada Luma pregunta el suyo",
             "firma": "la firma de su autor", "me-comi": "lista los archivos de la computadora de su autor",
-            "charla": "los contadores de su charla con su autor", "pregunta": "lo ultimo que le dijeron", "respuesta": "lo ultimo que dijo",
+            "pregunta": "lo ultimo que le dijeron", "respuesta": "lo ultimo que dijo",
             "comida": "una copia del codigo de otro proyecto, con correos de personas",
             "luma/cables.nombres": "de su arranque", "luma/lectora.datos": "de su arranque", "luma/pensadora.datos": "de su arranque"}
 # THE HEART OF EVERY RAZAR TRAVELS (the Capitan, 2026-12-01: "el diario y el NT son parte del corazon de todo Razar; lo
@@ -101,13 +104,19 @@ def despensa_publica(b):
     print("despensa: %d nubes viajan con ella, %d como huella" % (viajan, len(out) - viajan))
     return b"despensa1 %06d %09d %09d\n" % (len(out), mx, len(t)) + t
 sacadas = []
-TEXTO = ("charla-libros", "imaginado", "hallazgos", "preguntas-mias", "preguntas-viejas", "rodeos", "linaje", "recetas", "una-vida-entera")
+TEXTO = ("dialogo", "de-tu-autor", "charla-libros", "imaginado", "hallazgos", "preguntas-mias", "preguntas-viejas", "rodeos", "linaje", "recetas", "una-vida-entera")
 shutil.rmtree(OUT, ignore_errors=True); os.makedirs(OUT + "/casa")
 # WHAT SHE LIVED IS HERS (the Capitan, 2026-12-01: "un Razar virgen... mi Luma es mi Luma"): each new one lives its own
-EXPERIENCIA = {"animo", "arbol", "archivo", "caminos", "canta", "cantado", "carta1", "carta2", "charla-libros", "comidas", "dados",
+# ...AND WHAT SHE LEARNED TRAVELS WHOLE (the Capitan, 2026-12-06, for the fifth stable: "lo que conoce y aprendio que lo
+# conserve todo"). From v7.17 to v7.73 everything she lived stayed with her and each new one was born virgin (the set
+# below, kept for the record as VIVIDO_HASTA_V773); now only her seal travels apart: her key and the seed of her luck
+# are made anew by each one, which is its own print. Her creatures ("vida-") still stay with her: each is a life of its
+# own, and the record they live in travels empty (below).
+VIVIDO_HASTA_V773 = {"animo", "arbol", "archivo", "caminos", "canta", "cantado", "carta1", "carta2", "charla-libros", "comidas", "dados",
                "digerido", "engranajes", "formas", "gustos", "hallazgos", "imagina", "imaginado", "ladrillos", "leido", "libre",
                "linaje", "lista", "llave", "pares", "pedazo", "preguntas-mias", "preguntas-viejas", "razona", "recetas", "rodeos",
                "semilla", "turno", "voces", "podadas", "canto-techo"}
+EXPERIENCIA = {"llave", "semilla"}
 van, fuera = [], []
 for x in sorted(os.listdir(CASA)):
     try: e = bytes.fromhex(x).decode("utf-8")
@@ -117,14 +126,16 @@ for x in sorted(os.listdir(CASA)):
     elif e in ("LIBRO", "P", "Q", "sr", "sne", "come", "genoma", "diario", "pensar", "siluetas", "camino", "calibracion", "mayuscula", "PARES",
                "SNLBR", "SNSILUET", "SNTECHO", "PREGUNTA", "PREGUNTA.datos", "luma/sentido.bin", "luma/sentido.datos"):
         por = "un papel de trabajo de su razon (pregunta y sentido): se rehace en cada pregunta"
-    elif e.startswith("trato-"): por = "lo que se dijeron ella y alguien que reconocio: charla personal"
-    elif e in EXPERIENCIA or e.startswith("vida-"): por = "lo que ella vivio: cada Razar nuevo vive lo suyo"
+    # (until v7.73 "trato-*", what she and someone she recognised said to each other, stayed out as a personal talk;
+    #  since 2026-12-06 it travels with her talks, without the lines that name him)
+    elif e in EXPERIENCIA: por = "su sello: cada Luma hace su llave y la semilla de su suerte, su huella propia"
+    elif e.startswith("vida-"): por = "sus criaturas: cada una es una vida suya y se queda con ella"
     elif e in PERSONAL: por = PERSONAL[e] or "de su charla o de su arranque"
     elif e.startswith(("libro-", "elibro-")) and e.split("-", 1)[1] in LIBROS_FUERA: por = LIBROS_FUERA[e.split("-", 1)[1]]
     if por: fuera.append((e, por)); continue
     b = open(os.path.join(CASA, x), "rb").read()
     if e == "despensa": b = despensa_publica(b)
-    if e in TEXTO or e.startswith("elibro-"): b = sin_identidad(e, b)
+    if e in TEXTO or e.startswith(("elibro-", "trato-")): b = sin_identidad(e, b)
     open(os.path.join(OUT, "casa", x), "wb").write(b); van.append((e, len(b)))
 # her creatures stay with her, but the record they live in is structure: a new Razar gets it empty (zero creatures,
 # the smallest tables luma.sh gives: 8 bytes), so its house is still self-contained and fills it with its own

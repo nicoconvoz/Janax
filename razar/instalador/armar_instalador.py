@@ -26,6 +26,11 @@ for fuente, salida in (("instalar.asm", os.path.join(SAL, "instalar-luma.exe")),
     assert r.returncode == 0, r.stdout + r.stderr
 
 shutil.copy(os.path.join(P, "so", "build", "janaxos.exe"), DAT)
+# her lookout (the Capitan, 2026-12-06: "incluso ese vigia que me muestra en html lo que va aprendiendo"): beside the
+# installer, not inside her; it needs Python, which nothing else of hers does, so it is an extra, said in LEEME.txt
+VIG = os.path.join(os.path.dirname(DAT), "vigia")
+shutil.rmtree(VIG, ignore_errors=True); os.makedirs(VIG)
+shutil.copy(os.path.join(P, "razar", "vigia", "vigia_teje.py"), VIG)
 for n in ("ensamblador.bin", "ensamblador.datos", "planificador.bin"):
     shutil.copy(os.path.join(P, "so", "pdp", "semilla", n), DAT)
 

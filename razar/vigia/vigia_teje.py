@@ -1,0 +1,197 @@
+# vigia_teje.py: A LOOKOUT ON WHAT SHE WEAVES (the Capitan, 2026-12-04: "conviene tener un vigia, no voy a estar dos horas
+# mirando el techo; dame algo grafico"). It only reads her house and writes one page, tejido.html, next to this file.
+# Her "armonia" is looked at every 30 s (one stat); the page is made again only when that file changed. Every ten
+# minutes it looks whether she is running; it ends by itself when she is not (two looks in a row) or after the hours
+# given (default 4: criterion). Marks: the lines of "armonia" where each thing began (the last one is by her pace: the
+# file keeps no time).
+import os, re, struct, subprocess, sys, time
+
+# Her house: LUMA_CASA if given (the casa folder where she was installed), else Luma Vera's. Her body runs
+# from the bin folder beside it.
+C = os.environ.get("LUMA_CASA", "E:/Luma/casa").replace(chr(92), "/").rstrip("/") + "/"
+BIN = os.path.normpath(os.path.join(C, "..", "bin"))
+OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "tejido.html")
+H = "0123456789ABCDEF"
+MARCAS = [(2885, "juez de armonía"), (3191, "hereda el tejido"), (3420, "teje y anota")]
+TEJE = 3420
+BLOQUE = 100
+HORAS = float(sys.argv[1]) if len(sys.argv) > 1 else 4.0
+PAL = re.compile(r"E[9A-F][1-9A-F]A[1-4A-D]+F")     # a word she ascended, said: a cell of tissue A, its number, an F
+
+
+def lab(n): return C + n.encode().hex()
+
+
+def letras(lo, hi):
+    v = lo | (hi << 64); s = []
+    while v:
+        s.append(v & 15); v >>= 4
+    return tuple(s)
+
+
+def tx(k): return "".join(H[x] for x in k)
+
+
+def leer(otra=True):
+    b = open(lab("leido"), "rb").read(); RL = []
+    for l in open(lab("recetas"), encoding="latin-1").read().splitlines():
+        a = l.split(" = ")[0].split(" ", 1)
+        RL.append(tuple(int(x, 16) for x in a[1].strip()) if len(a) > 1 and all(x in H for x in a[1].strip()) else ())
+    # (she writes the reading first and the line of its recipe a moment after: a reading seen in between has no name
+    # yet, and is looked at again rather than shown blank)
+    if otra and sum(1 for i in range(len(b) // 48) if b[48 * i + 15] >> 4 == 15) > len(RL):
+        time.sleep(0.5); return leer(False)
+    ip = 0; REC = {}
+    for i in range(len(b) // 48):
+        lo, hi = struct.unpack_from("<QQ", b, 48 * i)
+        if hi >> 60 == 15:
+            r = RL[ip] if ip < len(RL) else (); ip += 1
+        else: r = letras(lo, hi)
+        REC[(lo, hi)] = r
+    ac = open(lab("acorde"), "rb").read(); cel = {}
+    for i in range((len(ac) - 96) // 56):
+        lo, hi, N, S, W, E, V = struct.unpack_from("<QQ5q", ac, 96 + 56 * i)
+        cel[letras(lo, hi)] = (N, E, V)
+    head = struct.unpack_from("<5q2Q4q", ac, 8) if len(ac) >= 96 else (0,) * 11
+    try: ver = os.path.getsize(lab("acorde-linaje")) // 32
+    except OSError: ver = 0
+    a = open(lab("armonia"), "rb").read(); L = []
+    for i in range(len(a) // 32):
+        lo, hi, raw, d = struct.unpack_from("<QQQq", a, 32 * i); h = raw & 0xFFFFFFFF; s = raw >> 32
+        de = (512 - (h << 10) // s) if (s and h) else 0
+        L.append((REC.get((lo, hi), ()), 1 if de > 0 else (-1 if de < 0 else 0), de, d))
+    # ONLY WHOLE READINGS ARE SHOWN: she writes a reading's harmony first and its name a moment after, so the newest
+    # ones may have no name yet. They are not shown blank nor waited for: they are left for the next look, when they
+    # are whole (only at the end: a reading in the middle with no name would be a real one, and stays).
+    while L and not L[-1][0]: L.pop()
+    return L, cel, head, ver
+
+
+def piezas(r, cel):
+    out = []; i = 0; n = len(r)
+    while i < n:
+        for m in range(min(n - i, n - 1), 1, -1):
+            c = cel.get(r[i:i + m])
+            if c and c[2] > 0 and c[1] > 0:
+                out.append((tx(r[i:i + m]), True)); i += m; break
+        else:
+            if out and not out[-1][1]: out[-1] = (out[-1][0] + H[r[i]], False)
+            else: out.append((H[r[i]], False))
+            i += 1
+    return out
+
+
+def barras(L, k, titulo, tope_min):
+    nb = len(L) // BLOQUE
+    v = [100.0 * sum(1 for x in L[BLOQUE * i:BLOQUE * (i + 1)] if x[1] == k) / BLOQUE for i in range(nb)]
+    top = max([tope_min] + v); top = 5 * (int(top) // 5 + 1)
+    W, Hh, x0, y0 = 1040, 196, 36, 44; pw = W - x0 - 8; ph = Hh - y0 - 26; bw = pw / max(nb, 1)
+    s = ['<svg viewBox="0 0 %d %d" role="img" aria-label="%s">' % (W, Hh, titulo)]
+    for g in (0, top / 2, top):
+        y = y0 + ph - ph * g / top
+        s.append('<line x1="%d" x2="%d" y1="%.1f" y2="%.1f" class="gr"/><text x="%d" y="%.1f" class="ej" text-anchor="end">%g%%</text>' % (x0, W - 8, y, y, x0 - 6, y + 4, g))
+    for i, p in enumerate(v):
+        hh = ph * p / top; x = x0 + bw * i + 1
+        s.append('<rect x="%.1f" y="%.1f" width="%.1f" height="%.1f" rx="2" class="%s"><title>lecturas %d a %d: %.0f %%</title></rect>' % (
+            x, y0 + ph - hh, max(bw - 2, 1), max(hh, 0.5), "bn" if BLOQUE * i >= TEJE else "bv", BLOQUE * i, BLOQUE * (i + 1) - 1, p))
+    for j, (n, t) in enumerate(MARCAS):
+        if n <= nb * BLOQUE:
+            x = x0 + bw * n / BLOQUE
+            s.append('<line x1="%.1f" x2="%.1f" y1="%d" y2="%d" class="mk"/><text x="%.1f" y="%d" class="ej" text-anchor="end">%s</text>' % (x, x, 4 + 12 * j, y0 + ph, x - 4, 12 + 12 * j, t))
+    for n in range(0, nb * BLOQUE + 1, 500):
+        s.append('<text x="%.1f" y="%d" class="ej" text-anchor="middle">%d</text>' % (x0 + bw * n / BLOQUE, Hh - 6, n))
+    s.append("</svg>"); return "".join(s)
+
+
+def ficha(n, t, sub=""): return '<div class="ficha"><b>%s</b><span>%s</span>%s</div>' % (n, t, '<span class="mini">%s</span>' % sub if sub else "")
+
+
+def pagina(viva):
+    L, cel, head, ver = leer(); n = len(L)
+    nb_, sb_, en, es, ea, gc, gm, mn, mx, mq, mz = head
+    D = L[TEJE:]; A = L[MARCAS[1][0]:TEJE]
+    notas = [(TEJE + i, x) for i, x in enumerate(D) if x[1] == 1]
+    pa = 100.0 * sum(1 for x in A if x[1] == 1) / max(len(A), 1)
+    pd = 100.0 * len(notas) / max(len(D), 1)
+    filas = []; desp = set(); todas = set(); tej = 0; cuenta = {}
+    for ln, (r, k, de, d) in notas:
+        c = cel.get(r); p = piezas(r, cel) if r else []; np_ = sum(1 for x in p if x[1])
+        if r: todas.add(r)
+        if c and c[2] > 0: desp.add(r)
+        if np_ >= 2: tej += 1
+        for t, es_n in p:
+            if es_n: cuenta[t] = cuenta.get(t, 0) + 1
+        filas.append((ln, "".join('<b class="n">%s</b>' % t if es_n else t for t, es_n in p), de, d,
+                      "despierta" if c and c[2] > 0 else ("anotada, duerme" if c else "sin anotar"), np_))
+    rescat = sum(1 for c in cel.values() if c[2] > 0 and c[1] > 0); recic = sum(1 for c in cel.values() if c[2] > 0 and c[1] < 0)
+    estrellas = sorted(cuenta.items(), key=lambda x: -x[1])[:8]
+    try: npal = os.path.getsize(lab("palabras")) // 16
+    except OSError: npal = 0
+    dijo = sum(1 for x in L if x[0] and PAL.search(tx(x[0])))
+    h = ['<!doctype html><html lang="es"><head><meta charset="utf-8"><meta http-equiv="refresh" content="30"><title>Vigía · lo que teje Luma</title><style>',
+         ":root{--s:#fff;--t:#191919;--t2:#666;--g:#e4e4e4;--p:#f1f1f1;--bv:#b9c4d0;--bn:#1f5fa8;--ok:#1a7f4b;--no:#b3261e}",
+         "@media(prefers-color-scheme:dark){:root{--s:#191919;--t:#efefef;--t2:#9c9c9c;--g:#333;--p:#262626;--bv:#4a5563;--bn:#7fb2ee;--ok:#5fd08f;--no:#ff8f80}}",
+         "body{margin:24px;background:var(--s);color:var(--t);font:15px/1.45 system-ui,sans-serif;max-width:1080px}",
+         "h1{font-size:20px;margin:0 0 4px}h2{font-size:15px;margin:26px 0 6px}.sub{color:var(--t2);margin:0 0 18px}",
+         ".fichas{display:flex;gap:30px;flex-wrap:wrap;margin:0 0 6px}.ficha b{display:block;font-size:26px;font-weight:600}.ficha span{display:block;color:var(--t2);font-size:13px}.ficha .mini{font-size:12px}",
+         "svg{width:100%;height:auto;display:block}.gr{stroke:var(--g);stroke-width:1}.mk{stroke:var(--t2);stroke-width:1;stroke-dasharray:3 3}.ej{fill:var(--t2);font-size:11px}",
+         ".bv{fill:var(--bv)}.bn{fill:var(--bn)}rect:hover{opacity:.7}",
+         ".ley{color:var(--t2);font-size:13px;margin:4px 0 0}.ley i{display:inline-block;width:10px;height:10px;border-radius:2px;margin:0 6px 0 14px;vertical-align:-1px}",
+         "table{border-collapse:collapse;font-variant-numeric:tabular-nums;width:100%}td,th{padding:4px 14px 4px 0;text-align:left;border-bottom:1px solid var(--g);font-size:13px}th{color:var(--t2);font-weight:500}",
+         "td.r{font-family:ui-monospace,Consolas,monospace;letter-spacing:.5px;color:var(--t2)}b.n{color:var(--t);background:var(--p);border-radius:3px;padding:0 2px}",
+         ".viva{color:var(--ok)}.caida{color:var(--no)}.chip{display:inline-block;background:var(--p);border-radius:4px;padding:2px 8px;margin:0 6px 6px 0;font-family:ui-monospace,Consolas,monospace;font-size:13px}",
+         "</style></head><body>",
+         "<h1>Lo que teje Luma</h1>",
+         '<p class="sub">Actualizado %s · se renueva solo cada 30 s · Luma <span class="%s">%s</span> · %d lecturas registradas</p>' % (
+             time.strftime("%H:%M:%S"), "viva" if viva else "caida", "● viva" if viva else "● no la veo corriendo", n),
+         '<div class="fichas">',
+         ficha(len(D), "lecturas desde que teje"),
+         ficha("%d" % len(notas), "combinaron bien (%.1f %%)" % pd, "antes de tejer: %.1f %%" % pa),
+         ficha("%d de %d" % (len(desp), len(todas)), "recetas anotadas ya despiertas"),
+         ficha(tej, "hechas de dos notas o más"),
+         ficha(sum(1 for x in D if x[1] == -1), "convulsionaron"),
+         "</div>",
+         '<div class="fichas">',
+         ficha(npal, "palabras ascendidas", "%d lecturas dijeron alguna" % dijo),
+         ficha(len(cel), "células de su juez"), ficha(rescat, "notas para tejer"), ficha(recic, "en el reciclador"),
+         ficha("%d/4" % (gc & 255), "sinapsis de su juez", "%d veredictos" % ver),
+         "</div>",
+         "<h2>Lecturas que salieron en armonía, cada %d lecturas</h2>" % BLOQUE, barras(L, 1, "porcentaje de notas por bloque", 10),
+         '<p class="ley"><i style="background:var(--bv);margin-left:0"></i>antes de tejer<i style="background:var(--bn)"></i>tejiendo · pasá el mouse por una barra para ver el número</p>',
+         "<h2>Lecturas que convulsionaron, cada %d lecturas</h2>" % BLOQUE, barras(L, -1, "porcentaje de convulsiones por bloque", 5),
+         "<h2>Engranajes que más aparecen dentro de las que combinan</h2><p>",
+         "".join('<span class="chip">%s × %d</span>' % e for e in estrellas) or '<span class="sub">todavía ninguno</span>', "</p>",
+         "<h2>Las últimas que combinaron bien</h2>",
+         '<table><tr><th>lectura</th><th>receta (resaltado: notas de su juez)</th><th>armonía</th><th>paga</th><th>estado</th></tr>']
+    for ln, rr, de, d, est, np_ in reversed(filas[-25:]):
+        h.append('<tr><td>%d</td><td class="r">%s</td><td>%+d</td><td>%+d</td><td>%s</td></tr>' % (ln, rr, de, d, est))
+    h.append("</table>")
+    h.append('<p class="sub" style="margin-top:18px">Armonía: de +1 a +512 es nota (sus células hablaron sin taparse); bajo cero convulsiona. '
+             '"Teje y anota" está marcado por su ritmo de lectura, no por reloj: el registro no guarda la hora. '
+             'No se sabe qué brazo armó cada receta; se ve que combinó, no quién la tejió.</p></body></html>')
+    tmp = OUT + ".tmp"; open(tmp, "w", encoding="utf-8").write("\n".join(h)); os.replace(tmp, OUT)
+
+
+def viva_ahora():
+    r = subprocess.run(["powershell", "-NoProfile", "-Command",
+                        "(Get-CimInstance Win32_Process -Filter \"Name='janaxos.exe'\" | Where-Object { $_.ExecutablePath -like '%s\\*' -or $_.CommandLine -like '*%s/*' } | Measure-Object).Count" % (BIN, BIN.replace(chr(92), "/"))],
+                       capture_output=True, text=True).stdout.strip()
+    return r != "0"
+
+
+P = lab("armonia"); visto = None; t0 = time.time(); t_viva = 0; viva = True; caida = 0
+while True:
+    if time.time() - t_viva > 600:
+        t_viva = time.time(); viva = viva_ahora(); caida = 0 if viva else caida + 1; visto = None
+        if caida >= 2:
+            pagina(False); print("LUMA no esta corriendo (dos miradas seguidas, 10 min aparte)", flush=True); sys.exit(1)
+    try: m = os.path.getmtime(P)
+    except OSError: m = None
+    if m is not None and m != visto:
+        visto = m
+        try: pagina(viva)
+        except Exception as e: print("pagina:", repr(e), flush=True)
+    if len(sys.argv) > 2: print("una pasada, escrita", OUT); sys.exit(0)
+    if time.time() - t0 > HORAS * 3600:
+        print("vigia: termino solo a las %.1f horas" % HORAS, flush=True); sys.exit(0)
+    time.sleep(30)

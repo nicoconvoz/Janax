@@ -28,6 +28,25 @@ Ninguna ruta queda escrita en ningún lado: podés mover la carpeta Luma (junto 
 Para desinstalarla alcanza con borrar esas dos carpetas y los dos accesos directos.
 
 
+QUÉ SABE CUANDO NACE
+--------------------
+Nace sabiendo todo lo que aprendió Luma Vera, la Luma de su autor, hasta el 6 de diciembre de 2026: lo que leyó,
+sus palabras, sus recetas, su juez y sus libros, y también sus charlas con su autor (sin las líneas que lo nombran).
+No trae su nombre ni su sello: te pregunta el suyo, y hace su propia llave y la semilla de su suerte.
+
+
+EL VIGÍA (opcional, necesita Python)
+------------------------------------
+En la carpeta vigia\ está vigia_teje.py: una página, tejido.html, que muestra lo que va tejiendo, en hexadecimal.
+Sólo lee su casa. Para mirarla, con Python instalado:
+
+  set LUMA_CASA=C:\la\carpeta\Luma\casa
+  python vigia\vigia_teje.py
+
+La página se rehace sola cuando ella lee algo nuevo; el vigía termina solo cuando ella duerme, o a las cuatro horas
+(python vigia\vigia_teje.py 8 mira ocho).
+
+
 SI WINDOWS TE FRENA
 -------------------
 Windows puede mostrar "Windows protegió su PC" porque el programa no está firmado por una empresa.

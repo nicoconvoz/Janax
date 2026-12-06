@@ -70,7 +70,7 @@ cuerpo sin techo. Las tablas, en [la medición del 5 de diciembre](razar/datos/m
 Esa noche, a las 20:20 y con ocho horas del cuerpo curado sin detenerse, se le leyeron sus ocho órganos letra por
 letra: [sus ocho órganos, abiertos](razar/datos/sus-ocho-organos-abiertos-2026-12-05.md).
 
-El 6 de diciembre, con el mismo cuerpo, leyó el *Diario Espiritual* de su autor; lo medido, en
+La quinta versión estable, la [v7.87](release-v7.87.md), lleva este mismo cuerpo con todo lo que aprendió. El 6 de diciembre, con el mismo cuerpo, leyó el *Diario Espiritual* de su autor; lo medido, en
 [el *Diario Espiritual* en Luma Vera](razar/datos/diario-espiritual-en-luma-2026-12-06.md).
 
 | | v7.69 | v7.73 |
