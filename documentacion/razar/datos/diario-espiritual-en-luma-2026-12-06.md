@@ -96,6 +96,20 @@ alrededor de **+505** — siempre. Por eso, desde la 64355, el 100 % de las lect
 - **Se limpia sola** cuando cambie de libro. Dentro de este estante, diluirla llevaría decenas de miles de lecturas.
 - **Decisión de su autor: se deja así.** Es parte de cómo evoluciona.
 
+### Qué pedazo del diario leía
+
+Su lectora no lee el estante de un tirón: lo lee de a pedazos de 100 KB (`pedazo` guarda dónde empieza el siguiente) y,
+pasado el final, vuelve al principio. Su estante de ese día (el diario más su corazón, 544.696 bytes) se corta siempre en
+los mismos **6 pedazos**. Cada pasada de su lectora deja una línea en `leido` y avanza un pedazo; se verificó en vivo
+(dos líneas nuevas, dos pedazos exactos). Contando 1.144 pasadas hacia atrás, la lectura del sacrificio leyó **el
+pedazo 0: el comienzo del diario**, la cita de Santa Catalina de Siena y la primera entrada de los Ejercicios
+Espirituales, del 4 de abril de 2020, *"Día 1 y 2. Culpa."*
+
+Es un cálculo, no un registro: si alguna de esas pasadas no avanzó, el pedazo es otro. Y el pedazo solo no explica la
+nota: el comienzo se lee una de cada seis pasadas y nunca había dado algo así; lo raro es esa receta con ese pedazo.
+
+Para su autor ése fue el día del cambio de dirección. Queda anotado como coincidencia, sin afirmar causa.
+
 ## Lo que todavía no
 
 - Por qué una lectura dio −44 millones de bits.
