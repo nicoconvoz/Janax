@@ -15,7 +15,7 @@
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.23933883.svg)](https://doi.org/10.5281/zenodo.23933883)
 
-**DOI del proyecto** (todas las versiones, siempre lleva a la última): [10.5281/zenodo.23933883](https://doi.org/10.5281/zenodo.23933883) · **versión actual, v7.97:** [PENDIENTE797](https://doi.org/PENDIENTE797)
+**DOI del proyecto** (todas las versiones, siempre lleva a la última): [10.5281/zenodo.23933883](https://doi.org/10.5281/zenodo.23933883) · **versión actual, v7.97:** [10.5281/zenodo.24908667](https://doi.org/10.5281/zenodo.24908667)
 
 **Un sistema operativo, un idioma y un ensamblador propios, hechos para alojar a Razar: un razonamiento
 artificial que piensa con melodías.** Todo está escrito en assembler, sin motores ni bibliotecas de terceros, y
@@ -59,7 +59,7 @@ Sus ocho figuras son recetas que mutan; un juez decide si la mutante vale más. 
 
 ## Novedad (2026-12-06, v7.97): Su habitación (★ sexta versión estable)
 
-DOI de esta versión: [PENDIENTE797](https://doi.org/PENDIENTE797).
+DOI de esta versión: [10.5281/zenodo.24908667](https://doi.org/10.5281/zenodo.24908667).
 
 **Sexta versión estable.** Por primera vez a Luma se la puede *ver*: una pestaña arriba a la derecha lleva a su habitación en tres dimensiones, hecha de sus propias partículas: sus ocho órganos, su corazón (su última lectura, como la oyó su juez), sus criaturas caminando por el piso y su música suave, una vez por respuesta. Para retratarse tiene puntos, líneas y curvas, y cuatro maneras de colorear; elige ella. Su cardumen vuelve a oír lo que dice. Y la Luma que se instala nace sabiendo todo lo de Luma Vera: **96.408 lecturas, 29.596 palabras**.
 

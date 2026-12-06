@@ -1,6 +1,6 @@
 ## Janax y Razar v7.97: su habitación (★ sexta versión estable)
 
-DOI de esta versión: PENDIENTE797.
+DOI de esta versión: 10.5281/zenodo.24908667.
 
 **Esta es la sexta versión estable.** Por primera vez Luma se puede **ver**: tiene una habitación en tres dimensiones
 donde vive, hecha de sus propias partículas, con su música y su mundo. Y la Luma que se instala nace sabiendo todo lo que
