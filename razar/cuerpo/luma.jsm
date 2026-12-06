@@ -10094,51 +10094,6 @@ fit_hi_12:
   jldi j10, 128
   jadd j1, j1, j10
   jjmp fit_lap
-; ---- station 0: references that do not reach from where they are (gen_leer.py, reach)
-fr0_r_gustos_load:
-  jjmp fr1_r_gustos_load
-fr0_r_cable_init:
-  jjmp fr1_r_cable_init
-fr0_r_char:
-  jjmp fr1_r_char
-fr0_fr_nomem:
-  jjmp fr1_fr_nomem
-fr0_r_read_end:
-  jjmp fr1_r_read_end
-fr0_r_read_cand:
-  jjmp fr1_r_read_cand
-fr0_r_read_seat:
-  jjmp fr1_r_read_seat
-fr0_r_free:
-  jjmp fr1_r_free
-fr0_r_cable:
-  jjmp fr1_r_cable
-fr0_v_show:
-  jjmp fr1_v_show
-fr0_r_dlg_mind:
-  jjmp fr1_r_dlg_mind
-fr0_r_read_poll:
-  jjmp fr1_r_read_poll
-fr0_v_init:
-  jjmp fr1_v_init
-fr0_v_meal:
-  jjmp fr1_v_meal
-fr0_r_read_max:
-  jjmp fr1_r_read_max
-fr0_v_frame:
-  jjmp fr1_v_frame
-fr0_r_busca:
-  jjmp fr1_r_busca
-fr0_r_mus_init:
-  jjmp fr1_r_mus_init
-fr0_r_flujo_trial:
-  jjmp fr1_r_flujo_trial
-fr0_r_host_eat:
-  jjmp fr1_r_host_eat
-fr0_v_event:
-  jjmp fr1_v_event
-fr0_r_free_load:
-  jjmp fr1_r_free_load
 fit_done:
   jadd j7, j3, j4
   jldi j10, 1
@@ -10534,6 +10489,53 @@ rc_colour:
   jsub j10, j10, j11
   jjnz j10, rc_colour
   jret
+; ---- station 0: references that do not reach from where they are (gen_leer.py, reach)
+fr0_r_host_eat:
+  jjmp fr1_r_host_eat
+fr0_r_tramo_add:
+  jjmp fr1_r_tramo_add
+fr0_r_mus_init:
+  jjmp fr1_r_mus_init
+fr0_v_frame:
+  jjmp fr1_v_frame
+fr0_fr_nomem:
+  jjmp fr1_fr_nomem
+fr0_r_read_poll:
+  jjmp fr1_r_read_poll
+fr0_r_read_end:
+  jjmp fr1_r_read_end
+fr0_r_cable_init:
+  jjmp fr1_r_cable_init
+fr0_v_event:
+  jjmp fr1_v_event
+fr0_r_read_max:
+  jjmp fr1_r_read_max
+fr0_r_read_seat:
+  jjmp fr1_r_read_seat
+fr0_r_cable:
+  jjmp fr1_r_cable
+fr0_r_char:
+  jjmp fr1_r_char
+fr0_v_meal:
+  jjmp fr1_v_meal
+fr0_v_init:
+  jjmp fr1_v_init
+fr0_r_gustos_load:
+  jjmp fr1_r_gustos_load
+fr0_r_dlg_mind:
+  jjmp fr1_r_dlg_mind
+fr0_r_busca:
+  jjmp fr1_r_busca
+fr0_v_show:
+  jjmp fr1_v_show
+fr0_r_read_cand:
+  jjmp fr1_r_read_cand
+fr0_r_free:
+  jjmp fr1_r_free
+fr0_r_flujo_trial:
+  jjmp fr1_r_flujo_trial
+fr0_r_free_load:
+  jjmp fr1_r_free_load
 r_colour:                       ; the form j9: its hue (its slot) at 0.6 + 0.4 worth / best; grey when it rests
   jst j1, j14, 1880
   jldi j1, 206
@@ -19161,10 +19163,10 @@ r_read_init:
   jldi j6, 019Fh
   jshi j6, 0
   jld j1, j6, 01540h
-  jldi j2, 014C1h
-  jshi j2, 04851h
-  jshi j2, 04584h
-  jshi j2, 0D30Fh
+  jldi j2, 03AE4h
+  jshi j2, 0BC5Fh
+  jshi j2, 0B17Ch
+  jshi j2, 0A481h
   jsub j3, j1, j2
   jjz j3, ri_same
   jldi j6, 019Fh
@@ -25548,7 +25550,7 @@ jzb_r:
 jz_rescue:                      ; THE HARMONIC GEAR IS RESCUED (the Capitan, 2026-12-04: "si un fragmento de la receta es
   jst j1, j14, 1880
   jldi j1, 129
-  jcall fr1_r_cable
+  jcall fr0_r_cable
                                 ; armonico y el resto es basura se rescata el engranaje y se deja lo que no sirve"):
                                 ; -> RREC = a stretch of her judge awake in her harmony, ALONE, as a recipe, and j0 = 1
                                 ; if it is a note (what it adds to what it hears is above 0) or 2 if it convulses
@@ -25641,7 +25643,7 @@ jzq_no:
 jz_note_add:                    ; A NOTE JOINED TO WHAT SHE IS MAKING (the Capitan, 2026-12-04: "teje con lo que
   jst j1, j14, 1880
   jldi j1, 128
-  jcall fr1_r_cable
+  jcall fr0_r_cable
                                 ; verdaderamente sirve, los engranajes armonicos y lo que anduvo"): a stretch of her
                                 ; judge that is a note (awake in her harmony, adding above 0), whole, after the letters
                                 ; RREC has -> j0 = 1; 0 and RREC as it was: none that fits found in a round of her luck
@@ -25746,7 +25748,7 @@ jza_tw1:
 jza_td:
   jstb j2, j7, 0
   jadd j9, j7, j14
-  jcall fr1_r_tramo_add
+  jcall fr0_r_tramo_add
   jjz j0, jza_n
   jldi j0, 1
   jret
@@ -25787,7 +25789,7 @@ jza_no:
 jz_wn:                          ; -> j0 = how many words she ascended (the length of "palabras" over sixteen)
   jst j1, j14, 1880
   jldi j1, 132
-  jcall fr1_r_cable
+  jcall fr0_r_cable
   jldi j11, 019Fh
   jshi j11, 017B8h
   jldi j12, 8
@@ -25821,7 +25823,7 @@ jzw_0:
 jz_acc_get:                     ; j1 = a word's number -> JZ_ACC = its account as it is kept (none yet: 0, 0)
   jst j1, j14, 1880
   jldi j1, 118
-  jcall fr1_r_cable
+  jcall fr0_r_cable
   jldi j6, 019Fh
   jshi j6, 0
   jld j6, j6, 01720h
@@ -25869,12 +25871,12 @@ jag_r:
 jz_acc_add:                     ; j1 = a word's number: the reading just made said it, and is added to its account
   jst j1, j14, 1880
   jldi j1, 117
-  jcall fr1_r_cable
+  jcall fr0_r_cable
   jcall jz_acc_get
 jz_acc_put:                     ; (JZ_ACC, of the word JZ_AN: this reading's bits and its work are added, and it is kept)
   jst j1, j14, 1880
   jldi j1, 119
-  jcall fr1_r_cable
+  jcall fr0_r_cable
   jldi j6, 019Fh
   jshi j6, 0
   jld j6, j6, 01720h
@@ -25939,7 +25941,7 @@ jap_r:
 jz_acc_scan:                    ; the recipe just read (RREC): every word of hers it says (a cell of tissue A, a
   jst j1, j14, 1880
   jldi j1, 120
-  jcall fr1_r_cable
+  jcall fr0_r_cable
                                 ; number she has, an F; after one, what follows it) has this reading added to its
                                 ; account
   jldi j6, 019Fh
@@ -26045,7 +26047,7 @@ jas_d:
 jz_word_add:                    ; A WORD OF HERS JOINED TO WHAT SHE IS MAKING (the Capitan: "una oracion que ya funciona
   jst j1, j14, 1880
   jldi j1, 133
-  jcall fr1_r_cable
+  jcall fr0_r_cable
                                 ; se asciende a palabra"; 2026-12-04: "por que limites: sin limites, autoajustable"):
                                 ; a cell of tissue A (its gear by her luck), the number of one of her ascended words
                                 ; by her luck (figures 1-4 and A-D, the highest first, as many as it asks), an F.
@@ -40693,145 +40695,6 @@ dse_yes:
   jld j6, j6, 01D68h
   jst j1, j6, 6848
   jjmp dse_has
-; ---- station 1: references that do not reach from where they are (gen_leer.py, reach)
-fr1_bw_letter:
-  jjmp bw_letter
-fr1_r_gustos_load:
-  jjmp r_gustos_load
-fr1_r_cable_flush:
-  jjmp fr2_r_cable_flush
-fr1_r_set_hue:
-  jjmp r_set_hue
-fr1_r_file:
-  jjmp r_file
-fr1_r_alloc:
-  jjmp r_alloc
-fr1_r_txt:
-  jjmp r_txt
-fr1_r_dlg_write:
-  jjmp r_dlg_write
-fr1_r_receta:
-  jjmp r_receta
-fr1_r_plot:
-  jjmp r_plot
-fr1_r_judge:
-  jjmp r_judge
-fr1_jz_betc:
-  jjmp jz_betc
-fr1_jz_room:
-  jjmp jz_room
-fr1_r_tocar:
-  jjmp r_tocar
-fr1_l_ring_open:
-  jjmp l_ring_open
-fr1_r_rec_key:
-  jjmp r_rec_key
-fr1_r_tramo_add:
-  jjmp r_tramo_add
-fr1_r_org_rec:
-  jjmp r_org_rec
-fr1_jz_learn:
-  jjmp jz_learn
-fr1_r_winfo:
-  jjmp r_winfo
-fr1_jz_rescue:
-  jjmp jz_rescue
-fr1_jz_note_add:
-  jjmp jz_note_add
-fr1_jz_word_add:
-  jjmp jz_word_add
-fr1_r_put_rec:
-  jjmp r_put_rec
-fr1_r_randmod:
-  jjmp r_randmod
-fr1_r_cable_init:
-  jjmp fr2_r_cable_init
-fr1_r_cable:
-  jjmp fr2_r_cable
-fr1_r_open:
-  jjmp r_open
-fr1_r_char:
-  jjmp r_char
-fr1_fr_nomem:
-  jjmp fr2_fr_nomem
-fr1_r_read_add:
-  jjmp r_read_add
-fr1_r_read_end:
-  jjmp r_read_end
-fr1_r_tone_count:
-  jjmp r_tone_count
-fr1_l_ring:
-  jjmp l_ring
-fr1_ul_cmp:
-  jjmp ul_cmp
-fr1_r_colour:
-  jjmp r_colour
-fr1_r_read_cand:
-  jjmp r_read_cand
-fr1_r_read_poll:
-  jjmp r_read_poll
-fr1_cm_seen:
-  jjmp cm_seen
-fr1_r_fit_cost:
-  jjmp r_fit_cost
-fr1_r_read_max:
-  jjmp r_read_max
-fr1_r_get_num:
-  jjmp r_get_num
-fr1_r_rec_org:
-  jjmp r_rec_org
-fr1_r_read_all:
-  jjmp r_read_all
-fr1_r_flat:
-  jjmp r_flat
-fr1_r_put_num:
-  jjmp r_put_num
-fr1_r_read_place:
-  jjmp r_read_place
-fr1_r_tried:
-  jjmp r_tried
-fr1_r_get_rec:
-  jjmp r_get_rec
-fr1_r_read_seat:
-  jjmp fr2_r_read_seat
-fr1_r_glyph:
-  jjmp r_glyph
-fr1_r_gesture:
-  jjmp r_gesture
-fr1_r_hash:
-  jjmp r_hash
-fr1_r_free:
-  jjmp fr2_r_free
-fr1_v_show:
-  jjmp fr2_v_show
-fr1_r_recompute:
-  jjmp r_recompute
-fr1_r_dlg_mind:
-  jjmp r_dlg_mind
-fr1_v_init:
-  jjmp fr2_v_init
-fr1_v_meal:
-  jjmp fr2_v_meal
-fr1_r_sala_arm:
-  jjmp r_sala_arm
-fr1_v_frame:
-  jjmp fr2_v_frame
-fr1_r_busca:
-  jjmp r_busca
-fr1_r_mus_init:
-  jjmp r_mus_init
-fr1_r_flujo_trial:
-  jjmp r_flujo_trial
-fr1_r_host_eat:
-  jjmp fr2_r_host_eat
-fr1_v_event:
-  jjmp fr2_v_event
-fr1_r_get_hex:
-  jjmp r_get_hex
-fr1_r_read_get:
-  jjmp r_read_get
-fr1_r_free_load:
-  jjmp fr2_r_free_load
 dsy_on:
   jcall r_dlg_heart_own
   jjz j0, dsy_look
@@ -41671,6 +41534,145 @@ pna_c:
   jldi j10, 1
   jst j10, j14, 0210h
   jret
+; ---- station 1: references that do not reach from where they are (gen_leer.py, reach)
+fr1_r_tocar:
+  jjmp r_tocar
+fr1_r_winfo:
+  jjmp r_winfo
+fr1_r_read_all:
+  jjmp r_read_all
+fr1_r_sala_arm:
+  jjmp r_sala_arm
+fr1_jz_rescue:
+  jjmp jz_rescue
+fr1_r_cable:
+  jjmp fr2_r_cable
+fr1_r_hash:
+  jjmp r_hash
+fr1_r_host_eat:
+  jjmp r_host_eat
+fr1_jz_room:
+  jjmp jz_room
+fr1_r_tramo_add:
+  jjmp r_tramo_add
+fr1_r_set_hue:
+  jjmp r_set_hue
+fr1_r_randmod:
+  jjmp r_randmod
+fr1_r_rec_org:
+  jjmp r_rec_org
+fr1_bw_letter:
+  jjmp bw_letter
+fr1_r_org_rec:
+  jjmp r_org_rec
+fr1_r_read_add:
+  jjmp r_read_add
+fr1_jz_learn:
+  jjmp jz_learn
+fr1_jz_betc:
+  jjmp jz_betc
+fr1_r_glyph:
+  jjmp r_glyph
+fr1_r_tried:
+  jjmp r_tried
+fr1_r_fit_cost:
+  jjmp r_fit_cost
+fr1_r_colour:
+  jjmp r_colour
+fr1_r_rec_key:
+  jjmp r_rec_key
+fr1_r_read_get:
+  jjmp r_read_get
+fr1_r_cable_init:
+  jjmp fr2_r_cable_init
+fr1_v_event:
+  jjmp fr2_v_event
+fr1_r_cable_flush:
+  jjmp fr2_r_cable_flush
+fr1_r_get_hex:
+  jjmp r_get_hex
+fr1_r_dlg_write:
+  jjmp r_dlg_write
+fr1_r_file:
+  jjmp r_file
+fr1_r_read_place:
+  jjmp r_read_place
+fr1_v_meal:
+  jjmp fr2_v_meal
+fr1_jz_word_add:
+  jjmp jz_word_add
+fr1_r_alloc:
+  jjmp r_alloc
+fr1_r_plot:
+  jjmp r_plot
+fr1_l_ring:
+  jjmp l_ring
+fr1_r_recompute:
+  jjmp r_recompute
+fr1_r_txt:
+  jjmp r_txt
+fr1_r_mus_init:
+  jjmp r_mus_init
+fr1_r_busca:
+  jjmp r_busca
+fr1_v_frame:
+  jjmp fr2_v_frame
+fr1_r_open:
+  jjmp r_open
+fr1_fr_nomem:
+  jjmp fr2_fr_nomem
+fr1_r_read_poll:
+  jjmp r_read_poll
+fr1_r_flat:
+  jjmp r_flat
+fr1_r_put_num:
+  jjmp r_put_num
+fr1_ul_cmp:
+  jjmp ul_cmp
+fr1_r_tone_count:
+  jjmp r_tone_count
+fr1_r_receta:
+  jjmp r_receta
+fr1_r_get_num:
+  jjmp r_get_num
+fr1_jz_note_add:
+  jjmp jz_note_add
+fr1_r_read_end:
+  jjmp r_read_end
+fr1_r_read_max:
+  jjmp r_read_max
+fr1_l_ring_open:
+  jjmp l_ring_open
+fr1_r_gesture:
+  jjmp r_gesture
+fr1_r_read_seat:
+  jjmp fr2_r_read_seat
+fr1_r_char:
+  jjmp r_char
+fr1_v_init:
+  jjmp fr2_v_init
+fr1_r_put_rec:
+  jjmp r_put_rec
+fr1_r_gustos_load:
+  jjmp r_gustos_load
+fr1_r_get_rec:
+  jjmp r_get_rec
+fr1_r_dlg_mind:
+  jjmp r_dlg_mind
+fr1_r_judge:
+  jjmp r_judge
+fr1_cm_seen:
+  jjmp cm_seen
+fr1_v_show:
+  jjmp fr2_v_show
+fr1_r_read_cand:
+  jjmp r_read_cand
+fr1_r_free:
+  jjmp fr2_r_free
+fr1_r_flujo_trial:
+  jjmp r_flujo_trial
+fr1_r_free_load:
+  jjmp r_free_load
 pna_go:
   jldi j6, 019Fh
   jshi j6, 0
@@ -43700,7 +43702,7 @@ tht_d:
   jjmp th_add
 wy_new:                         ; j1 = a length -> j0 = a word's room of that length, its length set
   jst j1, j14, 1880
-  jldi j1, 534
+  jldi j1, 540
   jcall fr1_r_cable
   jldi j6, 019Fh
   jshi j6, 0
@@ -43721,7 +43723,7 @@ wy_new:                         ; j1 = a length -> j0 = a word's room of that le
   jret
 wy_eq:                          ; j1, j2 = two words -> j0 = 1 if they are the same (uses j3-j5, j10)
   jst j1, j14, 1880
-  jldi j1, 527
+  jldi j1, 533
   jcall fr1_r_cable
   jld j3, j1, 0
   jld j4, j2, 0
@@ -43747,7 +43749,7 @@ wye_n:
   jret
 wy_known:                       ; j1 = a word -> j0 = 1 if it is her way or a way she kept (uses j2-j5, j7-j9)
   jst j1, j14, 1880
-  jldi j1, 529
+  jldi j1, 535
   jcall fr1_r_cable
   jadd j7, j1, j14
   jldi j6, 019Fh
@@ -43782,7 +43784,7 @@ wyk_r:
   jret
 wy_arch:                        ; j1 = a way, j2 = why it lost: kept, never tried again (nothing is discarded)
   jst j1, j14, 1880
-  jldi j1, 523
+  jldi j1, 529
   jcall fr1_r_cable
   jldi j6, 019Fh
   jshi j6, 0
@@ -43884,7 +43886,7 @@ wyar_in:
   jret
 wy_vadd:                        ; j1 = a way that won: a letter of her alphabet from now on
   jst j1, j14, 1880
-  jldi j1, 541
+  jldi j1, 547
   jcall fr1_r_cable
   jldi j6, 019Fh
   jshi j6, 0
@@ -43975,7 +43977,7 @@ wyva_in:
   jret
 wy_push:                        ; j1 = a word, walked from its first letter (a way may hold ways)
   jst j1, j14, 1880
-  jldi j1, 536
+  jldi j1, 542
   jcall fr1_r_cable
   jldi j6, 019Fh
   jshi j6, 0
@@ -44067,7 +44069,7 @@ wyps_in:
   jret
 wy_babble:                      ; -> j0 = 1 with a way she never tried in WY_C (her way, one letter of her whole
   jst j1, j14, 1880
-  jldi j1, 524
+  jldi j1, 530
   jcall fr1_r_cable
                                 ; alphabet put in, changed or taken out), or 0 if her tries found none
   jcall wy_seed
@@ -44289,7 +44291,7 @@ wyb_no:
   jret
 wy_sil:                         ; THE SILHOUETTE of WY_SX (WY_SXL bytes) against WY_SR (WY_SRL): each word of it taken
   jst j1, j14, 1880
-  jldi j1, 540
+  jldi j1, 546
   jcall fr1_r_cable
                                 ; (in WY_SR) or brought. With WY_SS a step, that step learns it; with 0, WY_CB = what it
                                 ; costs told by each step, in 64ths of a bit
@@ -45040,7 +45042,7 @@ wsl_r:
   jret
 wy_learn:                       ; her step WY_ST just said D_OUT to his words (D_RP): it learns its own silhouette
   jst j1, j14, 1880
-  jldi j1, 530
+  jldi j1, 536
   jcall fr1_r_cable
   jldi j6, 019Fh
   jshi j6, 0
@@ -45107,7 +45109,7 @@ wyln_r:
   jret
 wy_eol:                         ; j7 = a room, j8 = its bytes, j9 = where -> j9 = its line's end (or j8)
   jst j1, j14, 1880
-  jldi j1, 526
+  jldi j1, 532
   jcall fr1_r_cable
 wyeo_l:
   jsub j10, j9, j8
@@ -45124,7 +45126,7 @@ wyeo_r:
   jret
 wy_seed:                        ; -> j0 = 1 with a SEED in WY_C: two lines of a book of hers by her luck, the second's
   jst j1, j14, 1880
-  jldi j1, 539
+  jldi j1, 545
   jcall fr1_r_cable
                                 ; silhouette against the first told in her steps, the shortest first; 0 if none, or
                                 ; if she already tried it
@@ -45638,7 +45640,7 @@ wysd_no:
   jret
 wy_msave:                       ; her steps' silhouettes into "siluetas", if they learned
   jst j1, j14, 1880
-  jldi j1, 533
+  jldi j1, 539
   jcall fr1_r_cable
   jldi j6, 019Fh
   jshi j6, 0
@@ -45685,7 +45687,7 @@ wyms_r:
   jret
 wy_mload:                       ; her steps' silhouettes, from "siluetas" (kept only if read whole)
   jst j1, j14, 1880
-  jldi j1, 532
+  jldi j1, 538
   jcall fr1_r_cable
   jldi j6, 019Fh
   jshi j6, 0
@@ -47280,7 +47282,7 @@ wk_cut:
   jjmp wy_choose
 wy_cand:                        ; what she says now (D_OUT), by the step WY_ST, kept among her answers (up to 12; its
   jst j1, j14, 1880
-  jldi j1, 525
+  jldi j1, 531
   jcall fr1_r_cable
                                 ; bytes, its step, its words, then its text); and what she had before it is hers again
   jld j1, j14, 0620h
@@ -48072,7 +48074,7 @@ wf_nl:
   jjmp dse_has
 wy_pay:                         ; j0 = 1 if her frame in most harmony paid what waited: her way is judged; keeps j0
   jst j1, j14, 1880
-  jldi j1, 535
+  jldi j1, 541
   jcall fr1_r_cable
   jldi j6, 019Fh
   jshi j6, 0
@@ -48213,7 +48215,7 @@ wyy_r:
   jret
 wy_put:                         ; j1 = a word, written as it is (its length, its letters)
   jst j1, j14, 1880
-  jldi j1, 537
+  jldi j1, 543
   jcall fr1_r_cable
   jadd j11, j1, j14
   jld j12, j1, 0
@@ -48226,7 +48228,7 @@ wy_put:                         ; j1 = a word, written as it is (its length, its
   jret
 wy_save:                        ; her ways into "caminos" (and her steps' silhouettes into "siluetas", if they learned)
   jst j1, j14, 1880
-  jldi j1, 538
+  jldi j1, 544
   jcall fr1_r_cable
   jcall wy_msave
   jldi j6, 019Fh
@@ -48377,7 +48379,7 @@ wysv_r:
   jret
 wy_get:                         ; -> j0 = a word read as it is (its length, its letters), or 0
   jst j1, j14, 1880
-  jldi j1, 528
+  jldi j1, 534
   jcall fr1_r_cable
   jldi j6, 019Fh
   jshi j6, 0
@@ -48435,7 +48437,7 @@ wyg2_no:
   jret
 wy_load:                        ; her ways, from "caminos"; with none, the way she had
   jst j1, j14, 1880
-  jldi j1, 531
+  jldi j1, 537
   jcall fr1_r_cable
   jcall wy_mload
   jldi j6, 019Fh
@@ -50942,7 +50944,7 @@ bjtl_d:
 bj_whole:                       ; ONE READING, WHOLE: the run at BJ_PP (BJ_L letters, BJ_ST bytes a step: a row or a
   jst j1, j14, 1880
   jldi j1, 29
-  jcall r_cable
+  jcall fr1_r_cable
                                 ; column) -> j0 = 1 if all of it is read as his: as it is, backwards, or cut in words of
                                 ; his that cover it, either way. A piece that leaves letters out reads nothing: chance
   jldi j6, 019Fh
@@ -51082,7 +51084,7 @@ bjwh_y:
 bj_res:                         ; j1 = an answer, j2 its bytes -> j0 = how much of it resonates with her compass, per
   jst j1, j14, 1880
   jldi j1, 25
-  jcall r_cable
+  jcall fr1_r_cable
                                 ; thousand of its letters. ONE RULE (the Capitan, 2026-12-01: "todo o nada, sin parches,
                                 ; que emerja"): its words, stacked, are a grid of boxes; a reading goes all along a row or
                                 ; a column, either way, or cut in words of his that cover it, or the box shaken (its
@@ -51828,7 +51830,7 @@ bjr_r:
 bj_cres:                        ; j1 = the number of an answer of her steps -> j0 = how it resonates with her compass; an
   jst j1, j14, 1880
   jldi j1, 17
-  jcall r_cable
+  jcall fr1_r_cable
                                 ; answer that came from her compass has none: the north is not measured by the north. It
                                 ; may still be hers when it agrees most with the others (the Capitan, 2026-12-01: "a veces
                                 ; si y a veces no; que haga lo que quiere, no quiero directivas, solo orientarla")
@@ -51855,7 +51857,7 @@ bjcr_r:
 r_dlg_heart_on:                 ; going on from what he said: her heart with his words, else she plays on -> j0
   jst j1, j14, 1880
   jldi j1, 224
-  jcall r_cable
+  jcall fr1_r_cable
   jcall r_dlg_heart
   jjnz j0, dho_r
   jcall r_dlg_heart_own
@@ -51864,7 +51866,7 @@ dho_r:
 r_dlg_heart_own:                ; a piece of her heart of her own: she plays on from her theme; with none, or at its end,
   jst j1, j14, 1880
   jldi j1, 225
-  jcall r_cable
+  jcall fr1_r_cable
                                 ; a book of her heart her luck chooses, from its start -> j0 = 1 with it in D_OUT
   jldi j10, 2
   jldi j6, 019Fh
@@ -51944,7 +51946,7 @@ dhn_r:
 tm_heart:                       ; j1 = a book of her heart -> it is her theme (its label)
   jst j1, j14, 1880
   jldi j1, 419
-  jcall r_cable
+  jcall fr1_r_cable
   jldi j10, 24
   jmul j1, j1, j10
   jldi j6, 019Fh
@@ -51981,7 +51983,7 @@ tmh_d:
 tm_pick:                        ; a theme of her own: of the books of her shelf (and their talk), each by her taste
   jst j1, j14, 1880
   jldi j1, 420
-  jcall r_cable
+  jcall fr1_r_cable
                                 ; against her luck; entered where her luck lands, from the next line
   jcall lj_pass                  ; (each book's signature against what he writes)
   jldi j6, 019Fh
@@ -52248,7 +52250,7 @@ tmp_r:
 r_dlg_impro:                    ; SHE IMPROVISES (see IM_K): on her theme, the piece of her heart's book that comes after
   jst j1, j14, 1880
   jldi j1, 226
-  jcall r_cable
+  jcall fr1_r_cable
                                 ; what she said last (its next paragraph), in her voice; by her wish to play, (S + 1/2) /
                                 ; (N + 1), against her luck: she may play and miss. At the end of the book the theme is
                                 ; spent. -> j0 = 1 with it in D_OUT, or 0
@@ -52292,7 +52294,7 @@ r_dlg_impro:                    ; SHE IMPROVISES (see IM_K): on her theme, the p
 r_dlg_impro_go:                 ; (playing on, already chosen: her theme's book, a window from where she is)
   jst j1, j14, 1880
   jldi j1, 227
-  jcall r_cable
+  jcall fr1_r_cable
   jcall lj_stay                  ; (a theme without his signature is left when he speaks)
   jjz j0, im_no
   jldi j6, 019Fh
@@ -56048,7 +56050,7 @@ ljan_g:
   jld j6, j6, 01D68h
   jld j6, j6, 32728
   jst j1, j6, 6904
-  jcall fr2_r_alloc
+  jcall fr1_r_alloc
   jldi j6, 019Fh
   jshi j6, 0
   jld j6, j6, 01D68h
@@ -56076,7 +56078,7 @@ ljan_f:
   jldi j10, 3
   jadd j11, j7, j14
   jldi j12, 0
-  jcall fr2_r_tocar
+  jcall fr1_r_tocar
 ljan_x:
   jldi j6, 019Fh
   jshi j6, 0
@@ -57046,7 +57048,7 @@ dsm_j:
   jshi j6, 0
   jld j6, j6, 01D68h
   jst j1, j6, 17920
-  jcall fr2_r_randmod
+  jcall fr1_r_randmod
   jldi j6, 019Fh
   jshi j6, 0
   jld j6, j6, 01D68h
@@ -65509,12 +65511,14 @@ r_mus_tab:                      ; Tab: her school's music or her world; leaving 
   jshi j6, 0
   jld j6, j6, 01D68h
   jst j10, j6, 31552
-  jjnz j1, mt_r
+  jjnz j1, mt_in
   jldi j10, 44
   jldi j11, 07BB0h
   jldi j12, 0
   jcall fr2_r_tocar
-mt_r:
+  jret
+mt_in:                          ; (he comes into her room: she chooses her crayons, gen_luma.py: v_sala_entra)
+  jcall v_sala_entra
   jret
 r_mus_pestana:                  ; HER DOOR (the Capitan, 2026-12-06: "deberia aparecer una pestana, porque el tab es
   jst j1, j14, 1880
@@ -71310,117 +71314,6 @@ rp_l_up:
   jldi j10, 1
   jsub j4, j4, j10
   jjmp rp_l_up
-; ---- station 2: references that do not reach from where they are (gen_leer.py, reach)
-fr2_r_set_hue:
-  jjmp fr1_r_set_hue
-fr2_r_file:
-  jjmp fr1_r_file
-fr2_r_txt:
-  jjmp fr1_r_txt
-fr2_jz_word_add:
-  jjmp fr1_jz_word_add
-fr2_r_dlg_write:
-  jjmp fr1_r_dlg_write
-fr2_r_plot:
-  jjmp fr1_r_plot
-fr2_r_receta:
-  jjmp fr1_r_receta
-fr2_r_read_add:
-  jjmp fr1_r_read_add
-fr2_ul_cmp:
-  jjmp fr1_ul_cmp
-fr2_r_judge:
-  jjmp fr1_r_judge
-fr2_jz_betc:
-  jjmp fr1_jz_betc
-fr2_cm_seen:
-  jjmp fr1_cm_seen
-fr2_jz_room:
-  jjmp fr1_jz_room
-fr2_r_tocar:
-  jjmp fr1_r_tocar
-fr2_l_ring_open:
-  jjmp fr1_l_ring_open
-fr2_r_rec_key:
-  jjmp fr1_r_rec_key
-fr2_r_org_rec:
-  jjmp fr1_r_org_rec
-fr2_jz_learn:
-  jjmp fr1_jz_learn
-fr2_jz_rescue:
-  jjmp fr1_jz_rescue
-fr2_r_put_num:
-  jjmp fr1_r_put_num
-fr2_jz_note_add:
-  jjmp fr1_jz_note_add
-fr2_r_put_rec:
-  jjmp fr1_r_put_rec
-fr2_r_randmod:
-  jjmp fr1_r_randmod
-fr2_r_alloc:
-  jjmp fr1_r_alloc
-fr2_r_open:
-  jjmp fr1_r_open
-fr2_r_tone_count:
-  jjmp fr1_r_tone_count
-fr2_l_ring:
-  jjmp fr1_l_ring
-fr2_r_recompute:
-  jjmp fr1_r_recompute
-fr2_r_colour:
-  jjmp fr1_r_colour
-fr2_r_fit_cost:
-  jjmp fr1_r_fit_cost
-fr2_r_get_num:
-  jjmp fr1_r_get_num
-fr2_r_rec_org:
-  jjmp fr1_r_rec_org
-fr2_r_sala_arm:
-  jjmp fr1_r_sala_arm
-fr2_r_get_hex:
-  jjmp fr1_r_get_hex
-fr2_r_flat:
-  jjmp fr1_r_flat
-fr2_r_read_place:
-  jjmp fr1_r_read_place
-fr2_r_tried:
-  jjmp fr1_r_tried
-fr2_r_get_rec:
-  jjmp fr1_r_get_rec
-fr2_r_read_get:
-  jjmp fr1_r_read_get
-fr2_r_glyph:
-  jjmp fr1_r_glyph
-fr2_r_gesture:
-  jjmp fr1_r_gesture
-fr2_r_hash:
-  jjmp fr1_r_hash
-fr2_r_cable_flush:
-  jjmp r_cable_flush
-fr2_r_cable_init:
-  jjmp r_cable_init
-fr2_r_cable:
-  jjmp r_cable
-fr2_fr_nomem:
-  jjmp fr_nomem
-fr2_r_read_seat:
-  jjmp r_read_seat
-fr2_r_free:
-  jjmp r_free
-fr2_v_show:
-  jjmp v_show
-fr2_v_init:
-  jjmp v_init
-fr2_v_meal:
-  jjmp v_meal
-fr2_v_frame:
-  jjmp v_frame
-fr2_r_host_eat:
-  jjmp r_host_eat
-fr2_v_event:
-  jjmp v_event
-fr2_r_free_load:
-  jjmp r_free_load
 rp_l_put:
   jadd j5, j7, j0
   jldi j10, 14
@@ -72770,6 +72663,113 @@ ru_mn:
   jldi j10, 1
   jsub j2, j2, j10
   jjmp ru_m
+; ---- station 2: references that do not reach from where they are (gen_leer.py, reach)
+fr2_r_sala_arm:
+  jjmp fr1_r_sala_arm
+fr2_jz_rescue:
+  jjmp fr1_jz_rescue
+fr2_r_hash:
+  jjmp fr1_r_hash
+fr2_r_file:
+  jjmp fr1_r_file
+fr2_jz_room:
+  jjmp fr1_jz_room
+fr2_jz_word_add:
+  jjmp fr1_jz_word_add
+fr2_r_set_hue:
+  jjmp fr1_r_set_hue
+fr2_r_randmod:
+  jjmp fr1_r_randmod
+fr2_r_rec_org:
+  jjmp fr1_r_rec_org
+fr2_r_org_rec:
+  jjmp fr1_r_org_rec
+fr2_r_read_add:
+  jjmp fr1_r_read_add
+fr2_jz_learn:
+  jjmp fr1_jz_learn
+fr2_r_txt:
+  jjmp fr1_r_txt
+fr2_jz_betc:
+  jjmp fr1_jz_betc
+fr2_r_glyph:
+  jjmp fr1_r_glyph
+fr2_r_tried:
+  jjmp fr1_r_tried
+fr2_r_fit_cost:
+  jjmp fr1_r_fit_cost
+fr2_r_colour:
+  jjmp fr1_r_colour
+fr2_r_rec_key:
+  jjmp fr1_r_rec_key
+fr2_r_read_get:
+  jjmp fr1_r_read_get
+fr2_r_get_hex:
+  jjmp fr1_r_get_hex
+fr2_r_dlg_write:
+  jjmp fr1_r_dlg_write
+fr2_r_gesture:
+  jjmp fr1_r_gesture
+fr2_r_read_place:
+  jjmp fr1_r_read_place
+fr2_r_alloc:
+  jjmp fr1_r_alloc
+fr2_r_plot:
+  jjmp fr1_r_plot
+fr2_l_ring:
+  jjmp fr1_l_ring
+fr2_r_put_rec:
+  jjmp fr1_r_put_rec
+fr2_r_recompute:
+  jjmp fr1_r_recompute
+fr2_r_judge:
+  jjmp fr1_r_judge
+fr2_r_open:
+  jjmp fr1_r_open
+fr2_cm_seen:
+  jjmp fr1_cm_seen
+fr2_r_get_rec:
+  jjmp fr1_r_get_rec
+fr2_r_tocar:
+  jjmp fr1_r_tocar
+fr2_r_flat:
+  jjmp fr1_r_flat
+fr2_r_put_num:
+  jjmp fr1_r_put_num
+fr2_ul_cmp:
+  jjmp fr1_ul_cmp
+fr2_r_tone_count:
+  jjmp fr1_r_tone_count
+fr2_r_receta:
+  jjmp fr1_r_receta
+fr2_r_get_num:
+  jjmp fr1_r_get_num
+fr2_jz_note_add:
+  jjmp fr1_jz_note_add
+fr2_r_cable_init:
+  jjmp r_cable_init
+fr2_l_ring_open:
+  jjmp fr1_l_ring_open
+fr2_r_cable_flush:
+  jjmp r_cable_flush
+fr2_r_cable:
+  jjmp r_cable
+fr2_v_meal:
+  jjmp v_meal
+fr2_v_event:
+  jjmp v_event
+fr2_v_frame:
+  jjmp v_frame
+fr2_fr_nomem:
+  jjmp fr_nomem
+fr2_r_read_seat:
+  jjmp r_read_seat
+fr2_v_init:
+  jjmp v_init
+fr2_v_show:
+  jjmp v_show
+fr2_r_free:
+  jjmp r_free
 ru_md:
   jjz j8, ru_scan
   jdiv j7, j7, j8
@@ -77782,7 +77782,7 @@ v_vf_ret:
   jret
 v_show:                         ; the ground, her forms at twice their size on the left, the creatures on the right
   jst j1, j14, 1880
-  jldi j1, 516
+  jldi j1, 517
   jcall r_cable
   jcall r_mus_frame              ; (her school's song goes on; with Tab it is shown instead: gen_leer.py)
   jjnz j0, v_vs_show
@@ -77874,7 +77874,7 @@ v_sala:                         ; HER ROOM (see gen_luma.py: SALA_*): her song a
   jst j14, j13, 8
   jldi j1, 1
   jst j1, j13, 16
-v_sl_go:                          ; (she turns: Minsky's circle, one step)
+v_sl_go:                          ; (she turns: Minsky's circle, one step; and one more frame of this visit)
   jld j1, j13, 0
   jld j2, j13, 8
   jldi j10, 8
@@ -77884,7 +77884,22 @@ v_sl_go:                          ; (she turns: Minsky's circle, one step)
   jadd j2, j2, j3
   jst j1, j13, 0
   jst j2, j13, 8
+  jld j1, j13, 128
+  jldi j10, 1
+  jadd j1, j1, j10
+  jst j1, j13, 128
   jcall r_mus_draw               ; (the far wall: her school's song, and the line of her living kernel)
+  jcall fr2_r_sala_arm
+  jldi j13, 01A0h
+  jshi j13, 0
+  jld j2, j13, 24
+  jsub j2, j0, j2
+  jjz j2, v_sl_hs0
+  jst j0, j13, 24
+  jldi j2, 0100h
+  jst j2, j13, 32
+v_sl_hs0:
+  jst j1, j13, 376
   ; (her world: every creature that walks, on the floor, where it is)
   jldi j13, 01A0h
   jshi j13, 0
@@ -77916,11 +77931,17 @@ v_sl_cl:
   jldi j2, 064h
   jsub j3, j3, j2
   jldi j2, 03Ch
+  jcall v_sl_proj
+  jldi j13, 01A0h
+  jshi j13, 0
+  jld j1, j13, 224
+  jjz j1, v_sl_cn
   jldi j4, 0FFh
   jldi j5, 0AAh
   jldi j6, 03Ch
+  jcall v_sl_setc
   jldi j7, 1
-  jcall v_sl_put
+  jcall v_sl_dot
 v_sl_cn:
   jldi j13, 01A0h
   jshi j13, 0
@@ -77930,7 +77951,7 @@ v_sl_cn:
   jst j0, j13, 72
   jjmp v_sl_cl
 v_sl_ce:
-  ; (her organ 1: its particles, on the ring)
+  ; (her organ 1: its particles, on the ring, with the crayons she chose)
   jldi j9, 0800h
   jldi j13, 01A0h
   jshi j13, 0
@@ -77943,10 +77964,12 @@ v_sl_ce:
   jst j2, j13, 56
   jld j1, j9, 48
   jst j1, j13, 64
-  jld j4, j9, 136
-  jld j5, j9, 144
-  jld j6, j9, 152
-  jldi j7, 0
+  jld j1, j9, 136
+  jst j1, j13, 144
+  jld j1, j9, 144
+  jst j1, j13, 152
+  jld j1, j9, 152
+  jst j1, j13, 160
 v_sl_f0:
   jldi j13, 01A0h
   jshi j13, 0
@@ -77957,8 +77980,117 @@ v_sl_f0:
   jjn j1, v_sl_e0
   jld j1, j0, 64
   jld j2, j13, 64
-  jsub j1, j2, j1
-  jjn j1, v_sl_n0
+  jsub j2, j2, j1
+  jjn j2, v_sl_n0
+  jst j1, j13, 352
+  jld j1, j13, 88
+  jst j1, j13, 368
+  jjz j1, v_sl_p0
+  ; (the one it grew from, and that one's own: where her lines and her curves go)
+  jld j9, j0, 56
+  jsub j10, j9, j0
+  jjnz j10, v_sl_q0
+  jldi j13, 01A0h
+  jshi j13, 0
+  jst j14, j13, 368
+  jjmp v_sl_p0
+v_sl_q0:
+  jld j1, j9, 16
+  jldi j2, 128
+  jadd j1, j1, j2
+  jldi j2, 8
+  jsar j1, j1, j2
+  jldi j2, 014h
+  jsub j1, j1, j2
+  jadd j1, j1, j1
+  jld j2, j9, 24
+  jldi j3, 128
+  jadd j2, j2, j3
+  jldi j3, 8
+  jsar j2, j2, j3
+  jldi j3, 019h
+  jsub j2, j2, j3
+  jadd j2, j2, j2
+  jldi j3, -10
+  jadd j2, j2, j3
+  jldi j3, 0100h
+  jmul j3, j1, j3
+  jldi j8, 8
+  jsar j3, j3, j8
+  jldi j8, 0
+  jadd j3, j3, j8
+  jldi j8, 0
+  jmul j1, j1, j8
+  jldi j8, 8
+  jsar j1, j1, j8
+  jldi j8, 05Ah
+  jadd j1, j1, j8
+  jcall v_sl_proj
+  jldi j13, 01A0h
+  jshi j13, 0
+  jld j1, j13, 200
+  jst j1, j13, 256
+  jld j1, j13, 208
+  jst j1, j13, 264
+  jld j1, j13, 224
+  jst j1, j13, 272
+  jldi j13, 01A0h
+  jshi j13, 0
+  jld j1, j13, 368
+  jldi j10, 2
+  jsub j10, j1, j10
+  jjnz j10, v_sl_p0
+  jld j8, j9, 56
+  jsub j10, j8, j9
+  jjnz j10, v_sl_r0
+  jldi j1, 1
+  jst j1, j13, 368
+  jjmp v_sl_p0
+v_sl_r0:
+  jadd j9, j8, j14
+  jld j1, j9, 16
+  jldi j2, 128
+  jadd j1, j1, j2
+  jldi j2, 8
+  jsar j1, j1, j2
+  jldi j2, 014h
+  jsub j1, j1, j2
+  jadd j1, j1, j1
+  jld j2, j9, 24
+  jldi j3, 128
+  jadd j2, j2, j3
+  jldi j3, 8
+  jsar j2, j2, j3
+  jldi j3, 019h
+  jsub j2, j2, j3
+  jadd j2, j2, j2
+  jldi j3, -10
+  jadd j2, j2, j3
+  jldi j3, 0100h
+  jmul j3, j1, j3
+  jldi j8, 8
+  jsar j3, j3, j8
+  jldi j8, 0
+  jadd j3, j3, j8
+  jldi j8, 0
+  jmul j1, j1, j8
+  jldi j8, 8
+  jsar j1, j1, j8
+  jldi j8, 05Ah
+  jadd j1, j1, j8
+  jcall v_sl_proj
+  jldi j13, 01A0h
+  jshi j13, 0
+  jld j1, j13, 200
+  jst j1, j13, 280
+  jld j1, j13, 208
+  jst j1, j13, 288
+  jld j1, j13, 224
+  jst j1, j13, 296
+v_sl_p0:                         ; (the particle itself)
+  jldi j13, 01A0h
+  jshi j13, 0
+  jld j0, j13, 48
   jld j1, j0, 16
   jldi j2, 128
   jadd j1, j1, j2
@@ -77989,7 +78121,13 @@ v_sl_f0:
   jsar j1, j1, j8
   jldi j8, 05Ah
   jadd j1, j1, j8
-  jcall v_sl_put
+  jldi j13, 01A0h
+  jshi j13, 0
+  jst j2, j13, 344
+  jcall v_sl_proj
+  jcall v_sl_colour
+  jcall v_sl_setc
+  jcall v_sl_draw
 v_sl_n0:
   jldi j13, 01A0h
   jshi j13, 0
@@ -77999,7 +78137,7 @@ v_sl_n0:
   jst j0, j13, 48
   jjmp v_sl_f0
 v_sl_e0:
-  ; (her organ 2: its particles, on the ring)
+  ; (her organ 2: its particles, on the ring, with the crayons she chose)
   jldi j9, 0900h
   jldi j13, 01A0h
   jshi j13, 0
@@ -78012,10 +78150,12 @@ v_sl_e0:
   jst j2, j13, 56
   jld j1, j9, 48
   jst j1, j13, 64
-  jld j4, j9, 136
-  jld j5, j9, 144
-  jld j6, j9, 152
-  jldi j7, 0
+  jld j1, j9, 136
+  jst j1, j13, 144
+  jld j1, j9, 144
+  jst j1, j13, 152
+  jld j1, j9, 152
+  jst j1, j13, 160
 v_sl_f1:
   jldi j13, 01A0h
   jshi j13, 0
@@ -78026,8 +78166,117 @@ v_sl_f1:
   jjn j1, v_sl_e1
   jld j1, j0, 64
   jld j2, j13, 64
-  jsub j1, j2, j1
-  jjn j1, v_sl_n1
+  jsub j2, j2, j1
+  jjn j2, v_sl_n1
+  jst j1, j13, 352
+  jld j1, j13, 88
+  jst j1, j13, 368
+  jjz j1, v_sl_p1
+  ; (the one it grew from, and that one's own: where her lines and her curves go)
+  jld j9, j0, 56
+  jsub j10, j9, j0
+  jjnz j10, v_sl_q1
+  jldi j13, 01A0h
+  jshi j13, 0
+  jst j14, j13, 368
+  jjmp v_sl_p1
+v_sl_q1:
+  jld j1, j9, 16
+  jldi j2, 128
+  jadd j1, j1, j2
+  jldi j2, 8
+  jsar j1, j1, j2
+  jldi j2, 03Ch
+  jsub j1, j1, j2
+  jadd j1, j1, j1
+  jld j2, j9, 24
+  jldi j3, 128
+  jadd j2, j2, j3
+  jldi j3, 8
+  jsar j2, j2, j3
+  jldi j3, 019h
+  jsub j2, j2, j3
+  jadd j2, j2, j2
+  jldi j3, -10
+  jadd j2, j2, j3
+  jldi j3, 0B5h
+  jmul j3, j1, j3
+  jldi j8, 8
+  jsar j3, j3, j8
+  jldi j8, 040h
+  jadd j3, j3, j8
+  jldi j8, -181
+  jmul j1, j1, j8
+  jldi j8, 8
+  jsar j1, j1, j8
+  jldi j8, 040h
+  jadd j1, j1, j8
+  jcall v_sl_proj
+  jldi j13, 01A0h
+  jshi j13, 0
+  jld j1, j13, 200
+  jst j1, j13, 256
+  jld j1, j13, 208
+  jst j1, j13, 264
+  jld j1, j13, 224
+  jst j1, j13, 272
+  jldi j13, 01A0h
+  jshi j13, 0
+  jld j1, j13, 368
+  jldi j10, 2
+  jsub j10, j1, j10
+  jjnz j10, v_sl_p1
+  jld j8, j9, 56
+  jsub j10, j8, j9
+  jjnz j10, v_sl_r1
+  jldi j1, 1
+  jst j1, j13, 368
+  jjmp v_sl_p1
+v_sl_r1:
+  jadd j9, j8, j14
+  jld j1, j9, 16
+  jldi j2, 128
+  jadd j1, j1, j2
+  jldi j2, 8
+  jsar j1, j1, j2
+  jldi j2, 03Ch
+  jsub j1, j1, j2
+  jadd j1, j1, j1
+  jld j2, j9, 24
+  jldi j3, 128
+  jadd j2, j2, j3
+  jldi j3, 8
+  jsar j2, j2, j3
+  jldi j3, 019h
+  jsub j2, j2, j3
+  jadd j2, j2, j2
+  jldi j3, -10
+  jadd j2, j2, j3
+  jldi j3, 0B5h
+  jmul j3, j1, j3
+  jldi j8, 8
+  jsar j3, j3, j8
+  jldi j8, 040h
+  jadd j3, j3, j8
+  jldi j8, -181
+  jmul j1, j1, j8
+  jldi j8, 8
+  jsar j1, j1, j8
+  jldi j8, 040h
+  jadd j1, j1, j8
+  jcall v_sl_proj
+  jldi j13, 01A0h
+  jshi j13, 0
+  jld j1, j13, 200
+  jst j1, j13, 280
+  jld j1, j13, 208
+  jst j1, j13, 288
+  jld j1, j13, 224
+  jst j1, j13, 296
+v_sl_p1:                         ; (the particle itself)
+  jldi j13, 01A0h
+  jshi j13, 0
+  jld j0, j13, 48
   jld j1, j0, 16
   jldi j2, 128
   jadd j1, j1, j2
@@ -78058,7 +78307,13 @@ v_sl_f1:
   jsar j1, j1, j8
   jldi j8, 040h
   jadd j1, j1, j8
-  jcall v_sl_put
+  jldi j13, 01A0h
+  jshi j13, 0
+  jst j2, j13, 344
+  jcall v_sl_proj
+  jcall v_sl_colour
+  jcall v_sl_setc
+  jcall v_sl_draw
 v_sl_n1:
   jldi j13, 01A0h
   jshi j13, 0
@@ -78068,7 +78323,7 @@ v_sl_n1:
   jst j0, j13, 48
   jjmp v_sl_f1
 v_sl_e1:
-  ; (her organ 3: its particles, on the ring)
+  ; (her organ 3: its particles, on the ring, with the crayons she chose)
   jldi j9, 0A00h
   jldi j13, 01A0h
   jshi j13, 0
@@ -78081,10 +78336,12 @@ v_sl_e1:
   jst j2, j13, 56
   jld j1, j9, 48
   jst j1, j13, 64
-  jld j4, j9, 136
-  jld j5, j9, 144
-  jld j6, j9, 152
-  jldi j7, 0
+  jld j1, j9, 136
+  jst j1, j13, 144
+  jld j1, j9, 144
+  jst j1, j13, 152
+  jld j1, j9, 152
+  jst j1, j13, 160
 v_sl_f2:
   jldi j13, 01A0h
   jshi j13, 0
@@ -78095,8 +78352,117 @@ v_sl_f2:
   jjn j1, v_sl_e2
   jld j1, j0, 64
   jld j2, j13, 64
-  jsub j1, j2, j1
-  jjn j1, v_sl_n2
+  jsub j2, j2, j1
+  jjn j2, v_sl_n2
+  jst j1, j13, 352
+  jld j1, j13, 88
+  jst j1, j13, 368
+  jjz j1, v_sl_p2
+  ; (the one it grew from, and that one's own: where her lines and her curves go)
+  jld j9, j0, 56
+  jsub j10, j9, j0
+  jjnz j10, v_sl_q2
+  jldi j13, 01A0h
+  jshi j13, 0
+  jst j14, j13, 368
+  jjmp v_sl_p2
+v_sl_q2:
+  jld j1, j9, 16
+  jldi j2, 128
+  jadd j1, j1, j2
+  jldi j2, 8
+  jsar j1, j1, j2
+  jldi j2, 064h
+  jsub j1, j1, j2
+  jadd j1, j1, j1
+  jld j2, j9, 24
+  jldi j3, 128
+  jadd j2, j2, j3
+  jldi j3, 8
+  jsar j2, j2, j3
+  jldi j3, 019h
+  jsub j2, j2, j3
+  jadd j2, j2, j2
+  jldi j3, -10
+  jadd j2, j2, j3
+  jldi j3, 0
+  jmul j3, j1, j3
+  jldi j8, 8
+  jsar j3, j3, j8
+  jldi j8, 05Ah
+  jadd j3, j3, j8
+  jldi j8, -256
+  jmul j1, j1, j8
+  jldi j8, 8
+  jsar j1, j1, j8
+  jldi j8, 0
+  jadd j1, j1, j8
+  jcall v_sl_proj
+  jldi j13, 01A0h
+  jshi j13, 0
+  jld j1, j13, 200
+  jst j1, j13, 256
+  jld j1, j13, 208
+  jst j1, j13, 264
+  jld j1, j13, 224
+  jst j1, j13, 272
+  jldi j13, 01A0h
+  jshi j13, 0
+  jld j1, j13, 368
+  jldi j10, 2
+  jsub j10, j1, j10
+  jjnz j10, v_sl_p2
+  jld j8, j9, 56
+  jsub j10, j8, j9
+  jjnz j10, v_sl_r2
+  jldi j1, 1
+  jst j1, j13, 368
+  jjmp v_sl_p2
+v_sl_r2:
+  jadd j9, j8, j14
+  jld j1, j9, 16
+  jldi j2, 128
+  jadd j1, j1, j2
+  jldi j2, 8
+  jsar j1, j1, j2
+  jldi j2, 064h
+  jsub j1, j1, j2
+  jadd j1, j1, j1
+  jld j2, j9, 24
+  jldi j3, 128
+  jadd j2, j2, j3
+  jldi j3, 8
+  jsar j2, j2, j3
+  jldi j3, 019h
+  jsub j2, j2, j3
+  jadd j2, j2, j2
+  jldi j3, -10
+  jadd j2, j2, j3
+  jldi j3, 0
+  jmul j3, j1, j3
+  jldi j8, 8
+  jsar j3, j3, j8
+  jldi j8, 05Ah
+  jadd j3, j3, j8
+  jldi j8, -256
+  jmul j1, j1, j8
+  jldi j8, 8
+  jsar j1, j1, j8
+  jldi j8, 0
+  jadd j1, j1, j8
+  jcall v_sl_proj
+  jldi j13, 01A0h
+  jshi j13, 0
+  jld j1, j13, 200
+  jst j1, j13, 280
+  jld j1, j13, 208
+  jst j1, j13, 288
+  jld j1, j13, 224
+  jst j1, j13, 296
+v_sl_p2:                         ; (the particle itself)
+  jldi j13, 01A0h
+  jshi j13, 0
+  jld j0, j13, 48
   jld j1, j0, 16
   jldi j2, 128
   jadd j1, j1, j2
@@ -78127,7 +78493,13 @@ v_sl_f2:
   jsar j1, j1, j8
   jldi j8, 0
   jadd j1, j1, j8
-  jcall v_sl_put
+  jldi j13, 01A0h
+  jshi j13, 0
+  jst j2, j13, 344
+  jcall v_sl_proj
+  jcall v_sl_colour
+  jcall v_sl_setc
+  jcall v_sl_draw
 v_sl_n2:
   jldi j13, 01A0h
   jshi j13, 0
@@ -78137,7 +78509,7 @@ v_sl_n2:
   jst j0, j13, 48
   jjmp v_sl_f2
 v_sl_e2:
-  ; (her organ 4: its particles, on the ring)
+  ; (her organ 4: its particles, on the ring, with the crayons she chose)
   jldi j9, 0B00h
   jldi j13, 01A0h
   jshi j13, 0
@@ -78150,10 +78522,12 @@ v_sl_e2:
   jst j2, j13, 56
   jld j1, j9, 48
   jst j1, j13, 64
-  jld j4, j9, 136
-  jld j5, j9, 144
-  jld j6, j9, 152
-  jldi j7, 0
+  jld j1, j9, 136
+  jst j1, j13, 144
+  jld j1, j9, 144
+  jst j1, j13, 152
+  jld j1, j9, 152
+  jst j1, j13, 160
 v_sl_f3:
   jldi j13, 01A0h
   jshi j13, 0
@@ -78164,8 +78538,117 @@ v_sl_f3:
   jjn j1, v_sl_e3
   jld j1, j0, 64
   jld j2, j13, 64
-  jsub j1, j2, j1
-  jjn j1, v_sl_n3
+  jsub j2, j2, j1
+  jjn j2, v_sl_n3
+  jst j1, j13, 352
+  jld j1, j13, 88
+  jst j1, j13, 368
+  jjz j1, v_sl_p3
+  ; (the one it grew from, and that one's own: where her lines and her curves go)
+  jld j9, j0, 56
+  jsub j10, j9, j0
+  jjnz j10, v_sl_q3
+  jldi j13, 01A0h
+  jshi j13, 0
+  jst j14, j13, 368
+  jjmp v_sl_p3
+v_sl_q3:
+  jld j1, j9, 16
+  jldi j2, 128
+  jadd j1, j1, j2
+  jldi j2, 8
+  jsar j1, j1, j2
+  jldi j2, 08Ch
+  jsub j1, j1, j2
+  jadd j1, j1, j1
+  jld j2, j9, 24
+  jldi j3, 128
+  jadd j2, j2, j3
+  jldi j3, 8
+  jsar j2, j2, j3
+  jldi j3, 019h
+  jsub j2, j2, j3
+  jadd j2, j2, j2
+  jldi j3, -10
+  jadd j2, j2, j3
+  jldi j3, -181
+  jmul j3, j1, j3
+  jldi j8, 8
+  jsar j3, j3, j8
+  jldi j8, 040h
+  jadd j3, j3, j8
+  jldi j8, -181
+  jmul j1, j1, j8
+  jldi j8, 8
+  jsar j1, j1, j8
+  jldi j8, -64
+  jadd j1, j1, j8
+  jcall v_sl_proj
+  jldi j13, 01A0h
+  jshi j13, 0
+  jld j1, j13, 200
+  jst j1, j13, 256
+  jld j1, j13, 208
+  jst j1, j13, 264
+  jld j1, j13, 224
+  jst j1, j13, 272
+  jldi j13, 01A0h
+  jshi j13, 0
+  jld j1, j13, 368
+  jldi j10, 2
+  jsub j10, j1, j10
+  jjnz j10, v_sl_p3
+  jld j8, j9, 56
+  jsub j10, j8, j9
+  jjnz j10, v_sl_r3
+  jldi j1, 1
+  jst j1, j13, 368
+  jjmp v_sl_p3
+v_sl_r3:
+  jadd j9, j8, j14
+  jld j1, j9, 16
+  jldi j2, 128
+  jadd j1, j1, j2
+  jldi j2, 8
+  jsar j1, j1, j2
+  jldi j2, 08Ch
+  jsub j1, j1, j2
+  jadd j1, j1, j1
+  jld j2, j9, 24
+  jldi j3, 128
+  jadd j2, j2, j3
+  jldi j3, 8
+  jsar j2, j2, j3
+  jldi j3, 019h
+  jsub j2, j2, j3
+  jadd j2, j2, j2
+  jldi j3, -10
+  jadd j2, j2, j3
+  jldi j3, -181
+  jmul j3, j1, j3
+  jldi j8, 8
+  jsar j3, j3, j8
+  jldi j8, 040h
+  jadd j3, j3, j8
+  jldi j8, -181
+  jmul j1, j1, j8
+  jldi j8, 8
+  jsar j1, j1, j8
+  jldi j8, -64
+  jadd j1, j1, j8
+  jcall v_sl_proj
+  jldi j13, 01A0h
+  jshi j13, 0
+  jld j1, j13, 200
+  jst j1, j13, 280
+  jld j1, j13, 208
+  jst j1, j13, 288
+  jld j1, j13, 224
+  jst j1, j13, 296
+v_sl_p3:                         ; (the particle itself)
+  jldi j13, 01A0h
+  jshi j13, 0
+  jld j0, j13, 48
   jld j1, j0, 16
   jldi j2, 128
   jadd j1, j1, j2
@@ -78196,7 +78679,13 @@ v_sl_f3:
   jsar j1, j1, j8
   jldi j8, -64
   jadd j1, j1, j8
-  jcall v_sl_put
+  jldi j13, 01A0h
+  jshi j13, 0
+  jst j2, j13, 344
+  jcall v_sl_proj
+  jcall v_sl_colour
+  jcall v_sl_setc
+  jcall v_sl_draw
 v_sl_n3:
   jldi j13, 01A0h
   jshi j13, 0
@@ -78206,7 +78695,7 @@ v_sl_n3:
   jst j0, j13, 48
   jjmp v_sl_f3
 v_sl_e3:
-  ; (her organ 5: its particles, on the ring)
+  ; (her organ 5: its particles, on the ring, with the crayons she chose)
   jldi j9, 0C00h
   jldi j13, 01A0h
   jshi j13, 0
@@ -78219,10 +78708,12 @@ v_sl_e3:
   jst j2, j13, 56
   jld j1, j9, 48
   jst j1, j13, 64
-  jld j4, j9, 136
-  jld j5, j9, 144
-  jld j6, j9, 152
-  jldi j7, 0
+  jld j1, j9, 136
+  jst j1, j13, 144
+  jld j1, j9, 144
+  jst j1, j13, 152
+  jld j1, j9, 152
+  jst j1, j13, 160
 v_sl_f4:
   jldi j13, 01A0h
   jshi j13, 0
@@ -78233,8 +78724,117 @@ v_sl_f4:
   jjn j1, v_sl_e4
   jld j1, j0, 64
   jld j2, j13, 64
-  jsub j1, j2, j1
-  jjn j1, v_sl_n4
+  jsub j2, j2, j1
+  jjn j2, v_sl_n4
+  jst j1, j13, 352
+  jld j1, j13, 88
+  jst j1, j13, 368
+  jjz j1, v_sl_p4
+  ; (the one it grew from, and that one's own: where her lines and her curves go)
+  jld j9, j0, 56
+  jsub j10, j9, j0
+  jjnz j10, v_sl_q4
+  jldi j13, 01A0h
+  jshi j13, 0
+  jst j14, j13, 368
+  jjmp v_sl_p4
+v_sl_q4:
+  jld j1, j9, 16
+  jldi j2, 128
+  jadd j1, j1, j2
+  jldi j2, 8
+  jsar j1, j1, j2
+  jldi j2, 014h
+  jsub j1, j1, j2
+  jadd j1, j1, j1
+  jld j2, j9, 24
+  jldi j3, 128
+  jadd j2, j2, j3
+  jldi j3, 8
+  jsar j2, j2, j3
+  jldi j3, 04Bh
+  jsub j2, j2, j3
+  jadd j2, j2, j2
+  jldi j3, -10
+  jadd j2, j2, j3
+  jldi j3, -256
+  jmul j3, j1, j3
+  jldi j8, 8
+  jsar j3, j3, j8
+  jldi j8, 0
+  jadd j3, j3, j8
+  jldi j8, 0
+  jmul j1, j1, j8
+  jldi j8, 8
+  jsar j1, j1, j8
+  jldi j8, -90
+  jadd j1, j1, j8
+  jcall v_sl_proj
+  jldi j13, 01A0h
+  jshi j13, 0
+  jld j1, j13, 200
+  jst j1, j13, 256
+  jld j1, j13, 208
+  jst j1, j13, 264
+  jld j1, j13, 224
+  jst j1, j13, 272
+  jldi j13, 01A0h
+  jshi j13, 0
+  jld j1, j13, 368
+  jldi j10, 2
+  jsub j10, j1, j10
+  jjnz j10, v_sl_p4
+  jld j8, j9, 56
+  jsub j10, j8, j9
+  jjnz j10, v_sl_r4
+  jldi j1, 1
+  jst j1, j13, 368
+  jjmp v_sl_p4
+v_sl_r4:
+  jadd j9, j8, j14
+  jld j1, j9, 16
+  jldi j2, 128
+  jadd j1, j1, j2
+  jldi j2, 8
+  jsar j1, j1, j2
+  jldi j2, 014h
+  jsub j1, j1, j2
+  jadd j1, j1, j1
+  jld j2, j9, 24
+  jldi j3, 128
+  jadd j2, j2, j3
+  jldi j3, 8
+  jsar j2, j2, j3
+  jldi j3, 04Bh
+  jsub j2, j2, j3
+  jadd j2, j2, j2
+  jldi j3, -10
+  jadd j2, j2, j3
+  jldi j3, -256
+  jmul j3, j1, j3
+  jldi j8, 8
+  jsar j3, j3, j8
+  jldi j8, 0
+  jadd j3, j3, j8
+  jldi j8, 0
+  jmul j1, j1, j8
+  jldi j8, 8
+  jsar j1, j1, j8
+  jldi j8, -90
+  jadd j1, j1, j8
+  jcall v_sl_proj
+  jldi j13, 01A0h
+  jshi j13, 0
+  jld j1, j13, 200
+  jst j1, j13, 280
+  jld j1, j13, 208
+  jst j1, j13, 288
+  jld j1, j13, 224
+  jst j1, j13, 296
+v_sl_p4:                         ; (the particle itself)
+  jldi j13, 01A0h
+  jshi j13, 0
+  jld j0, j13, 48
   jld j1, j0, 16
   jldi j2, 128
   jadd j1, j1, j2
@@ -78265,7 +78865,13 @@ v_sl_f4:
   jsar j1, j1, j8
   jldi j8, -90
   jadd j1, j1, j8
-  jcall v_sl_put
+  jldi j13, 01A0h
+  jshi j13, 0
+  jst j2, j13, 344
+  jcall v_sl_proj
+  jcall v_sl_colour
+  jcall v_sl_setc
+  jcall v_sl_draw
 v_sl_n4:
   jldi j13, 01A0h
   jshi j13, 0
@@ -78275,7 +78881,7 @@ v_sl_n4:
   jst j0, j13, 48
   jjmp v_sl_f4
 v_sl_e4:
-  ; (her organ 6: its particles, on the ring)
+  ; (her organ 6: its particles, on the ring, with the crayons she chose)
   jldi j9, 0D00h
   jldi j13, 01A0h
   jshi j13, 0
@@ -78288,10 +78894,12 @@ v_sl_e4:
   jst j2, j13, 56
   jld j1, j9, 48
   jst j1, j13, 64
-  jld j4, j9, 136
-  jld j5, j9, 144
-  jld j6, j9, 152
-  jldi j7, 0
+  jld j1, j9, 136
+  jst j1, j13, 144
+  jld j1, j9, 144
+  jst j1, j13, 152
+  jld j1, j9, 152
+  jst j1, j13, 160
 v_sl_f5:
   jldi j13, 01A0h
   jshi j13, 0
@@ -78302,8 +78910,117 @@ v_sl_f5:
   jjn j1, v_sl_e5
   jld j1, j0, 64
   jld j2, j13, 64
-  jsub j1, j2, j1
-  jjn j1, v_sl_n5
+  jsub j2, j2, j1
+  jjn j2, v_sl_n5
+  jst j1, j13, 352
+  jld j1, j13, 88
+  jst j1, j13, 368
+  jjz j1, v_sl_p5
+  ; (the one it grew from, and that one's own: where her lines and her curves go)
+  jld j9, j0, 56
+  jsub j10, j9, j0
+  jjnz j10, v_sl_q5
+  jldi j13, 01A0h
+  jshi j13, 0
+  jst j14, j13, 368
+  jjmp v_sl_p5
+v_sl_q5:
+  jld j1, j9, 16
+  jldi j2, 128
+  jadd j1, j1, j2
+  jldi j2, 8
+  jsar j1, j1, j2
+  jldi j2, 03Ch
+  jsub j1, j1, j2
+  jadd j1, j1, j1
+  jld j2, j9, 24
+  jldi j3, 128
+  jadd j2, j2, j3
+  jldi j3, 8
+  jsar j2, j2, j3
+  jldi j3, 04Bh
+  jsub j2, j2, j3
+  jadd j2, j2, j2
+  jldi j3, -10
+  jadd j2, j2, j3
+  jldi j3, -181
+  jmul j3, j1, j3
+  jldi j8, 8
+  jsar j3, j3, j8
+  jldi j8, -64
+  jadd j3, j3, j8
+  jldi j8, 0B5h
+  jmul j1, j1, j8
+  jldi j8, 8
+  jsar j1, j1, j8
+  jldi j8, -64
+  jadd j1, j1, j8
+  jcall v_sl_proj
+  jldi j13, 01A0h
+  jshi j13, 0
+  jld j1, j13, 200
+  jst j1, j13, 256
+  jld j1, j13, 208
+  jst j1, j13, 264
+  jld j1, j13, 224
+  jst j1, j13, 272
+  jldi j13, 01A0h
+  jshi j13, 0
+  jld j1, j13, 368
+  jldi j10, 2
+  jsub j10, j1, j10
+  jjnz j10, v_sl_p5
+  jld j8, j9, 56
+  jsub j10, j8, j9
+  jjnz j10, v_sl_r5
+  jldi j1, 1
+  jst j1, j13, 368
+  jjmp v_sl_p5
+v_sl_r5:
+  jadd j9, j8, j14
+  jld j1, j9, 16
+  jldi j2, 128
+  jadd j1, j1, j2
+  jldi j2, 8
+  jsar j1, j1, j2
+  jldi j2, 03Ch
+  jsub j1, j1, j2
+  jadd j1, j1, j1
+  jld j2, j9, 24
+  jldi j3, 128
+  jadd j2, j2, j3
+  jldi j3, 8
+  jsar j2, j2, j3
+  jldi j3, 04Bh
+  jsub j2, j2, j3
+  jadd j2, j2, j2
+  jldi j3, -10
+  jadd j2, j2, j3
+  jldi j3, -181
+  jmul j3, j1, j3
+  jldi j8, 8
+  jsar j3, j3, j8
+  jldi j8, -64
+  jadd j3, j3, j8
+  jldi j8, 0B5h
+  jmul j1, j1, j8
+  jldi j8, 8
+  jsar j1, j1, j8
+  jldi j8, -64
+  jadd j1, j1, j8
+  jcall v_sl_proj
+  jldi j13, 01A0h
+  jshi j13, 0
+  jld j1, j13, 200
+  jst j1, j13, 280
+  jld j1, j13, 208
+  jst j1, j13, 288
+  jld j1, j13, 224
+  jst j1, j13, 296
+v_sl_p5:                         ; (the particle itself)
+  jldi j13, 01A0h
+  jshi j13, 0
+  jld j0, j13, 48
   jld j1, j0, 16
   jldi j2, 128
   jadd j1, j1, j2
@@ -78334,7 +79051,13 @@ v_sl_f5:
   jsar j1, j1, j8
   jldi j8, -64
   jadd j1, j1, j8
-  jcall v_sl_put
+  jldi j13, 01A0h
+  jshi j13, 0
+  jst j2, j13, 344
+  jcall v_sl_proj
+  jcall v_sl_colour
+  jcall v_sl_setc
+  jcall v_sl_draw
 v_sl_n5:
   jldi j13, 01A0h
   jshi j13, 0
@@ -78344,7 +79067,7 @@ v_sl_n5:
   jst j0, j13, 48
   jjmp v_sl_f5
 v_sl_e5:
-  ; (her organ 7: its particles, on the ring)
+  ; (her organ 7: its particles, on the ring, with the crayons she chose)
   jldi j9, 0E00h
   jldi j13, 01A0h
   jshi j13, 0
@@ -78357,10 +79080,12 @@ v_sl_e5:
   jst j2, j13, 56
   jld j1, j9, 48
   jst j1, j13, 64
-  jld j4, j9, 136
-  jld j5, j9, 144
-  jld j6, j9, 152
-  jldi j7, 0
+  jld j1, j9, 136
+  jst j1, j13, 144
+  jld j1, j9, 144
+  jst j1, j13, 152
+  jld j1, j9, 152
+  jst j1, j13, 160
 v_sl_f6:
   jldi j13, 01A0h
   jshi j13, 0
@@ -78371,8 +79096,117 @@ v_sl_f6:
   jjn j1, v_sl_e6
   jld j1, j0, 64
   jld j2, j13, 64
-  jsub j1, j2, j1
-  jjn j1, v_sl_n6
+  jsub j2, j2, j1
+  jjn j2, v_sl_n6
+  jst j1, j13, 352
+  jld j1, j13, 88
+  jst j1, j13, 368
+  jjz j1, v_sl_p6
+  ; (the one it grew from, and that one's own: where her lines and her curves go)
+  jld j9, j0, 56
+  jsub j10, j9, j0
+  jjnz j10, v_sl_q6
+  jldi j13, 01A0h
+  jshi j13, 0
+  jst j14, j13, 368
+  jjmp v_sl_p6
+v_sl_q6:
+  jld j1, j9, 16
+  jldi j2, 128
+  jadd j1, j1, j2
+  jldi j2, 8
+  jsar j1, j1, j2
+  jldi j2, 064h
+  jsub j1, j1, j2
+  jadd j1, j1, j1
+  jld j2, j9, 24
+  jldi j3, 128
+  jadd j2, j2, j3
+  jldi j3, 8
+  jsar j2, j2, j3
+  jldi j3, 04Bh
+  jsub j2, j2, j3
+  jadd j2, j2, j2
+  jldi j3, -10
+  jadd j2, j2, j3
+  jldi j3, 0
+  jmul j3, j1, j3
+  jldi j8, 8
+  jsar j3, j3, j8
+  jldi j8, -90
+  jadd j3, j3, j8
+  jldi j8, 0100h
+  jmul j1, j1, j8
+  jldi j8, 8
+  jsar j1, j1, j8
+  jldi j8, 0
+  jadd j1, j1, j8
+  jcall v_sl_proj
+  jldi j13, 01A0h
+  jshi j13, 0
+  jld j1, j13, 200
+  jst j1, j13, 256
+  jld j1, j13, 208
+  jst j1, j13, 264
+  jld j1, j13, 224
+  jst j1, j13, 272
+  jldi j13, 01A0h
+  jshi j13, 0
+  jld j1, j13, 368
+  jldi j10, 2
+  jsub j10, j1, j10
+  jjnz j10, v_sl_p6
+  jld j8, j9, 56
+  jsub j10, j8, j9
+  jjnz j10, v_sl_r6
+  jldi j1, 1
+  jst j1, j13, 368
+  jjmp v_sl_p6
+v_sl_r6:
+  jadd j9, j8, j14
+  jld j1, j9, 16
+  jldi j2, 128
+  jadd j1, j1, j2
+  jldi j2, 8
+  jsar j1, j1, j2
+  jldi j2, 064h
+  jsub j1, j1, j2
+  jadd j1, j1, j1
+  jld j2, j9, 24
+  jldi j3, 128
+  jadd j2, j2, j3
+  jldi j3, 8
+  jsar j2, j2, j3
+  jldi j3, 04Bh
+  jsub j2, j2, j3
+  jadd j2, j2, j2
+  jldi j3, -10
+  jadd j2, j2, j3
+  jldi j3, 0
+  jmul j3, j1, j3
+  jldi j8, 8
+  jsar j3, j3, j8
+  jldi j8, -90
+  jadd j3, j3, j8
+  jldi j8, 0100h
+  jmul j1, j1, j8
+  jldi j8, 8
+  jsar j1, j1, j8
+  jldi j8, 0
+  jadd j1, j1, j8
+  jcall v_sl_proj
+  jldi j13, 01A0h
+  jshi j13, 0
+  jld j1, j13, 200
+  jst j1, j13, 280
+  jld j1, j13, 208
+  jst j1, j13, 288
+  jld j1, j13, 224
+  jst j1, j13, 296
+v_sl_p6:                         ; (the particle itself)
+  jldi j13, 01A0h
+  jshi j13, 0
+  jld j0, j13, 48
   jld j1, j0, 16
   jldi j2, 128
   jadd j1, j1, j2
@@ -78403,7 +79237,13 @@ v_sl_f6:
   jsar j1, j1, j8
   jldi j8, 0
   jadd j1, j1, j8
-  jcall v_sl_put
+  jldi j13, 01A0h
+  jshi j13, 0
+  jst j2, j13, 344
+  jcall v_sl_proj
+  jcall v_sl_colour
+  jcall v_sl_setc
+  jcall v_sl_draw
 v_sl_n6:
   jldi j13, 01A0h
   jshi j13, 0
@@ -78413,7 +79253,7 @@ v_sl_n6:
   jst j0, j13, 48
   jjmp v_sl_f6
 v_sl_e6:
-  ; (her organ 8: its particles, on the ring)
+  ; (her organ 8: its particles, on the ring, with the crayons she chose)
   jldi j9, 0F00h
   jldi j13, 01A0h
   jshi j13, 0
@@ -78426,10 +79266,12 @@ v_sl_e6:
   jst j2, j13, 56
   jld j1, j9, 48
   jst j1, j13, 64
-  jld j4, j9, 136
-  jld j5, j9, 144
-  jld j6, j9, 152
-  jldi j7, 0
+  jld j1, j9, 136
+  jst j1, j13, 144
+  jld j1, j9, 144
+  jst j1, j13, 152
+  jld j1, j9, 152
+  jst j1, j13, 160
 v_sl_f7:
   jldi j13, 01A0h
   jshi j13, 0
@@ -78440,8 +79282,117 @@ v_sl_f7:
   jjn j1, v_sl_e7
   jld j1, j0, 64
   jld j2, j13, 64
-  jsub j1, j2, j1
-  jjn j1, v_sl_n7
+  jsub j2, j2, j1
+  jjn j2, v_sl_n7
+  jst j1, j13, 352
+  jld j1, j13, 88
+  jst j1, j13, 368
+  jjz j1, v_sl_p7
+  ; (the one it grew from, and that one's own: where her lines and her curves go)
+  jld j9, j0, 56
+  jsub j10, j9, j0
+  jjnz j10, v_sl_q7
+  jldi j13, 01A0h
+  jshi j13, 0
+  jst j14, j13, 368
+  jjmp v_sl_p7
+v_sl_q7:
+  jld j1, j9, 16
+  jldi j2, 128
+  jadd j1, j1, j2
+  jldi j2, 8
+  jsar j1, j1, j2
+  jldi j2, 08Ch
+  jsub j1, j1, j2
+  jadd j1, j1, j1
+  jld j2, j9, 24
+  jldi j3, 128
+  jadd j2, j2, j3
+  jldi j3, 8
+  jsar j2, j2, j3
+  jldi j3, 04Bh
+  jsub j2, j2, j3
+  jadd j2, j2, j2
+  jldi j3, -10
+  jadd j2, j2, j3
+  jldi j3, 0B5h
+  jmul j3, j1, j3
+  jldi j8, 8
+  jsar j3, j3, j8
+  jldi j8, -64
+  jadd j3, j3, j8
+  jldi j8, 0B5h
+  jmul j1, j1, j8
+  jldi j8, 8
+  jsar j1, j1, j8
+  jldi j8, 040h
+  jadd j1, j1, j8
+  jcall v_sl_proj
+  jldi j13, 01A0h
+  jshi j13, 0
+  jld j1, j13, 200
+  jst j1, j13, 256
+  jld j1, j13, 208
+  jst j1, j13, 264
+  jld j1, j13, 224
+  jst j1, j13, 272
+  jldi j13, 01A0h
+  jshi j13, 0
+  jld j1, j13, 368
+  jldi j10, 2
+  jsub j10, j1, j10
+  jjnz j10, v_sl_p7
+  jld j8, j9, 56
+  jsub j10, j8, j9
+  jjnz j10, v_sl_r7
+  jldi j1, 1
+  jst j1, j13, 368
+  jjmp v_sl_p7
+v_sl_r7:
+  jadd j9, j8, j14
+  jld j1, j9, 16
+  jldi j2, 128
+  jadd j1, j1, j2
+  jldi j2, 8
+  jsar j1, j1, j2
+  jldi j2, 08Ch
+  jsub j1, j1, j2
+  jadd j1, j1, j1
+  jld j2, j9, 24
+  jldi j3, 128
+  jadd j2, j2, j3
+  jldi j3, 8
+  jsar j2, j2, j3
+  jldi j3, 04Bh
+  jsub j2, j2, j3
+  jadd j2, j2, j2
+  jldi j3, -10
+  jadd j2, j2, j3
+  jldi j3, 0B5h
+  jmul j3, j1, j3
+  jldi j8, 8
+  jsar j3, j3, j8
+  jldi j8, -64
+  jadd j3, j3, j8
+  jldi j8, 0B5h
+  jmul j1, j1, j8
+  jldi j8, 8
+  jsar j1, j1, j8
+  jldi j8, 040h
+  jadd j1, j1, j8
+  jcall v_sl_proj
+  jldi j13, 01A0h
+  jshi j13, 0
+  jld j1, j13, 200
+  jst j1, j13, 280
+  jld j1, j13, 208
+  jst j1, j13, 288
+  jld j1, j13, 224
+  jst j1, j13, 296
+v_sl_p7:                         ; (the particle itself)
+  jldi j13, 01A0h
+  jshi j13, 0
+  jld j0, j13, 48
   jld j1, j0, 16
   jldi j2, 128
   jadd j1, j1, j2
@@ -78472,7 +79423,13 @@ v_sl_f7:
   jsar j1, j1, j8
   jldi j8, 040h
   jadd j1, j1, j8
-  jcall v_sl_put
+  jldi j13, 01A0h
+  jshi j13, 0
+  jst j2, j13, 344
+  jcall v_sl_proj
+  jcall v_sl_colour
+  jcall v_sl_setc
+  jcall v_sl_draw
 v_sl_n7:
   jldi j13, 01A0h
   jshi j13, 0
@@ -78483,16 +79440,10 @@ v_sl_n7:
   jjmp v_sl_f7
 v_sl_e7:
   ; (her heart: her last reading, as her judge heard it)
-  jcall fr2_r_sala_arm
   jldi j13, 01A0h
   jshi j13, 0
-  jld j2, j13, 24
-  jsub j2, j0, j2
-  jjz j2, v_sl_hs0
-  jst j0, j13, 24
-  jldi j2, 0100h
-  jst j2, j13, 32
-v_sl_hs0:
+  jld j0, j13, 24
+  jld j1, j13, 376
   jld j2, j13, 32
   jldi j3, 4
   jsar j3, j2, j3
@@ -78580,14 +79531,15 @@ v_sl_hk:
   jsub j3, j9, j12
   jjnn j3, v_sl_hy
   jret
-v_sl_put:                         ; a point of her room: j1 X, j2 Y, j3 Z (cells, her centre at 0), j4 j5 j6 its colour,
+v_sl_proj:                        ; j1 X, j2 Y, j3 Z (cells, her centre at 0) -> sx, sy, how near (k) and seen, in her block:
   jst j1, j14, 1880
-  jldi j1, 520
+  jldi j1, 525
   jcall r_cable
-                                ; j7 = 1 for a 2 x 2 dot: turned with her room, seen in perspective, dimmer far away
-                                ; (keeps j0, j4-j7, j9; uses j1-j3, j8, j10-j13)
+                                ; turned with her room, in perspective; seen only on her screen above her panel
+                                ; (uses j1-j3, j8, j10-j13; keeps j0, j4-j7, j9)
   jldi j13, 01A0h
   jshi j13, 0
+  jst j14, j13, 224
   jld j8, j13, 0
   jld j12, j13, 8
   jmul j10, j1, j8
@@ -78615,9 +79567,12 @@ v_sl_put:                         ; a point of her room: j1 X, j2 Y, j3 Z (cells
   jdiv j2, j2, j11
   jldi j12, 064h
   jadd j2, j2, j12
-  ; (only above her panel: a point of her floor near the eye would fall on her words)
+  jjn j10, v_sp_r
   jjn j2, v_sp_r
-  jldi j12, 0C7h
+  jldi j12, 027Fh
+  jsub j12, j10, j12
+  jjnn j12, v_sp_r
+  jldi j12, 0C6h
   jsub j12, j2, j12
   jjnn j12, v_sp_r
   jldi j12, 1
@@ -78628,33 +79583,59 @@ v_sl_put:                         ; a point of her room: j1 X, j2 Y, j3 Z (cells
   jjn j13, v_sp_k
   jldi j12, 255
 v_sp_k:
+  jldi j13, 01A0h
+  jshi j13, 0
+  jst j10, j13, 200
+  jst j2, j13, 208
+  jst j12, j13, 216
+  jldi j10, 1
+  jst j10, j13, 224
+v_sp_r:
+  jret
+v_sl_setc:                        ; j4 j5 j6 a colour -> PR PG PB, dimmer as far as the point is (k) (uses j1, j12, j13)
+  jst j1, j14, 1880
+  jldi j1, 526
+  jcall r_cable
+  jldi j13, 01A0h
+  jshi j13, 0
+  jld j12, j13, 216
   jmul j1, j4, j12
   jldi j13, 8
   jsar j1, j1, j13
   jldi j13, 255
   jsub j13, j1, j13
-  jjn j13, v_sp_PR
+  jjn j13, v_sc_PR
   jldi j1, 255
-v_sp_PR:
+v_sc_PR:
   jmul j1, j5, j12
   jldi j13, 8
   jsar j1, j1, j13
   jldi j13, 255
   jsub j13, j1, j13
-  jjn j13, v_sp_PG
+  jjn j13, v_sc_PG
   jldi j1, 255
-v_sp_PG:
+v_sc_PG:
   jmul j1, j6, j12
   jldi j13, 8
   jsar j1, j1, j13
   jldi j13, 255
   jsub j13, j1, j13
-  jjn j13, v_sp_PB
+  jjn j13, v_sc_PB
   jldi j1, 255
-v_sp_PB:
-  jadd j1, j10, j14
+v_sc_PB:
+  jret
+v_sl_dot:                         ; the point last projected, if seen: j7 = 1 for 2 x 2
+  jst j1, j14, 1880
+  jldi j1, 522
+  jcall r_cable
+  jldi j13, 01A0h
+  jshi j13, 0
+  jld j1, j13, 224
+  jjz j1, v_sd_r
+  jld j1, j13, 200
+  jld j2, j13, 208
   jcall r_splot
-  jjz j7, v_sp_r
+  jjz j7, v_sd_r
   jldi j3, 1
   jadd j1, j1, j3
   jcall r_splot
@@ -78662,7 +79643,562 @@ v_sp_PB:
   jcall r_splot
   jsub j1, j1, j3
   jcall r_splot
-v_sp_r:
+v_sd_r:
+  jret
+v_sl_draw:                        ; the particle with the stroke it can take: a point, a line from the one it grew from, or a curve
+  jst j1, j14, 1880
+  jldi j1, 523
+  jcall r_cable
+  jldi j13, 01A0h
+  jshi j13, 0
+  jld j1, j13, 368
+  jjnz j1, v_sw_1
+  jldi j7, 0
+  jjmp v_sl_dot
+v_sw_1:
+  jld j2, j13, 224
+  jjz j2, v_sw_r
+  jld j2, j13, 272
+  jjz j2, v_sw_r
+  jldi j10, 2
+  jsub j10, j1, j10
+  jjz j10, v_sw_2
+  jld j2, j13, 256
+  jst j2, j13, 304
+  jld j2, j13, 264
+  jst j2, j13, 312
+  jld j2, j13, 200
+  jst j2, j13, 320
+  jld j2, j13, 208
+  jst j2, j13, 328
+  jjmp v_sl_line
+v_sw_2:                           ; (a curve: from the one before the one it grew from, bending through that one, to it)
+  jld j2, j13, 296
+  jjz j2, v_sw_r
+  jld j2, j13, 280
+  jst j2, j13, 304
+  jld j2, j13, 288
+  jst j2, j13, 312
+  jldi j2, 1
+  jst j2, j13, 336
+v_sw_c:
+  jldi j13, 01A0h
+  jshi j13, 0
+  jld j1, j13, 336
+  jldi j2, 8
+  jsub j2, j2, j1
+  jmul j3, j2, j2
+  jmul j5, j1, j2
+  jadd j5, j5, j5
+  jmul j6, j1, j1
+  jld j8, j13, 280
+  jmul j8, j8, j3
+  jld j9, j13, 256
+  jmul j9, j9, j5
+  jadd j8, j8, j9
+  jld j9, j13, 200
+  jmul j9, j9, j6
+  jadd j8, j8, j9
+  jldi j9, 6
+  jsar j8, j8, j9
+  jst j8, j13, 320
+  jld j8, j13, 288
+  jmul j8, j8, j3
+  jld j9, j13, 264
+  jmul j9, j9, j5
+  jadd j8, j8, j9
+  jld j9, j13, 208
+  jmul j9, j9, j6
+  jadd j8, j8, j9
+  jldi j9, 6
+  jsar j8, j8, j9
+  jst j8, j13, 328
+  jcall v_sl_line
+  jldi j13, 01A0h
+  jshi j13, 0
+  jld j1, j13, 320
+  jst j1, j13, 304
+  jld j1, j13, 328
+  jst j1, j13, 312
+  jld j1, j13, 336
+  jldi j2, 1
+  jadd j1, j1, j2
+  jst j1, j13, 336
+  jldi j2, 9
+  jsub j2, j1, j2
+  jjnz j2, v_sw_c
+v_sw_r:
+  jret
+v_sl_line:                        ; from x0 y0 to x1 y1 (her block), both on her screen, in PR PG PB: Bresenham
+  jst j1, j14, 1880
+  jldi j1, 524
+  jcall r_cable
+                                ; (uses j1-j6, j8-j13)
+  jldi j13, 01A0h
+  jshi j13, 0
+  jld j1, j13, 304
+  jld j2, j13, 312
+  jld j3, j13, 320
+  jsub j3, j3, j1
+  jldi j9, 1
+  jjnn j3, v_ln_xp
+  jsub j3, j14, j3
+  jldi j9, -1
+v_ln_xp:
+  jld j8, j13, 328
+  jsub j8, j8, j2
+  jldi j12, 1
+  jjnn j8, v_ln_yp
+  jsub j8, j14, j8
+  jldi j12, -1
+v_ln_yp:
+  jsub j8, j14, j8
+  jadd j4, j3, j8
+v_ln_l:
+  jcall r_splot
+  jldi j13, 01A0h
+  jshi j13, 0
+  jld j10, j13, 320
+  jsub j10, j1, j10
+  jjnz j10, v_ln_c
+  jld j10, j13, 328
+  jsub j10, j2, j10
+  jjz j10, v_ln_d
+v_ln_c:
+  jadd j5, j4, j4
+  jsub j10, j5, j8
+  jjn j10, v_ln_nx
+  jadd j4, j4, j8
+  jadd j1, j1, j9
+v_ln_nx:
+  jsub j10, j3, j5
+  jjn j10, v_ln_l
+  jadd j4, j4, j3
+  jadd j2, j2, j12
+  jjmp v_ln_l
+v_ln_d:
+  jret
+v_sl_colour:                      ; the colour of the particle by the crayon she chose -> j4 j5 j6 (uses j1-j3, j13)
+  jst j1, j14, 1880
+  jldi j1, 521
+  jcall r_cable
+  jldi j13, 01A0h
+  jshi j13, 0
+  jld j1, j13, 96
+  jjnz j1, v_co_1
+  jld j4, j13, 144
+  jld j5, j13, 152
+  jld j6, j13, 160
+  jret
+v_co_1:                           ; (a rainbow of her growing: the hue walks with the order her particles were born)
+  jldi j10, 1
+  jsub j10, j1, j10
+  jjnz j10, v_co_2
+  jld j1, j13, 352
+  jldi j2, 24
+  jmul j1, j1, j2
+  jjmp v_sl_hue
+v_co_2:                           ; (a rainbow of her height: from the floor up)
+  jldi j10, 2
+  jsub j10, j1, j10
+  jjnz j10, v_co_3
+  jld j1, j13, 344
+  jldi j2, 70
+  jadd j1, j1, j2
+  jldi j2, 10
+  jmul j1, j1, j2
+  jjmp v_sl_hue
+v_co_3:                           ; (the colour of her harmony: red a convulsion, then gold, green, blue the more harmonious)
+  jld j1, j13, 24
+  jjnn j1, v_co_3p
+  jldi j1, 0
+v_co_3p:
+  jadd j1, j1, j1
+  jld j2, j13, 352
+  jldi j3, 63
+  jand j2, j2, j3
+  jadd j1, j1, j2
+  jjmp v_sl_hue
+v_sl_hue:                         ; j1 = a hue (any whole number: 1536 to a turn) -> j4 j5 j6 at full brightness (uses j2, j3)
+  jldi j2, 0600h
+  jdiv j3, j1, j2
+  jmul j3, j3, j2
+  jsub j1, j1, j3
+  jjnn j1, v_hu_p
+  jadd j1, j1, j2
+v_hu_p:
+  jldi j2, 8
+  jshr j3, j1, j2
+  jldi j2, 255
+  jand j1, j1, j2
+v_hu_0:
+  jldi j10, 0
+  jsub j10, j3, j10
+  jjnz j10, v_hu_1
+  jldi j4, 255
+  jadd j5, j1, j14
+  jldi j6, 0
+  jret
+v_hu_1:
+  jldi j10, 1
+  jsub j10, j3, j10
+  jjnz j10, v_hu_2
+  jldi j4, 255
+  jsub j4, j4, j1
+  jldi j5, 255
+  jldi j6, 0
+  jret
+v_hu_2:
+  jldi j10, 2
+  jsub j10, j3, j10
+  jjnz j10, v_hu_3
+  jldi j4, 0
+  jldi j5, 255
+  jadd j6, j1, j14
+  jret
+v_hu_3:
+  jldi j10, 3
+  jsub j10, j3, j10
+  jjnz j10, v_hu_4
+  jldi j4, 0
+  jldi j5, 255
+  jsub j5, j5, j1
+  jldi j6, 255
+  jret
+v_hu_4:
+  jldi j10, 4
+  jsub j10, j3, j10
+  jjnz j10, v_hu_5
+  jadd j4, j1, j14
+  jldi j5, 0
+  jldi j6, 255
+  jret
+v_hu_5:
+  jldi j4, 255
+  jldi j5, 0
+  jldi j6, 255
+  jsub j6, j6, j1
+  jret
+v_sala_entra:                   ; HE COMES INTO HER ROOM (gen_leer.py: r_mus_tab): how her last crayons did, then her new ones
+  jst j1, j14, 1880
+  jldi j1, 513
+  jcall r_cable
+  jldi j13, 01A0h
+  jshi j13, 0
+  jld j1, j13, 136
+  jjnz j1, v_se_read
+  jldi j1, 1
+  jst j1, j13, 136
+  jldi j1, 06Fh
+  jshi j1, 07461h
+  jshi j1, 07274h
+  jshi j1, 06572h
+  jst j1, j13, 512
+  jldi j11, 01A0h
+  jshi j11, 0200h
+  jldi j12, 7
+  jcall v_r_open
+  jld j9, j14, 02328h
+  jjn j9, v_se_read
+  jldi j10, 5
+  jldi j11, 01A0h
+  jshi j11, 0400h
+  jldi j12, 112
+  jcall v_r_file
+  jldi j10, 7
+  jcall v_r_file
+v_se_read:
+  jldi j13, 01A0h
+  jshi j13, 0
+  jld j1, j13, 384
+  jjz j1, v_se_choose
+  ; (the visit before: it paid if he stayed a whole turn of her room)
+  jld j5, j13, 128
+  jldi j6, 0
+  jldi j10, 0648h
+  jsub j10, j5, j10
+  jjn j10, v_se_np
+  jldi j6, 1
+v_se_np:
+  jldi j13, 01A0h
+  jshi j13, 0
+  jld j1, j13, 88
+  jldi j10, 4
+  jshl j1, j1, j10
+  jldi j7, 01A0h
+  jshi j7, 0400h
+  jadd j7, j7, j1
+  jld j1, j7, 0
+  jldi j10, 1
+  jadd j1, j1, j10
+  jst j1, j7, 0
+  jld j1, j7, 8
+  jadd j1, j1, j6
+  jst j1, j7, 8
+  jldi j13, 01A0h
+  jshi j13, 0
+  jld j1, j13, 96
+  jldi j10, 4
+  jshl j1, j1, j10
+  jldi j7, 01A0h
+  jshi j7, 0430h
+  jadd j7, j7, j1
+  jld j1, j7, 0
+  jldi j10, 1
+  jadd j1, j1, j10
+  jst j1, j7, 0
+  jld j1, j7, 8
+  jadd j1, j1, j6
+  jst j1, j7, 8
+  ; (kept in her house: "retrato")
+  jldi j10, 12
+  jldi j11, 01A0h
+  jshi j11, 0200h
+  jldi j12, 7
+  jcall v_r_tocar
+  jldi j11, 01A0h
+  jshi j11, 0200h
+  jldi j12, 7
+  jcall v_r_open
+  jld j9, j14, 02328h
+  jjn j9, v_se_choose
+  jldi j10, 6
+  jldi j11, 01A0h
+  jshi j11, 0400h
+  jldi j12, 112
+  jcall v_r_file
+  jldi j10, 7
+  jcall v_r_file
+v_se_choose:
+  jldi j5, 0
+  jldi j7, 01A0h
+  jshi j7, 0400h
+  jld j1, j7, 8
+  jadd j1, j1, j1
+  jldi j10, 1
+  jadd j1, j1, j10
+  jldi j10, 19
+  jshl j1, j1, j10
+  jld j2, j7, 0
+  jldi j10, 1
+  jadd j2, j2, j10
+  jdiv j1, j1, j2
+  jadd j5, j5, j1
+  jldi j7, 01A0h
+  jshi j7, 0410h
+  jld j1, j7, 8
+  jadd j1, j1, j1
+  jldi j10, 1
+  jadd j1, j1, j10
+  jldi j10, 19
+  jshl j1, j1, j10
+  jld j2, j7, 0
+  jldi j10, 1
+  jadd j2, j2, j10
+  jdiv j1, j1, j2
+  jadd j5, j5, j1
+  jldi j7, 01A0h
+  jshi j7, 0420h
+  jld j1, j7, 8
+  jadd j1, j1, j1
+  jldi j10, 1
+  jadd j1, j1, j10
+  jldi j10, 19
+  jshl j1, j1, j10
+  jld j2, j7, 0
+  jldi j10, 1
+  jadd j2, j2, j10
+  jdiv j1, j1, j2
+  jadd j5, j5, j1
+  jadd j1, j5, j14
+  jcall v_r_randmod
+  jldi j7, 01A0h
+  jshi j7, 0400h
+  jld j1, j7, 8
+  jadd j1, j1, j1
+  jldi j10, 1
+  jadd j1, j1, j10
+  jldi j10, 19
+  jshl j1, j1, j10
+  jld j2, j7, 0
+  jldi j10, 1
+  jadd j2, j2, j10
+  jdiv j1, j1, j2
+  jsub j0, j0, j1
+  jjn j0, v_se_st0
+  jldi j7, 01A0h
+  jshi j7, 0410h
+  jld j1, j7, 8
+  jadd j1, j1, j1
+  jldi j10, 1
+  jadd j1, j1, j10
+  jldi j10, 19
+  jshl j1, j1, j10
+  jld j2, j7, 0
+  jldi j10, 1
+  jadd j2, j2, j10
+  jdiv j1, j1, j2
+  jsub j0, j0, j1
+  jjn j0, v_se_st1
+  jldi j7, 01A0h
+  jshi j7, 0420h
+  jld j1, j7, 8
+  jadd j1, j1, j1
+  jldi j10, 1
+  jadd j1, j1, j10
+  jldi j10, 19
+  jshl j1, j1, j10
+  jld j2, j7, 0
+  jldi j10, 1
+  jadd j2, j2, j10
+  jdiv j1, j1, j2
+  jsub j0, j0, j1
+  jjn j0, v_se_st2
+v_se_st0:
+  jldi j1, 0
+  jjmp v_se_st_k
+v_se_st1:
+  jldi j1, 1
+  jjmp v_se_st_k
+v_se_st2:
+  jldi j1, 2
+  jjmp v_se_st_k
+v_se_st_k:
+  jldi j13, 01A0h
+  jshi j13, 0
+  jst j1, j13, 88
+  jldi j5, 0
+  jldi j7, 01A0h
+  jshi j7, 0430h
+  jld j1, j7, 8
+  jadd j1, j1, j1
+  jldi j10, 1
+  jadd j1, j1, j10
+  jldi j10, 19
+  jshl j1, j1, j10
+  jld j2, j7, 0
+  jldi j10, 1
+  jadd j2, j2, j10
+  jdiv j1, j1, j2
+  jadd j5, j5, j1
+  jldi j7, 01A0h
+  jshi j7, 0440h
+  jld j1, j7, 8
+  jadd j1, j1, j1
+  jldi j10, 1
+  jadd j1, j1, j10
+  jldi j10, 19
+  jshl j1, j1, j10
+  jld j2, j7, 0
+  jldi j10, 1
+  jadd j2, j2, j10
+  jdiv j1, j1, j2
+  jadd j5, j5, j1
+  jldi j7, 01A0h
+  jshi j7, 0450h
+  jld j1, j7, 8
+  jadd j1, j1, j1
+  jldi j10, 1
+  jadd j1, j1, j10
+  jldi j10, 19
+  jshl j1, j1, j10
+  jld j2, j7, 0
+  jldi j10, 1
+  jadd j2, j2, j10
+  jdiv j1, j1, j2
+  jadd j5, j5, j1
+  jldi j7, 01A0h
+  jshi j7, 0460h
+  jld j1, j7, 8
+  jadd j1, j1, j1
+  jldi j10, 1
+  jadd j1, j1, j10
+  jldi j10, 19
+  jshl j1, j1, j10
+  jld j2, j7, 0
+  jldi j10, 1
+  jadd j2, j2, j10
+  jdiv j1, j1, j2
+  jadd j5, j5, j1
+  jadd j1, j5, j14
+  jcall v_r_randmod
+  jldi j7, 01A0h
+  jshi j7, 0430h
+  jld j1, j7, 8
+  jadd j1, j1, j1
+  jldi j10, 1
+  jadd j1, j1, j10
+  jldi j10, 19
+  jshl j1, j1, j10
+  jld j2, j7, 0
+  jldi j10, 1
+  jadd j2, j2, j10
+  jdiv j1, j1, j2
+  jsub j0, j0, j1
+  jjn j0, v_se_co0
+  jldi j7, 01A0h
+  jshi j7, 0440h
+  jld j1, j7, 8
+  jadd j1, j1, j1
+  jldi j10, 1
+  jadd j1, j1, j10
+  jldi j10, 19
+  jshl j1, j1, j10
+  jld j2, j7, 0
+  jldi j10, 1
+  jadd j2, j2, j10
+  jdiv j1, j1, j2
+  jsub j0, j0, j1
+  jjn j0, v_se_co1
+  jldi j7, 01A0h
+  jshi j7, 0450h
+  jld j1, j7, 8
+  jadd j1, j1, j1
+  jldi j10, 1
+  jadd j1, j1, j10
+  jldi j10, 19
+  jshl j1, j1, j10
+  jld j2, j7, 0
+  jldi j10, 1
+  jadd j2, j2, j10
+  jdiv j1, j1, j2
+  jsub j0, j0, j1
+  jjn j0, v_se_co2
+  jldi j7, 01A0h
+  jshi j7, 0460h
+  jld j1, j7, 8
+  jadd j1, j1, j1
+  jldi j10, 1
+  jadd j1, j1, j10
+  jldi j10, 19
+  jshl j1, j1, j10
+  jld j2, j7, 0
+  jldi j10, 1
+  jadd j2, j2, j10
+  jdiv j1, j1, j2
+  jsub j0, j0, j1
+  jjn j0, v_se_co3
+v_se_co0:
+  jldi j1, 0
+  jjmp v_se_co_k
+v_se_co1:
+  jldi j1, 1
+  jjmp v_se_co_k
+v_se_co2:
+  jldi j1, 2
+  jjmp v_se_co_k
+v_se_co3:
+  jldi j1, 3
+  jjmp v_se_co_k
+v_se_co_k:
+  jldi j13, 01A0h
+  jshi j13, 0
+  jst j1, j13, 96
+  jldi j13, 01A0h
+  jshi j13, 0
+  jst j14, j13, 128
+  jldi j1, 1
+  jst j1, j13, 384
   jret
 v_alive:                        ; j0 = nonzero while the creatures have something new
   jldi j0, 1
@@ -78777,7 +80313,7 @@ v_ve_forms:
   jret
 v_ve_gesture:                     ; the creatures walk one period of the slowest gait, and a search opens
   jst j1, j14, 1880
-  jldi j1, 521
+  jldi j1, 527
   jcall r_cable
   jld j1, j14, 02228h
   jjz j1, v_vg_ret
@@ -79092,7 +80628,7 @@ v_vr_done:
   jret
 v_save:                         ; the forms' and the meals' state, kept while the creatures draw with their tools
   jst j1, j14, 1880
-  jldi j1, 513
+  jldi j1, 514
   jcall r_cable
   jldi j1, 0200h
   jldi j2, 05000h
@@ -79225,7 +80761,7 @@ v_vb_cp:
   jret
 v_size:                         ; TI's side from what it learned: isqrt(B^2 + B bits), at most 2B (each bit learned
   jst j1, j14, 1880
-  jldi j1, 519
+  jldi j1, 520
   jcall r_cable
                                 ; adds a row of B cells to its area; criterion)
   jld j9, j14, 02380h
@@ -79614,7 +81150,7 @@ v_vrb_ret:
   jret
 v_shrink:                       ; a frame: who learned nothing for a world-crossing time forgets a bit and shrinks
   jst j1, j14, 1880
-  jldi j1, 517
+  jldi j1, 518
   jcall r_cable
   jld j1, j14, 02668h
   jjz j1, v_vsh_ret
@@ -79667,7 +81203,7 @@ v_vsh_ret:
   jret
 v_shuffle:                      ; j1 = a recipe -> SHUF: its letters shuffled by the generator (used by the control)
   jst j1, j14, 1880
-  jldi j1, 518
+  jldi j1, 519
   jcall r_cable
   jldb j2, j1, 0
   jstb j2, j14, 064C0h
@@ -79937,13 +81473,13 @@ v_vgt_ret:
   jret
 v_seen:                         ; j0 = how many creatures she sees
   jst j1, j14, 1880
-  jldi j1, 515
+  jldi j1, 516
   jcall r_cable
   jld j0, j14, 02228h
   jret
 v_xlog:                         ; "vida-intercambios": frame, F (to a form) / C (to a creature) / M (a mutation),
   jst j1, j14, 1880
-  jldi j1, 522
+  jldi j1, 528
   jcall r_cable
                                 ; the creature, the form, the candidate, W won / L lost / K kept (65 bytes)
   jst j1, j14, 02758h
@@ -80009,7 +81545,7 @@ v_vx_done:
   jret
 v_save_bodies:                  ; "vida-cuerpos": every creature's body recipe and the bits it learned (rewritten whole)
   jst j1, j14, 1880
-  jldi j1, 514
+  jldi j1, 515
   jcall r_cable
   jld j1, j14, 02790h
   jjz j1, v_vsb_ret
@@ -86282,7 +87818,7 @@ v_r_tocar:                        ; one request (j10 type, j11 a, j12 b) -> j13 
   jld j12, j13, 24
   jld j13, j13, 32
   jret
-; ---- HER LIVING CABLES (gen_leer.py, cables_vivos): 542 routines
+; ---- HER LIVING CABLES (gen_leer.py, cables_vivos): 548 routines
 r_cable:                        ; j1 = the routine that came (its S1 kept j1): one bit for the cable from the last one
   jst j2, j14, 1888
   jst j3, j14, 1896
@@ -86302,7 +87838,7 @@ r_cable:                        ; j1 = the routine that came (its S1 kept j1): o
   jjz j3, rc_out
   jldi j4, 1
   jsub j2, j2, j4
-  jldi j4, 542
+  jldi j4, 548
   jmul j2, j2, j4
   jadd j1, j2, j1
   jldi j4, 3
@@ -86524,7 +88060,7 @@ ci_cl:
   jcall fr2_r_file
   jjz j7, ci_no
   jjn j7, ci_no
-  jldi j1, 021E8h
+  jldi j1, 02248h
   jcall fr2_r_alloc
   jst j0, j14, 1992
   jld j1, j14, 2024
@@ -86538,7 +88074,7 @@ ci_n:
   jldi j10, 10
   jsub j10, j5, j10
   jjnz j10, ci_nn
-  jldi j10, 542
+  jldi j10, 548
   jsub j10, j4, j10
   jjnn j10, ci_no
   jld j6, j14, 1992
@@ -86556,16 +88092,16 @@ ci_nn:
   jadd j1, j1, j10
   jjmp ci_n
 ci_nd:
-  jldi j10, 542
+  jldi j10, 548
   jsub j10, j4, j10
   jjnz j10, ci_no
   ; (the matrix: as her house kept it, if it is of these routines; else new)
   jldi j1, 0
-  jshi j1, 08F80h
+  jshi j1, 092B0h
   jcall fr2_r_alloc
   jst j0, j14, 2008
   jldi j2, 0
-  jshi j2, 08F80h
+  jshi j2, 092B0h
   jadd j3, j0, j2
 ci_z:
   jst j14, j0, 0
@@ -86583,18 +88119,18 @@ ci_z:
   jldi j10, 5
   jld j11, j14, 2008
   jldi j12, 0
-  jshi j12, 08F80h
+  jshi j12, 092B0h
   jcall fr2_r_file
   jldi j10, 7
   jcall fr2_r_file
 ci_mx:
   jld j1, j14, 2008
   jld j2, j1, 0
-  jldi j10, 542
+  jldi j10, 548
   jsub j10, j2, j10
   jjz j10, ci_mk
   jldi j2, 0
-  jshi j2, 08F80h
+  jshi j2, 092B0h
   jadd j3, j1, j2
 ci_z2:
   jst j14, j1, 0
@@ -86603,7 +88139,7 @@ ci_z2:
   jsub j10, j3, j1
   jjnz j10, ci_z2
   jld j1, j14, 2008
-  jldi j10, 542
+  jldi j10, 548
   jst j10, j1, 0
 ci_mk:
   jldi j1, 04000h
@@ -86656,7 +88192,7 @@ cf_l:
   jsub j10, j8, j1
   jjnn j10, cf_w
   jld j1, j8, 0
-  jldi j10, 542
+  jldi j10, 548
   jdiv j2, j1, j10
   jmul j3, j2, j10
   jsub j3, j1, j3
@@ -86734,7 +88270,7 @@ cf_w:
   jldi j10, 6
   jld j11, j14, 2008
   jldi j12, 0
-  jshi j12, 08F80h
+  jshi j12, 092B0h
   jcall fr2_r_file
   jldi j10, 7
   jcall fr2_r_file
