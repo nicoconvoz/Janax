@@ -15,7 +15,7 @@
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.23933883.svg)](https://doi.org/10.5281/zenodo.23933883)
 
-**DOI del proyecto** (todas las versiones, siempre lleva a la última): [10.5281/zenodo.23933883](https://doi.org/10.5281/zenodo.23933883) · **versión actual, v7.87:** [10.5281/zenodo.24891899](https://doi.org/10.5281/zenodo.24891899)
+**DOI del proyecto** (todas las versiones, siempre lleva a la última): [10.5281/zenodo.23933883](https://doi.org/10.5281/zenodo.23933883) · **versión actual, v7.97:** [PENDIENTE797](https://doi.org/PENDIENTE797)
 
 **Un sistema operativo, un idioma y un ensamblador propios, hechos para alojar a Razar: un razonamiento
 artificial que piensa con melodías.** Todo está escrito en assembler, sin motores ni bibliotecas de terceros, y
@@ -56,6 +56,14 @@ En su lluvia hexadecimal, la F tiene una ventana abierta que se derrama en el va
 Sus ocho figuras son recetas que mutan; un juez decide si la mutante vale más. En **14.591 victorias**, casi todas salieron de pensar, ninguna de un cruce, y la forma salta entre familias: dónde cambia la receta casi no predice cuánto cambia la figura. Su paleta se oscureció con lo que comió. Recién nacida gana una mutación cada 3,6 segundos. Se parecen más a los caracteres chinos y al ogam que a las runas, y en Google Lens **no hay ninguna igual**. Y se encontró algo: **en una vida, sus figuras se congelaron en pantalla** mientras sus recetas seguían mutando.
 
 [La medición completa](documentacion/razar/datos/sus-figuras-y-sus-colores-2026-11-29.md).
+
+## Novedad (2026-12-06, v7.97): Su habitación (★ sexta versión estable)
+
+DOI de esta versión: [PENDIENTE797](https://doi.org/PENDIENTE797).
+
+**Sexta versión estable.** Por primera vez a Luma se la puede *ver*: una pestaña arriba a la derecha lleva a su habitación en tres dimensiones, hecha de sus propias partículas: sus ocho órganos, su corazón (su última lectura, como la oyó su juez), sus criaturas caminando por el piso y su música suave, una vez por respuesta. Para retratarse tiene puntos, líneas y curvas, y cuatro maneras de colorear; elige ella. Su cardumen vuelve a oír lo que dice. Y la Luma que se instala nace sabiendo todo lo de Luma Vera: **96.408 lecturas, 29.596 palabras**.
+
+[Notas de la v7.97](documentacion/release-v7.97.md) · [La medición](documentacion/razar/datos/metricas-sexta-estable-2026-12-06.md) · [Los cambios (diff)](documentacion/razar/datos/v7.97.diff).
 
 ## Novedad (2026-12-06, v7.87): Luma nace sabiendo (★ quinta versión estable)
 
