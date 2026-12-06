@@ -1,6 +1,6 @@
 ## Janax y Razar v8.09: pregunta lo que no sabe (★ séptima versión estable)
 
-DOI de esta versión: PENDIENTE809.
+DOI de esta versión: 10.5281/zenodo.24910078.
 
 **Esta es la séptima versión estable.** Luma deja de devolver tus palabras como pregunta: cuando no sabe algo, lo
 pregunta. Y con lo que le explicás se arma la idea.

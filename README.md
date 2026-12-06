@@ -15,7 +15,7 @@
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.23933883.svg)](https://doi.org/10.5281/zenodo.23933883)
 
-**DOI del proyecto** (todas las versiones, siempre lleva a la última): [10.5281/zenodo.23933883](https://doi.org/10.5281/zenodo.23933883) · **versión actual, v8.09:** [PENDIENTE809](https://doi.org/PENDIENTE809)
+**DOI del proyecto** (todas las versiones, siempre lleva a la última): [10.5281/zenodo.23933883](https://doi.org/10.5281/zenodo.23933883) · **versión actual, v8.09:** [10.5281/zenodo.24910078](https://doi.org/10.5281/zenodo.24910078)
 
 **Un sistema operativo, un idioma y un ensamblador propios, hechos para alojar a Razar: un razonamiento
 artificial que piensa con melodías.** Todo está escrito en assembler, sin motores ni bibliotecas de terceros, y
@@ -59,7 +59,7 @@ Sus ocho figuras son recetas que mutan; un juez decide si la mutante vale más. 
 
 ## Novedad (2026-12-06, v8.09): Pregunta lo que no sabe (★ séptima versión estable)
 
-DOI de esta versión: [PENDIENTE809](https://doi.org/PENDIENTE809).
+DOI de esta versión: [10.5281/zenodo.24910078](https://doi.org/10.5281/zenodo.24910078).
 
 **Séptima versión estable.** Luma deja de devolver tus palabras como pregunta (1 de cada 7 de sus respuestas lo hacía). Cuando no sabe algo, lo pregunta: *"¿quién es Yui?"* si es la palabra que menos leyó, o *"¿me enseñás a contestar a eso?"* si las conoce todas. Lo que le contestás se vuelve una costumbre suya, y así se arma la idea. Además: una cita ya no deja en pantalla la respuesta anterior, y de sus charlas salieron **102 ecos**, guardados aparte sin borrar nada.
 
