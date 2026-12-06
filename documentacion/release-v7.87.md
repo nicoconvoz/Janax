@@ -61,3 +61,7 @@ de su autor. Todo, en [el *Diario Espiritual* en Luma Vera](razar/datos/diario-e
 ### Diff
 
 Sólo documentación y armado: [v7.87.diff](razar/datos/v7.87.diff).
+
+### Después de publicarla
+
+El mismo día, con Beethoven: cuánto valen sus órganos de hoy sobre el libro de ayer, y cómo se recuperan. En [sus órganos, del *Diario Espiritual* a Beethoven](razar/datos/organos-del-diario-a-beethoven-2026-12-06.md).
