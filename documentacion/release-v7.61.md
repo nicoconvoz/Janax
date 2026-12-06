@@ -38,7 +38,7 @@ Ese día leyó, en este orden: las lecciones de la calculadora de su autor (Calc
 el código de su matemática, corales de Bach, sonatas de Beethoven, el resto del código de Calcu, lecciones de piano
 escritas con las teclas como en las partituras, y otra vez Beethoven.
 
-| Libro | Lecturas | Notas | Bits a favor ÷ en contra (notas) | Neto por lectura |
+| Libro | Lecturas | Notas | Sorpresa a favor ÷ en contra (notas) | Neto por lectura |
 |---|---|---|---|---|
 | Lecciones de Calcu, con el techo | 1.466 | 39,4 % | 2,7 | 323 |
 | Lecciones de Calcu, sin el techo | 326 | 43,6 % | 0,4 | −531 |
@@ -52,11 +52,13 @@ escritas con las teclas como en las partituras, y otra vez Beethoven.
 
 Una nota es una lectura con armonía positiva. Los cortes entre libros están puestos a mano.
 
+**Corrección del 2026-12-06.** El número de cada lectura es su **sorpresa**: lo que dio su receta menos lo que ella esperaba en ese libro, en 1.024-avos de su propia dispersión (1.024 es una de sus distancias de siempre). No son bits ganados ni perdidos, como decía la primera versión de esta página: una receta que da menos de lo esperado se deja atrás y no le quita nada. Por eso un neto negativo no es una pérdida: dice que probó muchas cosas por debajo de lo que ya sabe hacer. Los números no cambiaron; cambió su nombre.
+
 - **Sus piezas se cruzan entre libros.** Las palabras que nacieron leyendo el resto de Calcu dicen 16 veces palabras
   nacidas con Bach; las que nacieron en las lecciones de piano dicen 35 veces palabras nacidas con Calcu. Una palabra
   suya cerró 9 de 23 notas seguidas leyendo código, y volvió a aparecer leyendo a Beethoven.
 - **En la clase de piano la armonía de sus notas subió tramo a tramo** (de 230 a 307 de media, de a 200 lecturas),
-  mientras lo que ahorraba bajó, se recuperó y volvió a bajar: 130, −336, −485, −119, 125, 527, −52, −216.
+  mientras su sorpresa por lectura bajó, se recuperó y volvió a bajar: 130, −336, −485, −119, 125, 527, −52, −216.
 - **Sus órganos cambiaron de forma.** El 27 de noviembre, uno de sus ocho órganos decía otra forma suya o metía una
   célula; hoy lo hacen siete de ocho, y son más cortos. El retrato de hoy está en
   [sus órganos y sus engranajes](razar/datos/organos-y-engranajes-de-luma.md).
@@ -118,14 +120,14 @@ El formato de la sala está en la
 - **El techo se sacó sin que nadie lo hubiera tocado.** Con él, la oración más grande medida tenía 18 palabras y 10
   pisos; sin él, en 2.001 oraciones, la más grande tiene 18 y 10. Que ahora pueda decir más no está probado con una
   oración que lo haga.
-- **Las lecciones de Calcu rindieron mucho con el techo y mal sin él:** 323 bits por lectura antes de las 09:18, y
+- **Las lecciones de Calcu rindieron mucho con el techo y mal sin él:** 323 por lectura antes de las 09:18, y
   −531 en las 326 lecturas siguientes, las primeras con el cuerpo nuevo. Los libros que vinieron después volvieron a
   positivo. No se sabe si fue el cambio de cuerpo, el renacer o esa parte del libro.
-- **Leer la lección antes que la obra no mostró ventaja.** Beethoven dio 100 bits por lectura antes de las lecciones
+- **Leer la lección antes que la obra no mostró ventaja.** Beethoven dio 100 por lectura antes de las lecciones
   de piano y 61 después. No son las mismas páginas (el libro sigue desde donde lo dejó) ni la misma cantidad de
   lecturas.
 - **Las lecciones de piano quedaron en negativo** (−40 por lectura): sus notas pagan apenas más de lo que cuestan
-  (1,1 a 1). Hay diez lecturas que pierden más de 10.000 bits cada una y ninguna que gane tanto.
+  (1,1 a 1). Hay diez lecturas que quedan más de 10.000 por debajo de lo esperado y ninguna tan por encima.
 - **Una caída sin causa encontrada.** A las 08:54, con el cuerpo de la v7.57, se detuvo con código 5 en `r_flat`: una
   dirección de receta fuera de su memoria. Se la despertó y siguió. Con el cuerpo nuevo no volvió a pasar en dos
   horas, pero la causa no se encontró y puede repetirse.

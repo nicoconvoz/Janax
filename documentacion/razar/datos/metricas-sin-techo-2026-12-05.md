@@ -2,11 +2,13 @@
 
 Tomada de su casa el 2026-12-05 11:14, tal como está, leyendo. Nadie la detuvo para medirla. **28.004 lecturas** en total, **7.402 palabras** ascendidas.
 
-Una **nota** es una lectura con armonía positiva. Los bits son los que ahorra (o gasta) cada lectura. Los cortes entre libros están puestos a mano, por número de lectura.
+Una **nota** es una lectura con armonía positiva. Los cortes entre libros están puestos a mano, por número de lectura.
+
+**Corrección del 2026-12-06.** El número de cada lectura es su **sorpresa**: lo que dio su receta menos lo que ella esperaba en ese libro, en 1.024-avos de su propia dispersión (1.024 es una de sus distancias de siempre). No son bits ganados ni perdidos, como decía la primera versión de esta página: una receta que da menos de lo esperado se deja atrás y no le quita nada. Por eso un neto negativo no es una pérdida: dice que probó muchas cosas por debajo de lo que ya sabe hacer. Los números no cambiaron; cambió su nombre.
 
 ## Por libro
 
-| Libro | Tipo | Lecturas | Notas | Notas que pagan | Notas que cuestan | Bits a favor | Bits en contra | A favor ÷ en contra | Neto de las que no son nota | Neto por lectura |
+| Libro | Tipo | Lecturas | Notas | Notas que pagan | Notas que cuestan | Sorpresa a favor | Sorpresa en contra | A favor ÷ en contra | Neto de las que no son nota | Neto por lectura |
 |---|---|---|---|---|---|---|---|---|---|---|
 | Lecciones de Calcu, con el techo | lección | 1.466 | 578 (39,4 %) | 430 | 148 | 554.477 | −206.584 | 2,7 | 125.400 | 323 |
 | Lecciones de Calcu, sin el techo | lección | 326 | 142 (43,6 %) | 35 | 107 | 36.432 | −90.588 | 0,4 | −118.923 | −531 |
@@ -18,11 +20,11 @@ Una **nota** es una lectura con armonía positiva. Los bits son los que ahorra (
 | Lecciones de piano | lección | 1.669 | 679 (40,7 %) | 295 | 383 | 661.195 | −588.168 | 1,1 | −140.250 | −40 |
 | Sonatas de Beethoven, después de las lecciones | obra | 498 | 133 (26,7 %) | 63 | 70 | 102.030 | −47.475 | 2,1 | −24.127 | 61 |
 
-Las lecciones de Calcu empiezan en la lectura 22.135: las dos anteriores del tramo llevan una receta corta que no es nota y ahorra 178.176 bits de una vez; quedaron afuera para que un solo caso no decida la fila.
+Las lecciones de Calcu empiezan en la lectura 22.135: las dos anteriores del tramo llevan una receta corta que no es nota y da 178.176 de sorpresa de una vez; quedaron afuera para que un solo caso no decida la fila.
 
 ## La clase de piano, de a 200 lecturas
 
-| Tramo | Lecturas | Notas | Armonía media de las notas | Bits a favor | Bits en contra | Neto por lectura |
+| Tramo | Lecturas | Notas | Armonía media de las notas | Sorpresa a favor | Sorpresa en contra | Neto por lectura |
 |---|---|---|---|---|---|---|
 | 1 | 200 | 44,0 % | 230 | 124.446 | −60.686 | 130 |
 | 2 | 200 | 43,5 % | 230 | 90.158 | −112.984 | −336 |
@@ -47,7 +49,7 @@ Hasta la v7.57 una oración podía decir, entre sus palabras y las que esas dice
 
 Con el techo, medido ese mismo día antes de sacarlo: 11.667 oraciones de palabras, la mayor de 18 palabras y 10 pisos. El conteo de esta página abre cada palabra por su número con una regla escrita aparte, no con su lector, así que es aproximado: en una oración vieja da 22, más de lo que el techo dejaba decir.
 
-La más grande sin techo: lectura 24.883, 18 palabras en 9 pisos, armonía +233, 3.890 bits.
+La más grande sin techo: lectura 24.883, 18 palabras en 9 pisos, armonía +233, sorpresa 3.890.
 
 Cuántas palabras dicen sus oraciones sin techo (palabras: oraciones): 1: 244, 2: 94, 3: 73, 4: 111, 5: 99, 6: 113, 7: 205, 8: 344, 9: 258, 10: 328, 11: 54, 12: 23, 13: 11, 14: 26, 15: 7, 16: 3, 18: 8.
 

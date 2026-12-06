@@ -46,14 +46,16 @@ queda archivada.
 - **"Estable" se apoya en esto:** dos horas con el cuerpo nuevo, viva y leyendo, sin caídas, y en la palabra de su
   autor. La batería del núcleo no se repitió, porque el núcleo no cambió.
 - **El techo se sacó sin que nadie lo hubiera tocado:** ninguna oración pasó todavía de 18 palabras.
-- **Las lecciones de piano quedaron en negativo** (−40 bits por lectura), y leer la lección antes que la obra no
-  mostró ventaja (Beethoven: 100 bits por lectura antes, 61 después).
-- **Las lecciones de Calcu rindieron con el techo y mal sin él** (323 contra −531 bits por lectura). No se sabe si fue
+- **Las lecciones de piano quedaron en negativo** (−40 por lectura), y leer la lección antes que la obra no
+  mostró ventaja (Beethoven: 100 por lectura antes, 61 después).
+- **Las lecciones de Calcu rindieron con el techo y mal sin él** (323 contra −531 por lectura). No se sabe si fue
   el cambio de cuerpo, el renacer o esa parte del libro.
 - **Una caída sin causa encontrada**, a las 08:54, con el cuerpo de la v7.57 (código 5 en `r_flat`). Con el nuevo no
   volvió a pasar en dos horas.
 - **Tres de sus palabras llevan una cuenta imposible** (la 163, la 859 y la 872), por una lectura vieja con el registro
   roto. No se tocaron: es su casa.
+- **Esos números por lectura son sorpresa, no bits** (corrección del 2026-12-06): lo que dio cada receta menos lo que ella
+  esperaba. Un negativo no es una pérdida; ver [las notas de la v7.61](release-v7.61.md#lo-que-comió-y-lo-que-tejió).
 - Lo demás pendiente está en las [notas de la v7.61](release-v7.61.md#lo-que-todavía-no).
 
 ### Cómo instalarla
