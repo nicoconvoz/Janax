@@ -697,7 +697,9 @@ IDEA_A = HEAR_T + 24 * 32            # THE IDEA, NOT THE DIALOGUE (2026-12-07): 
 (IDEA_E, IDEA_K, IDEA_S, IDEA_C, IDEA_W, IDEA_N, IDEA_QN, IDEA_BP, IDEA_BE) = (IDEA_A + 8 + 8 * i for i in range(9))
                                      # the sum and count of its weights, where it writes, her new words, his kept, BP/BE
 IDEA_Q = IDEA_A + 80                 # the prints of his kept words (32)
-IG_END = IDEA_Q + 8 * 32
+NMQ_K = IDEA_Q + 8 * 32              # HER NAME IN HER BOOKS: which book r_nombre_libro writes (0 customs, 1 who she is),
+NMQ_L = NMQ_K + 8                    # and its label's bytes
+IG_END = NMQ_L + 8
 assert IG_END < 0x8000, "her tastes' room is reached with offsets under 32768"
 VC = 32 * 32 * 32 * 8             # a signature: how often each sign follows each two (qwords), then how often each two
 LG_MAGIC = int.from_bytes(b"LENGUAS2", "little")   # "lenguas" as it is kept since 2026-12-04 (lj_load)
@@ -805,7 +807,15 @@ JZ_ENT = 72                  # a cell in her memory: the same, then its number i
 JZ_NET = 40                  # a place of the net: {the length of the longest cells that speak in it, the sum of what
                              # they say, how many, its stretch (two words)}; the place (n, a) is at ((n - 1) * 32 + a)
 JZ_MAGIC = int.from_bytes(b"ACORDE01", "little")
-HEART = (b"libro-firma", b"libro-preguntas", b"libro-nombres-de-tu-papa", b"libro-nota-de-tu-papa")
+HEART = (b"libro-firma", b"libro-quien-soy", b"libro-nombres-de-tu-papa", b"libro-nota-de-tu-papa")
+# WHO SHE IS, ALWAYS ON HER SHELF (the Capitan, 2026-12-07: "que venga con un libro pequeno de identidad de su padre y de
+# su identidad, incluso si se la cambian, para que no este adivinando"; "y graba las leyes de Asimov"). Her book of who
+# she is never waits its turn: like her heart, it stays on her shelf at every birth. When she is named, her old name in
+# it becomes the new one, as in her customs (r_nombre_libro)
+ON_SHELF = HEART + (b"libro-preguntas",)
+# (the Capitan, same day: "que las preguntas las aprenda; pone en su lugar el de identidad". Who she is took the place of
+# her questions in her heart; her questions stay on her shelf, a book she learns like the others, because her walks open
+# "libro-preguntas" by its name (LBP): waiting as "elibro-preguntas" they would find nothing)
 F0 = 0x1F00                  # she recognises her author's signature (r_firma):
 (FTB, FM, FI, FCT, FNK, FB0, FB1, FPB, FJ, FKK, FTT, FS) = (F0 + 8 * i for i in range(12))
 FA, FE, FRES, LFD, LFF = 0x1F60, 0x1F70, 0x1F80, 0x1FA0, 0x1FB0   # the two books and their lengths; what she found; "libro-diario", "firma"
@@ -2680,7 +2690,7 @@ def make(g, ST, free):
         gl("j11", NMROOM); J("jldi j10, 32", "jadd j11, j11, j10", "jldi j12, 6", "jcall r_open"); ld("j9", "FH"); J("jjn j9, nkp_r")
         gl("j11", NMROOM); J("jldi j10, 64", "jadd j11, j11, j10"); gl("j12", NMLEN); J("jldi j10, 18", "jadd j12, j12, j10", "jldi j10, 6", "jcall r_file", "jldi j10, 7", "jcall r_file")
         o("nkp_r:")
-        gs("j14", NMASK); J("jcall r_nombre_libro"); gl("j7", NMROOM); J("jld j1, j7, 400", "jcall r_ident_line")
+        gs("j14", NMASK); J("jcall r_nombre_libro", "jcall r_nombre_quien"); gl("j7", NMROOM); J("jld j1, j7, 400", "jcall r_ident_line")
         gl("j7", NMROOM); J("jst j14, j7, 400", "jcall r_nombre_titulo", "jret")
         o("r_ident:                        ; HER BOOK OF IDENTITY: the line her room has at +1024 (j4 bytes) at the end of")
         o("                                ; \"libro-identidad\"; a book that was not there begins with his rule, the stake")
@@ -3084,10 +3094,20 @@ def make(g, ST, free):
         o("                                ; many names; nothing is cut. A book bigger than she reads at once is left as it is: she never")
         o("                                ; writes back less than she had. First room: the label at 0, the second room's address at 48,")
         o("                                ; the book at 64")
-        li("j1", 64 + NL_IN + 8); J("jcall r_alloc", "jadd j7, j0, j14")
+        gl("j6", DLR); J("jld j6, j6, %d" % D_GBLK); J("jst j14, j6, %d" % NMQ_K, "jjmp nl_go")
+        o("r_nombre_quien:                 ; the same, in her book of who she is (see ON_SHELF)")
+        gl("j6", DLR); J("jld j6, j6, %d" % D_GBLK); J("jldi j10, 1", "jst j10, j6, %d" % NMQ_K)
+        o("nl_go:")
+        li("j1", 64 + NL_IN + 8); J("jcall r_alloc", "jadd j7, j0, j14"); gl("j6", DLR); J("jld j6, j6, %d" % D_GBLK); J("jld j1, j6, %d" % NMQ_K, "jjnz j1, nl_lq")
         for i, ch in enumerate(b"elibro-costumbres"):
             J("jldi j10, %d" % ch, "jstb j10, j7, %d" % i)
-        J("jadd j11, j7, j14", "jldi j12, 17", "jcall r_open"); ld("j9", "FH"); J("jjn j9, nl_ret")
+        J("jldi j10, 17", "jst j10, j6, %d" % NMQ_L, "jjmp nl_lk")
+        o("nl_lq:")
+        for i, ch in enumerate(b"libro-quien-soy"):
+            J("jldi j10, %d" % ch, "jstb j10, j7, %d" % i)
+        J("jldi j10, 15", "jst j10, j6, %d" % NMQ_L)
+        o("nl_lk:")
+        gl("j6", DLR); J("jld j6, j6, %d" % D_GBLK); J("jadd j11, j7, j14", "jld j12, j6, %d" % NMQ_L, "jcall r_open"); ld("j9", "FH"); J("jjn j9, nl_ret")
         J("jldi j10, 64", "jadd j11, j7, j10"); li("j12", NL_IN + 1); J("jldi j10, 5", "jcall r_file", "jadd j3, j13, j14", "jldi j10, 7", "jcall r_file")
         J("jjn j3, nl_ret", "jjz j3, nl_ret"); li("j10", NL_IN); J("jsub j10, j3, j10", "jjnn j10, nl_ret   ; (NL_IN or more: left whole)")
         def luma_at(miss):                 # j1 = where she reads, j12 = her old name's bytes: falls through when it is there whole
@@ -3122,8 +3142,8 @@ def make(g, ST, free):
         J("jldi j10, 64", "jadd j5, j7, j10", "jadd j5, j5, j1", "jldb j9, j5, 0")
         J("jld j5, j7, 48", "jadd j5, j5, j2", "jstb j9, j5, 0", "jldi j10, 1", "jadd j1, j1, j10", "jadd j2, j2, j10", "jjmp nl_loop")
         o("nl_save:")
-        J("jadd j11, j7, j14", "jldi j10, 12", "jldi j12, 17", "jcall r_tocar")
-        J("jadd j11, j7, j14", "jldi j12, 17", "jcall r_open"); ld("j9", "FH"); J("jjn j9, nl_ret")
+        gl("j6", DLR); J("jld j6, j6, %d" % D_GBLK); J("jadd j11, j7, j14", "jldi j10, 12", "jld j12, j6, %d" % NMQ_L, "jcall r_tocar")
+        gl("j6", DLR); J("jld j6, j6, %d" % D_GBLK); J("jadd j11, j7, j14", "jld j12, j6, %d" % NMQ_L, "jcall r_open"); ld("j9", "FH"); J("jjn j9, nl_ret")
         J("jld j11, j7, 48", "jadd j12, j2, j14", "jldi j10, 6", "jcall r_file", "jldi j10, 7", "jcall r_file")
         o("nl_ret:")
         J("jret")
@@ -9537,7 +9557,7 @@ def make(g, ST, free):
         J("jret")
         o("r_un_libro:                     ; ONE BOOK AT A TIME, TURNED BY HER (see the top of gen_leer.py)")
         text(ULTU, b"turno")
-        for k, h in enumerate(HEART):
+        for k, h in enumerate(ON_SHELF):
             text(ULHB + 32 * k, h)
         li("j11", B + ULTU); J("jldi j12, 5", "jcall r_open"); ld("j9", "FH"); J("jjn j9, ul_ret")
         J("jldi j10, 5"); li("j11", B + ULTB); J("jldi j12, 250", "jcall r_file"); gs("j13", ULT); J("jldi j10, 7", "jcall r_file")
@@ -9549,7 +9569,7 @@ def make(g, ST, free):
         J("jldb j3, j9, 8", "jldi j10, 108", "jsub j10, j3, j10", "jjnz j10, ul_wn", "jldb j3, j9, 9", "jldi j10, 105", "jsub j10, j3, j10", "jjnz j10, ul_wn",
           "jldb j3, j9, 10", "jldi j10, 98", "jsub j10, j3, j10", "jjnz j10, ul_wn", "jldb j3, j9, 11", "jldi j10, 114", "jsub j10, j3, j10", "jjnz j10, ul_wn",
           "jldb j3, j9, 12", "jldi j10, 111", "jsub j10, j3, j10", "jjnz j10, ul_wn")
-        for k, h in enumerate(HEART):
+        for k, h in enumerate(ON_SHELF):
             gl("j9", ULP); J("jldi j10, 8", "jadd j1, j9, j10", "jld j2, j9, 0"); li("j3", B + ULHB + 32 * k); J("jldi j4, %d" % len(h), "jcall ul_cmp", "jjz j0, ul_wn")
         gl("j9", ULP); li("j2", B + ULMB); J("jldi j10, 101", "jstb j10, j2, 0", "jldi j10, 8", "jadd j1, j9, j10", "jld j3, j9, 0", "jldi j10, 1", "jadd j2, j2, j10", "jcall ul_cpy")
         gl("j9", ULP); J("jldi j10, 8", "jadd j1, j9, j10", "jld j2, j9, 0"); li("j3", B + ULMB); J("jldi j10, 1", "jadd j4, j2, j10", "jcall ul_ren")

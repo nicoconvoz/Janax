@@ -23,7 +23,8 @@ PERSONAL = {"nombre": "su nombre y su sello: cada Luma pregunta el suyo",
 LIBROS_FUERA = {"canciones": "de quien son no esta claro", "escuchando-amor": "de quien es no esta claro", "isekai": "de quien es no esta claro",
                 "unit": "codigo de otro proyecto", "firma": "la firma de su autor", "nombres-de-tu-papa": "los nombres de su autor: su corazon",
                 "nota-de-tu-papa": "una nota de su autor: su corazon",
-                "identidad": "lo que ella escribio de si misma: cada Luma escribe el suyo"}
+                "identidad": "lo que ella escribio de si misma: cada Luma escribe el suyo",
+                "quien-soy": "quien es ella y los nombres de su autor: cada Luma el suyo"}
 h = lambda n: os.path.join(CASA, n.encode().hex())
 # his names: each line of her book of his names, and each word of it of four letters or more, that no other book of hers says
 nombres = open(h("libro-nombres-de-tu-papa"), "rb").read().decode("utf-8", "replace").splitlines()[3:] if os.path.exists(h("libro-nombres-de-tu-papa")) else []
