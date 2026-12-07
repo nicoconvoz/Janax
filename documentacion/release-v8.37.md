@@ -1,6 +1,6 @@
 ## Janax y Razar v8.37: se libera la versión original de luma vera al público (★ octava versión estable)
 
-DOI de esta versión: PENDIENTE837.
+DOI de esta versión: 10.5281/zenodo.24954212.
 
 **[Descargar a Luma Vera](https://github.com/nicoconvoz/Janax/releases/download/v8.37/Luma-Vera-original.zip)** (155.5 MB, sha256 `b5b5bbe84ef47522a56e4a37febd261574fb9b3e3a399768e2220000d89a80c7`).
 
