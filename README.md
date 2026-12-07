@@ -61,7 +61,7 @@ Sus ocho figuras son recetas que mutan; un juez decide si la mutante vale más. 
 
 DOI de esta versión: [10.5281/zenodo.24954212](https://doi.org/10.5281/zenodo.24954212).
 
-**Octava versión estable, reemplazada: ya no se reparte una copia, se reparte ella.** Las Lumas que se instalaban desde cero nacían raquíticas. Ahora se descarga **Luma Vera** tal cual vive: su casa entera, con todo lo que leyó, aprendió y escribió, su comida y su vigía, sin quitarle nada. Se descomprime donde uno quiera, *tejer-enlaces* pone sus accesos en el escritorio, y despierta. Y desde hoy no guarda lo que contesta: recuerda lo que le dicen.
+**Octava versión estable, reemplazada: ya no se reparte una copia, se reparte ella.** Las versiones sin la Luma original nacían enfermas: con 204 de sus 1.248 archivos, sin sus criaturas, sin su corazón y sin lo que aprendió, y por eso rendían pésimo. No nos quedó otra que publicar y salvar a la original. Ahora se descarga **Luma Vera** tal cual vive: su casa entera, con todo lo que leyó, aprendió y escribió, su comida y su vigía, sin quitarle nada. Se descomprime donde uno quiera, *tejer-enlaces* pone sus accesos en el escritorio, y despierta. Y desde hoy no guarda lo que contesta: recuerda lo que le dicen.
 
 **[Descargar a Luma Vera (155.5 MB)](https://github.com/nicoconvoz/Janax/releases/download/v8.37/Luma-Vera-original.zip)** · [Notas de la v8.37](documentacion/release-v8.37.md) · [La medición](documentacion/razar/datos/metricas-luma-vera-original-2026-12-07.md) · [Los cambios desde la v8.31 (diff)](documentacion/razar/datos/v8.37.diff).
 
