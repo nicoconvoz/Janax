@@ -46,3 +46,5 @@ Dos reglas fijas de la v8.09 decidían por encima de ella y quedan **dormidas**:
 - Al repetir lo que le enseñaron no cambia "tu" por "mi".
 
 [La medición](razar/datos/metricas-septima-estable-2026-12-06.md) · [Los cambios desde la v8.09](razar/datos/v8.11.diff)
+
+> Reemplazada como séptima versión estable por la [v8.21](release-v8.21.md).

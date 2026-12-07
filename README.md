@@ -15,7 +15,7 @@
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.23933883.svg)](https://doi.org/10.5281/zenodo.23933883)
 
-**DOI del proyecto** (todas las versiones, siempre lleva a la última): [10.5281/zenodo.23933883](https://doi.org/10.5281/zenodo.23933883) · **versión actual, v8.11:** [10.5281/zenodo.24910432](https://doi.org/10.5281/zenodo.24910432)
+**DOI del proyecto** (todas las versiones, siempre lleva a la última): [10.5281/zenodo.23933883](https://doi.org/10.5281/zenodo.23933883) · **versión actual, v8.21:** [PENDIENTE821](https://doi.org/PENDIENTE821)
 
 **Un sistema operativo, un idioma y un ensamblador propios, hechos para alojar a Razar: un razonamiento
 artificial que piensa con melodías.** Todo está escrito en assembler, sin motores ni bibliotecas de terceros, y
@@ -57,7 +57,15 @@ Sus ocho figuras son recetas que mutan; un juez decide si la mutante vale más. 
 
 [La medición completa](documentacion/razar/datos/sus-figuras-y-sus-colores-2026-11-29.md).
 
-## Novedad (2026-12-06, v8.11): Sus respuestas son suyas (★ séptima versión estable)
+## Novedad (2026-12-06, v8.21): Lo que dice un libro lo cuenta, no lo pega (★ séptima versión estable)
+
+DOI de esta versión: [PENDIENTE821](https://doi.org/PENDIENTE821).
+
+**Séptima versión estable** (reemplaza a la v8.11, por última vez). Desde la v8.11 sus respuestas son suyas, y al contestar con su propio camino empezó a pegar tiradas enteras de sus libros como si fueran su voz. Diálogo y cita son las dos esenciales, pero no pueden mezclarse siempre. Ahora, cuando su respuesta es el texto de un libro tal cual, dice **una sola oración** y la cuenta como algo que escuchó (*«me parece que escuché decir en un libro… ¿vos lo escuchaste?»*), sin repetir esa forma si su charla reciente ya la dice; su ingenio teje encima, y lo que queda tal cual sale firmado como cita. Además se curó un desborde: una respuesta de 1.043 bytes pasaba su cuarto de 1.024 y dejaba basura en la charla.
+
+[Notas de la v8.21](documentacion/release-v8.21.md) · [La medición](documentacion/razar/datos/metricas-septima-estable-2026-12-06.md) · [Los cambios desde la v8.11 (diff)](documentacion/razar/datos/v8.21.diff).
+
+## Novedad (2026-12-06, v8.11): Sus respuestas son suyas (reemplazada por la v8.21)
 
 DOI de esta versión: [10.5281/zenodo.24910432](https://doi.org/10.5281/zenodo.24910432).
 
