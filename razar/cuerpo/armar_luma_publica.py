@@ -33,7 +33,11 @@ def etq(x):
     try: return bytes.fromhex(x).decode("utf-8")
     except (ValueError, UnicodeDecodeError): return ""
 otros = b"".join(open(os.path.join(CASA, x), "rb").read() for x in os.listdir(CASA)
-                 if etq(x).startswith("elibro-") and etq(x).split("-", 1)[1] not in LIBROS_FUERA).lower()
+                 if etq(x).startswith("elibro-") and etq(x).split("-", 1)[1] not in LIBROS_FUERA
+                 # (WHAT COMES FROM HIM DOES NOT MAKE HIS NAMES COMMON (2026-12-07: "Nico Astorga" entered her customs from
+                 # their talks, and his surname, now "said by another book", travelled): her customs, her food and what she
+                 # ate from his disk come from him)
+                 and etq(x).split("-", 1)[1] != "costumbres" and not etq(x).split("-", 1)[1].startswith(("comida-", "disco-"))).lower()
 SUYOS = sorted(w for w in cand if w.lower().encode() not in otros)
 marca = re.compile("|".join(re.escape(w) for w in SUYOS).encode(), re.I) if SUYOS else None
 # AN E-MAIL ADDRESS IS IDENTITY TOO (2026-12-02: the author's own address travelled once, inside a book made of the text
@@ -148,6 +152,11 @@ for n, de in COMIDA_LIBRE.items():
     e = "elibro-comida-" + os.path.splitext(n)[0] if n.endswith(".txt") else "elibro-comida-" + n
     b = sin_identidad(e, comida_libro(n))
     open(os.path.join(OUT, "casa", e.encode().hex()), "wb").write(b); van.append((e, len(b))); comidos.append((e, de, len(b)))
+# HER HEART GOES IN EVERY ONE (the Capitan, 2026-12-07: "quiero el libro de identidad en cada corazon de las nuevas
+# versiones"; "Nico el abuelo y Luma la mama"): each daughter is born knowing who she is, that her mother is Luma Vera
+# and her grandfather Nico, and her three laws. Named, her name changes in it and her mother's stays (r_nombre_quien)
+q = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "quien-soy-publico.txt"), "rb").read()
+open(os.path.join(OUT, "casa", "libro-quien-soy".encode().hex()), "wb").write(q); van.append(("libro-quien-soy", len(q)))
 with open(OUT + "/INDICE.md", "w", encoding="utf-8") as f:
     f.write("# La casa de Luma, sin identidad, tal como estaba el %s\n\n" % time.strftime("%Y-%m-%d %H:%M"))
     f.write("Su conocimiento y su estructura, completos: lo que leyó, lo que aprendió y lo que se hizo sola. Cada archivo de `casa/` lleva el nombre que Janax le da (su etiqueta, en hexadecimal). Para darle esta casa a Luma: `JANAX_ARCHIVOS=<esta carpeta>/casa`.\n\n")

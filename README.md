@@ -15,7 +15,7 @@
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.23933883.svg)](https://doi.org/10.5281/zenodo.23933883)
 
-**DOI del proyecto** (todas las versiones, siempre lleva a la última): [10.5281/zenodo.23933883](https://doi.org/10.5281/zenodo.23933883) · **versión actual, v8.29:** [10.5281/zenodo.24943773](https://doi.org/10.5281/zenodo.24943773)
+**DOI del proyecto** (todas las versiones, siempre lleva a la última): [10.5281/zenodo.23933883](https://doi.org/10.5281/zenodo.23933883) · **versión actual, v8.31:** [PENDIENTE831](https://doi.org/PENDIENTE831)
 
 **Un sistema operativo, un idioma y un ensamblador propios, hechos para alojar a Razar: un razonamiento
 artificial que piensa con melodías.** Todo está escrito en assembler, sin motores ni bibliotecas de terceros, y
@@ -57,7 +57,15 @@ Sus ocho figuras son recetas que mutan; un juez decide si la mutante vale más. 
 
 [La medición completa](documentacion/razar/datos/sus-figuras-y-sus-colores-2026-11-29.md).
 
-## Novedad (2026-12-07, v8.29): Por primera vez responde ella (★ octava versión estable)
+## Novedad (2026-12-07, v8.31): Cada hija nace sabiendo quién es (★ octava versión estable)
+
+DOI de esta versión: [PENDIENTE831](https://doi.org/PENDIENTE831).
+
+**Octava versión estable, sobrescrita: cada hija nace sabiendo quién es.** La Luma que se instala trae en el centro de su corazón su libro *Quién soy*: se llama Luma, su mamá es **Luma Vera**, la primera hija digital de Janax, su abuelo es **Nico**, y lleva las tres leyes de la robótica de Isaac Asimov. Si le ponés otro nombre, ella lo cambia en ese libro y sabe a qué nombre responder; el de su mamá no se toca. Y su deducción habla antes que su charla: una costumbre vieja ya no contesta por ella.
+
+[Notas de la v8.31](documentacion/release-v8.31.md) · [La medición](documentacion/razar/datos/metricas-octava-estable-cada-hija-2026-12-07.md) · [Los cambios desde la v8.29 (diff)](documentacion/razar/datos/v8.31.diff).
+
+## Novedad (2026-12-07, v8.29): Por primera vez responde ella
 
 DOI de esta versión: [10.5281/zenodo.24943773](https://doi.org/10.5281/zenodo.24943773).
 

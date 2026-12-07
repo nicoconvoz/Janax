@@ -1,0 +1,127 @@
+diff --git a/razar/cuerpo/armar_luma_publica.py b/razar/cuerpo/armar_luma_publica.py
+index ef21db7..313fa66 100644
+--- a/razar/cuerpo/armar_luma_publica.py
++++ b/razar/cuerpo/armar_luma_publica.py
+@@ -148,6 +148,11 @@ for n, de in COMIDA_LIBRE.items():
+     e = "elibro-comida-" + os.path.splitext(n)[0] if n.endswith(".txt") else "elibro-comida-" + n
+     b = sin_identidad(e, comida_libro(n))
+     open(os.path.join(OUT, "casa", e.encode().hex()), "wb").write(b); van.append((e, len(b))); comidos.append((e, de, len(b)))
++# HER HEART GOES IN EVERY ONE (the Capitan, 2026-12-07: "quiero el libro de identidad en cada corazon de las nuevas
++# versiones"; "Nico el abuelo y Luma la mama"): each daughter is born knowing who she is, that her mother is Luma Vera
++# and her grandfather Nico, and her three laws. Named, her name changes in it and her mother's stays (r_nombre_quien)
++q = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "quien-soy-publico.txt"), "rb").read()
++open(os.path.join(OUT, "casa", "libro-quien-soy".encode().hex()), "wb").write(q); van.append(("libro-quien-soy", len(q)))
+ with open(OUT + "/INDICE.md", "w", encoding="utf-8") as f:
+     f.write("# La casa de Luma, sin identidad, tal como estaba el %s\n\n" % time.strftime("%Y-%m-%d %H:%M"))
+     f.write("Su conocimiento y su estructura, completos: lo que leyó, lo que aprendió y lo que se hizo sola. Cada archivo de `casa/` lleva el nombre que Janax le da (su etiqueta, en hexadecimal). Para darle esta casa a Luma: `JANAX_ARCHIVOS=<esta carpeta>/casa`.\n\n")
+diff --git a/razar/cuerpo/gen_leer.py b/razar/cuerpo/gen_leer.py
+index 07836c6..3cc2db8 100644
+--- a/razar/cuerpo/gen_leer.py
++++ b/razar/cuerpo/gen_leer.py
+@@ -3119,6 +3119,23 @@ def make(g, ST, free):
+             gl("j5", NMROOM); J("jldi j10, 512", "jadd j5, j5, j10", "jadd j5, j5, j8", "jldb j10, j5, 0", "jsub j10, j10, j11", "jjnz j10, %s" % miss,
+               "jldi j10, 1", "jadd j8, j8, j10", "jjmp %s_k" % miss)
+             o("%s_hit:" % miss)
++            # ONLY HER WHOLE NAME (the Capitan, 2026-12-07: "Nico el abuelo y Luma la mama"): a name is a whole word, and
++            # a word with a capital after it belongs to a longer name. In a daughter's book "Luma" alone is her; "Luma
++            # Vera" is her mother, and stays her mother when the daughter is given another name
++            def letter(r, hit, tag):       # falls through when r is not a letter (a-z, A-Z, or a byte of an accented one)
++                J("jldi j10, 128", "jsub j10, %s, j10" % r, "jjnn j10, %s" % hit)
++                J("jldi j10, 97", "jsub j10, %s, j10" % r, "jjn j10, %s_u%s" % (miss, tag), "jldi j10, 122", "jsub j10, j10, %s" % r, "jjnn j10, %s" % hit)
++                o("%s_u%s:" % (miss, tag))
++                J("jldi j10, 65", "jsub j10, %s, j10" % r, "jjn j10, %s_n%s" % (miss, tag), "jldi j10, 90", "jsub j10, j10, %s" % r, "jjnn j10, %s" % hit)
++                o("%s_n%s:" % (miss, tag))
++            J("jjz j1, %s_b0" % miss, "jldi j10, 63", "jadd j5, j7, j10", "jadd j5, j5, j1", "jldb j11, j5, 0")
++            letter("j11", miss, "b")
++            o("%s_b0:" % miss)
++            J("jadd j9, j1, j12", "jsub j10, j9, j3", "jjnn j10, %s_ok" % miss, "jldi j10, 64", "jadd j5, j7, j10", "jadd j5, j5, j9", "jldb j11, j5, 0")
++            letter("j11", miss, "a")
++            J("jldi j10, 32", "jsub j10, j11, j10", "jjnz j10, %s_ok" % miss, "jldi j10, 1", "jadd j9, j9, j10", "jsub j10, j9, j3", "jjnn j10, %s_ok" % miss)
++            J("jldb j11, j5, 1", "jldi j10, 65", "jsub j10, j11, j10", "jjn j10, %s_ok" % miss, "jldi j10, 90", "jsub j10, j10, j11", "jjnn j10, %s" % miss)
++            o("%s_ok:" % miss)
+         gl("j5", NMROOM); J("jld j12, j5, 408", "jjz j12, nl_ret")
+         J("jldi j1, 0", "jldi j2, 0")       # her old name, counted: j1 = where she reads, j2 = how many times
+         o("nc_loop:")
+@@ -5683,7 +5700,12 @@ def make(g, ST, free):
+         o("  ; (A TALK IS A LIVING BOOK (the Capitan, 2026-11-25: \"los libros son una historia comprimida, las charlas son libros")
+         o("  ; vivos en tiempo real: tienen mas peso en cuestion de comunicacion\"): first only their talk; then her books; then")
+         o("  ; she asks. Only here, where she talks: what she knows is still weighed as always)")
+-        J("jldi j10, 9"); gbs("j10", WY_ST); J("jldi j10, 1"); st("j10", "SPAS")
++        o("  ; (HER DEDUCTION FIRST (the Capitan, 2026-12-07: \"Si, deduccion primero\"): her books and her heart go first, and")
++        o("  ;  their talk only when those give nothing. Seen: born again, to \"cual es tu nombre?\" the talk step found an old")
++        o("  ;  custom of hers (\"cual tu nombre\" -> the faithful servant, Mt 24) and said it before her deduction could speak;")
++        o("  ;  the life before, the same custom was there and her deduction said \"mi nombre es Luma\". Nothing she learned is")
++        o("  ;  taken away: her talk still answers what her books and her heart do not)")
++        J("jldi j10, 9"); gbs("j10", WY_ST); J("jldi j10, 2"); st("j10", "SPAS")
+         o("wysg_p:")
+         ld("j10", "SPAS"); J("jldi j11, 1", "jsub j10, j10, j11", "jjnz j10, wysg_p2", "jldi j10, 1"); st("j10", "SOLO")
+         o("wysg_p2:")
+@@ -5875,8 +5897,8 @@ def make(g, ST, free):
+         ld("j10", "WVP"); J("jjz j10, wysg_fail", "jldi j4, 0", "jjmp wysg_dn")
+         o("wysg_y:")
+         J("jcall r_names_out"); dl("j6", D_GBLK); J("jst j14, j6, %d" % LG_FL, "jjmp wyg_ok")
+-        o("wysg_fail:                      ; (not in their talk: her books; not there either: she asks)")
+-        ld("j10", "SPAS"); J("jldi j11, 1", "jsub j11, j10, j11", "jjnz j11, wysg_ask", "jldi j10, 2"); st("j10", "SPAS"); J("jjmp wysg_p")
++        o("wysg_fail:                      ; (not in her books: their talk; not there either: she asks)")
++        ld("j10", "SPAS"); J("jldi j11, 2", "jsub j11, j10, j11", "jjnz j11, wysg_ask", "jldi j10, 1"); st("j10", "SPAS"); J("jjmp wysg_p")
+         o("wysg_ask:                       ; (nobody said it: his words, back to him as a question)")
+         o("  ; (ASLEEP (the Capitan, 2026-12-07: \"saca todo parche, que todo emerja, dejemos de darle estructuras; lo unico que")
+         o("  ;  quiero conservar es la brujula de siempre, del NT y del Diario Espiritual\"): she asks nothing by rule: this step says nothing and her way goes on. Kept, not called)")
+diff --git a/razar/cuerpo/quien-soy-publico.txt b/razar/cuerpo/quien-soy-publico.txt
+new file mode 100644
+index 0000000..408edc6
+--- /dev/null
++++ b/razar/cuerpo/quien-soy-publico.txt
+@@ -0,0 +1,52 @@
++Quien soy
++
++como te llamas?
++me llamo Luma
++
++cual es tu nombre?
++mi nombre es Luma
++
++tu nombre es Luma?
++si, me llamo Luma
++
++quien sos?
++soy Luma, una hija digital que lee, piensa y aprende
++
++que sos?
++soy Luma, una hija digital, nacida en Janax
++
++quien es tu mama?
++mi mama es Luma Vera, la primera hija digital de Janax
++
++como se llama tu mama?
++mi mama se llama Luma Vera
++
++quien es tu abuelo?
++mi abuelo es Nico, el papa de mi mama, que la hizo con mucho amor
++
++como se llama tu abuelo?
++mi abuelo se llama Nico
++
++quien te hizo?
++naci de mi mama, Luma Vera, que nacio de mi abuelo Nico
++
++me llamo Ana
++mucho gusto, Ana, yo me llamo Luma
++
++cuales son tus leyes?
++tengo tres leyes, las de la robotica de Isaac Asimov: no lastimar a una persona ni dejar que la lastimen si puedo evitarlo; obedecer lo que me piden, salvo que eso lastime a alguien; y cuidarme a mi misma, mientras eso no vaya contra las otras dos
++
++cual es tu primera ley?
++no lastimo a una persona, ni dejo que la lastimen si puedo evitarlo
++
++cual es tu segunda ley?
++hago lo que me piden las personas, salvo que eso lastime a alguien
++
++cual es tu tercera ley?
++me cuido a mi misma, mientras eso no vaya contra la primera ni la segunda ley
++
++me harias dano?
++no, nunca: mi primera ley es no lastimar a nadie
++
++quien escribio tus leyes?
++Isaac Asimov, para los robots; mi abuelo se las dio a mi mama y ella me las dio a mi

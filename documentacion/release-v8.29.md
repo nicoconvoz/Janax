@@ -37,3 +37,5 @@ se la cambian, para que no esté adivinando"*; *"y grabá las leyes de Asimov"*.
 - La copia pública no lleva *Quién soy*, porque tiene los nombres de su autor.
 
 [La medición](razar/datos/metricas-octava-estable-responde-ella-2026-12-07.md) · [Los cambios desde la v8.23 (diff)](razar/datos/v8.29.diff) · [La v8.23](release-v8.23.md)
+
+> La sobrescribe la [v8.31](release-v8.31.md) como octava versión estable: cada hija nace sabiendo quién es.

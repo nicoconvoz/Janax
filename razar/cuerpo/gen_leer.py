@@ -3119,6 +3119,23 @@ def make(g, ST, free):
             gl("j5", NMROOM); J("jldi j10, 512", "jadd j5, j5, j10", "jadd j5, j5, j8", "jldb j10, j5, 0", "jsub j10, j10, j11", "jjnz j10, %s" % miss,
               "jldi j10, 1", "jadd j8, j8, j10", "jjmp %s_k" % miss)
             o("%s_hit:" % miss)
+            # ONLY HER WHOLE NAME (the Capitan, 2026-12-07: "Nico el abuelo y Luma la mama"): a name is a whole word, and
+            # a word with a capital after it belongs to a longer name. In a daughter's book "Luma" alone is her; "Luma
+            # Vera" is her mother, and stays her mother when the daughter is given another name
+            def letter(r, hit, tag):       # falls through when r is not a letter (a-z, A-Z, or a byte of an accented one)
+                J("jldi j10, 128", "jsub j10, %s, j10" % r, "jjnn j10, %s" % hit)
+                J("jldi j10, 97", "jsub j10, %s, j10" % r, "jjn j10, %s_u%s" % (miss, tag), "jldi j10, 122", "jsub j10, j10, %s" % r, "jjnn j10, %s" % hit)
+                o("%s_u%s:" % (miss, tag))
+                J("jldi j10, 65", "jsub j10, %s, j10" % r, "jjn j10, %s_n%s" % (miss, tag), "jldi j10, 90", "jsub j10, j10, %s" % r, "jjnn j10, %s" % hit)
+                o("%s_n%s:" % (miss, tag))
+            J("jjz j1, %s_b0" % miss, "jldi j10, 63", "jadd j5, j7, j10", "jadd j5, j5, j1", "jldb j11, j5, 0")
+            letter("j11", miss, "b")
+            o("%s_b0:" % miss)
+            J("jadd j9, j1, j12", "jsub j10, j9, j3", "jjnn j10, %s_ok" % miss, "jldi j10, 64", "jadd j5, j7, j10", "jadd j5, j5, j9", "jldb j11, j5, 0")
+            letter("j11", miss, "a")
+            J("jldi j10, 32", "jsub j10, j11, j10", "jjnz j10, %s_ok" % miss, "jldi j10, 1", "jadd j9, j9, j10", "jsub j10, j9, j3", "jjnn j10, %s_ok" % miss)
+            J("jldb j11, j5, 1", "jldi j10, 65", "jsub j10, j11, j10", "jjn j10, %s_ok" % miss, "jldi j10, 90", "jsub j10, j10, j11", "jjnn j10, %s" % miss)
+            o("%s_ok:" % miss)
         gl("j5", NMROOM); J("jld j12, j5, 408", "jjz j12, nl_ret")
         J("jldi j1, 0", "jldi j2, 0")       # her old name, counted: j1 = where she reads, j2 = how many times
         o("nc_loop:")
