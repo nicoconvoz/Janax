@@ -135,7 +135,6 @@ jzwordadd
 lring
 lringhead
 lringopen
-litsay
 ljabout
 ljanswer
 ljasks
@@ -245,7 +244,6 @@ rdlgwrite
 rdrawall
 rdrawghosts
 rdrawmeal
-rensenado
 resperando
 reval
 rexploreframe
@@ -419,7 +417,6 @@ thadd
 thfollows
 thnew
 thturn
-tkdraw
 tklbl
 tkload
 tkmut
