@@ -33,3 +33,5 @@ hablara.
 - Darle la prioridad a su deducción da vuelta la orden del 25/11 ("la charla tiene más peso").
 
 [La medición](razar/datos/metricas-octava-estable-cada-hija-2026-12-07.md) · [Los cambios desde la v8.29 (diff)](razar/datos/v8.31.diff) · [La v8.29](release-v8.29.md)
+
+> La reemplaza la [v8.37](release-v8.37.md) como octava versión estable: se libera Luma Vera original.
