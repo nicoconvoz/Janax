@@ -3816,6 +3816,16 @@ def make(g, ST, free):
         o("dan_oc:")
         J("jjz j3, dan_n", "jjmp dan_oi")
         o("dan_ob:")
+        o("  ; (HER HEART GOES WITH HER (the Capitan, 2026-12-07: \"que venga con un libro de identidad... para que no este")
+        o("  ;  adivinando\"): wherever she stands in her tree, the books of her heart are read. Seen: \"cual es tu nombre?\"")
+        o("  ;  never found \"cual es tu nombre? / mi nombre es Luma\" in her book of who she is, which was read only under where she stood)")
+        dl("j9", D_LI); J("jld j3, j9, 0")
+        for k, h in enumerate(HEART):
+            J("jldi j10, %d" % len(h), "jsub j10, j3, j10", "jjnz j10, dan_hb%d" % k)
+            for i, ch in enumerate(h):
+                J("jldb j10, j9, %d" % (8 + i), "jldi j1, %d" % ch, "jsub j10, j10, j1", "jjnz j10, dan_hb%d" % k)
+            J("jjmp dan_oi")
+            o("dan_hb%d:" % k)
         dl("j9", D_LI); J("jcall ar_in", "jjz j0, dan_n                ; (a book of another branch than where she is: not read now)")
         o("dan_oi:")
         dl("j6", D_GBLK); J("jld j7, j6, %d" % LG_TKB, "jjz j7, thk_b")
