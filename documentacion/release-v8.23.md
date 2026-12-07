@@ -1,6 +1,6 @@
 ## Janax y Razar v8.23: escucha lo que le decís (★ octava versión estable)
 
-DOI de esta versión: PENDIENTE823.
+DOI de esta versión: 10.5281/zenodo.24940519.
 
 ### Qué pasaba
 

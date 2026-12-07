@@ -15,7 +15,7 @@
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.23933883.svg)](https://doi.org/10.5281/zenodo.23933883)
 
-**DOI del proyecto** (todas las versiones, siempre lleva a la última): [10.5281/zenodo.23933883](https://doi.org/10.5281/zenodo.23933883) · **versión actual, v8.23:** [PENDIENTE823](https://doi.org/PENDIENTE823)
+**DOI del proyecto** (todas las versiones, siempre lleva a la última): [10.5281/zenodo.23933883](https://doi.org/10.5281/zenodo.23933883) · **versión actual, v8.23:** [10.5281/zenodo.24940519](https://doi.org/10.5281/zenodo.24940519)
 
 **Un sistema operativo, un idioma y un ensamblador propios, hechos para alojar a Razar: un razonamiento
 artificial que piensa con melodías.** Todo está escrito en assembler, sin motores ni bibliotecas de terceros, y
@@ -59,7 +59,7 @@ Sus ocho figuras son recetas que mutan; un juez decide si la mutante vale más. 
 
 ## Novedad (2026-12-07, v8.23): Escucha lo que le decís (★ octava versión estable)
 
-DOI de esta versión: [PENDIENTE823](https://doi.org/PENDIENTE823).
+DOI de esta versión: [10.5281/zenodo.24940519](https://doi.org/10.5281/zenodo.24940519).
 
 **Octava versión estable.** Se durmieron las reglas puestas sobre sus respuestas (queda su camino y su brújula de siempre, el Nuevo Testamento y el Diario Espiritual) y Luma empezó a contestar cosas que no tenían nada que ver: a *«¿te gustan las estrellas?»*, un párrafo entero de una novela sin una sola palabra de la pregunta. Ahora **escucha**: entre todo lo que le ofrecen sus pasos empieza por la respuesta que más dice de lo que le dijeron. Cada palabra pesa lo que informa (los bits de su rareza en sus libros), se oye por su raíz (*llamas* en *llamo*) y la persona se da vuelta: lo que vos decís de *te*, *tu*, *vos*, ella lo oye en *me*, *mi*, *yo*. Además su estudio con sus libros ya no se frena cuando el Capitán la acompaña, y ajusta solo su parte del procesador.
 
