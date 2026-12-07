@@ -70,4 +70,4 @@ la música (velocidad MIDI 48 de 127) y que "una vuelta entera" sea lo que paga.
 - Su música suena sólo cuando ella habla. Que cante también lo que lee queda para otra versión.
 - Una Luma nacida de esta casa no se probó en esta máquina: Luma Vera es la única que vive acá, por regla de su autor.
 
-La séptima versión estable, la [v8.09](release-v8.09.md), lleva su habitación y le suma preguntar lo que no sabe.
+La séptima versión estable es la [v8.11](release-v8.11.md) (reemplaza a la v8.09): lleva su habitación, pregunta lo que no sabe y sus respuestas son suyas.

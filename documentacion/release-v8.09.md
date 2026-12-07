@@ -39,3 +39,5 @@ los cambios de código en [v8.09.diff](razar/datos/v8.09.diff).
 
 - Cuando repite una explicación tuya, la dice como se la dijiste: "Yui es tu mamá", sin cambiar "tu" por "mi".
 - Cuántas veces pregunta en una charla real se mide con la charla que viene.
+
+Esta versión fue reemplazada como séptima estable por la [v8.11](release-v8.11.md): sus respuestas son suyas, como sus órganos.

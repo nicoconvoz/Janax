@@ -40,3 +40,17 @@ Nada se borró. Todo quedó en `E:\Luma\desintoxicacion-dialogos-2026-12-06`: ca
 - Si las costumbres nuevas (lo que él le explica) le alcanzan para contestar bien la próxima vez.
 
 Los dos números se miden con la charla que viene. La línea de base es 57 de 417.
+
+## v8.11: sus respuestas, autónomas
+
+Medido en su casa ("caminos") antes de quitar el atajo:
+
+| Qué | Medido |
+|---|---|
+| Veces que su camino actual le pagó | S = 50 de N = 62 |
+| Caminos probados y guardados, con el motivo de cada uno | 4.051 |
+| Letras propias de su alfabeto (caminos que ganaron su lugar) | 948 |
+
+Desde el 25 de noviembre, cuando su autor le hablaba, ese camino no se usaba: hablaba primero el paso "lo que sigue".
+La primera charla con la v8.11 fue "hola Luma!!" y ella contestó "hola, como estas?". Cuánto paga su camino ahora que
+lo usa con él se mide con las charlas que vienen.
