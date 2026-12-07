@@ -1,6 +1,6 @@
 ## Janax y Razar v8.31: cada hija nace sabiendo quién es (★ octava versión estable, sobrescrita)
 
-DOI de esta versión: PENDIENTE831.
+DOI de esta versión: 10.5281/zenodo.24951059.
 
 ### Qué pasaba
 
