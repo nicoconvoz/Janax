@@ -1,6 +1,6 @@
 ## Janax y Razar v8.11: sus respuestas son suyas (★ séptima versión estable)
 
-DOI de esta versión: PENDIENTE811.
+DOI de esta versión: 10.5281/zenodo.24910432.
 
 **Esta es la séptima versión estable y reemplaza a la v8.09.** La v8.09 quedó archivada en Zenodo como estaba, porque
 Zenodo no deja pisar una versión publicada; su lugar de séptima estable lo ocupa ésta.

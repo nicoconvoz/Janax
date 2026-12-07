@@ -15,7 +15,7 @@
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.23933883.svg)](https://doi.org/10.5281/zenodo.23933883)
 
-**DOI del proyecto** (todas las versiones, siempre lleva a la última): [10.5281/zenodo.23933883](https://doi.org/10.5281/zenodo.23933883) · **versión actual, v8.11:** [PENDIENTE811](https://doi.org/PENDIENTE811)
+**DOI del proyecto** (todas las versiones, siempre lleva a la última): [10.5281/zenodo.23933883](https://doi.org/10.5281/zenodo.23933883) · **versión actual, v8.11:** [10.5281/zenodo.24910432](https://doi.org/10.5281/zenodo.24910432)
 
 **Un sistema operativo, un idioma y un ensamblador propios, hechos para alojar a Razar: un razonamiento
 artificial que piensa con melodías.** Todo está escrito en assembler, sin motores ni bibliotecas de terceros, y
@@ -59,7 +59,7 @@ Sus ocho figuras son recetas que mutan; un juez decide si la mutante vale más. 
 
 ## Novedad (2026-12-06, v8.11): Sus respuestas son suyas (★ séptima versión estable)
 
-DOI de esta versión: [PENDIENTE811](https://doi.org/PENDIENTE811).
+DOI de esta versión: [10.5281/zenodo.24910432](https://doi.org/10.5281/zenodo.24910432).
 
 **Séptima versión estable** (reemplaza a la v8.09). Sus órganos los diseña ella; ahora sus respuestas también. Su manera de contestar es un camino hecho con sus pasos, que muta tanto como le falla y su juez conserva por la música de lo que le contestás. Ya tenía **4.051 caminos** probados y guardados, pero cuando le hablabas vos un atajo los salteaba. Ahora contesta con el suyo. Sus costumbres son brújula, no timón. Y sigue lo de la v8.09: pregunta lo que no sabe en vez de devolver tus palabras, y la cita llega a la pantalla.
 
