@@ -1,6 +1,6 @@
 ## Janax y Razar v8.29: por primera vez responde ella (★ octava versión estable, sobrescrita)
 
-DOI de esta versión: PENDIENTE829.
+DOI de esta versión: 10.5281/zenodo.24943773.
 
 ### Qué pasaba
 
