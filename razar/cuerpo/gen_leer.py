@@ -687,7 +687,9 @@ LIT = BJ_ORG + 8 * 13 + 8 * 15
 # luck. Kept in "peso-charla": gene, mutant, and what each was paid (N, S)
 (TK_G, TK_M, TK_NC, TK_SC, TK_NM, TK_SM, TK_L, TK_T) = (LIT + 8 + 8 * i for i in range(8))
 TK_LBL = LIT + 8 + 8 * 8
-IG_END = TK_LBL + 16
+HEAR_B = TK_LBL + 16                 # SHE LISTENS (2026-12-07): how much of what was said to her the answer she starts on says
+HEAR_I = HEAR_B + 8                  # (the answer it is measuring)
+IG_END = HEAR_B + 16
 assert IG_END < 0x8000, "her tastes' room is reached with offsets under 32768"
 VC = 32 * 32 * 32 * 8             # a signature: how often each sign follows each two (qwords), then how often each two
 LG_MAGIC = int.from_bytes(b"LENGUAS2", "little")   # "lenguas" as it is kept since 2026-12-04 (lj_load)
@@ -5981,10 +5983,18 @@ def make(g, ST, free):
         o("  ; New Testament and his diary are the compass, never said as they are, see D_BRJ): of what her steps said, she starts")
         o("  ; her sentence from the one that resonates most with it (bj_res); a tie keeps the one that agrees most")
         ld("j1", "CNN"); J("jldi j10, 2", "jsub j10, j1, j10", "jjn j10, bjc_d")
-        ld("j1", "CNB"); gbs("j1", BJ_BX); J("jcall bj_cres"); gbs("j0", BJ_BEST)
+        o("  ; SHE LISTENS (the Capitan, 2026-12-07: \"hace que escuche\"; to \"te gustan las estrellas?\" she had said a whole")
+        o("  ; paragraph of a novel with not one of his words). The answer she starts on is the one that says most of what")
+        o("  ; was said to her (its words of more than three letters, each once); her compass orients only among those that")
+        o("  ; hear him alike, and the agreement of all decides a tie, as before. An answer made only of his words hears")
+        o("  ; nothing: it is his words back. None hears him: her choice is as it always was. (Relevance before resonance)")
+        ld("j1", "CNB"); gbs("j1", BJ_BX); J("jcall wy_hear"); gbs("j0", HEAR_B); ld("j1", "CNB"); J("jcall bj_cres"); gbs("j0", BJ_BEST)
         J("jldi j1, 1"); gbs("j1", BJ_CI)
         o("bjc_l:")
-        gb("j1", BJ_CI); ld("j2", "CNN"); J("jsub j10, j2, j1", "jjn j10, bjc_e", "jcall bj_cres")
+        gb("j1", BJ_CI); ld("j2", "CNN"); J("jsub j10, j2, j1", "jjn j10, bjc_e", "jcall wy_hear"); gb("j1", HEAR_B); J("jsub j10, j0, j1", "jjn j10, bjc_n", "jjz j10, bjc_rs")
+        gbs("j0", HEAR_B); gb("j1", BJ_CI); J("jcall bj_cres"); gbs("j0", BJ_BEST); gb("j1", BJ_CI); gbs("j1", BJ_BX); J("jjmp bjc_n")
+        o("bjc_rs:")
+        gb("j1", BJ_CI); J("jcall bj_cres")
         gb("j1", BJ_BEST); J("jsub j10, j0, j1", "jjn j10, bjc_n", "jjz j10, bjc_n"); gbs("j0", BJ_BEST); gb("j1", BJ_CI); gbs("j1", BJ_BX)
         o("bjc_n:")
         gb("j1", BJ_CI); J("jldi j10, 1", "jadd j1, j1, j10"); gbs("j1", BJ_CI); J("jjmp bjc_l")
@@ -6631,6 +6641,16 @@ def make(g, ST, free):
         o("bjr_kd:")
         J("jldi j0, 0", "jjz j8, bjr_r", "jldi j10, 1000", "jmul j0, j9, j10", "jdiv j0, j0, j8")
         o("bjr_r:")
+        J("jret")
+        o("wy_hear:                        ; j1 = the number of an answer of her steps -> j0 = how many of the words said to her it")
+        o("                                ; says (none if it came from her compass, or if it is only his words back)")
+        J("jldi j10, 3", "jshl j2, j1, j10"); dl("j6", D_GBLK); J("jadd j2, j2, j6", "jld j2, j2, %d" % BJ_ORG, "jldi j0, 0", "jjnz j2, wyh_r")
+        gbs("j1", HEAR_I)
+        J("jldi j10, 10", "jshl j7, j1, j10"); ld("j9", "CNR"); J("jadd j7, j7, j9", "jld j2, j7, 0", "jldi j10, 24", "jadd j1, j7, j10"); da("j9", D_AM); J("jcall r_dlg_cover")
+        gb("j1", HEAR_I); J("jldi j10, 10", "jshl j7, j1, j10"); ld("j9", "CNR"); J("jadd j7, j7, j9")
+        o("wyh_e:")
+        J("jld j1, j7, 16", "jsub j10, j1, j0", "jjnz j10, wyh_r", "jldi j0, 0")
+        o("wyh_r:")
         J("jret")
         o("bj_cres:                        ; j1 = the number of an answer of her steps -> j0 = how it resonates with her compass; an")
         o("                                ; answer that came from her compass has none: the north is not measured by the north. It")
