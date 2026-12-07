@@ -630,6 +630,7 @@ LG_LBL = LG_FL + 80               # (LG_SN + 8: the room her flow is kept in)   
 # it is one more letter of her alphabet; she babbles it into her ways, and her judge keeps it where he goes on talking.
 WY_STEPS = ("heart", "impro", "own", "quien", "cross", "baja", "hermano", "sube", "sigue")
 WY_FIRST = (1, 2)                 # her ladder until now: her heart, then she improvises
+WY_READS = ("heart", "impro", "own", "quien", "baja", "hermano", "sube")   # her steps that say what a book of hers says
 WY = LG_LBL + 8
 (WY_N, WY_S, WY_AN, WY_VN, WY_W, WY_AB, WY_AC, WY_VB, WY_VC, WY_C, WY_L, WY_XC, WY_SB, WY_SN, WY_SC,
  WY_I, WY_J, WY_K, WY_H, WY_X, WY_T, WY_U) = (WY + 8 * i for i in range(22))
@@ -670,7 +671,13 @@ BJ_SLOTS = 65536                  # her compass has 16,290 different words (meas
 # and her room for what he had asked (its bytes, then its letters, up to 1024)
 (RT_T, RT_SAY, RT_Q) = (BJ_ORG + 8 * 13 + 8 * 12 + 8 * i for i in range(3))
 RT_MAX = 4096                    # (criterion, not a measure: what is read of her book of retos at once)
-IG_END = BJ_ORG + 8 * 13 + 8 * 15
+# WHAT A BOOK SAYS IS TOLD, NOT PASTED (the Capitan, 2026-12-06: "que distinga un dialogo normal de una cita: las dos
+# cosas son esenciales pero no pueden mezclarse siempre"; "puede hablar del libro incluso sin citar, diciendo: me parece
+# que escuche decir en un libro hay que dar la vida por los amigos, vos lo escuchaste?"). LIT: 1 while her answer is a
+# book's text as it is (one answer of hers taken whole, from a step that reads her books, and not imagined over); to him
+# she tells it as something she heard, in her voice, one sentence, and gives him the turn (lit_say)
+LIT = BJ_ORG + 8 * 13 + 8 * 15
+IG_END = LIT + 8
 assert IG_END < 0x8000, "her tastes' room is reached with offsets under 32768"
 VC = 32 * 32 * 32 * 8             # a signature: how often each sign follows each two (qwords), then how often each two
 LG_MAGIC = int.from_bytes(b"LENGUAS2", "little")   # "lenguas" as it is kept since 2026-12-04 (lj_load)
@@ -5541,6 +5548,7 @@ def make(g, ST, free):
         o("wyg_cz:")
         st("j14", "ASKD"); J("jjmp wys_sigue")
         o("wyg_norm:")
+        gbs("j14", LIT)
         o("  ; (a babbled way that waits for him is walked again; else her luck against her way's wish: babble as much as it fails)")
         gb("j1", WY_L); J("jldi j10, 2", "jsub j10, j1, j10", "jjz j10, wyg_c")
         gb("j1", WY_S); gb("j2", WY_N); J("jcall dse_wish"); gbs("j1", WY_U); li("j1", 1 << 20); J("jcall r_randmod"); gb("j1", WY_U); J("jsub j10, j0, j1", "jjn j10, wyg_w", "jcall wy_babble", "jjz j0, wyg_w")
@@ -5990,6 +5998,13 @@ def make(g, ST, free):
         ld("j1", "WVJ"); J("jjz j1, wych_take"); ld("j3", "CNX"); ds("j3", D_OUTL); cslot("CNB"); J("jld j11, j7, 8"); gbs("j11", WY_ST); J("jjmp wych_fin")
         o("wych_take:")
         cslot("CNB"); J("jld j3, j7, 0"); ds("j3", D_OUTL); J("jld j11, j7, 8"); gbs("j11", WY_ST); cslot("CNB"); J("jld j3, j7, 0", "jldi j10, 24", "jadd j2, j7, j10"); da("j7", D_OUT); J("jldi j4, 0", "jldi j8, 1000", "jcall brg_cp")
+        o("  ; (one answer of hers, whole: a book's text as it is, if the step that said it reads her books; see LIT)")
+        gb("j1", WY_ST)
+        for name in WY_READS:
+            J("jldi j10, %d" % (WY_STEPS.index(name) + 1), "jsub j10, j1, j10", "jjz j10, wylt_y")
+        J("jjmp wych_fin")
+        o("wylt_y:")
+        J("jldi j10, 1"); gbs("j10", LIT)
         o("wych_fin:                       ; HER OWN SYNTHESIS, NOT A RECITAL (the Capitan, 2026-11-25: \"habiendo comido eso y")
         o("                                ; habiendo usado tambien su imaginacion, responda con una sintesis propia de ella; no")
         o("                                ; quiero recitados; eso ya lo hace, solo quiero que lo aplique\"). Her imagination (IG)")
@@ -6027,11 +6042,36 @@ def make(g, ST, free):
         o("wf_i:")
         ld("j1", "CNI"); ld("j2", "CNN"); J("jsub j10, j2, j1", "jjn j10, wf_e", "jcall im_imagine"); ld("j1", "CNI"); J("jldi j10, 1", "jadd j1, j1, j10"); st("j1", "CNI"); J("jjmp wf_i")
         o("wf_e:                           ; (however many words she changed, she imagined once: her wish is weighed as before)")
-        st("j14", "IGF"); ld("j1", "CNT"); ds("j1", H_BUF); ld("j1", "CNS"); ds("j1", H_SZ); gb("j1", IG_N); ld("j2", "IGK"); J("jsub j10, j2, j1", "jjnn j10, wf_x", "jldi j10, 1", "jadd j2, j2, j10"); gbs("j2", IG_N)
+        st("j14", "IGF"); ld("j1", "CNT"); ds("j1", H_BUF); ld("j1", "CNS"); ds("j1", H_SZ); gb("j1", IG_N); ld("j2", "IGK"); J("jsub j10, j2, j1", "jjnn j10, wf_x", "jldi j10, 1", "jadd j2, j2, j10"); gbs("j2", IG_N); gbs("j14", LIT)
         o("wf_x:                           ; (conversing, her way was not walked: there is no way of hers to judge)")
         ld("j1", "CONV"); J("jjnz j1, wf_nl", "jcall wy_learn")
         o("wf_nl:")
+        J("jcall lit_say")
         J("jldi j10, 2"); ds("j10", D_LMODE); dinc(D_MC_N2); J("jjmp dse_has")
+        o("lit_say:                        ; A BOOK'S TEXT, TOLD (see LIT): to him, her answer that is a book's text as it is")
+        o("                                ; becomes what she heard: its first sentence (up to 400 bytes, criterion: a sentence")
+        o("                                ; said, not a page), in her voice, and the turn is his")
+        gb("j1", LIT); J("jjz j1, lts_r"); gbs("j14", LIT); ld("j1", "ANSW"); J("jjz j1, lts_r"); dl("j3", D_OUTL); J("jjz j3, lts_r"); da("j2", D_OUT); J("jldi j4, 0")
+        o("lts_f:")
+        J("jsub j10, j4, j3", "jjnn j10, lts_e", "jldi j10, 400", "jsub j10, j4, j10", "jjnn j10, lts_e", "jadd j10, j2, j4", "jldb j10, j10, 0")
+        for ch in (46, 33, 63):
+            J("jldi j11, %d" % ch, "jsub j11, j10, j11", "jjz j11, lts_e")
+        J("jldi j10, 1", "jadd j4, j4, j10", "jjmp lts_f")
+        o("lts_e:")
+        J("jjz j4, lts_r"); da("j7", D_C)
+        for ch in b'me parece que escuche decir en un libro: ':
+            J("jldi j10, %d" % ch, "jstb j10, j7, 0", "jldi j10, 1", "jadd j7, j7, j10")
+        J("jldi j5, 0")
+        o("lts_c:")
+        J("jsub j10, j5, j4", "jjnn j10, lts_s", "jadd j10, j2, j5", "jldb j10, j10, 0", "jstb j10, j7, 0", "jldi j10, 1", "jadd j7, j7, j10", "jadd j5, j5, j10", "jjmp lts_c")
+        o("lts_s:")
+        for ch in b'. vos lo escuchaste?':
+            J("jldi j10, %d" % ch, "jstb j10, j7, 0", "jldi j10, 1", "jadd j7, j7, j10")
+        da("j2", D_C); J("jsub j3, j7, j2"); ds("j3", D_OUTL); da("j7", D_OUT); J("jldi j4, 0")
+        o("lts_k:")
+        J("jsub j10, j4, j3", "jjnn j10, lts_r", "jadd j10, j2, j4", "jldb j10, j10, 0", "jadd j11, j7, j4", "jstb j10, j11, 0", "jldi j10, 1", "jadd j4, j4, j10", "jjmp lts_k")
+        o("lts_r:")
+        J("jret")
         o("wy_pay:                         ; j0 = 1 if her frame in most harmony paid what waited: her way is judged; keeps j0")
         gbs("j0", WY_U); gb("j1", WY_L); gbs("j14", WY_L); J("jjz j1, wyy_r", "jldi j10, 1", "jsub j10, j1, j10", "jjnz j10, wyy_c")
         gb("j1", WY_N); J("jldi j10, 1", "jadd j1, j1, j10"); gbs("j1", WY_N); gb("j0", WY_U); J("jjz j0, wyy_r"); gb("j1", WY_S); J("jldi j10, 1", "jadd j1, j1, j10"); gbs("j1", WY_S); J("jjmp wyy_r")
@@ -6590,7 +6630,7 @@ def make(g, ST, free):
         da("j7", D_C); ds("j14", H_F2)
         o("im_ln:")
         dl("j1", H_P); dl("j2", H_BUF); dl("j3", H_SZ); J("jadd j2, j2, j3", "jsub j10, j1, j2", "jjnn j10, im_pd", "jcall dh_line"); dl("j3", H_ANY); J("jsub j10, j3, j1", "jjz j10, im_pd")
-        da("j10", D_C); J("jsub j10, j7, j10", "jldi j11, 800", "jsub j10, j10, j11", "jjnn j10, im_pd"); dl("j1", H_F2); J("jjz j1, im_f", "jldi j10, 44", "jstb j10, j7, 0", "jldi j10, 32", "jstb j10, j7, 1", "jldi j10, 2", "jadd j7, j7, j10")
+        da("j10", D_C); J("jsub j10, j7, j10"); dl("j11", H_ANY); dl("j12", H_P); J("jadd j10, j10, j11", "jsub j10, j10, j12", "jldi j11, 998", "jsub j10, j10, j11", "jjnn j10, im_pd   ; (a line that does not fit is not begun: see dhs_l)"); dl("j1", H_F2); J("jjz j1, im_f", "jldi j10, 44", "jstb j10, j7, 0", "jldi j10, 32", "jstb j10, j7, 1", "jldi j10, 2", "jadd j7, j7, j10")
         o("im_f:")
         J("jldi j10, 1"); ds("j10", H_F2); dl("j1", H_P); dl("j2", H_ANY); J("jcall dh_mine"); dl("j3", H_LE); J("jldi j10, 1", "jadd j1, j3, j10"); ds("j1", H_P); J("jjmp im_ln")
         o("im_pd:                          ; (what she played: in D_OUT; where she ended, her theme goes on from there)")
@@ -7233,7 +7273,9 @@ def make(g, ST, free):
         o("dhs_l:")
         dl("j1", H_P); dl("j2", H_BE); J("jsub j10, j1, j2", "jjnn j10, dhs_d", "jcall dh_line"); dl("j3", H_ANY); J("jsub j10, j3, j1", "jjz j10, dhs_n")
         dl("j1", H_P); J("jcall dh_count", "jjz j0, dhs_n"); dinc(D_ID)
-        dl("j1", H_OL); J("jldi j10, 900", "jsub j10, j1, j10", "jjnn j10, dhs_d"); da("j7", D_C); J("jadd j7, j7, j1"); dl("j1", H_F2); J("jjz j1, dhs_f", "jldi j10, 44", "jstb j10, j7, 0", "jldi j10, 32", "jstb j10, j7, 1", "jldi j10, 2", "jadd j7, j7, j10")
+        o("  ; (A LINE THAT DOES NOT FIT IS NOT BEGUN: measured 2026-12-06, a line begun under 900 bytes ran past her room of")
+        o("  ; 1024 and what was past it was said as letters. Her room is 1000: what she has, the line, ', ' and its '.')")
+        dl("j1", H_OL); dl("j2", H_P); dl("j3", H_ANY); J("jsub j3, j3, j2", "jadd j3, j3, j1", "jldi j10, 998", "jsub j10, j3, j10", "jjnn j10, dhs_d"); dl("j1", H_OL); da("j7", D_C); J("jadd j7, j7, j1"); dl("j1", H_F2); J("jjz j1, dhs_f", "jldi j10, 44", "jstb j10, j7, 0", "jldi j10, 32", "jstb j10, j7, 1", "jldi j10, 2", "jadd j7, j7, j10")
         o("dhs_f:")
         J("jldi j10, 1"); ds("j10", H_F2); dl("j1", H_P); dl("j2", H_ANY); J("jcall dh_mine"); da("j10", D_C); J("jsub j10, j7, j10"); ds("j10", H_OL)
         o("dhs_n:")
