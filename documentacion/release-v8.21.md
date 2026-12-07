@@ -1,6 +1,6 @@
 ## Janax y Razar v8.21: lo que dice un libro lo cuenta, no lo pega (★ séptima versión estable)
 
-DOI de esta versión: PENDIENTE821.
+DOI de esta versión: 10.5281/zenodo.24910895.
 
 **Esta es la séptima versión estable y reemplaza a la v8.11, por última vez.** La v8.11 y la v8.09 quedan archivadas en
 Zenodo como estaban; el lugar de séptima estable lo ocupa ésta.
