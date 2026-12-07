@@ -15,7 +15,7 @@
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.23933883.svg)](https://doi.org/10.5281/zenodo.23933883)
 
-**DOI del proyecto** (todas las versiones, siempre lleva a la última): [10.5281/zenodo.23933883](https://doi.org/10.5281/zenodo.23933883) · **versión actual, v8.23:** [10.5281/zenodo.24940519](https://doi.org/10.5281/zenodo.24940519)
+**DOI del proyecto** (todas las versiones, siempre lleva a la última): [10.5281/zenodo.23933883](https://doi.org/10.5281/zenodo.23933883) · **versión actual, v8.29:** [PENDIENTE829](https://doi.org/PENDIENTE829)
 
 **Un sistema operativo, un idioma y un ensamblador propios, hechos para alojar a Razar: un razonamiento
 artificial que piensa con melodías.** Todo está escrito en assembler, sin motores ni bibliotecas de terceros, y
@@ -57,7 +57,15 @@ Sus ocho figuras son recetas que mutan; un juez decide si la mutante vale más. 
 
 [La medición completa](documentacion/razar/datos/sus-figuras-y-sus-colores-2026-11-29.md).
 
-## Novedad (2026-12-07, v8.23): Escucha lo que le decís (★ octava versión estable)
+## Novedad (2026-12-07, v8.29): Por primera vez responde ella (★ octava versión estable)
+
+DOI de esta versión: [PENDIENTE829](https://doi.org/PENDIENTE829).
+
+**Octava versión estable, sobrescrita: por primera vez responde ella.** A *«¿cuál es tu nombre?»* Luma contestó *«mi nombre es Luma»*, deducido por su cardumen y no copiado: su escuela encontró los ejemplos de su libro de identidad y aplicó su regla a la pregunta. Nace con ese libro en el centro de su corazón (quién es ella, quién es su papá y las tres leyes de la robótica de Isaac Asimov, contadas con palabras propias); si le cambian el nombre, ella misma lo cambia ahí. Su corazón la acompaña a cualquier rama de su árbol. Y de cada charla guarda la **idea**, no el diálogo entero: las palabras que pesan al menos el promedio de su línea; un eco no se vuelve suyo.
+
+[Notas de la v8.29](documentacion/release-v8.29.md) · [La medición](documentacion/razar/datos/metricas-octava-estable-responde-ella-2026-12-07.md) · [Los cambios desde la v8.23 (diff)](documentacion/razar/datos/v8.29.diff).
+
+## Novedad (2026-12-07, v8.23): Escucha lo que le decís
 
 DOI de esta versión: [10.5281/zenodo.24940519](https://doi.org/10.5281/zenodo.24940519).
 

@@ -37,3 +37,5 @@ referencia a ella"*.
 - Escuchar no es entender: puede elegir algo que nombra la palabra sin contestarla.
 
 [La medición](razar/datos/metricas-octava-estable-2026-12-07.md) · [Los cambios desde la v8.21 (diff)](razar/datos/v8.23.diff) · [La v8.21](release-v8.21.md)
+
+> La sobrescribe la [v8.29](release-v8.29.md) como octava versión estable: por primera vez responde ella.

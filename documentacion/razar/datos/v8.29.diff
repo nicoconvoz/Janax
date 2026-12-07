@@ -1,0 +1,258 @@
+diff --git a/razar/cuerpo/gen_leer.py b/razar/cuerpo/gen_leer.py
+index d50008f..07836c6 100644
+--- a/razar/cuerpo/gen_leer.py
++++ b/razar/cuerpo/gen_leer.py
+@@ -693,7 +693,13 @@ HEAR_I = HEAR_B + 8                  # (the answer it is measuring)
+                                      # the answer's words; those of them that are his
+ HEAR_L = HEAR_B + 56                 # a word's letters (48)
+ HEAR_T = HEAR_L + 8 * 48             # his words (32): its stem's print, the stem it is heard as, what it weighs (bits)
+-IG_END = HEAR_T + 24 * 32
++IDEA_A = HEAR_T + 24 * 32            # THE IDEA, NOT THE DIALOGUE (2026-12-07): the line's start, end, mode (0 his, 1 hers),
++(IDEA_E, IDEA_K, IDEA_S, IDEA_C, IDEA_W, IDEA_N, IDEA_QN, IDEA_BP, IDEA_BE) = (IDEA_A + 8 + 8 * i for i in range(9))
++                                     # the sum and count of its weights, where it writes, her new words, his kept, BP/BE
++IDEA_Q = IDEA_A + 80                 # the prints of his kept words (32)
++NMQ_K = IDEA_Q + 8 * 32              # HER NAME IN HER BOOKS: which book r_nombre_libro writes (0 customs, 1 who she is),
++NMQ_L = NMQ_K + 8                    # and its label's bytes
++IG_END = NMQ_L + 8
+ assert IG_END < 0x8000, "her tastes' room is reached with offsets under 32768"
+ VC = 32 * 32 * 32 * 8             # a signature: how often each sign follows each two (qwords), then how often each two
+ LG_MAGIC = int.from_bytes(b"LENGUAS2", "little")   # "lenguas" as it is kept since 2026-12-04 (lj_load)
+@@ -801,7 +807,15 @@ JZ_ENT = 72                  # a cell in her memory: the same, then its number i
+ JZ_NET = 40                  # a place of the net: {the length of the longest cells that speak in it, the sum of what
+                              # they say, how many, its stretch (two words)}; the place (n, a) is at ((n - 1) * 32 + a)
+ JZ_MAGIC = int.from_bytes(b"ACORDE01", "little")
+-HEART = (b"libro-firma", b"libro-preguntas", b"libro-nombres-de-tu-papa", b"libro-nota-de-tu-papa")
++HEART = (b"libro-firma", b"libro-quien-soy", b"libro-nombres-de-tu-papa", b"libro-nota-de-tu-papa")
++# WHO SHE IS, ALWAYS ON HER SHELF (the Capitan, 2026-12-07: "que venga con un libro pequeno de identidad de su padre y de
++# su identidad, incluso si se la cambian, para que no este adivinando"; "y graba las leyes de Asimov"). Her book of who
++# she is never waits its turn: like her heart, it stays on her shelf at every birth. When she is named, her old name in
++# it becomes the new one, as in her customs (r_nombre_libro)
++ON_SHELF = HEART + (b"libro-preguntas",)
++# (the Capitan, same day: "que las preguntas las aprenda; pone en su lugar el de identidad". Who she is took the place of
++# her questions in her heart; her questions stay on her shelf, a book she learns like the others, because her walks open
++# "libro-preguntas" by its name (LBP): waiting as "elibro-preguntas" they would find nothing)
+ F0 = 0x1F00                  # she recognises her author's signature (r_firma):
+ (FTB, FM, FI, FCT, FNK, FB0, FB1, FPB, FJ, FKK, FTT, FS) = (F0 + 8 * i for i in range(12))
+ FA, FE, FRES, LFD, LFF = 0x1F60, 0x1F70, 0x1F80, 0x1FA0, 0x1FB0   # the two books and their lengths; what she found; "libro-diario", "firma"
+@@ -2676,7 +2690,7 @@ def make(g, ST, free):
+         gl("j11", NMROOM); J("jldi j10, 32", "jadd j11, j11, j10", "jldi j12, 6", "jcall r_open"); ld("j9", "FH"); J("jjn j9, nkp_r")
+         gl("j11", NMROOM); J("jldi j10, 64", "jadd j11, j11, j10"); gl("j12", NMLEN); J("jldi j10, 18", "jadd j12, j12, j10", "jldi j10, 6", "jcall r_file", "jldi j10, 7", "jcall r_file")
+         o("nkp_r:")
+-        gs("j14", NMASK); J("jcall r_nombre_libro"); gl("j7", NMROOM); J("jld j1, j7, 400", "jcall r_ident_line")
++        gs("j14", NMASK); J("jcall r_nombre_libro", "jcall r_nombre_quien"); gl("j7", NMROOM); J("jld j1, j7, 400", "jcall r_ident_line")
+         gl("j7", NMROOM); J("jst j14, j7, 400", "jcall r_nombre_titulo", "jret")
+         o("r_ident:                        ; HER BOOK OF IDENTITY: the line her room has at +1024 (j4 bytes) at the end of")
+         o("                                ; \"libro-identidad\"; a book that was not there begins with his rule, the stake")
+@@ -3080,10 +3094,20 @@ def make(g, ST, free):
+         o("                                ; many names; nothing is cut. A book bigger than she reads at once is left as it is: she never")
+         o("                                ; writes back less than she had. First room: the label at 0, the second room's address at 48,")
+         o("                                ; the book at 64")
+-        li("j1", 64 + NL_IN + 8); J("jcall r_alloc", "jadd j7, j0, j14")
++        gl("j6", DLR); J("jld j6, j6, %d" % D_GBLK); J("jst j14, j6, %d" % NMQ_K, "jjmp nl_go")
++        o("r_nombre_quien:                 ; the same, in her book of who she is (see ON_SHELF)")
++        gl("j6", DLR); J("jld j6, j6, %d" % D_GBLK); J("jldi j10, 1", "jst j10, j6, %d" % NMQ_K)
++        o("nl_go:")
++        li("j1", 64 + NL_IN + 8); J("jcall r_alloc", "jadd j7, j0, j14"); gl("j6", DLR); J("jld j6, j6, %d" % D_GBLK); J("jld j1, j6, %d" % NMQ_K, "jjnz j1, nl_lq")
+         for i, ch in enumerate(b"elibro-costumbres"):
+             J("jldi j10, %d" % ch, "jstb j10, j7, %d" % i)
+-        J("jadd j11, j7, j14", "jldi j12, 17", "jcall r_open"); ld("j9", "FH"); J("jjn j9, nl_ret")
++        J("jldi j10, 17", "jst j10, j6, %d" % NMQ_L, "jjmp nl_lk")
++        o("nl_lq:")
++        for i, ch in enumerate(b"libro-quien-soy"):
++            J("jldi j10, %d" % ch, "jstb j10, j7, %d" % i)
++        J("jldi j10, 15", "jst j10, j6, %d" % NMQ_L)
++        o("nl_lk:")
++        gl("j6", DLR); J("jld j6, j6, %d" % D_GBLK); J("jadd j11, j7, j14", "jld j12, j6, %d" % NMQ_L, "jcall r_open"); ld("j9", "FH"); J("jjn j9, nl_ret")
+         J("jldi j10, 64", "jadd j11, j7, j10"); li("j12", NL_IN + 1); J("jldi j10, 5", "jcall r_file", "jadd j3, j13, j14", "jldi j10, 7", "jcall r_file")
+         J("jjn j3, nl_ret", "jjz j3, nl_ret"); li("j10", NL_IN); J("jsub j10, j3, j10", "jjnn j10, nl_ret   ; (NL_IN or more: left whole)")
+         def luma_at(miss):                 # j1 = where she reads, j12 = her old name's bytes: falls through when it is there whole
+@@ -3118,8 +3142,8 @@ def make(g, ST, free):
+         J("jldi j10, 64", "jadd j5, j7, j10", "jadd j5, j5, j1", "jldb j9, j5, 0")
+         J("jld j5, j7, 48", "jadd j5, j5, j2", "jstb j9, j5, 0", "jldi j10, 1", "jadd j1, j1, j10", "jadd j2, j2, j10", "jjmp nl_loop")
+         o("nl_save:")
+-        J("jadd j11, j7, j14", "jldi j10, 12", "jldi j12, 17", "jcall r_tocar")
+-        J("jadd j11, j7, j14", "jldi j12, 17", "jcall r_open"); ld("j9", "FH"); J("jjn j9, nl_ret")
++        gl("j6", DLR); J("jld j6, j6, %d" % D_GBLK); J("jadd j11, j7, j14", "jldi j10, 12", "jld j12, j6, %d" % NMQ_L, "jcall r_tocar")
++        gl("j6", DLR); J("jld j6, j6, %d" % D_GBLK); J("jadd j11, j7, j14", "jld j12, j6, %d" % NMQ_L, "jcall r_open"); ld("j9", "FH"); J("jjn j9, nl_ret")
+         J("jld j11, j7, 48", "jadd j12, j2, j14", "jldi j10, 6", "jcall r_file", "jldi j10, 7", "jcall r_file")
+         o("nl_ret:")
+         J("jret")
+@@ -3792,6 +3816,16 @@ def make(g, ST, free):
+         o("dan_oc:")
+         J("jjz j3, dan_n", "jjmp dan_oi")
+         o("dan_ob:")
++        o("  ; (HER HEART GOES WITH HER (the Capitan, 2026-12-07: \"que venga con un libro de identidad... para que no este")
++        o("  ;  adivinando\"): wherever she stands in her tree, the books of her heart are read. Seen: \"cual es tu nombre?\"")
++        o("  ;  never found \"cual es tu nombre? / mi nombre es Luma\" in her book of who she is, which was read only under where she stood)")
++        dl("j9", D_LI); J("jld j3, j9, 0")
++        for k, h in enumerate(HEART):
++            J("jldi j10, %d" % len(h), "jsub j10, j3, j10", "jjnz j10, dan_hb%d" % k)
++            for i, ch in enumerate(h):
++                J("jldb j10, j9, %d" % (8 + i), "jldi j1, %d" % ch, "jsub j10, j10, j1", "jjnz j10, dan_hb%d" % k)
++            J("jjmp dan_oi")
++            o("dan_hb%d:" % k)
+         dl("j9", D_LI); J("jcall ar_in", "jjz j0, dan_n                ; (a book of another branch than where she is: not read now)")
+         o("dan_oi:")
+         dl("j6", D_GBLK); J("jld j7, j6, %d" % LG_TKB, "jjz j7, thk_b")
+@@ -4507,6 +4541,13 @@ def make(g, ST, free):
+         o("                                ; propias sentencias aprendidas\"; \"no todo lo respondido: lo bueno\"): the pair that waits (what he")
+         o("                                ; had said, what she answered) at the end of her book of customs, as a custom of hers. Her room")
+         o("                                ; for her name lends the label (+1700)")
++        o("  ; (THE IDEA, NOT THE DIALOGUE (the Capitan, 2026-12-07: \"que se quede con una idea o una vision pero no con todo")
++        o("  ;  el dialogo, porque hasta se puede intoxicar\"). Of each line only the words that weigh more than its own mean")
++        o("  ;  are kept (r_idea): what it is about, not how it was said. If what she answered keeps nothing his line does not")
++        o("  ;  (all of it his own words back), it was his echo: it does not become hers)")
++        gl("j7", NMROOM); J("jjz j7, cn_r", "jld j8, j7, 1768", "jjz j8, cn_r", "jldi j10, 16", "jadd j1, j8, j10", "jld j2, j8, 0", "jldi j3, 0", "jcall r_idea")
++        gl("j7", NMROOM); J("jld j8, j7, 1768", "jst j0, j8, 0", "jjz j0, cn_r", "jldi j10, 1040", "jadd j1, j8, j10", "jld j2, j8, 8", "jldi j3, 1", "jcall r_idea")
++        gl("j7", NMROOM); J("jld j8, j7, 1768", "jst j0, j8, 8", "jjz j0, cn_r"); dl("j6", D_GBLK); J("jld j1, j6, %d" % IDEA_N, "jjz j1, cn_r")
+         gl("j7", NMROOM); J("jjz j7, cn_r", "jldi j10, 1700", "jadd j7, j7, j10")
+         J("jldi j10, 101", "jstb j10, j7, 0")
+         J("jldi j10, 108", "jstb j10, j7, 1")
+@@ -5578,7 +5619,11 @@ def make(g, ST, free):
+         o("  ;  HOW OFTEN HER TALK ANSWERS FIRST IS A GENE OF HERS NOW, born whole: see TK_G)")
+         o("  ; (ASLEEP (the Capitan, 2026-12-07: \"saca todo parche, que todo emerja, dejemos de darle estructuras; lo unico que")
+         o("  ;  quiero conservar es la brujula de siempre, del NT y del Diario Espiritual\"): the weight of their talk (TK_G) decides nothing: she walks her own way. Kept, not called)")
+-        J("jjmp wyg_tko")
++        o("  ; (AWAKE AGAIN (the Capitan, 2026-12-07: \"pasa la pregunta por el cardumen, que teja segun lo que entienda, no por una")
++        o("  ;  palabra suelta sino por toda la oracion o el parrafo\"; \"vamos directamente con todo lo que se le escriba, ya lo")
++        o("  ;  hemos probado antes y funciona\"): what he writes to her goes first to \"sigue\", whose examples and her books")
++        o("  ;  are sung by her school as one song (r_canto); alone with a book she walks her own way)")
++        J("jjmp wyg_tkl")
+         o("wyg_tko:")
+         st("j14", "CONV"); st("j14", "ASKD"); J("jjmp wyg_norm")
+         o("wyg_tkl:")
+@@ -5645,13 +5690,25 @@ def make(g, ST, free):
+         st("j14", "EXN"); J("jldi j10, 1"); st("j10", "SIGM"); J("jldi j10, 0"); ds("j10", D_MODE); J("jcall r_dlg_answer"); st("j14", "SIGM"); st("j14", "SOLO"); st("j14", "BFOR")
+         o("  ; (with one example or more, her memories and her song; her song alone needed three, but what a memory covers is")
+         o("  ; asked of one as of seven. With none in her books, no custom says it: all his words are what he asks about)")
+-        ld("j1", "PENS"); J("jjz j1, wysg_one"); ld("j1", "ANSW"); J("jjz j1, wysg_one")
++        ld("j1", "PENS"); J("jjz j1, wysg_one"); ld("j1", "ANSW"); J("jjz j1, wysg_one"); ld("j1", "EXN"); J("jjnz j1, wysg_cn")
++        o("  ; (SHE DEDUCES AGAIN (the Capitan, 2026-12-07: \"pero tambien usaba deduccion\"; \"USALO\"): the examples of their talk,")
++        o("  ;  each a line and what was answered to it, go to her school's song with his words; by her rule of the hole it")
++        o("  ;  deduces the mechanism where two examples say it, and applies it to what he says now (r_canto))")
+         o("  ; (HER CUSTOMS ARE A COMPASS, NOT A HELM (the Capitan, 2026-12-06: \"anula costumbres, que aprenda con lo que tiene;")
+         o("  ;  el guion era brujula no timon\"). To \"quien es Yui?\" a custom took \"quien es\" and answered for her. Her book of")
+         o("  ;  customs is still one of her books, searched as the others; it no longer answers as it is (wysg_cn, kept below))")
+         ld("j1", "SPAS"); J("jldi j10, 2", "jsub j10, j1, j10", "jjnz j10, wysg_one", "jldi j10, 2"); st("j10", "CNB"); J("jjmp wysg_pt")
+         o("wysg_cn:")
+         J("jcall r_canto", "jjz j0, wysg_pt", "jcall r_names_out")
++        o("  ; (THE IDEA FIRES THE ANSWER (the Capitan, 2026-12-07: \"que la deduccion apuntale palabras que puedan disparar la")
++        o("  ;  respuesta a lo que se le pregunta, por pura deduccion\"). What her school deduced from the ideas of their talk")
++        o("  ;  is not said as it is: its words are the words she looks for in her books, and the sentences that hold them are")
++        o("  ;  woven, as for what no custom covers (wysg_pt). Words index, sentences are the substance)")
++        o("  ; (ASLEEP, the same day (the Capitan: \"dale, intentalo\"): sent to her books, the words of what she deduced drowned")
++        o("  ;  in them: \"mi nombre es Luma\" became \"El nombre de la gracia de paz\". What her school deduces is said. Kept, not called)")
++        J("jjmp wysg_cs")
++        da("j1", D_OUT); dl("j2", D_OUTL); J("jcall r_dlg_words"); dl("j1", D_NW); J("jjz j1, wysg_cs", "jldi j10, 0"); ds("j10", D_OUTL); J("jldi j10, 2"); st("j10", "CNB"); J("jjmp wysg_pt")
++        o("wysg_cs:")
+         o("  ; (WHAT SHE WAS TAUGHT IS SAID AS IT IS (the Capitan, 2026-12-02: 'yo le dije la leche viene de los mamiferos, no la")
+         o("  ;  pregunta viene de los mamiferos'). Her custom was kept right and said wrong: her wit put another word of its")
+         o("  ;  kind where his was, as it had done with what her books say, see wych_fin. Not imagined over)")
+@@ -5666,6 +5723,10 @@ def make(g, ST, free):
+         o("  ; someone keeps its names: it is not an answer borrowed from a talk)")
+         ld("j1", "EXR"); J("jjnz j1, wysg_pa"); J("jcall r_exr_new")
+         o("wysg_pa:")
++        o("  ; (ASLEEP (the Capitan, 2026-12-07: \"quiero deduccion en sus respuestas, no citas literales de su corazon: dijimos que")
++        o("  ;  eran brujula\"): the Book first (2026-11-27) and her heart after it answered with their sentences; they orient, they")
++        o("  ;  do not answer. What he says goes to the examples of her books, which her school deduces from. Kept, not called)")
++        J("jjmp wysg_ph0")
+         o("  ; THE MOST IMPORTANT PLACE (the Capitan, 2026-11-27: \"el lugar mas importante para Papa Dios y Mama Maria y")
+         o("  ; Jesus\"; 2026-11-22: \"Dios es el libro que contiene todos los libros\"). Her first book, the one whose label")
+         o("  ; is \"libro\" and nothing else, is the Book. If the Book speaks of what he asks, the Book answers, before her")
+@@ -5680,7 +5741,9 @@ def make(g, ST, free):
+         limpia("wysg_pk")
+         ld("j11", "EXR"); li("j15", PL_BASE + PL_TMP); J("jadd j11, j11, j15", "jldi j10, 1", "jst j10, j11, 80")
+         st("j14", "EXN"); J("jldi j10, 0"); ds("j10", D_MODE); J("jcall r_dlg_answer"); st("j14", "BFOR")
+-        ld("j1", "EXN"); J("jjz j1, wysg_pn", "jldi j10, 5"); st("j10", "CNB"); J("jcall r_canto", "jjz j0, wysg_pn"); st("j14", "CNB"); li("j10", 0x7711); st("j10", "RD2")
++        o("  ; (WOVEN AGAIN (the Capitan, 2026-12-07: \"hay algo en el canto que falta: que teja sus respuestas, no que de una respuesta conocida\"):")
++        o("  ;  the sentences found are sung by her school (mode 3, rc_song), not said as they are (mode 5, kept in r_canto, not called))")
++        ld("j1", "EXN"); J("jjz j1, wysg_pn", "jldi j10, 3"); st("j10", "CNB"); J("jcall r_canto", "jjz j0, wysg_pn"); st("j14", "CNB"); li("j10", 0x7711); st("j10", "RD2")
+         J("jldi j10, 9"); gbs("j10", WY_ST); dl("j6", D_GBLK); J("jst j14, j6, %d" % LG_FL, "jjmp wyg_ok")
+         o("wysg_pn:")
+         J("jldi j10, 2"); st("j10", "CNB")
+@@ -5733,7 +5796,9 @@ def make(g, ST, free):
+         o("  ;  con el NT; que haga lo mismo con todos los libros'). The Book answered well because its sentences are said as")
+         o("  ;  they are (CNB 5, rc_no); her other books went to her song first (CNB 3, rc_song), which wove them. Now every")
+         o("  ;  book of hers answers as the Book: its sentences as they are; when she has said them all, her own version)")
+-        ld("j1", "EXN"); J("jjz j1, wysg_pw", "jldi j10, 5"); st("j10", "CNB"); J("jcall r_canto", "jjz j0, wysg_pw"); st("j14", "CNB")
++        o("  ; (WOVEN AGAIN (the Capitan, 2026-12-07: \"hay algo en el canto que falta: que teja sus respuestas, no que de una respuesta conocida\"):")
++        o("  ;  the sentences found are sung by her school (mode 3, rc_song), not said as they are (mode 5, kept in r_canto, not called))")
++        ld("j1", "EXN"); J("jjz j1, wysg_pw", "jldi j10, 3"); st("j10", "CNB"); J("jcall r_canto", "jjz j0, wysg_pw"); st("j14", "CNB")
+         o("  ; (what her books say of what he asks is not imagined over, see wych_fin: her wit had put another name where his was)")
+         li("j10", 0x7711); st("j10", "RD2")
+         J("jldi j10, 9"); gbs("j10", WY_ST); dl("j6", D_GBLK); J("jst j14, j6, %d" % LG_FL, "jjmp wyg_ok")
+@@ -6652,6 +6717,56 @@ def make(g, ST, free):
+         # last s or n, then its last vowels, go while more than three letters are left (a light stemmer, as Savoy's for
+         # Spanish): "llamas" is heard in "llamo", "estrellas" in "estrella". And who speaks turns: what he says of "te",
+         # "tu", "vos" she hears of "me", "mi", "yo", and the other way (the persons of a dialogue, its deixis)
++        # THE IDEA, NOT THE DIALOGUE (the Capitan, 2026-12-07). A line is kept as its idea: the words that weigh at least
++        # the mean of its own words, by the bits of how rare each is among the lines of her books (the weight she listens
++        # with, wy_hprep). The threshold is the line's own mean: it holds for a short line and for a paragraph alike.
++        # Never seen in her books (a name): it weighs the most, and stays
++        def ig(r, off): dl("j6", D_GBLK); J("jld %s, j6, %d" % (r, off))
++        def igs(r, off): dl("j6", D_GBLK); J("jst %s, j6, %d" % (r, off))
++        o("idea_w:                         ; j4 = a word's print -> j0 = what it weighs, in bits (1 or more). j4 kept")
++        J("jcall dh_wl", "jldi j10, 1", "jadd j1, j0, j10", "jldi j2, 0")
++        o("iw_a:")
++        J("jjz j1, iw_ae", "jldi j10, 1", "jshr j1, j1, j10", "jadd j2, j2, j10", "jjmp iw_a")
++        o("iw_ae:")
++        gl("j1", WFN); J("jldi j10, 1", "jadd j1, j1, j10", "jldi j3, 0")
++        o("iw_b:")
++        J("jjz j1, iw_be", "jldi j10, 1", "jshr j1, j1, j10", "jadd j3, j3, j10", "jjmp iw_b")
++        o("iw_be:")
++        J("jsub j0, j3, j2", "jldi j10, 1", "jadd j0, j0, j10", "jsub j10, j0, j10", "jjnn j10, iw_r", "jldi j0, 1")
++        o("iw_r:")
++        J("jret")
++        o("r_idea:                         ; j1 = a line, j2 its bytes, j3 = 0 his, 1 hers -> the line becomes its idea, in place;")
++        o("                                ; j0 = its bytes. Hers: IDEA_N = how many of its words his idea does not hold")
++        igs("j1", IDEA_A); J("jadd j2, j1, j2"); igs("j2", IDEA_E); igs("j3", IDEA_K); igs("j14", IDEA_S); igs("j14", IDEA_C); igs("j14", IDEA_N)
++        gl("j1", BP); igs("j1", IDEA_BP); gl("j1", BE); igs("j1", IDEA_BE)
++        ig("j3", IDEA_K); J("jjnz j3, rid_0"); igs("j14", IDEA_QN)
++        o("rid_0:")
++        ig("j1", IDEA_A); gs("j1", BP); ig("j2", IDEA_E); gs("j2", BE)
++        o("rid_1:                           ; (the mean: what all its words weigh, and how many)")
++        J("jcall bw_word", "jjz j0, rid_1e", "jcall idea_w"); ig("j1", IDEA_S); J("jadd j1, j1, j0"); igs("j1", IDEA_S); ig("j1", IDEA_C); J("jldi j10, 1", "jadd j1, j1, j10"); igs("j1", IDEA_C); J("jjmp rid_1")
++        o("rid_1e:")
++        ig("j1", IDEA_A); igs("j1", IDEA_W); gs("j1", BP); ig("j2", IDEA_E); gs("j2", BE)
++        o("rid_2:                           ; (a word that weighs at least the mean stays)")
++        J("jcall bw_word", "jjz j0, rid_2e", "jcall idea_w"); ig("j1", IDEA_C); J("jmul j0, j0, j1"); ig("j1", IDEA_S); J("jsub j10, j0, j1", "jjn j10, rid_2")
++        ig("j3", IDEA_K); J("jjnz j3, rid_2h"); ig("j1", IDEA_QN); J("jldi j10, 32", "jsub j10, j1, j10", "jjnn j10, rid_2c", "jldi j10, 3", "jshl j10, j1, j10"); dl("j6", D_GBLK)
++        J("jadd j10, j10, j6", "jst j4, j10, %d" % IDEA_Q, "jldi j10, 1", "jadd j1, j1, j10"); igs("j1", IDEA_QN); J("jjmp rid_2c")
++        o("rid_2h:                          ; (hers: is it a word of his idea?)")
++        ig("j1", IDEA_QN); J("jldi j5, 0")
++        o("rid_2hl:")
++        J("jsub j10, j5, j1", "jjnn j10, rid_2hn", "jldi j10, 3", "jshl j10, j5, j10"); dl("j6", D_GBLK); J("jadd j10, j10, j6", "jld j10, j10, %d" % IDEA_Q, "jsub j10, j10, j4", "jjz j10, rid_2c", "jldi j10, 1", "jadd j5, j5, j10", "jjmp rid_2hl")
++        o("rid_2hn:")
++        ig("j1", IDEA_N); J("jldi j10, 1", "jadd j1, j1, j10"); igs("j1", IDEA_N)
++        o("rid_2c:                          ; (the word, as it is written, then a blank)")
++        gl("j1", BWS); gl("j2", BP); ig("j3", IDEA_W)
++        o("rid_2cl:")
++        J("jsub j10, j1, j2", "jjnn j10, rid_2cs", "jldb j10, j1, 0", "jstb j10, j3, 0", "jldi j10, 1", "jadd j1, j1, j10", "jadd j3, j3, j10", "jjmp rid_2cl")
++        o("rid_2cs:")
++        J("jldi j10, 32", "jstb j10, j3, 0", "jldi j10, 1", "jadd j3, j3, j10"); igs("j3", IDEA_W); J("jjmp rid_2")
++        o("rid_2e:")
++        ig("j1", IDEA_BP); gs("j1", BP); ig("j1", IDEA_BE); gs("j1", BE)
++        ig("j0", IDEA_W); ig("j1", IDEA_A); J("jsub j0, j0, j1", "jjz j0, rid_r", "jldi j10, 1", "jsub j0, j0, j10")
++        o("rid_r:")
++        J("jret")
+         o("hs_word:                        ; the next word at BP (before BE) -> j0 = its letters (0: none left), j4 its print,")
+         o("                                ; j8 the print of its stem. Uses j1-j3, j5-j12")
+         gl("j1", BP); gl("j2", BE)
+@@ -9455,7 +9570,7 @@ def make(g, ST, free):
+         J("jret")
+         o("r_un_libro:                     ; ONE BOOK AT A TIME, TURNED BY HER (see the top of gen_leer.py)")
+         text(ULTU, b"turno")
+-        for k, h in enumerate(HEART):
++        for k, h in enumerate(ON_SHELF):
+             text(ULHB + 32 * k, h)
+         li("j11", B + ULTU); J("jldi j12, 5", "jcall r_open"); ld("j9", "FH"); J("jjn j9, ul_ret")
+         J("jldi j10, 5"); li("j11", B + ULTB); J("jldi j12, 250", "jcall r_file"); gs("j13", ULT); J("jldi j10, 7", "jcall r_file")
+@@ -9467,7 +9582,7 @@ def make(g, ST, free):
+         J("jldb j3, j9, 8", "jldi j10, 108", "jsub j10, j3, j10", "jjnz j10, ul_wn", "jldb j3, j9, 9", "jldi j10, 105", "jsub j10, j3, j10", "jjnz j10, ul_wn",
+           "jldb j3, j9, 10", "jldi j10, 98", "jsub j10, j3, j10", "jjnz j10, ul_wn", "jldb j3, j9, 11", "jldi j10, 114", "jsub j10, j3, j10", "jjnz j10, ul_wn",
+           "jldb j3, j9, 12", "jldi j10, 111", "jsub j10, j3, j10", "jjnz j10, ul_wn")
+-        for k, h in enumerate(HEART):
++        for k, h in enumerate(ON_SHELF):
+             gl("j9", ULP); J("jldi j10, 8", "jadd j1, j9, j10", "jld j2, j9, 0"); li("j3", B + ULHB + 32 * k); J("jldi j4, %d" % len(h), "jcall ul_cmp", "jjz j0, ul_wn")
+         gl("j9", ULP); li("j2", B + ULMB); J("jldi j10, 101", "jstb j10, j2, 0", "jldi j10, 8", "jadd j1, j9, j10", "jld j3, j9, 0", "jldi j10, 1", "jadd j2, j2, j10", "jcall ul_cpy")
+         gl("j9", ULP); J("jldi j10, 8", "jadd j1, j9, j10", "jld j2, j9, 0"); li("j3", B + ULMB); J("jldi j10, 1", "jadd j4, j2, j10", "jcall ul_ren")
