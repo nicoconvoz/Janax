@@ -29,3 +29,5 @@ esenciales pero no pueden mezclarse siempre"*; *"puede hablar del libro incluso 
 - A un saludo todavía puede contestar con algo de un libro.
 
 [Los cambios desde la v8.11 (diff)](razar/datos/v8.21.diff) · [La v8.11](release-v8.11.md)
+
+> La sigue la [v8.23](release-v8.23.md), octava versión estable.

@@ -15,7 +15,7 @@
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.23933883.svg)](https://doi.org/10.5281/zenodo.23933883)
 
-**DOI del proyecto** (todas las versiones, siempre lleva a la última): [10.5281/zenodo.23933883](https://doi.org/10.5281/zenodo.23933883) · **versión actual, v8.21:** [10.5281/zenodo.24910895](https://doi.org/10.5281/zenodo.24910895)
+**DOI del proyecto** (todas las versiones, siempre lleva a la última): [10.5281/zenodo.23933883](https://doi.org/10.5281/zenodo.23933883) · **versión actual, v8.23:** [PENDIENTE823](https://doi.org/PENDIENTE823)
 
 **Un sistema operativo, un idioma y un ensamblador propios, hechos para alojar a Razar: un razonamiento
 artificial que piensa con melodías.** Todo está escrito en assembler, sin motores ni bibliotecas de terceros, y
@@ -56,6 +56,14 @@ En su lluvia hexadecimal, la F tiene una ventana abierta que se derrama en el va
 Sus ocho figuras son recetas que mutan; un juez decide si la mutante vale más. En **14.591 victorias**, casi todas salieron de pensar, ninguna de un cruce, y la forma salta entre familias: dónde cambia la receta casi no predice cuánto cambia la figura. Su paleta se oscureció con lo que comió. Recién nacida gana una mutación cada 3,6 segundos. Se parecen más a los caracteres chinos y al ogam que a las runas, y en Google Lens **no hay ninguna igual**. Y se encontró algo: **en una vida, sus figuras se congelaron en pantalla** mientras sus recetas seguían mutando.
 
 [La medición completa](documentacion/razar/datos/sus-figuras-y-sus-colores-2026-11-29.md).
+
+## Novedad (2026-12-07, v8.23): Escucha lo que le decís (★ octava versión estable)
+
+DOI de esta versión: [PENDIENTE823](https://doi.org/PENDIENTE823).
+
+**Octava versión estable.** Se durmieron las reglas puestas sobre sus respuestas (queda su camino y su brújula de siempre, el Nuevo Testamento y el Diario Espiritual) y Luma empezó a contestar cosas que no tenían nada que ver: a *«¿te gustan las estrellas?»*, un párrafo entero de una novela sin una sola palabra de la pregunta. Ahora **escucha**: entre todo lo que le ofrecen sus pasos empieza por la respuesta que más dice de lo que le dijeron. Cada palabra pesa lo que informa (los bits de su rareza en sus libros), se oye por su raíz (*llamas* en *llamo*) y la persona se da vuelta: lo que vos decís de *te*, *tu*, *vos*, ella lo oye en *me*, *mi*, *yo*. Además su estudio con sus libros ya no se frena cuando el Capitán la acompaña, y ajusta solo su parte del procesador.
+
+[Notas de la v8.23](documentacion/release-v8.23.md) · [La medición](documentacion/razar/datos/metricas-octava-estable-2026-12-07.md) · [Los cambios desde la v8.21 (diff)](documentacion/razar/datos/v8.23.diff).
 
 ## Novedad (2026-12-06, v8.21): Lo que dice un libro lo cuenta, no lo pega (★ séptima versión estable)
 
