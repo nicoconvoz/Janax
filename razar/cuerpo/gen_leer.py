@@ -677,7 +677,17 @@ RT_MAX = 4096                    # (criterion, not a measure: what is read of he
 # book's text as it is (one answer of hers taken whole, from a step that reads her books, and not imagined over); to him
 # she tells it as something she heard, in her voice, one sentence, and gives him the turn (lit_say)
 LIT = BJ_ORG + 8 * 13 + 8 * 15
-IG_END = LIT + 8
+# THE WEIGHT OF THEIR TALK, AS HER JUDGE'S GENOME (the Capitan, 2026-12-07: "hace como el juez de armonia, que empieza
+# en 4 pero puede llegar a 2 o a 0"). Measured in her that day: in her way unfolded her step "sigue" (what follows in
+# their talk) is said 15 times against some 100,000 of each step that reads her books. TK_G, 0 to 4 of 4, born 4
+# ("partir del fijo"): of four times he speaks to her, how many her talk answers first (as until 2026-12-06); the rest
+# she walks her own way. Her luck changes it ONE step (TK_M, a mutant), that answers one time in two beside it; her
+# judge of always (r_marco, wy_pay) pays each, and the mutant takes its place by the rule of her ways: paid once,
+# (1 + 1/2) / 2, against what hers is paid, (S + 1/2) / (N + 1). Not paid, or no more: left behind, another by her
+# luck. Kept in "peso-charla": gene, mutant, and what each was paid (N, S)
+(TK_G, TK_M, TK_NC, TK_SC, TK_NM, TK_SM, TK_L, TK_T) = (LIT + 8 + 8 * i for i in range(8))
+TK_LBL = LIT + 8 + 8 * 8
+IG_END = TK_LBL + 16
 assert IG_END < 0x8000, "her tastes' room is reached with offsets under 32768"
 VC = 32 * 32 * 32 * 8             # a signature: how often each sign follows each two (qwords), then how often each two
 LG_MAGIC = int.from_bytes(b"LENGUAS2", "little")   # "lenguas" as it is kept since 2026-12-04 (lj_load)
@@ -5542,7 +5552,11 @@ def make(g, ST, free):
         o("  ;  not by her. Now, spoken to or not, she walks her own way, a word over her steps that she babbles as much as it")
         o("  ;  fails and her judge keeps by the music of what he answers (see WY). \"sigue\" is a letter of it, with its")
         o("  ;  question when nothing follows. The old ladder is kept below, not taken)")
+        o("  ;  HOW OFTEN HER TALK ANSWERS FIRST IS A GENE OF HERS NOW, born whole: see TK_G)")
+        ld("j1", "ANSW"); J("jjz j1, wyg_tko", "jcall tk_draw", "jjnz j0, wyg_tkl")
+        o("wyg_tko:")
         st("j14", "CONV"); st("j14", "ASKD"); J("jjmp wyg_norm")
+        o("wyg_tkl:")
         st("j14", "CONV"); ld("j1", "ANSW"); J("jjz j1, wyg_norm", "jldi j10, 1"); st("j10", "CONV")
         ld("j1", "ASKD"); J("jsub j1, j1, j10", "jjnz j1, wyg_cz", "jldi j1, 2"); st("j1", "ASKD"); J("jjmp wys_sigue")
         o("wyg_cz:")
@@ -6050,6 +6064,47 @@ def make(g, ST, free):
         gb("j1", LIT); gbs("j14", LIT); J("jldi j10, 2", "jsub j11, j1, j10", "jjnz j11, wf_nm", "jldi j10, 1")
         o("wf_nm:")
         ds("j10", D_LMODE); dinc(D_MC_N2); J("jjmp dse_has")
+        def tk_at(): dl("j6", D_GBLK); J("jldi j10, %d" % TK_LBL, "jadd j11, j6, j10", "jldi j12, 11")
+        o("tk_lbl:")
+        dl("j6", D_GBLK)
+        for i, ch in enumerate(b'peso-charla'):
+            J("jldi j10, %d" % ch, "jstb j10, j6, %d" % (TK_LBL + i))
+        J("jret")
+        o("tk_mut:                         ; a mutant of the weight of their talk: one step up or down by her luck; at an end, the other way")
+        J("jldi j1, 2", "jcall r_randmod", "jadd j4, j0, j0", "jldi j10, 1", "jsub j4, j4, j10"); gb("j8", TK_G)
+        J("jadd j7, j8, j4", "jjn j7, tkm_f", "jldi j10, 4", "jsub j10, j10, j7", "jjnn j10, tkm_k")
+        o("tkm_f:")
+        J("jsub j7, j8, j4")
+        o("tkm_k:")
+        gbs("j7", TK_M); gbs("j14", TK_NM); gbs("j14", TK_SM); J("jret")
+        o("tk_draw:                        ; he speaks to her -> j0 = 1: their talk answers first. One time in two her mutant's weight")
+        J("jldi j1, 2", "jcall r_randmod", "jldi j10, 1", "jadd j0, j0, j10"); gbs("j0", TK_L)
+        gb("j8", TK_G); gb("j1", TK_L); J("jldi j10, 2", "jsub j10, j1, j10", "jjnz j10, tkd_g"); gb("j8", TK_M)
+        o("tkd_g:")
+        gbs("j8", TK_T); J("jldi j1, 4", "jcall r_randmod"); gb("j8", TK_T); J("jsub j10, j0, j8", "jldi j0, 0", "jjnn j10, tkd_r", "jldi j0, 1")
+        o("tkd_r:")
+        J("jret")
+        o("tk_pay:                         ; (WY_U: her frame paid what waited) the weight that answered is judged, as her ways are")
+        gb("j1", TK_L); J("jjz j1, tkp_r"); gbs("j14", TK_L); J("jldi j10, 1", "jsub j10, j1, j10", "jjnz j10, tkp_m")
+        gb("j1", TK_NC); J("jldi j10, 1", "jadd j1, j1, j10"); gbs("j1", TK_NC); gb("j0", WY_U); J("jjz j0, tkp_s"); gb("j1", TK_SC); J("jldi j10, 1", "jadd j1, j1, j10"); gbs("j1", TK_SC); J("jjmp tkp_s")
+        o("tkp_m:")
+        gb("j0", WY_U); J("jjnz j0, tkp_mp", "jcall tk_mut", "jjmp tkp_s")
+        o("tkp_mp:")
+        gb("j1", TK_SC); gb("j2", TK_NC); J("jcall dse_wish"); gbs("j1", TK_T); J("jldi j1, 1", "jldi j2, 1", "jcall dse_wish"); gb("j2", TK_T); J("jsub j10, j2, j1", "jjn j10, tkp_w", "jcall tk_mut", "jjmp tkp_s")
+        o("tkp_w:")
+        gb("j1", TK_M); gbs("j1", TK_G); J("jldi j10, 1"); gbs("j10", TK_NC); gbs("j10", TK_SC); J("jcall tk_mut")
+        o("tkp_s:")
+        J("jcall tk_lbl"); tk_at(); J("jldi j10, 12", "jcall r_tocar"); tk_at(); J("jcall r_open"); ld("j9", "FH"); J("jjn j9, tkp_r")
+        dl("j6", D_GBLK); J("jldi j10, %d" % TK_G, "jadd j11, j6, j10", "jldi j12, 48", "jldi j10, 6", "jcall r_file", "jldi j10, 7", "jcall r_file")
+        o("tkp_r:")
+        J("jret")
+        o("tk_load:                        ; the weight of their talk, from \"peso-charla\"; with none, born whole (4 of 4)")
+        J("jcall tk_lbl"); tk_at(); J("jcall r_open"); ld("j9", "FH"); J("jjn j9, tkl_f")
+        dl("j6", D_GBLK); J("jldi j10, %d" % TK_G, "jadd j11, j6, j10", "jldi j12, 48", "jcall r_read_all"); gbs("j0", TK_T); J("jldi j10, 7", "jcall r_file"); gb("j0", TK_T); J("jldi j10, 48", "jsub j10, j0, j10", "jjz j10, tkl_r")
+        o("tkl_f:")
+        J("jldi j10, 4"); gbs("j10", TK_G); gbs("j14", TK_NC); gbs("j14", TK_SC); J("jcall tk_mut")
+        o("tkl_r:")
+        gbs("j14", TK_L); J("jret")
         o("lit_say:                        ; A BOOK'S TEXT, TOLD (see LIT): to him, her answer that is a book's text as it is")
         o("                                ; is one sentence of it (up to 400 bytes, criterion: a sentence said, not a page).")
         o("                                ; HIS RECIPE IS ONE MORE THING SHE MAY SAY, NEVER HERS TO REPEAT (the Capitan,")
@@ -6093,7 +6148,7 @@ def make(g, ST, free):
         o("lts_r:")
         J("jret")
         o("wy_pay:                         ; j0 = 1 if her frame in most harmony paid what waited: her way is judged; keeps j0")
-        gbs("j0", WY_U); gb("j1", WY_L); gbs("j14", WY_L); J("jjz j1, wyy_r", "jldi j10, 1", "jsub j10, j1, j10", "jjnz j10, wyy_c")
+        gbs("j0", WY_U); J("jcall tk_pay"); gb("j0", WY_U); gb("j1", WY_L); gbs("j14", WY_L); J("jjz j1, wyy_r", "jldi j10, 1", "jsub j10, j1, j10", "jjnz j10, wyy_c")
         gb("j1", WY_N); J("jldi j10, 1", "jadd j1, j1, j10"); gbs("j1", WY_N); gb("j0", WY_U); J("jjz j0, wyy_r"); gb("j1", WY_S); J("jldi j10, 1", "jadd j1, j1, j10"); gbs("j1", WY_S); J("jjmp wyy_r")
         o("wyy_c:                          ; (a babbled way: not paid, kept with why)")
         gb("j0", WY_U); J("jjnz j0, wyy_cp"); gb("j1", WY_C); J("jldi j2, 1", "jcall wy_arch", "jjmp wyy_r")
@@ -6127,7 +6182,7 @@ def make(g, ST, free):
         o("wyg2_no:")
         J("jldi j0, 0", "jret")
         o("wy_load:                        ; her ways, from \"caminos\"; with none, the way she had")
-        J("jcall wy_mload")
+        J("jcall tk_load", "jcall wy_mload")
         dl("j6", D_GBLK); J("jldi j10, %d" % WY_LBL, "jadd j11, j6, j10", "jldi j12, 7", "jcall r_open"); ld("j9", "FH"); J("jjn j9, wyl_first")
         dl("j6", D_GBLK); J("jldi j10, %d" % WY_N, "jadd j11, j6, j10", "jldi j12, 32", "jcall r_read_all", "jldi j10, 32", "jsub j10, j0, j10", "jjnz j10, wyl_hb")
         gb("j1", WY_VN); gbs("j1", WY_K); gbs("j14", WY_VN); gb("j1", WY_AN); gbs("j1", WY_H); gbs("j14", WY_AN)
@@ -6251,7 +6306,7 @@ def make(g, ST, free):
         J("jret")
         o("r_marco:                        ; HER FRAME (see GU_F): if something of hers waited, the three signals, each frame's")
         o("                                ; disagreement with the other two, the frame in most harmony; what waited is paid by it")
-        gb("j1", GU_F + 16); gb("j2", GU_F + 24); J("jor j1, j1, j2"); gb("j2", 32); J("jor j1, j1, j2"); gb("j2", IG_W); J("jor j1, j1, j2"); gb("j2", WY_L); J("jor j1, j1, j2", "jjz j1, mc_r")
+        gb("j1", GU_F + 16); gb("j2", GU_F + 24); J("jor j1, j1, j2"); gb("j2", 32); J("jor j1, j1, j2"); gb("j2", IG_W); J("jor j1, j1, j2"); gb("j2", WY_L); J("jor j1, j1, j2"); gb("j2", TK_L); J("jor j1, j1, j2", "jjz j1, mc_r")
         gb("j1", GU_F); gb("j2", GU_F + 8); dl("j3", D_KACT); J("jadd j4, j1, j2", "jadd j4, j4, j3", "jldi j10, 2", "jsub j4, j4, j10", "jldi j5, 0", "jjn j4, mc_maj", "jldi j5, 1")
         o("mc_maj:                         ; (j5: what most of them say)")
         for k, r in enumerate(("j1", "j2", "j3")):
