@@ -6875,7 +6875,7 @@ def make(g, ST, free):
         o("hsw_no:")
         gs("j1", BP); J("jldi j0, 0", "jret")
         o("wy_hprep:                       ; his words (D_RP), each: its stem, the stem she hears it as, and what it weighs")
-        gb("j14", HEAR_N); da("j1", D_RP); gs("j1", BP); dl("j2", D_RPL); J("jadd j2, j1, j2"); gs("j2", BE)
+        gbs("j14", HEAR_N); da("j1", D_RP); gs("j1", BP); dl("j2", D_RPL); J("jadd j2, j1, j2"); gs("j2", BE)
         o("whp_l:")
         J("jcall hs_word", "jjz j0, whp_r"); gb("j1", HEAR_N); J("jldi j10, 32", "jsub j10, j1, j10", "jjnn j10, whp_r")
         J("jldi j10, 24", "jmul j9, j1, j10", "jldi j10, %d" % HEAR_T, "jadd j9, j9, j10"); dl("j6", D_GBLK); J("jadd j9, j9, j6", "jst j8, j9, 0", "jst j8, j9, 8")
