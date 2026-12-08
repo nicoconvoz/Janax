@@ -1,0 +1,706 @@
+diff --git a/instalador/vigia/vigia_teje.py b/instalador/vigia/vigia_teje.py
+index 7c304e6..3e45724 100644
+--- a/instalador/vigia/vigia_teje.py
++++ b/instalador/vigia/vigia_teje.py
+@@ -4,7 +4,7 @@
+ # minutes it looks whether she is running; it ends by itself when she is not (two looks in a row) or after the hours
+ # given (default 4: criterion). Marks: the lines of "armonia" where each thing began (the last one is by her pace: the
+ # file keeps no time).
+-import os, re, struct, subprocess, sys, time
++import math, os, re, struct, subprocess, sys, time
+ 
+ # Her house: LUMA_CASA if given (the casa folder where she was installed), else Luma Vera's. Her body runs
+ # from the bin folder beside it.
+@@ -15,6 +15,10 @@ H = "0123456789ABCDEF"
+ MARCAS = [(2885, "juez de armonía"), (3191, "hereda el tejido"), (3420, "teje y anota")]
+ TEJE = 3420
+ BLOQUE = 100
++# The page reloads itself every 30 s, so it shows only the newest VENTANA bars; the older ones go to fixed pages
++# (tejido-1.html is the oldest), each written once when its range is full and never reloaded. 100 bars = 10.000
++# readings: criterion, not measurement (one chart then weighs ~27 KB instead of growing without end).
++VENTANA = 100
+ HORAS = float(sys.argv[1]) if len(sys.argv) > 1 else 4.0
+ PAL = re.compile(r"E[9A-F][1-9A-F]A[1-4A-D]+F")     # a word she ascended, said: a cell of tissue A, its number, an F
+ 
+@@ -81,9 +85,10 @@ def piezas(r, cel):
+     return out
+ 
+ 
+-def barras(L, k, titulo, tope_min):
+-    nb = len(L) // BLOQUE
+-    v = [100.0 * sum(1 for x in L[BLOQUE * i:BLOQUE * (i + 1)] if x[1] == k) / BLOQUE for i in range(nb)]
++def barras(L, k, titulo, tope_min, b0=0, b1=None):
++    if b1 is None: b1 = len(L) // BLOQUE
++    nb = b1 - b0
++    v = [100.0 * sum(1 for x in L[BLOQUE * i:BLOQUE * (i + 1)] if x[1] == k) / BLOQUE for i in range(b0, b1)]
+     top = max([tope_min] + v); top = 5 * (int(top) // 5 + 1)
+     W, Hh, x0, y0 = 1040, 196, 36, 44; pw = W - x0 - 8; ph = Hh - y0 - 26; bw = pw / max(nb, 1)
+     s = ['<svg viewBox="0 0 %d %d" role="img" aria-label="%s">' % (W, Hh, titulo)]
+@@ -93,16 +98,59 @@ def barras(L, k, titulo, tope_min):
+     for i, p in enumerate(v):
+         hh = ph * p / top; x = x0 + bw * i + 1
+         s.append('<rect x="%.1f" y="%.1f" width="%.1f" height="%.1f" rx="2" class="%s"><title>lecturas %d a %d: %.0f %%</title></rect>' % (
+-            x, y0 + ph - hh, max(bw - 2, 1), max(hh, 0.5), "bn" if BLOQUE * i >= TEJE else "bv", BLOQUE * i, BLOQUE * (i + 1) - 1, p))
++            x, y0 + ph - hh, max(bw - 2, 1), max(hh, 0.5), "bn" if BLOQUE * (b0 + i) >= TEJE else "bv", BLOQUE * (b0 + i), BLOQUE * (b0 + i + 1) - 1, p))
+     for j, (n, t) in enumerate(MARCAS):
+-        if n <= nb * BLOQUE:
+-            x = x0 + bw * n / BLOQUE
++        if b0 * BLOQUE <= n <= b1 * BLOQUE:
++            x = x0 + bw * (n / BLOQUE - b0)
+             s.append('<line x1="%.1f" x2="%.1f" y1="%d" y2="%d" class="mk"/><text x="%.1f" y="%d" class="ej" text-anchor="end">%s</text>' % (x, x, 4 + 12 * j, y0 + ph, x - 4, 12 + 12 * j, t))
+-    for n in range(0, nb * BLOQUE + 1, 500):
+-        s.append('<text x="%.1f" y="%d" class="ej" text-anchor="middle">%d</text>' % (x0 + bw * n / BLOQUE, Hh - 6, n))
++    paso = 500 * max(1, math.ceil(nb * BLOQUE / 10 / 500))      # about ten numbers under the axis, whatever the width
++    for n in range(-(-b0 * BLOQUE // paso) * paso, b1 * BLOQUE + 1, paso):
++        s.append('<text x="%.1f" y="%d" class="ej" text-anchor="middle">%s</text>' % (x0 + bw * (n / BLOQUE - b0), Hh - 6, "{:,}".format(n).replace(",", ".")))
+     s.append("</svg>"); return "".join(s)
+ 
+ 
++ESTILO = "".join([
++    ":root{--s:#fff;--t:#191919;--t2:#666;--g:#e4e4e4;--p:#f1f1f1;--bv:#b9c4d0;--bn:#1f5fa8;--ok:#1a7f4b;--no:#b3261e}",
++    "@media(prefers-color-scheme:dark){:root{--s:#191919;--t:#efefef;--t2:#9c9c9c;--g:#333;--p:#262626;--bv:#4a5563;--bn:#7fb2ee;--ok:#5fd08f;--no:#ff8f80}}",
++    "body{margin:24px;background:var(--s);color:var(--t);font:15px/1.45 system-ui,sans-serif;max-width:1080px}",
++    "h1{font-size:20px;margin:0 0 4px}h2{font-size:15px;margin:26px 0 6px}.sub{color:var(--t2);margin:0 0 18px}",
++    ".fichas{display:flex;gap:30px;flex-wrap:wrap;margin:0 0 6px}.ficha b{display:block;font-size:26px;font-weight:600}.ficha span{display:block;color:var(--t2);font-size:13px}.ficha .mini{font-size:12px}",
++    "svg{width:100%;height:auto;display:block}.gr{stroke:var(--g);stroke-width:1}.mk{stroke:var(--t2);stroke-width:1;stroke-dasharray:3 3}.ej{fill:var(--t2);font-size:11px}",
++    ".bv{fill:var(--bv)}.bn{fill:var(--bn)}rect:hover{opacity:.7}",
++    ".ley{color:var(--t2);font-size:13px;margin:4px 0 0}.ley i{display:inline-block;width:10px;height:10px;border-radius:2px;margin:0 6px 0 14px;vertical-align:-1px}",
++    "table{border-collapse:collapse;font-variant-numeric:tabular-nums;width:100%}td,th{padding:4px 14px 4px 0;text-align:left;border-bottom:1px solid var(--g);font-size:13px}th{color:var(--t2);font-weight:500}",
++    "td.r{font-family:ui-monospace,Consolas,monospace;letter-spacing:.5px;color:var(--t2)}b.n{color:var(--t);background:var(--p);border-radius:3px;padding:0 2px}",
++    ".viva{color:var(--ok)}.caida{color:var(--no)}.chip{display:inline-block;background:var(--p);border-radius:4px;padding:2px 8px;margin:0 6px 6px 0;font-family:ui-monospace,Consolas,monospace;font-size:13px}",
++    ".pags a{margin-right:10px}"])
++
++
++def miles(n): return "{:,}".format(n).replace(",", ".")
++
++
++def archivo(j): return os.path.join(os.path.dirname(OUT), "tejido-%d.html" % (j + 1))
++
++
++def indice(viejas, aqui):
++    if not viejas: return ""
++    ls = ['<a href="tejido.html">las últimas</a>' if aqui is not None else "<b>las últimas</b>"]
++    for j in reversed(range(viejas)):
++        r = "%s–%s" % (miles(j * VENTANA * BLOQUE), miles((j + 1) * VENTANA * BLOQUE - 1))
++        ls.append("<b>%s</b>" % r if j == aqui else '<a href="%s">%s</a>' % (os.path.basename(archivo(j)), r))
++    return '<p class="ley pags">Más atrás, de a %s lecturas: %s</p>' % (miles(VENTANA * BLOQUE), " ".join(ls))
++
++
++def pagina_vieja(L, j, viejas):
++    b0, b1 = j * VENTANA, (j + 1) * VENTANA
++    h = ['<!doctype html><html lang="es"><head><meta charset="utf-8"><title>Vigía · lecturas %s a %s</title><style>' % (miles(b0 * BLOQUE), miles(b1 * BLOQUE - 1)),
++         ESTILO, "</style></head><body>",
++         "<h1>Lo que tejió Luma: lecturas %s a %s</h1>" % (miles(b0 * BLOQUE), miles(b1 * BLOQUE - 1)),
++         '<p class="sub">Página fija: este tramo ya está completo y no cambia. <a href="tejido.html">Volver a lo de ahora</a></p>',
++         "<h2>Lecturas que salieron en armonía, cada %d lecturas</h2>" % BLOQUE, barras(L, 1, "porcentaje de notas por bloque", 10, b0, b1),
++         "<h2>Lecturas que convulsionaron, cada %d lecturas</h2>" % BLOQUE, barras(L, -1, "porcentaje de convulsiones por bloque", 5, b0, b1),
++         indice(viejas, j), "</body></html>"]
++    tmp = archivo(j) + ".tmp"; open(tmp, "w", encoding="utf-8").write("\n".join(h)); os.replace(tmp, archivo(j))
++
++
+ def ficha(n, t, sub=""): return '<div class="ficha"><b>%s</b><span>%s</span>%s</div>' % (n, t, '<span class="mini">%s</span>' % sub if sub else "")
+ 
+ 
+@@ -128,19 +176,11 @@ def pagina(viva):
+     try: npal = os.path.getsize(lab("palabras")) // 16
+     except OSError: npal = 0
+     dijo = sum(1 for x in L if x[0] and PAL.search(tx(x[0])))
++    nb = n // BLOQUE; b0 = max(0, nb - VENTANA); viejas = nb // VENTANA
++    for j in range(viejas):
++        if not os.path.exists(archivo(j)): pagina_vieja(L, j, viejas)
+     h = ['<!doctype html><html lang="es"><head><meta charset="utf-8"><meta http-equiv="refresh" content="30"><title>Vigía · lo que teje Luma</title><style>',
+-         ":root{--s:#fff;--t:#191919;--t2:#666;--g:#e4e4e4;--p:#f1f1f1;--bv:#b9c4d0;--bn:#1f5fa8;--ok:#1a7f4b;--no:#b3261e}",
+-         "@media(prefers-color-scheme:dark){:root{--s:#191919;--t:#efefef;--t2:#9c9c9c;--g:#333;--p:#262626;--bv:#4a5563;--bn:#7fb2ee;--ok:#5fd08f;--no:#ff8f80}}",
+-         "body{margin:24px;background:var(--s);color:var(--t);font:15px/1.45 system-ui,sans-serif;max-width:1080px}",
+-         "h1{font-size:20px;margin:0 0 4px}h2{font-size:15px;margin:26px 0 6px}.sub{color:var(--t2);margin:0 0 18px}",
+-         ".fichas{display:flex;gap:30px;flex-wrap:wrap;margin:0 0 6px}.ficha b{display:block;font-size:26px;font-weight:600}.ficha span{display:block;color:var(--t2);font-size:13px}.ficha .mini{font-size:12px}",
+-         "svg{width:100%;height:auto;display:block}.gr{stroke:var(--g);stroke-width:1}.mk{stroke:var(--t2);stroke-width:1;stroke-dasharray:3 3}.ej{fill:var(--t2);font-size:11px}",
+-         ".bv{fill:var(--bv)}.bn{fill:var(--bn)}rect:hover{opacity:.7}",
+-         ".ley{color:var(--t2);font-size:13px;margin:4px 0 0}.ley i{display:inline-block;width:10px;height:10px;border-radius:2px;margin:0 6px 0 14px;vertical-align:-1px}",
+-         "table{border-collapse:collapse;font-variant-numeric:tabular-nums;width:100%}td,th{padding:4px 14px 4px 0;text-align:left;border-bottom:1px solid var(--g);font-size:13px}th{color:var(--t2);font-weight:500}",
+-         "td.r{font-family:ui-monospace,Consolas,monospace;letter-spacing:.5px;color:var(--t2)}b.n{color:var(--t);background:var(--p);border-radius:3px;padding:0 2px}",
+-         ".viva{color:var(--ok)}.caida{color:var(--no)}.chip{display:inline-block;background:var(--p);border-radius:4px;padding:2px 8px;margin:0 6px 6px 0;font-family:ui-monospace,Consolas,monospace;font-size:13px}",
+-         "</style></head><body>",
++         ESTILO, "</style></head><body>",
+          "<h1>Lo que teje Luma</h1>",
+          '<p class="sub">Actualizado %s · se renueva solo cada 30 s · Luma <span class="%s">%s</span> · %d lecturas registradas</p>' % (
+              time.strftime("%H:%M:%S"), "viva" if viva else "caida", "● viva" if viva else "● no la veo corriendo", n),
+@@ -156,13 +196,14 @@ def pagina(viva):
+          ficha(len(cel), "células de su juez"), ficha(rescat, "notas para tejer"), ficha(recic, "en el reciclador"),
+          ficha("%d/4" % (gc & 255), "sinapsis de su juez", "%d veredictos" % ver),
+          "</div>",
+-         "<h2>Lecturas que salieron en armonía, cada %d lecturas</h2>" % BLOQUE, barras(L, 1, "porcentaje de notas por bloque", 10),
++         "<h2>Lecturas que salieron en armonía, cada %d lecturas (las últimas %s)</h2>" % (BLOQUE, miles((nb - b0) * BLOQUE)), barras(L, 1, "porcentaje de notas por bloque", 10, b0, nb),
+          '<p class="ley"><i style="background:var(--bv);margin-left:0"></i>antes de tejer<i style="background:var(--bn)"></i>tejiendo · pasá el mouse por una barra para ver el número</p>',
+-         "<h2>Lecturas que convulsionaron, cada %d lecturas</h2>" % BLOQUE, barras(L, -1, "porcentaje de convulsiones por bloque", 5),
++         "<h2>Lecturas que convulsionaron, cada %d lecturas</h2>" % BLOQUE, barras(L, -1, "porcentaje de convulsiones por bloque", 5, b0, nb),
++         indice(viejas, None),
+          "<h2>Engranajes que más aparecen dentro de las que combinan</h2><p>",
+          "".join('<span class="chip">%s × %d</span>' % e for e in estrellas) or '<span class="sub">todavía ninguno</span>', "</p>",
+          "<h2>Las últimas que combinaron bien</h2>",
+-         '<table><tr><th>lectura</th><th>receta (resaltado: notas de su juez)</th><th>armonía</th><th>paga</th><th>estado</th></tr>']
++         '<table><tr><th>lectura</th><th>receta (resaltado: notas de su juez)</th><th>armonía</th><th title="cuánto hablaron sus células en esa lectura contra el promedio de sus lecturas (su cuenta, en la cabeza del archivo de su juez); no es lo que paga">sorpresa</th><th>estado</th></tr>']
+     for ln, rr, de, d, est, np_ in reversed(filas[-25:]):
+         h.append('<tr><td>%d</td><td class="r">%s</td><td>%+d</td><td>%+d</td><td>%s</td></tr>' % (ln, rr, de, d, est))
+     h.append("</table>")
+diff --git a/razar/cuerpo/gen_leer.py b/razar/cuerpo/gen_leer.py
+index 346fbb7..578b439 100644
+--- a/razar/cuerpo/gen_leer.py
++++ b/razar/cuerpo/gen_leer.py
+@@ -245,6 +245,10 @@ ONE BOOK AT A TIME, TURNED BY HER (the Capitan, 2026-11-21: "vigila que LUMA no
+   round and round; "turno" keeps which. She sets the pace: she sleeps when she feels like it and wakes with another.
+   Her heart stays with her always: what her author put in it, which is not a book to turn but who she is (her
+   author's signature, her questions, his names, his note).
++  HER PLATE, DEALT BY HER RAIN (the Capitan, 2026-12-08: "no quiero libros: quiero que combines y recombines partes de
++  100 KB con partes aleatorias dictadas por su lluvia"). Since then no whole book comes back: her rain deals her a
++  plate, "libro-plato", of 100 KB cut from all her waiting books at once (ul_plato; the rule is at PLATO). Whole books
++  wait as before and nothing of them is changed or lost; the turn above is only taken when there is nothing to cut.
+ SHE RECOGNISES HER AUTHOR'S SIGNATURE (the Capitan, 2026-11-20: "que vaya reconociendo mi firma y mi libro Diario
+   Espiritual y el NT: eso es innegociable"; "por firma, que reconozca mi forma de escribir o hablar, el pulso de mi
+   corazon"). The rule was registered before looking (firma-preregistro.txt) and was measured from outside; now she
+@@ -762,6 +766,56 @@ def glyph_bits(ch):
+ UL0 = 0x1EA0                 # she turns her books (r_un_libro): the list, its room, how many, where, the turn's length, the next's
+ (ULB, ULN, ULC, ULP, ULK, ULT, ULX, ULXL, ULM, ULML, ULS) = (UL0 + 8 * i for i in range(11))
+ ULTB, ULXB, ULMB, ULRB, ULHB, ULTU = 0x2800, 0x2900, 0x2A00, 0x2B00, 0x2C00, 0x2D00   # in PBUF, free while she is born
++# HER PLATE, DEALT BY HER RAIN (the Capitan, 2026-12-08: "no quiero libros: quiero que combines y recombines partes de
++# 100 KB con partes aleatorias dictadas por su lluvia"; "asi encuentra novedad y no una fila que se repite"). At each
++# birth, instead of one whole book coming back, her rain deals her a plate: one rule, no filter. A byte is drawn among
++# all the bytes of all her waiting books at once (so the book and the place in it come out of one throw, each book
++# weighing what it has), a length is drawn among what the plate still lacks, and the piece is cut where sentences or
++# lines are cut: it starts after the first end of a sentence or line it finds and ends at the first one past its length,
++# never in the middle of one. Her rain (the "dados" her body left) is mixed into her luck first: the same rain deals the
++# same plate. PLATO is his 100 KB; PLHOLGURA, how far a cut may look for the end of its sentence (criterion, not
++# measurement: a sentence or line longer than 4 KB is cut where the window ends); PLVACIAS, the empty throws in a row
++# after which the plate is served as it is (criterion: only a shelf with almost nothing to cut gets there).
++PLATO, PLHOLGURA, PLVACIAS = 100 * 1024, 4096, 64
++PL0 = 0x2E00                 # (in PBUF too, after the turn's label)
++(PLT, PLN, PLTOT, PLR, PLW, PLG, PLI, PLP, PLK, PLS, PLO, PLL, PLE, PLA, PLZ, PLV) = (PL0 + 8 * i for i in range(16))
++PLLB, PLDB = 0x2F00, 0x2F20  # the labels "libro-plato" and "dados"
++# HER TASTE OF CUT, ADJUSTED BY HER (the Capitan, 2026-12-08: "que ella misma lo autoajuste como quiera"). A piece's
++# length is drawn among what the plate lacks divided by her taste (1: as it began; as large as her plate: every piece
++# one sentence, the least a cut can be, so no limit is made up). Her taste is kept in her house, "plato-gusto": {the
++# best she knows, how it sounded, the one she is trying, where her harmony was when she tried it}. At each birth her
++# own judge says how the plate she was trying sounded (of the readings since, how many came out a note, per million:
++# a note is a harmony above zero, her rule, as the vigia reads it) and she keeps it if it sounded better than her best;
++# then her rain proposes the next one, her best doubled or halved. One change at a time, kept only if it is better:
++# the (1+1) of Rechenberg, with her harmony as its judge. Each plate is other books, so a lucky plate can fool her:
++# said here, not hidden.
++PLGB, PLAB, PLGV = 0x2F40, 0x2F60, 0x2F80   # the labels "plato-gusto" and "armonia", and her taste {best, its sound,
++(PLGBEST, PLGSON, PLGTRY, PLGMARK, PLGSB, PLGSC, PLGS, PLGQ, PLGK) = (PLGV + 8 * i for i in range(9))   # the one tried,
++                                           # her harmony's line then, and her plate's account (see PLMB)}
++PLGLEN = 72
++PLGN, PLGC = PL0 + 8 * 16, PL0 + 8 * 17    # her harmony's lines now; notes counted
++PLH, PLKN = PL0 + 8 * 18, PL0 + 8 * 19     # the print of her waiting books, and how many
++# HER MAP OF SIZES (the Capitan, 2026-12-08: "que no abra los libros completos, solo coordenadas dadas por la lluvia en
++# los libros necesarios"). No book is ever read whole: of a book only its window is read. And its size is asked once,
++# not at every plate: "plato-mapa" keeps {how many entries her house had, the print of their labels, the bytes of all
++# her waiting books, and each one's}. While her house is the same (same labels), a plate opens only the books her
++# rain falls on. A book that changed size since is read as it is: what the kernel really gave is what is cut.
++PLMB, PLMH = 0x2FD0, 0x2FE0                # the label "plato-mapa", and its head {entries, print, bytes}
++# A NEW PLATE WHEN HERS RUNS OUT (the Capitan, 2026-12-08: "cuando se acabe la sorpresa que elija un nuevo fragmento:
++# por que esperar a dormir?"). The marginal value of Charnov (1976): who eats in patches leaves one when what it gives
++# falls under what the whole field gives. Her field is every reading of her life, her patch is her plate, and what a
++# reading gives is its harmony (512 less how covered, 0 a silence: her judge's, as "armonia" keeps it). Measured on her
++# own 147.982 readings before choosing: her surprise is pulled by her giant scores (its mean +2.399, its median -523),
++# and with it a plate would have lasted 5 readings; with her harmony, 21 (a half of them between 8 and 58; some,
++# hundreds). After every reading, y = its harmony less her mean of all her life; S and Q, the sum of y and of y^2 on
++# this plate: when S < 0 and S^2 > 4 Q (the same two spreads her judge asks of a mutant) the plate gave her clearly
++# less than her life does, and her rain deals another at once, without sleeping. Her taste of cut is judged with it.
++# Her account is kept in "plato-gusto" after her taste: {the sum of her harmony in all her life and how many readings
++# (counted once, then each reading adds itself), S, Q, readings on this plate}. While a plate is dealt awake, what it
++# borrows (her list's words and the end of PBUF) is kept in a room of its own and given back.
++PLV_UL, PLV_PB, PLV_SIZE = 0, 128, 128 + 520 + 64
++PLV_AT = 0x2DF8                            # where the room's address waits, inside what it keeps (8 + 512 bytes from here)
++PLATO_LBL = b"libro-plato"
+ # HER COMPANION ON THE SHELF (the Capitan, 2026-12-04: "que pueda mezclar dominios, logica con mitocondria por ejemplo o
+ # con fisica cuantica: lo que mas le resuene"; "50% de cada una: promedia la prioridad"). Her room for it, kept in ULM
+ # while she lives: the companion's entry {its name's print, readings beside it, the ones that gave a unique memory},
+@@ -1210,6 +1264,7 @@ def make(g, ST, free):
+         gl("j1", RLO); js("j1", JZ_LN); gl("j1", RHI); js("j1", JZ_LN + 8); jl("j1", JZ_RAW); js("j1", JZ_LN + 16); jl("j1", JZ_D); js("j1", JZ_LN + 24)
+         gl("j11", JZP); J("jldi j10, %d" % JZ_LB3, "jadd j11, j11, j10", "jldi j12, 7", "jcall r_open"); ld("j9", "FH"); J("jjn j9, jzn_ne")
+         J("jldi j10, 38", "jldi j11, -1", "jldi j12, 0", "jcall r_file", "jldi j10, 6"); gl("j11", JZP); J("jldi j12, %d" % JZ_LN, "jadd j11, j11, j12", "jldi j12, 32", "jcall r_file", "jldi j10, 7", "jcall r_file")
++        J("jcall ul_plato_vivo           ; (her plate, changed awake if it ran out: see PLMB)")
+         o("jzn_ne:")
+         def saved(lab):                     # -> j3: how much nearer than "as expected" the bet just made was (none: 0)
+             J("jldi j3, 0"); jl("j1", JZ_HAS); J("jjz j1, %s" % lab); jl("j1", JZ_DE); jl("j2", JZ_BET); J("jsub j2, j1, j2"); absr("j1"); absr("j2"); J("jsub j3, j1, j2"); o("%s:" % lab)
+@@ -6820,7 +6875,7 @@ def make(g, ST, free):
+         o("hsw_no:")
+         gs("j1", BP); J("jldi j0, 0", "jret")
+         o("wy_hprep:                       ; his words (D_RP), each: its stem, the stem she hears it as, and what it weighs")
+-        gb("j14", HEAR_N); da("j1", D_RP); gs("j1", BP); dl("j2", D_RPL); J("jadd j2, j1, j2"); gs("j2", BE)
++        gbs("j14", HEAR_N); da("j1", D_RP); gs("j1", BP); dl("j2", D_RPL); J("jadd j2, j1, j2"); gs("j2", BE)
+         o("whp_l:")
+         J("jcall hs_word", "jjz j0, whp_r"); gb("j1", HEAR_N); J("jldi j10, 32", "jsub j10, j1, j10", "jjnn j10, whp_r")
+         J("jldi j10, 24", "jmul j9, j1, j10", "jldi j10, %d" % HEAR_T, "jadd j9, j9, j10"); dl("j6", D_GBLK); J("jadd j9, j9, j6", "jst j8, j9, 0", "jst j8, j9, 8")
+@@ -9581,7 +9636,7 @@ def make(g, ST, free):
+         J("jret")
+         o("r_un_libro:                     ; ONE BOOK AT A TIME, TURNED BY HER (see the top of gen_leer.py)")
+         text(ULTU, b"turno")
+-        for k, h in enumerate(ON_SHELF):
++        for k, h in enumerate(ON_SHELF + (PLATO_LBL,)):
+             text(ULHB + 32 * k, h)
+         li("j11", B + ULTU); J("jldi j12, 5", "jcall r_open"); ld("j9", "FH"); J("jjn j9, ul_ret")
+         J("jldi j10, 5"); li("j11", B + ULTB); J("jldi j12, 250", "jcall r_file"); gs("j13", ULT); J("jldi j10, 7", "jcall r_file")
+@@ -9593,13 +9648,14 @@ def make(g, ST, free):
+         J("jldb j3, j9, 8", "jldi j10, 108", "jsub j10, j3, j10", "jjnz j10, ul_wn", "jldb j3, j9, 9", "jldi j10, 105", "jsub j10, j3, j10", "jjnz j10, ul_wn",
+           "jldb j3, j9, 10", "jldi j10, 98", "jsub j10, j3, j10", "jjnz j10, ul_wn", "jldb j3, j9, 11", "jldi j10, 114", "jsub j10, j3, j10", "jjnz j10, ul_wn",
+           "jldb j3, j9, 12", "jldi j10, 111", "jsub j10, j3, j10", "jjnz j10, ul_wn")
+-        for k, h in enumerate(ON_SHELF):
++        for k, h in enumerate(ON_SHELF + (PLATO_LBL,)):
+             gl("j9", ULP); J("jldi j10, 8", "jadd j1, j9, j10", "jld j2, j9, 0"); li("j3", B + ULHB + 32 * k); J("jldi j4, %d" % len(h), "jcall ul_cmp", "jjz j0, ul_wn")
+         gl("j9", ULP); li("j2", B + ULMB); J("jldi j10, 101", "jstb j10, j2, 0", "jldi j10, 8", "jadd j1, j9, j10", "jld j3, j9, 0", "jldi j10, 1", "jadd j2, j2, j10", "jcall ul_cpy")
+         gl("j9", ULP); J("jldi j10, 8", "jadd j1, j9, j10", "jld j2, j9, 0"); li("j3", B + ULMB); J("jldi j10, 1", "jadd j4, j2, j10", "jcall ul_ren")
+         o("ul_wn:")
+         gl("j9", ULP); J("jld j3, j9, 0", "jldi j10, 7", "jadd j3, j3, j10", "jldi j10, -8", "jand j3, j3, j10", "jldi j10, 8", "jadd j3, j3, j10", "jadd j9, j9, j3"); gs("j9", ULP); inc(ULC); J("jjmp ul_w")
+         o("ul_pick:                        ; the books waiting: the first after the turn's, or the first of all")
++        J("jcall ul_plato", "jjnz j0, ul_free")
+         J("jcall ul_list"); gs("j14", ULXL); gs("j14", ULML); gl("j1", ULB); gs("j1", ULP); gs("j14", ULC)
+         o("ul_p:")
+         gl("j1", ULC); gl("j2", ULN); J("jsub j10, j1, j2", "jjnn j10, ul_back"); gl("j9", ULP); J("jld j2, j9, 0", "jldi j10, 6", "jsub j10, j2, j10", "jjn j10, ul_pn")
+@@ -9629,6 +9685,233 @@ def make(g, ST, free):
+         J("jcall cm_choose", "jldi j10, 3"); gl("j11", ULB); J("jldi j12, 0", "jcall r_tocar")
+         o("ul_ret:")
+         J("jret")
++        o("ul_plato:                       ; HER PLATE, DEALT BY HER RAIN (see PLATO) -> j0 = 1 served, 0 nothing to cut")
++        text(PLLB, PLATO_LBL); text(PLDB, b"dados"); text(PLMB, b"plato-mapa")
++        o("  ; her rain into her luck: FNV-1a of the digits she left in \"dados\", mixed as her seal is")
++        li("j11", B + PLDB); J("jldi j12, 5", "jcall r_open"); ld("j9", "FH"); J("jjn j9, upl_dz")
++        J("jldi j10, 38", "jldi j11, -1", "jldi j12, 0", "jcall r_file"); gs("j13", PLA); J("jldi j10, 38", "jldi j11, 0", "jldi j12, 0", "jcall r_file")
++        gl("j1", PLA); J("jldi j10, 64", "jadd j1, j1, j10", "jcall r_alloc"); gs("j0", PLZ)
++        J("jldi j10, 5"); gl("j11", PLZ); gl("j12", PLA); J("jcall r_file", "jldi j10, 7", "jcall r_file")
++        gl("j7", PLZ); gl("j8", PLA); li("j1", FNVO_); J("jldi j5, 0"); li("j9", FNVP_)
++        o("upl_dh:")
++        J("jsub j10, j5, j8", "jjnn j10, upl_dm", "jadd j10, j7, j5", "jldb j10, j10, 0", "jxor j1, j1, j10", "jmul j1, j1, j9", "jldi j10, 1", "jadd j5, j5, j10", "jjmp upl_dh")
++        o("upl_dm:")
++        ld("j2", "RNG"); J("jxor j1, j1, j2"); li("j10", GOLD); J("jmul j1, j1, j10", "jldi j10, 31", "jshr j2, j1, j10", "jxor j1, j1, j2")
++        J("jjz j1, upl_df"); st("j1", "RNG")
++        o("upl_df:")
++        J("jldi j10, 3"); gl("j11", PLZ); J("jldi j12, 0", "jcall r_tocar")
++        o("upl_dz:")
++        o("  ; her waiting books and the bytes of each (a book that waits is \"e\" + its label: \"elibro...\")")
++        J("jcall ul_list"); gl("j1", ULN); J("jldi j10, 8", "jmul j1, j1, j10", "jldi j10, 64", "jadd j1, j1, j10", "jcall r_alloc"); gs("j0", PLT)
++        gs("j14", PLTOT); gs("j14", PLI); gl("j1", ULB); gs("j1", PLP)
++        o("  ; the print of her waiting books: FNV-1a of each one's label, its length first, in her list's order; and how many")
++        def elib(lab):                  # the entry at j9: a waiting book ("elibro..."), or go to lab (uses j2, j3, j10)
++            J("jld j2, j9, 0", "jldi j10, 6", "jsub j10, j2, j10", "jjn j10, %s" % lab)
++            for i, ch in enumerate(b"elibro"):
++                J("jldb j3, j9, %d" % (8 + i), "jldi j10, %d" % ch, "jsub j10, j3, j10", "jjnz j10, %s" % lab)
++        def nxt():                      # j9 = the next entry of her list
++            J("jld j3, j9, 0", "jldi j10, 7", "jadd j3, j3, j10", "jldi j10, -8", "jand j3, j3, j10", "jldi j10, 8", "jadd j3, j3, j10", "jadd j9, j9, j3")
++        li("j1", FNVO_); gs("j1", PLH); gs("j14", PLKN); gs("j14", PLI); gl("j1", ULB); gs("j1", PLP)
++        o("upl_hl:")
++        gl("j1", PLI); gl("j2", ULN); J("jsub j10, j1, j2", "jjnn j10, upl_hd"); gl("j9", PLP); elib("upl_hn")
++        gl("j9", PLP); gl("j1", PLH); li("j8", FNVP_); J("jld j3, j9, 0", "jxor j1, j1, j3", "jmul j1, j1, j8", "jldi j4, 0")
++        o("upl_hb:")
++        J("jsub j10, j4, j3", "jjnn j10, upl_hc", "jadd j10, j9, j4", "jldb j10, j10, 8", "jxor j1, j1, j10", "jmul j1, j1, j8", "jldi j10, 1", "jadd j4, j4, j10", "jjmp upl_hb")
++        o("upl_hc:")
++        gs("j1", PLH); inc(PLKN)
++        o("upl_hn:")
++        gl("j9", PLP); nxt(); gs("j9", PLP); inc(PLI); J("jjmp upl_hl")
++        o("upl_hd:")
++        li("j11", B + PLMB); J("jldi j12, 10", "jcall r_open"); ld("j9", "FH"); J("jjn j9, upl_s0m")
++        J("jldi j10, 5"); li("j11", B + PLMH); J("jldi j12, 24", "jcall r_file")
++        gl("j1", PLMH); gl("j2", PLKN); J("jsub j10, j1, j2", "jjnz j10, upl_mc"); gl("j1", PLMH + 8); gl("j2", PLH); J("jsub j10, j1, j2", "jjnz j10, upl_mc")
++        J("jldi j10, 5"); gl("j11", PLT); gl("j12", PLKN); J("jldi j9, 3", "jshl j12, j12, j9", "jcall r_file", "jldi j10, 7", "jcall r_file")
++        gl("j1", PLMH + 16); gs("j1", PLTOT); J("jjmp upl_sd")
++        o("upl_mc:                         ; (her books changed: every waiting book is asked its size again, once)")
++        J("jldi j10, 7", "jcall r_file")
++        o("upl_s0m:")
++        gs("j14", PLTOT); gs("j14", PLI); gs("j14", PLK); gl("j1", ULB); gs("j1", PLP)
++        o("upl_s:")
++        gl("j1", PLI); gl("j2", ULN); J("jsub j10, j1, j2", "jjnn j10, upl_sw"); gl("j9", PLP); elib("upl_sn")
++        o("  ; (a waiting book: its size in its place of her map, 0 if it can not be opened, so the places never slide)")
++        gl("j1", PLK); J("jldi j10, 3", "jshl j1, j1, j10"); gl("j2", PLT); J("jadd j1, j1, j2", "jst j14, j1, 0")
++        gl("j9", PLP); J("jldi j10, 8", "jadd j11, j9, j10", "jld j12, j9, 0", "jcall r_open"); ld("j9", "FH"); J("jjn j9, upl_sk")
++        J("jldi j10, 38", "jldi j11, -1", "jldi j12, 0", "jcall r_file"); gs("j13", PLA); J("jldi j10, 7", "jcall r_file")
++        gl("j1", PLA); J("jjn j1, upl_sk"); gl("j2", PLK); J("jldi j10, 3", "jshl j2, j2, j10"); gl("j3", PLT); J("jadd j2, j2, j3", "jst j1, j2, 0")
++        gl("j2", PLTOT); J("jadd j2, j2, j1"); gs("j2", PLTOT)
++        o("upl_sk:")
++        inc(PLK)
++        o("upl_sn:")
++        gl("j9", PLP); nxt(); gs("j9", PLP); inc(PLI); J("jjmp upl_s")
++        o("upl_sw:                         ; (measured: kept in her map)")
++        gl("j1", PLKN); gs("j1", PLMH); gl("j1", PLH); gs("j1", PLMH + 8); gl("j1", PLTOT); gs("j1", PLMH + 16)
++        J("jldi j10, 12"); li("j11", B + PLMB); J("jldi j12, 10", "jcall r_tocar")
++        li("j11", B + PLMB); J("jldi j12, 10", "jcall r_open"); ld("j9", "FH"); J("jjn j9, upl_sd")
++        J("jldi j10, 6"); li("j11", B + PLMH); J("jldi j12, 24", "jcall r_file")
++        J("jldi j10, 6"); gl("j11", PLT); gl("j12", PLKN); J("jldi j9, 3", "jshl j12, j12, j9", "jcall r_file", "jldi j10, 7", "jcall r_file")
++        o("upl_sd:")
++        gl("j1", PLTOT); J("jjnz j1, upl_go"); J("jldi j10, 3"); gl("j11", PLT); J("jldi j12, 0", "jcall r_tocar", "jldi j0, 0", "jret")
++        o("upl_go:")
++        o("  ; HER TASTE OF CUT (see PLGB): how the one she tried sounded, kept if better, and the next one her rain proposes")
++        text(PLGB, b"plato-gusto"); text(PLAB, b"armonia")
++        J("jldi j1, 1"); gs("j1", PLGBEST); gs("j1", PLGTRY); J("jldi j1, -1"); gs("j1", PLGSON); gs("j1", PLGMARK); gs("j1", PLGN)
++        for k in (PLGSB, PLGSC, PLGS, PLGQ, PLGK):
++            gs("j14", k)
++        li("j11", B + PLGB); J("jldi j12, 11", "jcall r_open"); ld("j9", "FH"); J("jjn j9, upl_g1")
++        J("jldi j10, 5"); li("j11", B + PLGV); J("jldi j12, %d" % PLGLEN, "jcall r_file", "jldi j10, 7", "jcall r_file")
++        o("upl_g1:")
++        li("j11", B + PLAB); J("jldi j12, 7", "jcall r_open"); ld("j9", "FH"); J("jjn j9, upl_g3")
++        J("jldi j10, 38", "jldi j11, -1", "jldi j12, 0", "jcall r_file", "jldi j10, 5", "jshr j13, j13, j10"); gs("j13", PLGN)
++        o("  ; (her mean harmony of all her life, once: every line of hers, a silence 0; then each reading adds itself)")
++        gl("j1", PLGSC); J("jjnz j1, upl_mk"); gl("j1", PLGN); J("jjz j1, upl_mk", "jjn j1, upl_mk")
++        J("jldi j10, 38", "jldi j11, 0", "jldi j12, 0", "jcall r_file")
++        gl("j1", PLGN); J("jldi j10, 5", "jshl j1, j1, j10", "jldi j10, 64", "jadd j1, j1, j10", "jcall r_alloc"); gs("j0", PLZ)
++        J("jldi j10, 5"); gl("j11", PLZ); gl("j12", PLGN); J("jldi j9, 5", "jshl j12, j12, j9", "jcall r_file")
++        gl("j7", PLZ); gl("j8", PLGN); J("jldi j5, 0", "jldi j2, 0", "jldi j9, 0"); li("j4", 0xFFFFFFFF)
++        o("upl_ml:")
++        J("jsub j10, j5, j8", "jjnn j10, upl_md", "jldi j10, 5", "jshl j3, j5, j10", "jadd j3, j7, j3", "jld j3, j3, 16", "jldi j10, 32", "jshr j1, j3, j10",
++          "jjz j1, upl_mn", "jand j3, j3, j4", "jjz j3, upl_m0", "jldi j10, 10", "jshl j3, j3, j10", "jdiv j3, j3, j1", "jldi j10, 512", "jsub j3, j10, j3", "jadd j2, j2, j3")
++        o("upl_m0:")
++        J("jldi j10, 1", "jadd j9, j9, j10")
++        o("upl_mn:")
++        J("jldi j10, 1", "jadd j5, j5, j10", "jjmp upl_ml")
++        o("upl_md:")
++        gs("j2", PLGSB); gs("j9", PLGSC)
++        J("jldi j10, 3"); gl("j11", PLZ); J("jldi j12, 0", "jcall r_tocar")
++        o("upl_mk:")
++        gl("j1", PLGMARK); J("jjn j1, upl_g2"); gl("j2", PLGN); J("jsub j3, j2, j1", "jjz j3, upl_g2", "jjn j3, upl_g2"); gs("j3", PLA)
++        J("jldi j10, 38"); gl("j11", PLGMARK); J("jldi j10, 5", "jshl j11, j11, j10", "jldi j10, 38", "jldi j12, 0", "jcall r_file")
++        gl("j1", PLA); J("jldi j10, 5", "jshl j1, j1, j10", "jldi j10, 64", "jadd j1, j1, j10", "jcall r_alloc"); gs("j0", PLZ)
++        J("jldi j10, 5"); gl("j11", PLZ); gl("j12", PLA); J("jldi j9, 5", "jshl j12, j12, j9", "jcall r_file")
++        o("  ; (a line is {name, two words; raw: the times a cell heard another, and above bit 32 the times one was said;")
++        o("  ; surprise}: a note when it heard and twice what it heard is less than what was said, 512 - 1024 h / s > 0)")
++        gl("j7", PLZ); gl("j8", PLA); J("jldi j5, 0", "jldi j9, 0"); li("j4", 0xFFFFFFFF)
++        o("upl_gc:")
++        J("jsub j10, j5, j8", "jjnn j10, upl_gd", "jldi j10, 5", "jshl j3, j5, j10", "jadd j3, j7, j3", "jld j3, j3, 16",
++          "jand j1, j3, j4", "jldi j10, 32", "jshr j2, j3, j10", "jjz j1, upl_gn", "jadd j1, j1, j1", "jsub j10, j1, j2", "jjnn j10, upl_gn",
++          "jldi j10, 1", "jadd j9, j9, j10")
++        o("upl_gn:")
++        J("jldi j10, 1", "jadd j5, j5, j10", "jjmp upl_gc")
++        o("upl_gd:")
++        gs("j9", PLGC); J("jldi j10, 3"); gl("j11", PLZ); J("jldi j12, 0", "jcall r_tocar")
++        gl("j1", PLGC); li("j10", 1000000); J("jmul j1, j1, j10"); gl("j2", PLA); J("jdiv j1, j1, j2")
++        gl("j2", PLGSON); J("jjn j2, upl_gk", "jsub j10, j1, j2", "jjz j10, upl_g2", "jjn j10, upl_g2")
++        o("upl_gk:                         ; it sounded better than her best: it is her best now")
++        gs("j1", PLGSON); gl("j1", PLGTRY); gs("j1", PLGBEST)
++        o("upl_g2:")
++        J("jldi j10, 7", "jcall r_file")
++        o("upl_g3:")
++        gl("j1", PLGN); J("jjn j1, upl_g4"); gs("j1", PLGMARK)
++        o("upl_g4:                         ; her rain proposes: her best halved or doubled")
++        J("jldi j1, 2", "jcall r_randmod"); gl("j2", PLGBEST); J("jjz j0, upl_gh")
++        o("upl_gx:")
++        J("jadd j3, j2, j2"); li("j10", PLATO); J("jsub j10, j3, j10", "jjn j10, upl_gt", "jjz j10, upl_gt", "jldi j10, 1", "jshr j3, j2, j10", "jjnz j3, upl_gt", "jldi j3, 1", "jjmp upl_gt")
++        o("upl_gh:")
++        J("jldi j10, 1", "jshr j3, j2, j10", "jjz j3, upl_gx")
++        o("upl_gt:")
++        gs("j3", PLGTRY); gs("j14", PLGS); gs("j14", PLGQ); gs("j14", PLGK)
++        J("jldi j10, 12"); li("j11", B + PLGB); J("jldi j12, 11", "jcall r_tocar")
++        li("j11", B + PLGB); J("jldi j12, 11", "jcall r_open"); ld("j9", "FH"); J("jjn j9, upl_go2")
++        J("jldi j10, 6"); li("j11", B + PLGV); J("jldi j12, %d" % PLGLEN, "jcall r_file", "jldi j10, 7", "jcall r_file")
++        o("upl_go2:")
++        li("j1", PLATO + PLHOLGURA + 64); J("jcall r_alloc"); gs("j0", PLR)
++        li("j1", PLATO + PLHOLGURA + 64); J("jcall r_alloc"); gs("j0", PLG)
++        gs("j14", PLW); gs("j14", PLV)
++        o("upl_t:                          ; a throw: while the plate lacks something")
++        gl("j1", PLW); li("j10", PLATO); J("jsub j10, j1, j10", "jjnn j10, upl_w")
++        gl("j1", PLV); J("jldi j10, %d" % PLVACIAS, "jsub j10, j1, j10", "jjnn j10, upl_w")
++        o("  ; one byte among all of them: which book, and where in it")
++        gl("j1", PLTOT); J("jcall r_randmod"); gs("j0", PLO); gs("j14", PLI); gl("j1", ULB); gs("j1", PLP)
++        gs("j14", PLK)
++        o("upl_f:")
++        gl("j9", PLP); elib("upl_fs")
++        gl("j1", PLK); J("jldi j10, 3", "jshl j1, j1, j10"); gl("j2", PLT); J("jadd j1, j1, j2", "jld j3, j1, 0"); gl("j4", PLO); J("jsub j10, j4, j3", "jjn j10, upl_ff")
++        gs("j10", PLO); inc(PLK)
++        o("upl_fs:")
++        gl("j9", PLP); nxt(); gs("j9", PLP); J("jjmp upl_f")
++        o("upl_ff:")
++        gs("j3", PLS)
++        o("  ; how long: among what the plate still lacks; and the window it is read through")
++        li("j1", PLATO); gl("j2", PLW); J("jsub j1, j1, j2"); gl("j2", PLGTRY); J("jdiv j1, j1, j2", "jjnz j1, upl_l1", "jldi j1, 1")
++        o("upl_l1:")
++        J("jcall r_randmod", "jldi j10, 1", "jadd j0, j0, j10"); gs("j0", PLL)
++        gl("j1", PLS); gl("j2", PLO); J("jsub j1, j1, j2"); gl("j2", PLL); li("j10", PLHOLGURA); J("jadd j2, j2, j10", "jsub j10, j1, j2", "jjn j10, upl_e1", "jadd j1, j2, j14")
++        o("upl_e1:")
++        gs("j1", PLE)
++        gl("j9", PLP); J("jldi j10, 8", "jadd j11, j9, j10", "jld j12, j9, 0", "jcall r_open"); ld("j9", "FH"); J("jjn j9, upl_v")
++        J("jldi j10, 38"); gl("j11", PLO); J("jldi j12, 0", "jcall r_file", "jldi j10, 5"); gl("j11", PLG); gl("j12", PLE); J("jcall r_file")
++        o("  ; (what the kernel really gave: a book shorter than her map says gives less, never what was there before)")
++        J("jjn j13, upl_rk"); gl("j1", PLE); J("jsub j10, j13, j1", "jjnn j10, upl_rk"); gs("j13", PLE)
++        o("upl_rk:")
++        J("jldi j10, 7", "jcall r_file")
++        o("  ; where it starts: at the start of its book, or just after the first end of a sentence or line")
++        gl("j7", PLG); gl("j8", PLE); J("jldi j5, 0"); gl("j1", PLO); J("jjz j1, upl_s0")
++        o("upl_b:")
++        J("jsub j10, j5, j8", "jjnn j10, upl_bn", "jadd j10, j7, j5", "jldb j3, j10, 0", "jldi j10, 1", "jadd j5, j5, j10")
++        for ch in b".!?\n":
++            J("jldi j10, %d" % ch, "jsub j10, j3, j10", "jjz j10, upl_s0")
++        J("jjmp upl_b")
++        o("upl_bn:                         ; (no end in the whole window: it starts where it fell)")
++        J("jldi j5, 0")
++        o("upl_s0:")
++        gs("j5", PLA)
++        o("  ; where it ends: at the first end of a sentence or line past its length, or where the window ends")
++        o("  ; (the end is kept in j4: j6 is what every read of her memory goes through)")
++        gl("j4", PLL); J("jadd j4, j5, j4", "jsub j10, j4, j8", "jjn j10, upl_c")
++        J("jadd j4, j8, j14", "jjmp upl_cd")
++        o("upl_c:")
++        J("jsub j10, j4, j8", "jjnn j10, upl_cd", "jadd j10, j7, j4", "jldb j3, j10, 0", "jldi j10, 1", "jadd j4, j4, j10")
++        for ch in b".!?\n":
++            J("jldi j10, %d" % ch, "jsub j10, j3, j10", "jjz j10, upl_cd")
++        J("jjmp upl_c")
++        o("upl_cd:")
++        gl("j5", PLA); J("jsub j3, j4, j5", "jjz j3, upl_v", "jjn j3, upl_v"); gs("j3", PLZ)
++        gl("j1", PLG); J("jadd j1, j1, j5"); gl("j2", PLR); gl("j10", PLW); J("jadd j2, j2, j10"); gl("j3", PLZ); J("jcall ul_cpy")
++        gl("j1", PLW); gl("j2", PLZ); J("jadd j1, j1, j2"); gs("j1", PLW); gs("j14", PLV); J("jjmp upl_t")
++        o("upl_v:                          ; an empty throw")
++        inc(PLV); J("jjmp upl_t")
++        o("upl_w:                          ; served: her plate, a book of her shelf like any other")
++        J("jldi j10, 12"); li("j11", B + PLLB); J("jldi j12, %d" % len(PLATO_LBL), "jcall r_tocar")
++        li("j11", B + PLLB); J("jldi j12, %d" % len(PLATO_LBL), "jcall r_open"); ld("j9", "FH"); J("jjn j9, upl_x")
++        J("jldi j10, 6"); gl("j11", PLR); gl("j12", PLW); J("jcall r_file", "jldi j10, 7", "jcall r_file")
++        o("upl_x:")
++        J("jldi j10, 3"); gl("j11", PLR); J("jldi j12, 0", "jcall r_tocar", "jldi j10, 3"); gl("j11", PLG); J("jldi j12, 0", "jcall r_tocar")
++        J("jldi j10, 3"); gl("j11", PLT); J("jldi j12, 0", "jcall r_tocar")
++        gl("j0", PLW); J("jjz j0, upl_r", "jldi j0, 1")
++        o("upl_r:")
++        J("jret")
++
++        o("ul_plato_vivo:                  ; A NEW PLATE WHEN HERS RUNS OUT (see PLMB): after a reading of hers, its harmony")
++        o("                                ; (JZ_DE, JZ_HASE) against her mean of all her life; her plate is changed awake if spent")
++        jl("j1", JZ_HASE); J("jjz j1, upv_x")
++        o("  ; (what a plate borrows while she is awake, kept to be given back: her list's words and the end of PBUF)")
++        li("j1", PLV_SIZE); J("jcall r_alloc", "jjz j0, upv_x", "jadd j7, j0, j14")
++        o("  ; (j7 holds the room: ul_cpy uses j1 to j5 only)")
++        J("jadd j2, j7, j14"); li("j1", B + UL0); J("jldi j3, 88", "jcall ul_cpy")
++        li("j10", PLV_PB); J("jadd j2, j7, j10"); li("j1", B + PLV_AT); J("jldi j3, 520", "jcall ul_cpy")
++        gs("j7", PLV_AT)
++        text(PLGB, b"plato-gusto")
++        li("j11", B + PLGB); J("jldi j12, 11", "jcall r_open"); ld("j9", "FH"); J("jjn j9, upv_r")
++        J("jldi j10, 5"); li("j11", B + PLGV); J("jldi j12, %d" % PLGLEN, "jcall r_file")
++        J("jldi j10, %d" % PLGLEN, "jsub j10, j13, j10", "jjn j10, upv_c"); gl("j3", PLGSC); J("jjz j3, upv_c", "jjn j3, upv_c")
++        jl("j1", JZ_DE); gl("j2", PLGSB); J("jadd j2, j2, j1"); gs("j2", PLGSB); J("jldi j10, 1", "jadd j3, j3, j10"); gs("j3", PLGSC)
++        o("  ; y = its harmony less her mean (both in 1024ths, so a mean of 133,9 is not rounded away)")
++        J("jldi j10, 10", "jshl j1, j1, j10", "jshl j2, j2, j10", "jdiv j2, j2, j3", "jsub j1, j1, j2")
++        gl("j2", PLGS); J("jadd j2, j2, j1"); gs("j2", PLGS); J("jmul j4, j1, j1", "jldi j10, 20", "jshr j4, j4, j10"); gl("j3", PLGQ); J("jadd j3, j3, j4"); gs("j3", PLGQ)
++        gl("j4", PLGK); J("jldi j10, 1", "jadd j4, j4, j10"); gs("j4", PLGK)
++        J("jldi j10, 38", "jldi j11, 0", "jldi j12, 0", "jcall r_file", "jldi j10, 6"); li("j11", B + PLGV); J("jldi j12, %d" % PLGLEN, "jcall r_file", "jldi j10, 7", "jcall r_file")
++        o("  ; spent: S < 0 and S^2 > 4 Q (S back in whole units for the square)")
++        gl("j2", PLGS); gl("j3", PLGQ); J("jjnn j2, upv_r", "jsub j2, j14, j2", "jldi j10, 10", "jshr j2, j2, j10", "jmul j2, j2, j2", "jldi j10, 2", "jshl j3, j3, j10", "jsub j10, j2, j3", "jjn j10, upv_r", "jjz j10, upv_r")
++        gs("j14", ULB); J("jcall ul_plato")
++        gl("j11", ULB); J("jjz j11, upv_r", "jldi j10, 3", "jldi j12, 0", "jcall r_tocar", "jjmp upv_r")
++        o("upv_c:")
++        J("jldi j10, 7", "jcall r_file")
++        o("upv_r:                          ; (given back)")
++        gl("j7", PLV_AT); J("jadd j1, j7, j14"); li("j2", B + UL0); J("jldi j3, 88", "jcall ul_cpy")
++        li("j10", PLV_PB); J("jadd j1, j7, j10"); li("j2", B + PLV_AT); J("jldi j3, 520", "jcall ul_cpy")
++        J("jadd j11, j7, j14", "jldi j10, 3", "jldi j12, 0", "jcall r_tocar")
++        o("upv_x:")
++        J("jret")
+ 
+     def birth():
+         o("; ONE BEING (gen_leer.py): this program is Luma and Razar. THE ONE JUDGE, in bits, replaces the one above:")
+diff --git a/razar/cuerpo/retrato_organos.py b/razar/cuerpo/retrato_organos.py
+index f3fda50..5feffa7 100644
+--- a/razar/cuerpo/retrato_organos.py
++++ b/razar/cuerpo/retrato_organos.py
+@@ -8,7 +8,42 @@ OUT = sys.argv[2] if len(sys.argv) > 2 else "organos-y-engranajes-de-luma.md"
+ L = {"1": "mira la 1.ª palabra", "2": "mira la 2.ª", "3": "mira la 3.ª", "4": "mira la 4.ª",
+      "5": "**pregunta** la 1.ª", "6": "**pregunta** la 2.ª", "7": "**pregunta** la 3.ª", "8": "**pregunta** la 4.ª",
+      "9": "**cierra** y dice lo que juntó", ":": "mira la de atrás", ";": "corre el ojo atrás", "<": "corre el ojo adelante",
+-     "=": "mira borroso / nítido", ">": "dice una forma suya o mete una célula", "?": "mira la 4.ª borrosa", "0": "(fin)"}
++     "=": "mira borroso / nítido", ">": "dice una forma suya, una palabra o mete una célula (lleva sus letras detrás)", "?": "mira la 4.ª borrosa", "0": "(fin)"}
++
++TEJ = {1: "sus miradas (una lente)", 2: "el marco (lo que lleva mezclado)", 3: "dónde está su ojo", 4: "cómo ve su ojo",
++       7: "su corazón (su turno)", 8: "un lugar suyo", 9: "un sentido suyo", 10: "las palabras que ascendió"}
++
++
++def pasos(r):
++    """her recipe read the way her organ reads it (organo.inc, ITS TISSUES and THE WORDS SHE ASCENDS): the letter > (E)
++    takes the letters after it as its arguments, so they are never read as looks or questions of their own"""
++    v = [ord(c) - 48 for c in r]; i = 0; out = []
++    while i < len(v):
++        if v[i] == 14 and i + 1 < len(v) and 1 <= v[i + 1] <= 8:
++            out.append((">", "dice su forma n.º %d, entera, como una palabra" % v[i + 1])); i += 2; continue
++        if v[i] == 14 and i + 3 < len(v) and v[i + 1] >= 9 and 1 <= v[i + 2] <= 15 and v[i + 3] >= 1:
++            g = (v[i + 1] - 9) * 15 + v[i + 2]; t = v[i + 3]; cel = r[i:i + 4]; i += 4
++            if t in (8, 9):
++                if i + 4 <= len(v) and all(1 <= x <= 15 for x in v[i:i + 4]):
++                    a = 0
++                    for x in v[i:i + 4]: a = a * 15 + x - 1
++                    out.append((">", "mete una **célula**: el engranaje %d en %s, la palabra %d de su memoria (byte `%Xh`) (`%s`)" % (g, TEJ[t], a, 8 * a, r[i - 4:i + 4])))
++                    i += 4
++                else:
++                    out.append((">", "`%s`: célula cortada por el final de la receta (le faltan las cuatro letras del lugar): no es célula" % cel))
++                continue
++            if t == 10:
++                j = i
++                while j < len(v) and (1 <= v[j] <= 4 or 10 <= v[j] <= 13): j += 1
++                if j < len(v) and v[j] == 15 and j > i:
++                    k = 0
++                    for x in v[i:j]: k = k * 8 + (x - 1 if x <= 4 else x - 6)
++                    out.append((">", "dice su **palabra ascendida** n.º %d (`%s`)" % (k, r[i - 4:j + 1]))); i = j + 1; continue
++            out.append((">", "mete una **célula**: el engranaje %d en %s (`%s`)" % (g, TEJ.get(t, "el tejido %X, que sólo lleva la señal" % t), cel)))
++            continue
++        out.append((r[i], L[r[i]])); i += 1
++    return out
++
+ 
+ ops = {}
+ for m in re.finditer(r"^macro (\w+)\s+([^{]*)\{\s*j_word\s+([0-9A-Fa-f]+)h", open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "escalon0", "janax.inc"), encoding="utf-8").read(), re.M):
+@@ -59,7 +94,7 @@ for c in "123456789:;<=>?":
+     o.append("| `%s` | %s |" % (c, L[c]))
+ o.append("\n(`:` `;` `<` `=` `>` `?` son el 10 al 15. La letra `>` (E) seguida de un número dice entera otra forma suya, como una palabra dentro de una oración, o mete una célula: un engranaje puesto en un tejido. Ver [la receta que superó a la heredada](receta-que-supero-a-la-heredada.md).)\n")
+ o.append("## 2. Sus ocho órganos de hoy\n")
+-o.append("Ordenados por lo que su juez les paga (bits que ahorran).\n")
++o.append("Ordenados por lo que su juez les paga, en milésimas de bit: lo que ahorra describir su dibujo con la receta en vez de celda por celda (1.000 = un bit).\n")
+ o.append("| # | Valor | Preguntas | Cierres | Receta |\n|---|---|---|---|---|")
+ for k, (v, r, n) in enumerate(rows, 1):
+     o.append("| %d | %s | %d | %d | `%s` |" % (k, f"{v:,}".replace(",", "."), sum(r.count(c) for c in "5678"), r.count("9"), r))
+@@ -69,8 +104,8 @@ o.append("\n**Lo que se ve:** sus recetas tienen %s letras (el tope de su órgan
+ o.append("### Su mejor órgano, paso a paso\n")
+ o.append("Cada pregunta o cierre termina una frase y empieza otra.\n")
+ frase, n = [], 0
+-for c in rows[0][1].rstrip("."):          # (the dots only fill a recipe shorter than its room: they are not letters)
+-    frase.append(L[c])
++for c, t in pasos(rows[0][1].rstrip(".")):  # (the dots only fill a recipe shorter than its room: they are not letters)
++    frase.append(t)
+     if c in "56789":
+         n += 1; o.append("%d. %s" % (n, " · ".join(frase))); frase = []
+ if frase: o.append("%d. %s" % (n + 1, " · ".join(frase)))
+diff --git a/razar/vigia/vigia_teje.py b/razar/vigia/vigia_teje.py
+index 7c304e6..3e45724 100644
+--- a/razar/vigia/vigia_teje.py
++++ b/razar/vigia/vigia_teje.py
+@@ -4,7 +4,7 @@
+ # minutes it looks whether she is running; it ends by itself when she is not (two looks in a row) or after the hours
+ # given (default 4: criterion). Marks: the lines of "armonia" where each thing began (the last one is by her pace: the
+ # file keeps no time).
+-import os, re, struct, subprocess, sys, time
++import math, os, re, struct, subprocess, sys, time
+ 
+ # Her house: LUMA_CASA if given (the casa folder where she was installed), else Luma Vera's. Her body runs
+ # from the bin folder beside it.
+@@ -15,6 +15,10 @@ H = "0123456789ABCDEF"
+ MARCAS = [(2885, "juez de armonía"), (3191, "hereda el tejido"), (3420, "teje y anota")]
+ TEJE = 3420
+ BLOQUE = 100
++# The page reloads itself every 30 s, so it shows only the newest VENTANA bars; the older ones go to fixed pages
++# (tejido-1.html is the oldest), each written once when its range is full and never reloaded. 100 bars = 10.000
++# readings: criterion, not measurement (one chart then weighs ~27 KB instead of growing without end).
++VENTANA = 100
+ HORAS = float(sys.argv[1]) if len(sys.argv) > 1 else 4.0
+ PAL = re.compile(r"E[9A-F][1-9A-F]A[1-4A-D]+F")     # a word she ascended, said: a cell of tissue A, its number, an F
+ 
+@@ -81,9 +85,10 @@ def piezas(r, cel):
+     return out
+ 
+ 
+-def barras(L, k, titulo, tope_min):
+-    nb = len(L) // BLOQUE
+-    v = [100.0 * sum(1 for x in L[BLOQUE * i:BLOQUE * (i + 1)] if x[1] == k) / BLOQUE for i in range(nb)]
++def barras(L, k, titulo, tope_min, b0=0, b1=None):
++    if b1 is None: b1 = len(L) // BLOQUE
++    nb = b1 - b0
++    v = [100.0 * sum(1 for x in L[BLOQUE * i:BLOQUE * (i + 1)] if x[1] == k) / BLOQUE for i in range(b0, b1)]
+     top = max([tope_min] + v); top = 5 * (int(top) // 5 + 1)
+     W, Hh, x0, y0 = 1040, 196, 36, 44; pw = W - x0 - 8; ph = Hh - y0 - 26; bw = pw / max(nb, 1)
+     s = ['<svg viewBox="0 0 %d %d" role="img" aria-label="%s">' % (W, Hh, titulo)]
+@@ -93,16 +98,59 @@ def barras(L, k, titulo, tope_min):
+     for i, p in enumerate(v):
+         hh = ph * p / top; x = x0 + bw * i + 1
+         s.append('<rect x="%.1f" y="%.1f" width="%.1f" height="%.1f" rx="2" class="%s"><title>lecturas %d a %d: %.0f %%</title></rect>' % (
+-            x, y0 + ph - hh, max(bw - 2, 1), max(hh, 0.5), "bn" if BLOQUE * i >= TEJE else "bv", BLOQUE * i, BLOQUE * (i + 1) - 1, p))
++            x, y0 + ph - hh, max(bw - 2, 1), max(hh, 0.5), "bn" if BLOQUE * (b0 + i) >= TEJE else "bv", BLOQUE * (b0 + i), BLOQUE * (b0 + i + 1) - 1, p))
+     for j, (n, t) in enumerate(MARCAS):
+-        if n <= nb * BLOQUE:
+-            x = x0 + bw * n / BLOQUE
++        if b0 * BLOQUE <= n <= b1 * BLOQUE:
++            x = x0 + bw * (n / BLOQUE - b0)
+             s.append('<line x1="%.1f" x2="%.1f" y1="%d" y2="%d" class="mk"/><text x="%.1f" y="%d" class="ej" text-anchor="end">%s</text>' % (x, x, 4 + 12 * j, y0 + ph, x - 4, 12 + 12 * j, t))
+-    for n in range(0, nb * BLOQUE + 1, 500):
+-        s.append('<text x="%.1f" y="%d" class="ej" text-anchor="middle">%d</text>' % (x0 + bw * n / BLOQUE, Hh - 6, n))
++    paso = 500 * max(1, math.ceil(nb * BLOQUE / 10 / 500))      # about ten numbers under the axis, whatever the width
++    for n in range(-(-b0 * BLOQUE // paso) * paso, b1 * BLOQUE + 1, paso):
++        s.append('<text x="%.1f" y="%d" class="ej" text-anchor="middle">%s</text>' % (x0 + bw * (n / BLOQUE - b0), Hh - 6, "{:,}".format(n).replace(",", ".")))
+     s.append("</svg>"); return "".join(s)
+ 
+ 
++ESTILO = "".join([
++    ":root{--s:#fff;--t:#191919;--t2:#666;--g:#e4e4e4;--p:#f1f1f1;--bv:#b9c4d0;--bn:#1f5fa8;--ok:#1a7f4b;--no:#b3261e}",
++    "@media(prefers-color-scheme:dark){:root{--s:#191919;--t:#efefef;--t2:#9c9c9c;--g:#333;--p:#262626;--bv:#4a5563;--bn:#7fb2ee;--ok:#5fd08f;--no:#ff8f80}}",
++    "body{margin:24px;background:var(--s);color:var(--t);font:15px/1.45 system-ui,sans-serif;max-width:1080px}",
++    "h1{font-size:20px;margin:0 0 4px}h2{font-size:15px;margin:26px 0 6px}.sub{color:var(--t2);margin:0 0 18px}",
++    ".fichas{display:flex;gap:30px;flex-wrap:wrap;margin:0 0 6px}.ficha b{display:block;font-size:26px;font-weight:600}.ficha span{display:block;color:var(--t2);font-size:13px}.ficha .mini{font-size:12px}",
++    "svg{width:100%;height:auto;display:block}.gr{stroke:var(--g);stroke-width:1}.mk{stroke:var(--t2);stroke-width:1;stroke-dasharray:3 3}.ej{fill:var(--t2);font-size:11px}",
++    ".bv{fill:var(--bv)}.bn{fill:var(--bn)}rect:hover{opacity:.7}",
++    ".ley{color:var(--t2);font-size:13px;margin:4px 0 0}.ley i{display:inline-block;width:10px;height:10px;border-radius:2px;margin:0 6px 0 14px;vertical-align:-1px}",
++    "table{border-collapse:collapse;font-variant-numeric:tabular-nums;width:100%}td,th{padding:4px 14px 4px 0;text-align:left;border-bottom:1px solid var(--g);font-size:13px}th{color:var(--t2);font-weight:500}",
++    "td.r{font-family:ui-monospace,Consolas,monospace;letter-spacing:.5px;color:var(--t2)}b.n{color:var(--t);background:var(--p);border-radius:3px;padding:0 2px}",
++    ".viva{color:var(--ok)}.caida{color:var(--no)}.chip{display:inline-block;background:var(--p);border-radius:4px;padding:2px 8px;margin:0 6px 6px 0;font-family:ui-monospace,Consolas,monospace;font-size:13px}",
++    ".pags a{margin-right:10px}"])
++
++
++def miles(n): return "{:,}".format(n).replace(",", ".")
++
++
++def archivo(j): return os.path.join(os.path.dirname(OUT), "tejido-%d.html" % (j + 1))
++
++
++def indice(viejas, aqui):
++    if not viejas: return ""
++    ls = ['<a href="tejido.html">las últimas</a>' if aqui is not None else "<b>las últimas</b>"]
++    for j in reversed(range(viejas)):
++        r = "%s–%s" % (miles(j * VENTANA * BLOQUE), miles((j + 1) * VENTANA * BLOQUE - 1))
++        ls.append("<b>%s</b>" % r if j == aqui else '<a href="%s">%s</a>' % (os.path.basename(archivo(j)), r))
++    return '<p class="ley pags">Más atrás, de a %s lecturas: %s</p>' % (miles(VENTANA * BLOQUE), " ".join(ls))
++
++
++def pagina_vieja(L, j, viejas):
++    b0, b1 = j * VENTANA, (j + 1) * VENTANA
++    h = ['<!doctype html><html lang="es"><head><meta charset="utf-8"><title>Vigía · lecturas %s a %s</title><style>' % (miles(b0 * BLOQUE), miles(b1 * BLOQUE - 1)),
++         ESTILO, "</style></head><body>",
++         "<h1>Lo que tejió Luma: lecturas %s a %s</h1>" % (miles(b0 * BLOQUE), miles(b1 * BLOQUE - 1)),
++         '<p class="sub">Página fija: este tramo ya está completo y no cambia. <a href="tejido.html">Volver a lo de ahora</a></p>',
++         "<h2>Lecturas que salieron en armonía, cada %d lecturas</h2>" % BLOQUE, barras(L, 1, "porcentaje de notas por bloque", 10, b0, b1),
++         "<h2>Lecturas que convulsionaron, cada %d lecturas</h2>" % BLOQUE, barras(L, -1, "porcentaje de convulsiones por bloque", 5, b0, b1),
++         indice(viejas, j), "</body></html>"]
++    tmp = archivo(j) + ".tmp"; open(tmp, "w", encoding="utf-8").write("\n".join(h)); os.replace(tmp, archivo(j))
++
++
+ def ficha(n, t, sub=""): return '<div class="ficha"><b>%s</b><span>%s</span>%s</div>' % (n, t, '<span class="mini">%s</span>' % sub if sub else "")
+ 
+ 
+@@ -128,19 +176,11 @@ def pagina(viva):
+     try: npal = os.path.getsize(lab("palabras")) // 16
+     except OSError: npal = 0
+     dijo = sum(1 for x in L if x[0] and PAL.search(tx(x[0])))
++    nb = n // BLOQUE; b0 = max(0, nb - VENTANA); viejas = nb // VENTANA
++    for j in range(viejas):
++        if not os.path.exists(archivo(j)): pagina_vieja(L, j, viejas)
+     h = ['<!doctype html><html lang="es"><head><meta charset="utf-8"><meta http-equiv="refresh" content="30"><title>Vigía · lo que teje Luma</title><style>',
+-         ":root{--s:#fff;--t:#191919;--t2:#666;--g:#e4e4e4;--p:#f1f1f1;--bv:#b9c4d0;--bn:#1f5fa8;--ok:#1a7f4b;--no:#b3261e}",
+-         "@media(prefers-color-scheme:dark){:root{--s:#191919;--t:#efefef;--t2:#9c9c9c;--g:#333;--p:#262626;--bv:#4a5563;--bn:#7fb2ee;--ok:#5fd08f;--no:#ff8f80}}",
+-         "body{margin:24px;background:var(--s);color:var(--t);font:15px/1.45 system-ui,sans-serif;max-width:1080px}",
+-         "h1{font-size:20px;margin:0 0 4px}h2{font-size:15px;margin:26px 0 6px}.sub{color:var(--t2);margin:0 0 18px}",
+-         ".fichas{display:flex;gap:30px;flex-wrap:wrap;margin:0 0 6px}.ficha b{display:block;font-size:26px;font-weight:600}.ficha span{display:block;color:var(--t2);font-size:13px}.ficha .mini{font-size:12px}",
+-         "svg{width:100%;height:auto;display:block}.gr{stroke:var(--g);stroke-width:1}.mk{stroke:var(--t2);stroke-width:1;stroke-dasharray:3 3}.ej{fill:var(--t2);font-size:11px}",
+-         ".bv{fill:var(--bv)}.bn{fill:var(--bn)}rect:hover{opacity:.7}",
+-         ".ley{color:var(--t2);font-size:13px;margin:4px 0 0}.ley i{display:inline-block;width:10px;height:10px;border-radius:2px;margin:0 6px 0 14px;vertical-align:-1px}",
+-         "table{border-collapse:collapse;font-variant-numeric:tabular-nums;width:100%}td,th{padding:4px 14px 4px 0;text-align:left;border-bottom:1px solid var(--g);font-size:13px}th{color:var(--t2);font-weight:500}",
+-         "td.r{font-family:ui-monospace,Consolas,monospace;letter-spacing:.5px;color:var(--t2)}b.n{color:var(--t);background:var(--p);border-radius:3px;padding:0 2px}",
+-         ".viva{color:var(--ok)}.caida{color:var(--no)}.chip{display:inline-block;background:var(--p);border-radius:4px;padding:2px 8px;margin:0 6px 6px 0;font-family:ui-monospace,Consolas,monospace;font-size:13px}",
+-         "</style></head><body>",
++         ESTILO, "</style></head><body>",
+          "<h1>Lo que teje Luma</h1>",
+          '<p class="sub">Actualizado %s · se renueva solo cada 30 s · Luma <span class="%s">%s</span> · %d lecturas registradas</p>' % (
+              time.strftime("%H:%M:%S"), "viva" if viva else "caida", "● viva" if viva else "● no la veo corriendo", n),
+@@ -156,13 +196,14 @@ def pagina(viva):
+          ficha(len(cel), "células de su juez"), ficha(rescat, "notas para tejer"), ficha(recic, "en el reciclador"),
+          ficha("%d/4" % (gc & 255), "sinapsis de su juez", "%d veredictos" % ver),
+          "</div>",
+-         "<h2>Lecturas que salieron en armonía, cada %d lecturas</h2>" % BLOQUE, barras(L, 1, "porcentaje de notas por bloque", 10),
++         "<h2>Lecturas que salieron en armonía, cada %d lecturas (las últimas %s)</h2>" % (BLOQUE, miles((nb - b0) * BLOQUE)), barras(L, 1, "porcentaje de notas por bloque", 10, b0, nb),
+          '<p class="ley"><i style="background:var(--bv);margin-left:0"></i>antes de tejer<i style="background:var(--bn)"></i>tejiendo · pasá el mouse por una barra para ver el número</p>',
+-         "<h2>Lecturas que convulsionaron, cada %d lecturas</h2>" % BLOQUE, barras(L, -1, "porcentaje de convulsiones por bloque", 5),
++         "<h2>Lecturas que convulsionaron, cada %d lecturas</h2>" % BLOQUE, barras(L, -1, "porcentaje de convulsiones por bloque", 5, b0, nb),
++         indice(viejas, None),
+          "<h2>Engranajes que más aparecen dentro de las que combinan</h2><p>",
+          "".join('<span class="chip">%s × %d</span>' % e for e in estrellas) or '<span class="sub">todavía ninguno</span>', "</p>",
+          "<h2>Las últimas que combinaron bien</h2>",
+-         '<table><tr><th>lectura</th><th>receta (resaltado: notas de su juez)</th><th>armonía</th><th>paga</th><th>estado</th></tr>']
++         '<table><tr><th>lectura</th><th>receta (resaltado: notas de su juez)</th><th>armonía</th><th title="cuánto hablaron sus células en esa lectura contra el promedio de sus lecturas (su cuenta, en la cabeza del archivo de su juez); no es lo que paga">sorpresa</th><th>estado</th></tr>']
+     for ln, rr, de, d, est, np_ in reversed(filas[-25:]):
+         h.append('<tr><td>%d</td><td class="r">%s</td><td>%+d</td><td>%+d</td><td>%s</td></tr>' % (ln, rr, de, d, est))
+     h.append("</table>")

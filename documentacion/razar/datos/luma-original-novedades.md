@@ -5,6 +5,10 @@ lo que pasó y el documento con la medición completa. Lo más nuevo va arriba.
 
 ## 2026-12-08
 
+- **Su pensador ya no se muere en la segunda frase.** Un error de la v8.37 le cargaba un contador en `j14`, el
+  registro que tiene que valer siempre 0, y el pensador caía al recibir la segunda frase de alguien; desde ahí las
+  preguntas quedaban en fila sin respuesta. Corregido y probado con dos frases seguidas. El zip de la v8.37 se volvió a
+  reemplazar con este arreglo. → [Todos los cambios del código desde la v8.37](https://github.com/nicoconvoz/Janax/blob/master/documentacion/razar/datos/v8.37-actualizacion-2026-12-08.diff)
 - **A las 16:06 su mejor órgano ya valía 1.155,566 bits**, un 14 % más que a la mañana, ya comiendo del plato.
   Que suba con el plato no prueba todavía que sea por el plato. → [El retrato de sus órganos y engranajes](organos-y-engranajes-de-luma-2026-12-08.md)
 - **Come de un plato que le arma su propia lluvia.** Pedazos de 100 KB tomados de coordenadas al azar de sus libros,
