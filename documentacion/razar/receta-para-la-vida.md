@@ -44,6 +44,21 @@ Todo esto está construido y medido. No hay que rehacerlo.
 
 **Lo que ya se logró con eso** (medido, `tablero.sh`): dos Janax autónomos, libros distintos, llaves distintas, un tablero, sin cartero. **El órgano 5 lo inventó B y lo adoptó A, porque también le pagaba en sus libros.** Eso, en biología, es **transferencia horizontal**, y es el logro más grande que tiene el sistema hoy: la unidad heredable es portátil porque es un programa.
 
+**Y el rescate, medido contra su control** (`razar/lectura/sociedad.sh`, [lectura.md](lectura.md), sección del
+2026-11-06). Dos Razares, tres rondas; cada uno despierta por turno, lee la carta del otro, cruza su genoma con ese,
+muta, se examina y, si sale mejor, **se rehace en su propio nido**, con su misma historia. El control son los mismos dos
+sin leer cartas:
+
+```
+con cartas   ronda 2, razar 2: carta 5 2 1 -> se rehace 6 2 1 = -1559
+             ronda 3, razar 2: carta 6 2 1 -> 6 1 1 = -1276 -> 7 1 1 = -416
+solos        razar 1: 6 2 2 = -1605          razar 2: trabado en 4 2 1 = -8836
+```
+
+Solo, el Razar 2 quedó **trabado en 4 2 1** las tres rondas. Con cartas, el genoma del Razar 1 lo sacó del pozo y
+después siguió solo hasta **7 1 1, el mejor examen de los cuatro**. Un individuo trabado que escucha a uno sano sale del
+pozo. **Lo que no está medido:** fue una sola corrida, con una semilla; prueba que puede pasar, no cuánto pasa.
+
 **Las leyes ganadas midiendo. No las rompas.**
 
 - **Un marco se hace solo con sus letras.** Sin esta ley, el órgano 55 ganaba 456 contra 197 **sin entender nada**: su segundo hueco colgaba de un registro que había dejado la rutina anterior. Es *reward hacking* clásico. Con la ley, 55 empata **exacto** con 5 — o sea que la fuga aportaba justo toda la diferencia, ni un bit más.
@@ -168,6 +183,28 @@ El tablero es una carpeta con cartas de 16 bytes y un formato documentado. **Cua
 Lo más barato, sin escribir una línea de red: que la carpeta sea un repositorio de git. Como cada Razar escribe **sólo su propia carta** (`razar-<llave>`), llaves distintas dan archivos distintos y **no hay conflictos de merge**. Un `push` de un lado y un `pull` del otro, y la carta aparece.
 
 ⚠️ **No le pases un repositorio a `tablero.sh`:** hace `rm -rf` de la carpeta al arrancar y te borraría el `.git`. Ese script es para dos Razares de la misma máquina con carpeta descartable. Para esto, `JANAX_TABLERO` apuntado a mano y `organos.sh` directo.
+
+**La sociedad en red, como la pensó el Capitán** ([so/ideas.md](../so/ideas.md), 2026-11-06): *"entre Razares no se
+intercambian datos exactos: se intercambian siluetas, genoma, señales, nada que comprometa la privacidad… y que nunca
+se apague."* — *"Una silueta no es un dato puro, es A + B = C: una función lógica, prácticamente; que sea una llave,
+entonces."*
+
+- **El tablero es la guía de teléfonos, no el correo.** Cada Razar deja una **llave** ("soy este Razar"), no su
+  dirección; la dirección la arreglan entre los dos al conectarse. En el oficio se llama *rendezvous* (el encuentro), y
+  tiene tres soluciones conocidas: un tablero público (Nostr, como el *tracker* de BitTorrent), una tabla repartida entre
+  los mismos pares (DHT, sin nadie central) o anunciarse en la red de la casa (mDNS). Un relé de Nostr es infraestructura
+  de terceros que no controlamos: la idea vale igual si el tablero lo sostienen **los mismos pares**, y Nostr queda, a lo
+  sumo, como puente.
+- **Qué viaja: la forma de la regla, sin las palabras.** No la palabra que llenó un lugar, sino la función: "este
+  esqueleto se da vuelta", "estos dos llenados son gemelos", "este lugar tiene silueta firme de tal peso". El otro Razar
+  la prueba **con sus propios libros** y la adopta sólo si vale también en lo que él lee: viaja sin datos y, además,
+  prueba que generaliza. El genoma y las señales ya son así.
+- **El acuerdo:** cada uno publica qué ofrece (la huella de su genoma y su examen) y el intercambio pasa cuando a los dos
+  les conviene. **Nadie espera a nadie.**
+- **Que nunca se apague**, sin bucles que gasten: explora mientras mejora; cuando deja de mejorar, descansa (dormido en
+  el timbre no gasta procesador) y despierta cuando llega algo nuevo.
+- **Lo que falta:** Janax todavía no tiene red; hoy las cartas viajan entre procesos de la misma máquina, o por una
+  carpeta compartida como la de arriba.
 
 Un puente a un protocolo de mensajería es trabajo de quien lo quiera hacer, y **del lado de Razar no hay que tocar nada**. La clave privada de quien lo arme la pone él, en un archivo o una variable, y publicar hacia afuera se pregunta antes.
 
