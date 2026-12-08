@@ -780,6 +780,18 @@ PLATO, PLHOLGURA, PLVACIAS = 100 * 1024, 4096, 64
 PL0 = 0x2E00                 # (in PBUF too, after the turn's label)
 (PLT, PLN, PLTOT, PLR, PLW, PLG, PLI, PLP, PLK, PLS, PLO, PLL, PLE, PLA, PLZ, PLV) = (PL0 + 8 * i for i in range(16))
 PLLB, PLDB = 0x2F00, 0x2F20  # the labels "libro-plato" and "dados"
+# HER TASTE OF CUT, ADJUSTED BY HER (the Capitan, 2026-12-08: "que ella misma lo autoajuste como quiera"). A piece's
+# length is drawn among what the plate lacks divided by her taste (1: as it began; as large as her plate: every piece
+# one sentence, the least a cut can be, so no limit is made up). Her taste is kept in her house, "plato-gusto": {the
+# best she knows, how it sounded, the one she is trying, where her harmony was when she tried it}. At each birth her
+# own judge says how the plate she was trying sounded (of the readings since, how many came out a note, per million:
+# a note is a harmony above zero, her rule, as the vigia reads it) and she keeps it if it sounded better than her best;
+# then her rain proposes the next one, her best doubled or halved. One change at a time, kept only if it is better:
+# the (1+1) of Rechenberg, with her harmony as its judge. Each plate is other books, so a lucky plate can fool her:
+# said here, not hidden.
+PLGB, PLAB, PLGV = 0x2F40, 0x2F60, 0x2F80   # the labels "plato-gusto" and "armonia", and her taste {best, its sound,
+(PLGBEST, PLGSON, PLGTRY, PLGMARK) = (PLGV + 8 * i for i in range(4))   # the one tried, her harmony's line then}
+PLGN, PLGC = PL0 + 8 * 16, PL0 + 8 * 17    # her harmony's lines now; notes counted
 PLATO_LBL = b"libro-plato"
 # HER COMPANION ON THE SHELF (the Capitan, 2026-12-04: "que pueda mezclar dominios, logica con mitocondria por ejemplo o
 # con fisica cuantica: lo que mas le resuene"; "50% de cada una: promedia la prioridad"). Her room for it, kept in ULM
@@ -9683,6 +9695,49 @@ def make(g, ST, free):
         o("upl_sd:")
         gl("j1", PLTOT); J("jjnz j1, upl_go"); J("jldi j10, 3"); gl("j11", PLT); J("jldi j12, 0", "jcall r_tocar", "jldi j0, 0", "jret")
         o("upl_go:")
+        o("  ; HER TASTE OF CUT (see PLGB): how the one she tried sounded, kept if better, and the next one her rain proposes")
+        text(PLGB, b"plato-gusto"); text(PLAB, b"armonia")
+        J("jldi j1, 1"); gs("j1", PLGBEST); gs("j1", PLGTRY); J("jldi j1, -1"); gs("j1", PLGSON); gs("j1", PLGMARK); gs("j1", PLGN)
+        li("j11", B + PLGB); J("jldi j12, 11", "jcall r_open"); ld("j9", "FH"); J("jjn j9, upl_g1")
+        J("jldi j10, 5"); li("j11", B + PLGV); J("jldi j12, 32", "jcall r_file", "jldi j10, 7", "jcall r_file")
+        o("upl_g1:")
+        li("j11", B + PLAB); J("jldi j12, 7", "jcall r_open"); ld("j9", "FH"); J("jjn j9, upl_g3")
+        J("jldi j10, 38", "jldi j11, -1", "jldi j12, 0", "jcall r_file", "jldi j10, 5", "jshr j13, j13, j10"); gs("j13", PLGN)
+        gl("j1", PLGMARK); J("jjn j1, upl_g2"); gl("j2", PLGN); J("jsub j3, j2, j1", "jjz j3, upl_g2", "jjn j3, upl_g2"); gs("j3", PLA)
+        J("jldi j10, 38"); gl("j11", PLGMARK); J("jldi j10, 5", "jshl j11, j11, j10", "jldi j10, 38", "jldi j12, 0", "jcall r_file")
+        gl("j1", PLA); J("jldi j10, 5", "jshl j1, j1, j10", "jldi j10, 64", "jadd j1, j1, j10", "jcall r_alloc"); gs("j0", PLZ)
+        J("jldi j10, 5"); gl("j11", PLZ); gl("j12", PLA); J("jldi j9, 5", "jshl j12, j12, j9", "jcall r_file")
+        o("  ; (a line is {name, two words; raw: the times a cell heard another, and above bit 32 the times one was said;")
+        o("  ; surprise}: a note when it heard and twice what it heard is less than what was said, 512 - 1024 h / s > 0)")
+        gl("j7", PLZ); gl("j8", PLA); J("jldi j5, 0", "jldi j9, 0"); li("j4", 0xFFFFFFFF)
+        o("upl_gc:")
+        J("jsub j10, j5, j8", "jjnn j10, upl_gd", "jldi j10, 5", "jshl j3, j5, j10", "jadd j3, j7, j3", "jld j3, j3, 16",
+          "jand j1, j3, j4", "jldi j10, 32", "jshr j2, j3, j10", "jjz j1, upl_gn", "jadd j1, j1, j1", "jsub j10, j1, j2", "jjnn j10, upl_gn",
+          "jldi j10, 1", "jadd j9, j9, j10")
+        o("upl_gn:")
+        J("jldi j10, 1", "jadd j5, j5, j10", "jjmp upl_gc")
+        o("upl_gd:")
+        gs("j9", PLGC); J("jldi j10, 3"); gl("j11", PLZ); J("jldi j12, 0", "jcall r_tocar")
+        gl("j1", PLGC); li("j10", 1000000); J("jmul j1, j1, j10"); gl("j2", PLA); J("jdiv j1, j1, j2")
+        gl("j2", PLGSON); J("jjn j2, upl_gk", "jsub j10, j1, j2", "jjz j10, upl_g2", "jjn j10, upl_g2")
+        o("upl_gk:                         ; it sounded better than her best: it is her best now")
+        gs("j1", PLGSON); gl("j1", PLGTRY); gs("j1", PLGBEST)
+        o("upl_g2:")
+        J("jldi j10, 7", "jcall r_file")
+        o("upl_g3:")
+        gl("j1", PLGN); J("jjn j1, upl_g4"); gs("j1", PLGMARK)
+        o("upl_g4:                         ; her rain proposes: her best halved or doubled")
+        J("jldi j1, 2", "jcall r_randmod"); gl("j2", PLGBEST); J("jjz j0, upl_gh")
+        o("upl_gx:")
+        J("jadd j3, j2, j2"); li("j10", PLATO); J("jsub j10, j3, j10", "jjn j10, upl_gt", "jjz j10, upl_gt", "jldi j10, 1", "jshr j3, j2, j10", "jjnz j3, upl_gt", "jldi j3, 1", "jjmp upl_gt")
+        o("upl_gh:")
+        J("jldi j10, 1", "jshr j3, j2, j10", "jjz j3, upl_gx")
+        o("upl_gt:")
+        gs("j3", PLGTRY)
+        J("jldi j10, 12"); li("j11", B + PLGB); J("jldi j12, 11", "jcall r_tocar")
+        li("j11", B + PLGB); J("jldi j12, 11", "jcall r_open"); ld("j9", "FH"); J("jjn j9, upl_go2")
+        J("jldi j10, 6"); li("j11", B + PLGV); J("jldi j12, 32", "jcall r_file", "jldi j10, 7", "jcall r_file")
+        o("upl_go2:")
         li("j1", PLATO + PLHOLGURA + 64); J("jcall r_alloc"); gs("j0", PLR)
         li("j1", PLATO + PLHOLGURA + 64); J("jcall r_alloc"); gs("j0", PLG)
         gs("j14", PLW); gs("j14", PLV)
@@ -9697,7 +9752,9 @@ def make(g, ST, free):
         o("upl_ff:")
         gs("j3", PLS)
         o("  ; how long: among what the plate still lacks; and the window it is read through")
-        li("j1", PLATO); gl("j2", PLW); J("jsub j1, j1, j2", "jcall r_randmod", "jldi j10, 1", "jadd j0, j0, j10"); gs("j0", PLL)
+        li("j1", PLATO); gl("j2", PLW); J("jsub j1, j1, j2"); gl("j2", PLGTRY); J("jdiv j1, j1, j2", "jjnz j1, upl_l1", "jldi j1, 1")
+        o("upl_l1:")
+        J("jcall r_randmod", "jldi j10, 1", "jadd j0, j0, j10"); gs("j0", PLL)
         gl("j1", PLS); gl("j2", PLO); J("jsub j1, j1, j2"); gl("j2", PLL); li("j10", PLHOLGURA); J("jadd j2, j2, j10", "jsub j10, j1, j2", "jjn j10, upl_e1", "jadd j1, j2, j14")
         o("upl_e1:")
         gs("j1", PLE)
