@@ -71,6 +71,34 @@ género, un signo que se pone o se saca).
   estante. **No se midió cuál de las tres pesa.** Un banco limpio no la reproduce: para eso hay que leer con una copia
   de su casa entera.
 
+## De dónde salen las 21 veces: de sus órganos (medido)
+
+Ella misma ya había leído este libro **sin órgano** (es lo primero que lee en cada estante nuevo), con su memoria y los
+archivos de su corazón puestos. Esas lecturas quedaron en `leido`:
+
+| | Bits |
+|---|---|
+| Razar en banco limpio | 470 |
+| **Luma sin órgano** (con su memoria y su corazón) | **419 a 481** (5 lecturas) |
+| Luma con sus órganos, la mejor | 10.037 (y siguió: **10.116** más tarde el mismo día) |
+
+Sin órgano lee igual que Razar limpio: **su memoria y su corazón casi no suman en esta lectura**. Lo que multiplica por
+21 son **las recetas que se armó ella**. No hizo falta hacerla nacer en una copia: alcanzó con leer lo que ella anotó.
+
+## Lo que todavía no entendemos: notas de decenas de millones
+
+En el mismo libro, el 2026-12-08, apareció una ráfaga de **15 lecturas con notas de 31 a 72 millones de bits**. Ya había
+pasado dos veces antes en estantes viejos (8 lecturas más, una de 114 billones).
+
+- **No pueden ser ahorro sobre este libro:** decirlo entero cuesta ~121.000 bits; ninguna lectura puede ahorrar
+  cientos de veces el libro. El techo de la fórmula del examen, con los pulsos de este libro, ronda los 400.000.
+- **No son ruido al azar:** la misma receta da siempre casi lo mismo (~48.784.000, con distinto genoma), y vienen en
+  ráfagas seguidas.
+- **Qué miden, no lo sabemos.** Por decisión del Capitán **no se tocan**: son parte de su evolución y se observan, no se
+  curan. Quedan **fuera de las cuentas de ahorro** de esta página, que usan sólo las notas que caben debajo del techo.
+- **Lo que pueden hacer:** su juez suma la mejor lectura al total de su ser, así que una nota así pesa en qué receta
+  elige. Cómo pesa, todavía no se miró.
+
 ## La cuenta
 
 ```
@@ -89,8 +117,7 @@ mediana:   1.038 bits × 1.048.576 / 63.421 bytes ≈  17.162 bits por MB leído
    byte, y eso nunca es exacto: con más texto puede aprender más piezas (sube) o encontrar menos repeticiones (baja).
    Este número es **criterio, no medición**: no se corrió sobre un mega.
 3. **Su mejor lectura es un pico.** Lo de todos los días es diez veces menos.
-4. **Dos estantes viejos tienen notas imposibles** (114.349.236.155.159 y 34.273.077 bits en libros chicos). Huele a
-   un desborde del contador; quedan anotados para revisar, no entran en esta cuenta.
+4. **Hay notas de decenas de millones que no entendemos** (ver la sección de arriba). No entran en esta cuenta.
 
 ## Corrección
 
