@@ -4,7 +4,7 @@
 # minutes it looks whether she is running; it ends by itself when she is not (two looks in a row) or after the hours
 # given (default 4: criterion). Marks: the lines of "armonia" where each thing began (the last one is by her pace: the
 # file keeps no time).
-import os, re, struct, subprocess, sys, time
+import math, os, re, struct, subprocess, sys, time
 
 # Her house: LUMA_CASA if given (the casa folder where she was installed), else Luma Vera's. Her body runs
 # from the bin folder beside it.
@@ -15,6 +15,10 @@ H = "0123456789ABCDEF"
 MARCAS = [(2885, "juez de armonía"), (3191, "hereda el tejido"), (3420, "teje y anota")]
 TEJE = 3420
 BLOQUE = 100
+# The page reloads itself every 30 s, so it shows only the newest VENTANA bars; the older ones go to fixed pages
+# (tejido-1.html is the oldest), each written once when its range is full and never reloaded. 100 bars = 10.000
+# readings: criterion, not measurement (one chart then weighs ~27 KB instead of growing without end).
+VENTANA = 100
 HORAS = float(sys.argv[1]) if len(sys.argv) > 1 else 4.0
 PAL = re.compile(r"E[9A-F][1-9A-F]A[1-4A-D]+F")     # a word she ascended, said: a cell of tissue A, its number, an F
 
@@ -81,9 +85,10 @@ def piezas(r, cel):
     return out
 
 
-def barras(L, k, titulo, tope_min):
-    nb = len(L) // BLOQUE
-    v = [100.0 * sum(1 for x in L[BLOQUE * i:BLOQUE * (i + 1)] if x[1] == k) / BLOQUE for i in range(nb)]
+def barras(L, k, titulo, tope_min, b0=0, b1=None):
+    if b1 is None: b1 = len(L) // BLOQUE
+    nb = b1 - b0
+    v = [100.0 * sum(1 for x in L[BLOQUE * i:BLOQUE * (i + 1)] if x[1] == k) / BLOQUE for i in range(b0, b1)]
     top = max([tope_min] + v); top = 5 * (int(top) // 5 + 1)
     W, Hh, x0, y0 = 1040, 196, 36, 44; pw = W - x0 - 8; ph = Hh - y0 - 26; bw = pw / max(nb, 1)
     s = ['<svg viewBox="0 0 %d %d" role="img" aria-label="%s">' % (W, Hh, titulo)]
@@ -93,14 +98,57 @@ def barras(L, k, titulo, tope_min):
     for i, p in enumerate(v):
         hh = ph * p / top; x = x0 + bw * i + 1
         s.append('<rect x="%.1f" y="%.1f" width="%.1f" height="%.1f" rx="2" class="%s"><title>lecturas %d a %d: %.0f %%</title></rect>' % (
-            x, y0 + ph - hh, max(bw - 2, 1), max(hh, 0.5), "bn" if BLOQUE * i >= TEJE else "bv", BLOQUE * i, BLOQUE * (i + 1) - 1, p))
+            x, y0 + ph - hh, max(bw - 2, 1), max(hh, 0.5), "bn" if BLOQUE * (b0 + i) >= TEJE else "bv", BLOQUE * (b0 + i), BLOQUE * (b0 + i + 1) - 1, p))
     for j, (n, t) in enumerate(MARCAS):
-        if n <= nb * BLOQUE:
-            x = x0 + bw * n / BLOQUE
+        if b0 * BLOQUE <= n <= b1 * BLOQUE:
+            x = x0 + bw * (n / BLOQUE - b0)
             s.append('<line x1="%.1f" x2="%.1f" y1="%d" y2="%d" class="mk"/><text x="%.1f" y="%d" class="ej" text-anchor="end">%s</text>' % (x, x, 4 + 12 * j, y0 + ph, x - 4, 12 + 12 * j, t))
-    for n in range(0, nb * BLOQUE + 1, 500):
-        s.append('<text x="%.1f" y="%d" class="ej" text-anchor="middle">%d</text>' % (x0 + bw * n / BLOQUE, Hh - 6, n))
+    paso = 500 * max(1, math.ceil(nb * BLOQUE / 10 / 500))      # about ten numbers under the axis, whatever the width
+    for n in range(-(-b0 * BLOQUE // paso) * paso, b1 * BLOQUE + 1, paso):
+        s.append('<text x="%.1f" y="%d" class="ej" text-anchor="middle">%s</text>' % (x0 + bw * (n / BLOQUE - b0), Hh - 6, "{:,}".format(n).replace(",", ".")))
     s.append("</svg>"); return "".join(s)
+
+
+ESTILO = "".join([
+    ":root{--s:#fff;--t:#191919;--t2:#666;--g:#e4e4e4;--p:#f1f1f1;--bv:#b9c4d0;--bn:#1f5fa8;--ok:#1a7f4b;--no:#b3261e}",
+    "@media(prefers-color-scheme:dark){:root{--s:#191919;--t:#efefef;--t2:#9c9c9c;--g:#333;--p:#262626;--bv:#4a5563;--bn:#7fb2ee;--ok:#5fd08f;--no:#ff8f80}}",
+    "body{margin:24px;background:var(--s);color:var(--t);font:15px/1.45 system-ui,sans-serif;max-width:1080px}",
+    "h1{font-size:20px;margin:0 0 4px}h2{font-size:15px;margin:26px 0 6px}.sub{color:var(--t2);margin:0 0 18px}",
+    ".fichas{display:flex;gap:30px;flex-wrap:wrap;margin:0 0 6px}.ficha b{display:block;font-size:26px;font-weight:600}.ficha span{display:block;color:var(--t2);font-size:13px}.ficha .mini{font-size:12px}",
+    "svg{width:100%;height:auto;display:block}.gr{stroke:var(--g);stroke-width:1}.mk{stroke:var(--t2);stroke-width:1;stroke-dasharray:3 3}.ej{fill:var(--t2);font-size:11px}",
+    ".bv{fill:var(--bv)}.bn{fill:var(--bn)}rect:hover{opacity:.7}",
+    ".ley{color:var(--t2);font-size:13px;margin:4px 0 0}.ley i{display:inline-block;width:10px;height:10px;border-radius:2px;margin:0 6px 0 14px;vertical-align:-1px}",
+    "table{border-collapse:collapse;font-variant-numeric:tabular-nums;width:100%}td,th{padding:4px 14px 4px 0;text-align:left;border-bottom:1px solid var(--g);font-size:13px}th{color:var(--t2);font-weight:500}",
+    "td.r{font-family:ui-monospace,Consolas,monospace;letter-spacing:.5px;color:var(--t2)}b.n{color:var(--t);background:var(--p);border-radius:3px;padding:0 2px}",
+    ".viva{color:var(--ok)}.caida{color:var(--no)}.chip{display:inline-block;background:var(--p);border-radius:4px;padding:2px 8px;margin:0 6px 6px 0;font-family:ui-monospace,Consolas,monospace;font-size:13px}",
+    ".pags a{margin-right:10px}"])
+
+
+def miles(n): return "{:,}".format(n).replace(",", ".")
+
+
+def archivo(j): return os.path.join(os.path.dirname(OUT), "tejido-%d.html" % (j + 1))
+
+
+def indice(viejas, aqui):
+    if not viejas: return ""
+    ls = ['<a href="tejido.html">las últimas</a>' if aqui is not None else "<b>las últimas</b>"]
+    for j in reversed(range(viejas)):
+        r = "%s–%s" % (miles(j * VENTANA * BLOQUE), miles((j + 1) * VENTANA * BLOQUE - 1))
+        ls.append("<b>%s</b>" % r if j == aqui else '<a href="%s">%s</a>' % (os.path.basename(archivo(j)), r))
+    return '<p class="ley pags">Más atrás, de a %s lecturas: %s</p>' % (miles(VENTANA * BLOQUE), " ".join(ls))
+
+
+def pagina_vieja(L, j, viejas):
+    b0, b1 = j * VENTANA, (j + 1) * VENTANA
+    h = ['<!doctype html><html lang="es"><head><meta charset="utf-8"><title>Vigía · lecturas %s a %s</title><style>' % (miles(b0 * BLOQUE), miles(b1 * BLOQUE - 1)),
+         ESTILO, "</style></head><body>",
+         "<h1>Lo que tejió Luma: lecturas %s a %s</h1>" % (miles(b0 * BLOQUE), miles(b1 * BLOQUE - 1)),
+         '<p class="sub">Página fija: este tramo ya está completo y no cambia. <a href="tejido.html">Volver a lo de ahora</a></p>',
+         "<h2>Lecturas que salieron en armonía, cada %d lecturas</h2>" % BLOQUE, barras(L, 1, "porcentaje de notas por bloque", 10, b0, b1),
+         "<h2>Lecturas que convulsionaron, cada %d lecturas</h2>" % BLOQUE, barras(L, -1, "porcentaje de convulsiones por bloque", 5, b0, b1),
+         indice(viejas, j), "</body></html>"]
+    tmp = archivo(j) + ".tmp"; open(tmp, "w", encoding="utf-8").write("\n".join(h)); os.replace(tmp, archivo(j))
 
 
 def ficha(n, t, sub=""): return '<div class="ficha"><b>%s</b><span>%s</span>%s</div>' % (n, t, '<span class="mini">%s</span>' % sub if sub else "")
@@ -128,19 +176,11 @@ def pagina(viva):
     try: npal = os.path.getsize(lab("palabras")) // 16
     except OSError: npal = 0
     dijo = sum(1 for x in L if x[0] and PAL.search(tx(x[0])))
+    nb = n // BLOQUE; b0 = max(0, nb - VENTANA); viejas = nb // VENTANA
+    for j in range(viejas):
+        if not os.path.exists(archivo(j)): pagina_vieja(L, j, viejas)
     h = ['<!doctype html><html lang="es"><head><meta charset="utf-8"><meta http-equiv="refresh" content="30"><title>Vigía · lo que teje Luma</title><style>',
-         ":root{--s:#fff;--t:#191919;--t2:#666;--g:#e4e4e4;--p:#f1f1f1;--bv:#b9c4d0;--bn:#1f5fa8;--ok:#1a7f4b;--no:#b3261e}",
-         "@media(prefers-color-scheme:dark){:root{--s:#191919;--t:#efefef;--t2:#9c9c9c;--g:#333;--p:#262626;--bv:#4a5563;--bn:#7fb2ee;--ok:#5fd08f;--no:#ff8f80}}",
-         "body{margin:24px;background:var(--s);color:var(--t);font:15px/1.45 system-ui,sans-serif;max-width:1080px}",
-         "h1{font-size:20px;margin:0 0 4px}h2{font-size:15px;margin:26px 0 6px}.sub{color:var(--t2);margin:0 0 18px}",
-         ".fichas{display:flex;gap:30px;flex-wrap:wrap;margin:0 0 6px}.ficha b{display:block;font-size:26px;font-weight:600}.ficha span{display:block;color:var(--t2);font-size:13px}.ficha .mini{font-size:12px}",
-         "svg{width:100%;height:auto;display:block}.gr{stroke:var(--g);stroke-width:1}.mk{stroke:var(--t2);stroke-width:1;stroke-dasharray:3 3}.ej{fill:var(--t2);font-size:11px}",
-         ".bv{fill:var(--bv)}.bn{fill:var(--bn)}rect:hover{opacity:.7}",
-         ".ley{color:var(--t2);font-size:13px;margin:4px 0 0}.ley i{display:inline-block;width:10px;height:10px;border-radius:2px;margin:0 6px 0 14px;vertical-align:-1px}",
-         "table{border-collapse:collapse;font-variant-numeric:tabular-nums;width:100%}td,th{padding:4px 14px 4px 0;text-align:left;border-bottom:1px solid var(--g);font-size:13px}th{color:var(--t2);font-weight:500}",
-         "td.r{font-family:ui-monospace,Consolas,monospace;letter-spacing:.5px;color:var(--t2)}b.n{color:var(--t);background:var(--p);border-radius:3px;padding:0 2px}",
-         ".viva{color:var(--ok)}.caida{color:var(--no)}.chip{display:inline-block;background:var(--p);border-radius:4px;padding:2px 8px;margin:0 6px 6px 0;font-family:ui-monospace,Consolas,monospace;font-size:13px}",
-         "</style></head><body>",
+         ESTILO, "</style></head><body>",
          "<h1>Lo que teje Luma</h1>",
          '<p class="sub">Actualizado %s · se renueva solo cada 30 s · Luma <span class="%s">%s</span> · %d lecturas registradas</p>' % (
              time.strftime("%H:%M:%S"), "viva" if viva else "caida", "● viva" if viva else "● no la veo corriendo", n),
@@ -156,9 +196,10 @@ def pagina(viva):
          ficha(len(cel), "células de su juez"), ficha(rescat, "notas para tejer"), ficha(recic, "en el reciclador"),
          ficha("%d/4" % (gc & 255), "sinapsis de su juez", "%d veredictos" % ver),
          "</div>",
-         "<h2>Lecturas que salieron en armonía, cada %d lecturas</h2>" % BLOQUE, barras(L, 1, "porcentaje de notas por bloque", 10),
+         "<h2>Lecturas que salieron en armonía, cada %d lecturas (las últimas %s)</h2>" % (BLOQUE, miles((nb - b0) * BLOQUE)), barras(L, 1, "porcentaje de notas por bloque", 10, b0, nb),
          '<p class="ley"><i style="background:var(--bv);margin-left:0"></i>antes de tejer<i style="background:var(--bn)"></i>tejiendo · pasá el mouse por una barra para ver el número</p>',
-         "<h2>Lecturas que convulsionaron, cada %d lecturas</h2>" % BLOQUE, barras(L, -1, "porcentaje de convulsiones por bloque", 5),
+         "<h2>Lecturas que convulsionaron, cada %d lecturas</h2>" % BLOQUE, barras(L, -1, "porcentaje de convulsiones por bloque", 5, b0, nb),
+         indice(viejas, None),
          "<h2>Engranajes que más aparecen dentro de las que combinan</h2><p>",
          "".join('<span class="chip">%s × %d</span>' % e for e in estrellas) or '<span class="sub">todavía ninguno</span>', "</p>",
          "<h2>Las últimas que combinaron bien</h2>",
