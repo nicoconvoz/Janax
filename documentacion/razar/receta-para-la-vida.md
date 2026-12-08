@@ -78,11 +78,18 @@ Hoy nada termina. Los órganos se reemplazan; ningún individuo se apaga. Sin es
 
 **La receta.** El mecanismo entero ya está: **34 presupuesto** le fija a un hijo cuántas instrucciones más puede remar, **35 cuánto remó** dice cuánto gastó, **19 estado** dice si sigue vivo y **33 terminar a un hijo** lo apaga. Falta la **regla**, que es una línea de política:
 
-> Un hijo que gasta su presupuesto **sin mejorar su nota** se termina, y su carta se borra del tablero.
+> Un hijo que gasta su presupuesto **sin mejorar su nota** se termina, y su carta sale del tablero.
 
 Eso es muerte por no pagar, y es honesta: no la decide un reloj arbitrario, la decide la misma moneda con la que se juzga todo lo demás.
 
-**Lo que hay que cuidar:** borrar la carta es parte de la muerte. Si la carta queda en el tablero, el muerto sigue influyendo en los vivos y tenés un fantasma que nadie puede contradecir.
+**La que muere no se borra: entra en sueño profundo hasta que llegue su nuevo despertar** (el Capitán, 2026-12-08). Morir
+es dejar de remar y dejar de influir en los vivos, no desaparecer: se guarda entera, con lo que aprendió y el motivo
+por el que se durmió, y queda esperando el día en que el mundo cambie y lo que ella es vuelva a pagar. Es la misma regla
+de la casa que rige todo lo demás: nada se descarta, y lo que hoy no sirve puede estar esperando su marco.
+
+**Lo que hay que cuidar:** sacar la carta del tablero es parte de la muerte. Si la carta queda en el tablero, el muerto
+sigue influyendo en los vivos y tenés un fantasma que nadie puede contradecir. Por eso la carta duerme con ella, fuera
+del tablero, y vuelve sólo con su despertar.
 
 **Cómo se mide:**
 
