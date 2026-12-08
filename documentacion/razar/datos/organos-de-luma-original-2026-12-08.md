@@ -22,6 +22,13 @@ Medido en su casa el 2026-12-08 a las 11:23, **sin tocarle nada**. Es la misma L
 
 **Corrección (2026-12-08).** La primera versión de esta página decía "un millón de bits" y "unos 123 KB": leía las milésimas de bit como bits. El número real es mil veces menor. El instrumento que hace estos retratos (`retrato_organos.py`) también decía "bits" y quedó corregido.
 
+**Lo que la auditoría de Yui marcó (verificado en el código).**
+
+- `M` es lo que comparte con **la una** forma que más se le parece, no con la unión de las otras siete: si una figura ya
+  está dicha entre varias, el juez la cuenta igual como nueva. Eso **puede inflar** el valor del dibujo.
+- Una forma con valor negativo se **muestra** en 0 (la forma 4), pero el total de su juez usa el valor verdadero
+  (`gen_formas.py`: *"the total keeps the true one"*).
+
 **Lo que no está probado.** Lo que se juzga es su dibujo, comparado con el de sus otras siete formas: si ellas cambian, cambia el examen. El récord es real; cuánto del salto es crecimiento propio y cuánto es el vecindario, todavía no se midió.
 
 ---

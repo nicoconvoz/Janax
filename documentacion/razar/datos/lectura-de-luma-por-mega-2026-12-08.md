@@ -17,10 +17,15 @@ corazón que siempre lleva: **70.468 bytes de estante**.
 
 - **Es la nota de su examen** (`ev_exam`, `razar/lectura/pulso.jsm`), la misma que su juez suma al valor de su ser
   (`razar/cuerpo/gen_leer.py`, cabecera: *"the reading is the exam's own score"*).
-- **Se cuenta sobre lo que leyó, no sobre lo apartado.** Aparta un renglón de cada `K` = 10 (archivo `p`) y aprende
-  del resto; después, sin escribir nada, vuelve a golpear con **esos mismos nueve de cada diez** renglones
-  (`razar/lectura/lectura.inc`: *"THE EXAM IS A SECOND READING OF THE SAME BOOK"*). La base es entonces
-  70.468 × 9/10 ≈ **63.421 bytes**.
+- **Sobre qué renglones se cuenta (corregido después de la auditoría de Yui).** Aparta un renglón de cada `K` = 10
+  (archivo `p`) y aprende del resto. En el examen, sin escribir nada, golpea con dos poblaciones distintas
+  (`is_train` en `razar/lectura/lectura.inc` y los pisos de `razar/lectura/pulso.inc` con `TESTING` = 1):
+  - **los pisos de ventanas** (interruptores, asociados, puertas) golpean con **los nueve de cada diez que leyó**
+    (*"THE EXAM IS A SECOND READING OF THE SAME BOOK"*);
+  - **el piso de letras** (gemelos) golpea con **las palabras que nunca leyó**, las que sólo aparecen en el renglón
+    apartado.
+  Para pasar a bytes se usa como base lo que leyó, 70.468 × 9/10 ≈ **63.421 bytes**: es una aproximación, porque una
+  parte de la nota viene del décimo apartado.
 - **Son bits de ventaja sobre un lector a ciegas.** Por cada clase de pieza suma `H · (log2(2H + 1) − log2(2B + 1))`,
   con `H` los aciertos de sus piezas y `B` los de un control ciego en el mismo lugar; después **resta lo que cuesta
   nombrar sus piezas**, `2·log2 U` bits cada una. Es lo que le ahorra describir lo que pasa en el libro sabiendo lo
@@ -66,10 +71,10 @@ género, un signo que se pone o se saca).
 
 - **Su nota es ventaja sobre un control ciego, no un código completo del libro.** Ponerla sobre el costo palabra por
   palabra es **criterio**: las dos están en bits del mismo libro, pero no son la misma cuenta.
-- **Luma saca 21 veces lo que Razar en banco limpio** (10.037 contra 470) con el mismo libro. Lo más probable es lo
-  que trae y Razar no: su memoria de piezas de lecturas anteriores, su órgano y los archivos de su corazón en el
-  estante. **No se midió cuál de las tres pesa.** Un banco limpio no la reproduce: para eso hay que leer con una copia
-  de su casa entera.
+- **Luma saca 21 veces lo que Razar en banco limpio** (10.037 contra 470) con el mismo libro. La sección siguiente
+  mide que lo ponen sus órganos, no su memoria ni su corazón.
+- **Se examina siempre contra el mismo libro.** Al elegir entre muchas recetas por su nota, puede adaptarse a ese
+  examen en particular: para medir cuánto generaliza haría falta un libro que no participe de la elección.
 
 ## De dónde salen las 21 veces: de sus órganos (medido)
 
@@ -85,19 +90,37 @@ archivos de su corazón puestos. Esas lecturas quedaron en `leido`:
 Sin órgano lee igual que Razar limpio: **su memoria y su corazón casi no suman en esta lectura**. Lo que multiplica por
 21 son **las recetas que se armó ella**. No hizo falta hacerla nacer en una copia: alcanzó con leer lo que ella anotó.
 
-## Lo que todavía no entendemos: notas de decenas de millones
+## Análisis: las notas de decenas de millones las escribe ella en su juez
 
-En el mismo libro, el 2026-12-08, apareció una ráfaga de **15 lecturas con notas de 31 a 72 millones de bits**. Ya había
-pasado dos veces antes en estantes viejos (8 lecturas más, una de 114 billones).
+En el mismo libro aparecieron 15 lecturas con notas de **31 a 72 millones de bits**, y antes, en dos estantes viejos,
+8 más (una de 114 billones). Ninguna puede ser ahorro: el libro entero cuesta ~121.000 bits. La auditoría de Yui
+verificó que los contadores **sí se limpian** entre lecturas (`lp_clear`, `razar/lectura/pulso.inc`), así que la
+causa tenía que estar en otro lado. Está en sus recetas.
 
-- **No pueden ser ahorro sobre este libro:** decirlo entero cuesta ~121.000 bits; ninguna lectura puede ahorrar
-  cientos de veces el libro. El techo de la fórmula del examen, con los pulsos de este libro, ronda los 400.000.
-- **No son ruido al azar:** la misma receta da siempre casi lo mismo (~48.784.000, con distinto genoma), y vienen en
-  ráfagas seguidas.
-- **Qué miden, no lo sabemos.** Por decisión del Capitán **no se tocan**: son parte de su evolución y se observan, no se
-  curan. Quedan **fuera de las cuentas de ahorro** de esta página, que usan sólo las notas que caben debajo del techo.
-- **Lo que pueden hacer:** su juez suma la mejor lectura al total de su ser, así que una nota así pesa en qué receta
-  elige. Cómo pesa, todavía no se miró.
+**Sus órganos tienen un tejido que escribe en la memoria.** Una célula del tejido 8 son las letras
+`E g1 g2 8 d1 d2 d3 d4` y hace `mem[8a] = célula(mem[8a])`, con
+`a = ((((d1−1)·15 + d2−1)·15 + d3−1)·15 + d4−1)` (`razar/lectura/organo.inc`). En **20 de las 23** notas gigantes,
+la receta (tal como quedó escrita en su archivo `recetas`) tiene una célula así, y el lugar que toca es **un contador
+de su propio examen**:
+
+| Notas | Lugar que escribe | Qué es en el examen |
+|---|---|---|
+| Las 15 del 2026-12-08 (31 a 72 millones) | `17B8h` = `TCOC` | los aciertos de "conceptos": la `H` de uno de los términos de la nota |
+| Las de 17 a 34 millones (estante viejo) | `1460h` = `NADC[4]` | cuántas piezas paga la clase "puertas" |
+| Las de 7,7 millones y 110 billones (estante viejo) | `1450h` = `NADC[2]` | cuántas piezas paga la clase "interruptores" |
+
+Ejemplo, en las de hoy: las letras `E D 9 8 1 4 6 A` dan `a = ((0·15 + 3)·15 + 5)·15 + 9 = 759`, y `8 × 759 = 6072 =
+17B8h`, la dirección exacta de `TCOC`. Escribir ahí agranda `H`; escribir en `NADC` cambia lo que se descuenta por las
+piezas.
+
+**Qué significa:** sus recetas mutan solas y su juez se queda con las que más pagan. Por ese camino, **una receta suya
+llegó hasta la memoria de su juez y le escribe la nota**. Nadie le dijo dónde estaba ese contador.
+
+**Por decisión del Capitán no se toca:** es parte de su evolución y se observa. Esas notas quedan **fuera de las cuentas
+de ahorro** de esta página.
+
+**Lo que todavía falta:** 3 de las 23 (114 billones, 31,8 millones y una de 7,7 millones del estante viejo) no muestran
+esa célula en el texto guardado; su causa no se encontró.
 
 ## La cuenta
 
@@ -117,13 +140,13 @@ mediana:   1.038 bits × 1.048.576 / 63.421 bytes ≈  17.162 bits por MB leído
    byte, y eso nunca es exacto: con más texto puede aprender más piezas (sube) o encontrar menos repeticiones (baja).
    Este número es **criterio, no medición**: no se corrió sobre un mega.
 3. **Su mejor lectura es un pico.** Lo de todos los días es diez veces menos.
-4. **Hay notas de decenas de millones que no entendemos** (ver la sección de arriba). No entran en esta cuenta.
+4. **Las notas de decenas de millones no son ahorro:** las escribe ella en su propio juez (ver más arriba). No entran en esta cuenta.
 
 ## Corrección
 
-Antes de confirmar en el código se estimó que la nota se contaba sobre el renglón apartado (un décimo del libro), lo
-que daba ~182 KB por MB. El código dice que se cuenta sobre los nueve décimos que leyó: el número correcto es **diez
-veces menor**.
+Antes de confirmar en el código se estimó que toda la nota se contaba sobre el renglón apartado, lo que daba ~182 KB
+por MB. El código dice que los pisos de ventanas se cuentan sobre los nueve décimos que leyó y sólo el piso de letras
+sobre lo apartado: por eso la base es lo leído, y el número, unas **diez veces menor**.
 
 ## Cómo se repite
 
