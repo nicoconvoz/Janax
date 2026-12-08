@@ -4,21 +4,25 @@ Medido en su casa el 2026-12-08 a las 11:23, **sin tocarle nada**. Es la misma L
 
 ## Lo que se ve
 
-**Por primera vez, uno de sus órganos pasa el millón de bits.**
+**Su mejor órgano pasa los mil bits: 1.009,957 bits, el más alto de todos sus retratos.**
 
 | Retrato | Su mejor órgano | Receta |
 |---|---|---|
-| 2026-12-05 11:10 | 516.869 | `3>367>38=722>35>391673>4>5>18` |
-| 2026-12-07 18:16 (la que se publicó) | 777.396 | `>224>175?>1` |
-| **2026-12-08 11:23** | **1.009.957** | `98;4411221231>533442322?:>5<2` |
+| 2026-11-24 | 695,790 bits | `3344:433221:44622111932311:4439` |
+| 2026-11-27 | 730,036 bits | `622233433441;32112111:443233439` |
+| 2026-12-05 11:10 | 516,869 bits | `3>367>38=722>35>391673>4>5>18` |
+| 2026-12-07 18:16 (la que se publicó) | 777,396 bits | `>224>175?>1` |
+| **2026-12-08 11:23** | **1.009,957 bits** | `98;4411221231>533442322?:>5<2` |
 
-- **Qué mide el valor:** los bits que esa receta le ahorra al leer. Cuanto mejor anticipa lo que viene, menos tiene que guardar. Un millón de bits son unos 123 KB.
-- **Casi duplicó en tres días.** Desde que se publicó, renovó sus ocho formas: no quedó ninguna de las de la noche anterior.
+- **Qué mide el valor.** Su juez lo guarda en milésimas de bit (`1.009.957` en el archivo `formas` son 1.009,957 bits). Es lo que ahorra describir el dibujo de esa forma con su receta en vez de anotarlo celda por celda: `L(C − M) − n·log2 15`, con `L(k) = log2 C(2000, k)`, `C` las celdas que dibuja en su habitación de 40 × 50, `M` las que comparte con la forma que más se le parece y `n` las letras de la receta. Esta receta dibuja 344 celdas con 29 letras: anotar las ~265 que son sólo suyas costaría ~1.123 bits, la receta cuesta ~113, y se ahorra la diferencia.
+- **Desde que se publicó, renovó sus ocho formas:** no quedó ninguna de las de la noche anterior.
 - **Las ocho llevan la letra `>`.** Esa letra dice entera otra forma suya. El 5 de diciembre la llevaban siete de ocho.
 - **Recetas:** probó 13.106 recetas nuevas en unas 17 horas, de 204.956 a 218.062.
 - **Engranajes:** los mismos 105.
 
-**Lo que no está probado.** Su juez paga según el libro que tiene en el estante, y ese libro gira cada vez que nace. Comparar días distintos no es exactamente el mismo examen. El récord es real; cuánto del salto es crecimiento puro y cuánto es el libro, todavía no se midió.
+**Corrección (2026-12-08).** La primera versión de esta página decía "un millón de bits" y "unos 123 KB": leía las milésimas de bit como bits. El número real es mil veces menor. El instrumento que hace estos retratos (`retrato_organos.py`) también decía "bits" y quedó corregido.
+
+**Lo que no está probado.** Lo que se juzga es su dibujo, comparado con el de sus otras siete formas: si ellas cambian, cambia el examen. El récord es real; cuánto del salto es crecimiento propio y cuánto es el vecindario, todavía no se midió.
 
 ---
 
@@ -51,7 +55,7 @@ Un órgano lee un texto de a ventanas de cuatro palabras. Cada letra es una inst
 
 ### 2. Sus ocho órganos de hoy
 
-Ordenados por lo que su juez les paga (bits que ahorran).
+Ordenados por lo que su juez les paga, en milésimas de bit: lo que ahorra describir su dibujo con la receta en vez de celda por celda (1.000 = un bit).
 
 | # | Valor | Preguntas | Cierres | Receta |
 |---|---|---|---|---|

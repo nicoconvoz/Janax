@@ -59,7 +59,7 @@ for c in "123456789:;<=>?":
     o.append("| `%s` | %s |" % (c, L[c]))
 o.append("\n(`:` `;` `<` `=` `>` `?` son el 10 al 15. La letra `>` (E) seguida de un número dice entera otra forma suya, como una palabra dentro de una oración, o mete una célula: un engranaje puesto en un tejido. Ver [la receta que superó a la heredada](receta-que-supero-a-la-heredada.md).)\n")
 o.append("## 2. Sus ocho órganos de hoy\n")
-o.append("Ordenados por lo que su juez les paga (bits que ahorran).\n")
+o.append("Ordenados por lo que su juez les paga, en milésimas de bit: lo que ahorra describir su dibujo con la receta en vez de celda por celda (1.000 = un bit).\n")
 o.append("| # | Valor | Preguntas | Cierres | Receta |\n|---|---|---|---|---|")
 for k, (v, r, n) in enumerate(rows, 1):
     o.append("| %d | %s | %d | %d | `%s` |" % (k, f"{v:,}".replace(",", "."), sum(r.count(c) for c in "5678"), r.count("9"), r))
