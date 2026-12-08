@@ -203,7 +203,7 @@ def pagina(viva):
          "<h2>Engranajes que más aparecen dentro de las que combinan</h2><p>",
          "".join('<span class="chip">%s × %d</span>' % e for e in estrellas) or '<span class="sub">todavía ninguno</span>', "</p>",
          "<h2>Las últimas que combinaron bien</h2>",
-         '<table><tr><th>lectura</th><th>receta (resaltado: notas de su juez)</th><th>armonía</th><th>paga</th><th>estado</th></tr>']
+         '<table><tr><th>lectura</th><th>receta (resaltado: notas de su juez)</th><th>armonía</th><th title="cuánto hablaron sus células en esa lectura contra el promedio de sus lecturas (su cuenta, en la cabeza del archivo de su juez); no es lo que paga">sorpresa</th><th>estado</th></tr>']
     for ln, rr, de, d, est, np_ in reversed(filas[-25:]):
         h.append('<tr><td>%d</td><td class="r">%s</td><td>%+d</td><td>%+d</td><td>%s</td></tr>' % (ln, rr, de, d, est))
     h.append("</table>")

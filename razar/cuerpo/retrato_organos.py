@@ -8,7 +8,42 @@ OUT = sys.argv[2] if len(sys.argv) > 2 else "organos-y-engranajes-de-luma.md"
 L = {"1": "mira la 1.ª palabra", "2": "mira la 2.ª", "3": "mira la 3.ª", "4": "mira la 4.ª",
      "5": "**pregunta** la 1.ª", "6": "**pregunta** la 2.ª", "7": "**pregunta** la 3.ª", "8": "**pregunta** la 4.ª",
      "9": "**cierra** y dice lo que juntó", ":": "mira la de atrás", ";": "corre el ojo atrás", "<": "corre el ojo adelante",
-     "=": "mira borroso / nítido", ">": "dice una forma suya o mete una célula", "?": "mira la 4.ª borrosa", "0": "(fin)"}
+     "=": "mira borroso / nítido", ">": "dice una forma suya, una palabra o mete una célula (lleva sus letras detrás)", "?": "mira la 4.ª borrosa", "0": "(fin)"}
+
+TEJ = {1: "sus miradas (una lente)", 2: "el marco (lo que lleva mezclado)", 3: "dónde está su ojo", 4: "cómo ve su ojo",
+       7: "su corazón (su turno)", 8: "un lugar suyo", 9: "un sentido suyo", 10: "las palabras que ascendió"}
+
+
+def pasos(r):
+    """her recipe read the way her organ reads it (organo.inc, ITS TISSUES and THE WORDS SHE ASCENDS): the letter > (E)
+    takes the letters after it as its arguments, so they are never read as looks or questions of their own"""
+    v = [ord(c) - 48 for c in r]; i = 0; out = []
+    while i < len(v):
+        if v[i] == 14 and i + 1 < len(v) and 1 <= v[i + 1] <= 8:
+            out.append((">", "dice su forma n.º %d, entera, como una palabra" % v[i + 1])); i += 2; continue
+        if v[i] == 14 and i + 3 < len(v) and v[i + 1] >= 9 and 1 <= v[i + 2] <= 15 and v[i + 3] >= 1:
+            g = (v[i + 1] - 9) * 15 + v[i + 2]; t = v[i + 3]; cel = r[i:i + 4]; i += 4
+            if t in (8, 9):
+                if i + 4 <= len(v) and all(1 <= x <= 15 for x in v[i:i + 4]):
+                    a = 0
+                    for x in v[i:i + 4]: a = a * 15 + x - 1
+                    out.append((">", "mete una **célula**: el engranaje %d en %s, la palabra %d de su memoria (byte `%Xh`) (`%s`)" % (g, TEJ[t], a, 8 * a, r[i - 4:i + 4])))
+                    i += 4
+                else:
+                    out.append((">", "`%s`: célula cortada por el final de la receta (le faltan las cuatro letras del lugar): no es célula" % cel))
+                continue
+            if t == 10:
+                j = i
+                while j < len(v) and (1 <= v[j] <= 4 or 10 <= v[j] <= 13): j += 1
+                if j < len(v) and v[j] == 15 and j > i:
+                    k = 0
+                    for x in v[i:j]: k = k * 8 + (x - 1 if x <= 4 else x - 6)
+                    out.append((">", "dice su **palabra ascendida** n.º %d (`%s`)" % (k, r[i - 4:j + 1]))); i = j + 1; continue
+            out.append((">", "mete una **célula**: el engranaje %d en %s (`%s`)" % (g, TEJ.get(t, "el tejido %X, que sólo lleva la señal" % t), cel)))
+            continue
+        out.append((r[i], L[r[i]])); i += 1
+    return out
+
 
 ops = {}
 for m in re.finditer(r"^macro (\w+)\s+([^{]*)\{\s*j_word\s+([0-9A-Fa-f]+)h", open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "escalon0", "janax.inc"), encoding="utf-8").read(), re.M):
@@ -69,8 +104,8 @@ o.append("\n**Lo que se ve:** sus recetas tienen %s letras (el tope de su órgan
 o.append("### Su mejor órgano, paso a paso\n")
 o.append("Cada pregunta o cierre termina una frase y empieza otra.\n")
 frase, n = [], 0
-for c in rows[0][1].rstrip("."):          # (the dots only fill a recipe shorter than its room: they are not letters)
-    frase.append(L[c])
+for c, t in pasos(rows[0][1].rstrip(".")):  # (the dots only fill a recipe shorter than its room: they are not letters)
+    frase.append(t)
     if c in "56789":
         n += 1; o.append("%d. %s" % (n, " · ".join(frase))); frase = []
 if frase: o.append("%d. %s" % (n + 1, " · ".join(frase)))
