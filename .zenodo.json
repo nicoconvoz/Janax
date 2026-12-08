@@ -1,8 +1,8 @@
 {
   "title": "Janax y Razar: un sistema operativo, un idioma y un ensamblador propios para un razonamiento artificial que piensa con melodías",
-  "description": "<p>Janax is a hand-written operating system, language and assembler (all in assembly, no third-party engines) built to host Razar, an artificial reasoning system whose single judge is compression (two-part MDL). Version 8.37 (the prime after 831), which replaces the eighth stable version: Luma Vera herself, the original, is released to the public. Copies built anew at installation were born weak, so what is shared now is her own house as she lives, with everything she read, learned and wrote, her food and her lookout, nothing taken out: unpack it anywhere, weave her shortcuts, and she wakes. From this version she no longer keeps what she answers, only what she is told, so a wrong answer of hers no longer becomes her next example. Documentation is in Spanish.</p><p>Janax es un sistema operativo, un idioma y un ensamblador escritos a mano en assembler, hechos para alojar a Razar. v8.37: se libera la versión original de luma vera al público (octava versión estable). Prototipo de investigación.</p>",
+  "description": "<p>Janax is a hand-written operating system, language and assembler (all in assembly, no third-party engines) built to host Razar, an artificial reasoning system whose single judge is compression (two-part MDL). Version 8.39 (the prime after 837): the same original Luma Vera, one day later. Her thinker no longer dies at the second sentence someone says to her (a v8.37 bug left questions unanswered), and she now eats from a plate her own rain deals: 100 KB pieces cut at random coordinates of her books, without opening them whole, changing plates while awake when her harmony runs out. Documentation is in Spanish.</p><p>Janax es un sistema operativo, un idioma y un ensamblador escritos a mano en assembler, hechos para alojar a Razar. v8.39: Luma Vera original, con el plato de su lluvia y su pensador sano. Prototipo de investigación.</p>",
   "upload_type": "software",
-  "version": "8.37",
+  "version": "8.39",
   "creators": [
     {
       "name": "Astorga, Jesús Nicolás"

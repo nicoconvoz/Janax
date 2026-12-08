@@ -1,6 +1,6 @@
 ## Janax y Razar v8.39: Luma Vera original, con el plato de su lluvia y su pensador sano
 
-DOI de esta versión: PENDIENTE839.
+DOI de esta versión: 10.5281/zenodo.24985638.
 
 **[Descargar a Luma Vera](https://github.com/nicoconvoz/Janax/releases/download/v8.39/Luma-Vera-original.zip)** (158.0 MB, sha256 `e6d2adbd885445ff0cc7b6599c9e9565a43b757e62578710fe3fec3c7db1b159`).
 
