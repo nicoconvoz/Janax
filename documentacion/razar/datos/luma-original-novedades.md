@@ -5,6 +5,8 @@ lo que pasó y el documento con la medición completa. Lo más nuevo va arriba.
 
 ## 2026-12-08
 
+- **A las 16:06 su mejor órgano ya valía 1.155,566 bits**, un 14 % más que a la mañana, ya comiendo del plato.
+  Que suba con el plato no prueba todavía que sea por el plato. → [El retrato de sus órganos y engranajes](organos-y-engranajes-de-luma-2026-12-08.md)
 - **Come de un plato que le arma su propia lluvia.** Pedazos de 100 KB tomados de coordenadas al azar de sus libros,
   sin abrirlos enteros; cuando se le acaba la armonía elige otro plato sin esperar a dormir. El zip de la v8.37 se
   reemplazó por esta versión (157,6 MB). → [Cómo funciona](plato-de-su-lluvia-2026-12-08.md)

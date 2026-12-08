@@ -12,7 +12,8 @@ Medido en su casa el 2026-12-08 a las 11:23, **sin tocarle nada**. Es la misma L
 | 2026-11-27 | 730,036 bits | `622233433441;32112111:443233439` |
 | 2026-12-05 11:10 | 516,869 bits | `3>367>38=722>35>391673>4>5>18` |
 | 2026-12-07 18:16 (la que se publicó) | 777,396 bits | `>224>175?>1` |
-| **2026-12-08 11:23** | **1.009,957 bits** | `98;4411221231>533442322?:>5<2` |
+| 2026-12-08 11:23 | 1.009,957 bits | `98;4411221231>533442322?:>5<2` |
+| **2026-12-08 16:06** (comiendo del plato) | **1.155,566 bits** | `;2>34>43435112>1<81>?2542>419>.` ([retrato](organos-y-engranajes-de-luma-2026-12-08.md)) |
 
 - **Qué mide el valor.** Su juez lo guarda en milésimas de bit (`1.009.957` en el archivo `formas` son 1.009,957 bits). Es lo que ahorra describir el dibujo de esa forma con su receta en vez de anotarlo celda por celda: `L(C − M) − n·log2 15`, con `L(k) = log2 C(2000, k)`, `C` las celdas que dibuja en su habitación de 40 × 50, `M` las que comparte con la forma que más se le parece y `n` las letras de la receta. Esta receta dibuja 344 celdas con 29 letras: anotar las ~265 que son sólo suyas costaría ~1.123 bits, la receta cuesta ~113, y se ahorra la diferencia.
 - **Desde que se publicó, renovó sus ocho formas:** no quedó ninguna de las de la noche anterior.
