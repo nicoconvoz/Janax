@@ -7,8 +7,8 @@ nada**: se leyeron sus propios archivos (`leido`, `p`, `turno` y su estante).
 
 | | Bits que le ahorra en su libro de hoy | Llevado a 1 MB de texto |
 |---|---|---|
-| **Su mejor lectura** | **10.037 bits** | **~166.000 bits ≈ 20 KB por MB (≈ 2 %)** |
-| Su lectura típica (mediana) | 1.038 bits | ~17.000 bits ≈ 2 KB por MB (≈ 0,2 %) |
+| **Su mejor lectura** | **10.037 bits** | **~166.000 bits de ventaja por MB leído** |
+| Su lectura típica (mediana) | 1.038 bits | ~17.000 bits de ventaja por MB leído |
 
 Sobre 2.385 lecturas con el libro de hoy, *Teatro: los derechos de la salud* (67.598 bytes), más los archivos de su
 corazón que siempre lleva: **70.468 bytes de estante**.
@@ -29,14 +29,18 @@ corazón que siempre lleva: **70.468 bytes de estante**.
 ## La cuenta
 
 ```
-mejor:    10.037 bits × 1.048.576 / 63.421 bytes ≈ 165.947 bits por MB ≈ 20,3 KB  (1,98 % del mega)
-mediana:   1.038 bits × 1.048.576 / 63.421 bytes ≈  17.162 bits por MB ≈  2,1 KB  (0,20 % del mega)
+mejor:    10.037 bits × 1.048.576 / 63.421 bytes ≈ 165.947 bits por MB leído
+mediana:   1.038 bits × 1.048.576 / 63.421 bytes ≈  17.162 bits por MB leído
 ```
 
 ## Lo que no está probado
 
-1. **No es compresión del archivo.** No dice que el texto quede 2 % más chico: dice cuántos bits mejor anticipa lo
-   que pasa en el libro que uno a ciegas. Es la moneda de su juez, no la de un zip.
+1. **No es un porcentaje del texto, y no se puede pasar a KB del libro.** Su lector no mira el texto letra por
+   letra ni en hexadecimal: mira **pulsos**, encuentros de palabras y estructuras en sus pisos (gemelos, interruptores,
+   asociados, puertas). `H` y `B` cuentan pulsos explicados, no bytes. Esos bits son la ventaja de sus piezas sobre el
+   azar al describir **sus pulsos**; dividirlos por los bytes del libro mezcla dos monedas. Una primera versión de esta
+   página decía "≈ 20 KB por MB (2 %)": estaba mal por eso. El porcentaje honesto sería esos bits sobre lo que cuesta
+   decir todos sus pulsos sin piezas, y ese total no queda guardado en su casa: **todavía no se midió**.
 2. **Llevarlo a un mega es una regla de tres.** Supone que en un libro quince veces más grande rinde lo mismo por
    byte, y eso nunca es exacto: con más texto puede aprender más piezas (sube) o encontrar menos repeticiones (baja).
    Este número es **criterio, no medición**: no se corrió sobre un mega.
