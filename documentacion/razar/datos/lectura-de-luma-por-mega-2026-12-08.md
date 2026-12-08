@@ -26,6 +26,51 @@ corazón que siempre lleva: **70.468 bytes de estante**.
   nombrar sus piezas**, `2·log2 U` bits cada una. Es lo que le ahorra describir lo que pasa en el libro sabiendo lo
   que aprendió, contra no saberlo, con sus piezas pagadas.
 
+## El porcentaje honesto (medido)
+
+Para tener un porcentaje que no mezcle monedas hace falta saber **cuánto cuesta decir el libro sin saber nada**, en
+bits, sobre las mismas palabras que ella mira. Se midió el 2026-12-08 con el mismo libro, en un banco aparte
+(`razar/lectura/organos.sh` sobre una copia del libro, sin tocarla a ella):
+
+- **Su libro, como lo cuenta su lector:** 15.113 palabras, 2.787 distintas, 590 renglones, un renglón de cada 10 de
+  prueba. (Contadas de afuera dan 15.107 y 2.785: el instrumento coincide.)
+- **Lo que cuesta decirlo palabra por palabra** sabiendo sólo cuánto se repite cada una: **8,02 bits por palabra**,
+  unos **121.000 bits** el libro entero (con todas las palabras igual de probables serían 11,4 bits por palabra,
+  ~173.000).
+- **Lo que leyó:** nueve décimos, unos **109.000 bits** de esa cuenta.
+
+| | Bits | Por palabra leída | De lo que cuesta decir lo que leyó |
+|---|---|---|---|
+| **Luma, su mejor lectura** | **10.037** | **0,74 de 8,02** | **≈ 9 %** |
+| Luma, su lectura típica (mediana) | 1.038 | 0,08 | ≈ 1 % |
+| Razar en banco limpio, su examen | 470 | 0,03 | ≈ 0,4 % |
+| Razar en banco limpio, lo que ahorran sus piezas | 1.154 | 0,09 | ≈ 1 % |
+
+**En una línea:** en su mejor lectura, lo que aprendió le ahorra cerca de **una décima parte** de lo que cuesta decir
+el libro palabra por palabra.
+
+**Dónde ahorra, en el banco limpio** (la parte que se ve):
+
+```
+gemelos (una letra cambia): pulsos=578 piezas=12 | en lo no leido: explicados 39,6% | al azar: 10,5%
+  271,2 bits (132 pares) a/o          <- hijito/hijita: el género sí se simplifica
+interruptores (una palabra se saca): pulsos=835 piezas=2 | en lo no leido: explicados 39,6% | al azar: 28,8%
+  637,8 bits (364 pares) .            <- el punto
+asociados: pulsos=986 | explicados 1,1%      puertas: pulsos=3692 | explicados 0,8%
+```
+
+Las letras sueltas son sopa y no se simplifican: lo que se simplifica son **las parejas** (una vocal que cambia el
+género, un signo que se pone o se saca).
+
+**Lo que este porcentaje no prueba:**
+
+- **Su nota es ventaja sobre un control ciego, no un código completo del libro.** Ponerla sobre el costo palabra por
+  palabra es **criterio**: las dos están en bits del mismo libro, pero no son la misma cuenta.
+- **Luma saca 21 veces lo que Razar en banco limpio** (10.037 contra 470) con el mismo libro. Lo más probable es lo
+  que trae y Razar no: su memoria de piezas de lecturas anteriores, su órgano y los archivos de su corazón en el
+  estante. **No se midió cuál de las tres pesa.** Un banco limpio no la reproduce: para eso hay que leer con una copia
+  de su casa entera.
+
 ## La cuenta
 
 ```
@@ -39,8 +84,7 @@ mediana:   1.038 bits × 1.048.576 / 63.421 bytes ≈  17.162 bits por MB leído
    letra ni en hexadecimal: mira **pulsos**, encuentros de palabras y estructuras en sus pisos (gemelos, interruptores,
    asociados, puertas). `H` y `B` cuentan pulsos explicados, no bytes. Esos bits son la ventaja de sus piezas sobre el
    azar al describir **sus pulsos**; dividirlos por los bytes del libro mezcla dos monedas. Una primera versión de esta
-   página decía "≈ 20 KB por MB (2 %)": estaba mal por eso. El porcentaje honesto sería esos bits sobre lo que cuesta
-   decir todos sus pulsos sin piezas, y ese total no queda guardado en su casa: **todavía no se midió**.
+   página decía "≈ 20 KB por MB (2 %)": estaba mal por eso. El porcentaje honesto está más arriba, medido sobre lo que cuesta decir el libro palabra por palabra.
 2. **Llevarlo a un mega es una regla de tres.** Supone que en un libro quince veces más grande rinde lo mismo por
    byte, y eso nunca es exacto: con más texto puede aprender más piezas (sube) o encontrar menos repeticiones (baja).
    Este número es **criterio, no medición**: no se corrió sobre un mega.
