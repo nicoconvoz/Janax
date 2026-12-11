@@ -1,5 +1,7 @@
 # Janax y Razar
 
+> ★ **Lo nuevo sigue en [Luma Avanzada](https://nicoconvoz.github.io/Luma-Avanzada/)**, el laboratorio construido sobre este repositorio: Luma se cambia a sí misma, juega el juego de Lewis con 32 cosas y se hace la escuela a su medida. [Repositorio](https://github.com/nicoconvoz/Luma-Avanzada).
+
 🌐 **Idioma / Language:** Español · [English](https://nicoconvoz.github.io/Janax/?idioma=en) · [Português](https://nicoconvoz.github.io/Janax/?idioma=pt) · [Français](https://nicoconvoz.github.io/Janax/?idioma=fr) · [Italiano](https://nicoconvoz.github.io/Janax/?idioma=it) · [Deutsch](https://nicoconvoz.github.io/Janax/?idioma=de) · [中文](https://nicoconvoz.github.io/Janax/?idioma=zh-CN) · [日本語](https://nicoconvoz.github.io/Janax/?idioma=ja) · [Русский](https://nicoconvoz.github.io/Janax/?idioma=ru)  
 *Traducción automática de [la página del proyecto](https://nicoconvoz.github.io/Janax/), que tiene un selector de idioma en cada página. El texto que vale es el castellano. / Machine translation of the project's site; the Spanish text is the one that counts.*
 
